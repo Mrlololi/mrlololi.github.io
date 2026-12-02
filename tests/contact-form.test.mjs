@@ -82,7 +82,7 @@ test('prices: two chains with their pause buttons beside them; the 30-day box ce
   assert.match(h, /<div class="pkgs-wrap demo" data-demo="prices">\n<ul class="pkgs"/);
   // Stage 6g: no pause buttons on the pictures (the global toggle and a tap on the picture).
   assert.match(h, /<div class="promise-row">\n<div class="promise">[\s\S]*?<\/div>\n<\/div>/);
-  assert.match(h, /<div class="more demo" data-demo="more">\n<div class="more__head"><h3 class="more__title">Weitere Leistungen<\/h3><\/div>/);
+  assert.match(h, /<div class="more demo" data-demo="more">\n<details class="more__fold">\n<summary class="more__sum"><span class="more__sum-title">Weitere Leistungen<\/span>/);
   assert.match(css, /\.promise-row \.promise \{ width: 100%; max-width: 51\.25rem;/);
   const p = readFileSync(new URL('../assets/js/prices.js', import.meta.url), 'utf8');
   assert.match(p, /\['\.viz--site', 0, 1500\], \['\.viz--chat', 2500, 1900, typer\]/);

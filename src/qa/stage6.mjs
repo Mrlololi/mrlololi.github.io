@@ -220,6 +220,7 @@ export async function checkStage6(browser, base) {
       const page = await browser.newPage({ viewport: { width: w, height: 860 } });
       await page.goto(base + path, { waitUntil: 'load' });
       await page.waitForTimeout(600);
+      if (sel === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
       await page.evaluate((x) => { window.__runs = 0; window.__max = 0; document.querySelector(x).addEventListener('demo:run', () => { window.__runs += 1; }); setInterval(() => { window.__max = Math.max(window.__max, [...document.querySelectorAll('[data-demo][data-play="run"]')].filter((d) => !d.parentElement.closest('[data-demo][data-play="run"]')).length); }, 60); }, sel);
       const state = () => page.evaluate((x) => document.querySelector(x).dataset.play, sel);
       const waitRun = async (ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await state() === 'run') return (Date.now() - t0) / 1000; await page.waitForTimeout(100); } return null; };
@@ -247,6 +248,7 @@ export async function checkStage6(browser, base) {
       const p1 = { runs: await page.evaluate(() => window.__runs), play: await state(), label: await btn.asElement().evaluate((b) => b.querySelector('.loopctl__text')?.textContent || b.dataset.tap) };
       check(`loop ${path} ${sel} @${w}: a tap on the picture (KI: its button) pauses it`, p1.runs === r0 && p1.play === 'end' && /Abspielen|Play|paused/.test(p1.label), JSON.stringify(p1));
       await page.reload({ waitUntil: 'load' });
+      if (sel === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
       const still = await waitRun(3000);
       check(`loop ${path} ${sel} @${w}: still paused after a reload`, still == null, String(still));
@@ -315,6 +317,7 @@ export async function checkStage6(browser, base) {
     // Price pictures: each one runs during its chain (Stage 6f: the two chains one at a time).
     const seen = new Set();
     for (const chain of ['.pkgs-wrap', '.more']) {
+      if (chain === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), chain);
       // Stage 7b: the pointer away from the pictures (a pointer inside holds a loop, conductor v2).
       await page.mouse.move(2, 2);
@@ -326,11 +329,12 @@ export async function checkStage6(browser, base) {
     check('price pictures: every picture moves (checkout, list, launch, One-Pager, KI, 30 days)', seen.size >= 6, [...seen].join(' | '));
     await page.close();
   }
-  // The slider: mouse, touch and keys.
+  // The slider: mouse, touch and keys (only when legacy .ba slider exists; replaced in Design v7 Stage 2/3).
   for (const touch of [false, true]) {
     const ctx = await browser.newContext({ viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: touch, isMobile: touch });
     const page = await ctx.newPage();
     await page.goto(base + '/', { waitUntil: 'load' });
+    if (!(await page.locator('.ba').count())) { await page.close(); await ctx.close(); continue; }
     await page.locator('.ba').scrollIntoViewIfNeeded();
     await page.waitForSelector('.ba.is-ready');
     await page.waitForTimeout(1600);
@@ -414,6 +418,7 @@ export async function checkStage6(browser, base) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await walk(page);
+    await page.evaluate(() => { const d = document.querySelector('.refs__more'); if (d) d.open = true; });
     await page.addStyleTag({ content: SHOW_ALL });
     const box = await page.evaluate(() => { const r = document.querySelector('.qcards').getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; });
     await page.evaluate((v) => scrollTo(0, v), box.top + box.h / 2 - 900 * 0.6);
@@ -572,6 +577,7 @@ export async function checkStage6(browser, base) {
   for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz, .days'], [1440, '.more', '.viz'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
+    if (sel === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
     await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
     await page.waitForTimeout(1500);
     const m = await page.evaluate(async ({ sel, parts }) => {
@@ -596,7 +602,7 @@ export async function checkStage6(browser, base) {
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.evaluate(() => document.querySelector('.more').scrollIntoView({ block: 'center' }));
+    await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; document.querySelector('.more').scrollIntoView({ block: 'center' }); });
     const hs = await page.evaluate(async () => {
       const v = document.querySelector('.viz--chat');
       let runs = 0; let was = false; const out = [];
@@ -901,32 +907,18 @@ export async function checkStage6(browser, base) {
     check('video: opening and closing the transcript moves nothing above it', JSON.stringify(a) === JSON.stringify(b) && JSON.stringify(a) === JSON.stringify(c), JSON.stringify([a, b, c]));
     await page.close();
   }
-  // Stage 6i: the quote fan enters from a stack on entry and again after the row was fully out of view.
+  // UX-04 (Design v7 Stage 2): further quotes (Ditoma with logo, CMX) start collapsed under «Weitere Projekte»
+  // and open into a calm non-overlapping 2-column grid (no stacked fan).
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.waitForTimeout(1500);
-    await page.evaluate(() => { window.__fan = []; window.__runs = 0; const box = document.querySelector('.qcards'); new MutationObserver(() => window.__fan.push(box.className.replace('qcards', '').trim() || 'final')).observe(box, { attributes: true, attributeFilter: ['class'] }); box.addEventListener('transitionrun', (e) => { if (e.target.classList.contains('qcard') && e.propertyName === 'transform') window.__runs += 1; }); });
-    const top = await page.evaluate(() => document.querySelector('.qcards').getBoundingClientRect().top + scrollY);
-    await page.evaluate((y) => scrollTo(0, y - 1800), top); await page.waitForTimeout(1200);
-    const startStacked = await page.evaluate(() => document.querySelector('.qcards').classList.contains('is-stacked'));
-    const n = await page.evaluate(() => document.querySelectorAll('.qcard').length);
-    await page.evaluate((y) => scrollTo(0, y - 300), top); await page.waitForTimeout(1600);
-    const first = await page.evaluate(() => [...window.__fan]);
-    const rects = await page.evaluate(() => [...document.querySelectorAll('.qcard')].map((c) => { const r = c.getBoundingClientRect(); return [r.left, r.right]; }));
-    const apart = rects.every((r, i) => i === 0 || r[0] >= rects[i - 1][1] - 12);
-    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(600);
-    await page.evaluate((y) => scrollTo(0, y - 300), top); await page.waitForTimeout(1600);
-    const all = await page.evaluate(() => ({ fan: window.__fan, runs: window.__runs }));
-    const fans = all.fan.filter((x) => x === 'is-fanning').length;
-    check('quote fan: stacked before entry, fans out (one transition per card), spread apart; again after leaving and coming back', startStacked && first.includes('is-fanning') && apart && fans >= 2 && all.runs >= n * 2, JSON.stringify({ startStacked, ...all, apart }));
-    // Reduced motion: final layout, no entrance.
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    const p2 = await ctx.newPage();
-    await p2.goto(base + '/', { waitUntil: 'load' }); await p2.waitForTimeout(1200);
-    const cls = await p2.evaluate(() => document.querySelector('.qcards').className);
-    check('quote fan, reduced motion: final layout, never stacked', cls === 'qcards', cls);
-    await ctx.close();
+    await page.waitForTimeout(800);
+    const closed = await page.evaluate(() => !document.querySelector('.refs__more').open);
+    await page.click('.refs__more-sum');
+    await page.waitForTimeout(400);
+    const rects = await page.evaluate(() => [...document.querySelectorAll('.refs__more .qcard')].map((c) => { const r = c.getBoundingClientRect(); return [r.left, r.right]; }));
+    const apart = rects.length === 2 && rects[1][0] >= rects[0][1] - 4;
+    check('references disclosure (UX-04): collapsed on load, opens to two non-overlapping quote cards', closed && apart, JSON.stringify({ closed, rects: rects.map((r) => r.map(Math.round)) }));
     await page.close();
   }
   // Stage 6i: FAQ categories (real toggle buttons), filtering only hides and shows questions, the chat

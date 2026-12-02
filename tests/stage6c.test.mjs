@@ -56,9 +56,9 @@ test('prices: pictures animated again, small pictures on the One-Pager and KI ro
   assert.ok(!/item__cta::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8')), 'the price card is not one big link (calm cursor)');
 });
 
-test('slider «Chaos / Geordnet» is back as the opener of the problem cards, compact', () => {
+test('problems (Stage 2): repeated slider block above the three problem cards is removed', () => {
   const p = deHome.slice(deHome.indexOf('id="problems"'), deHome.indexOf('<ul class="pcs"'));
-  assert.match(p, /<figure class="ba">[\s\S]*viewBox="0 0 440 180"[\s\S]*<input class="ba__range" type="range"/);
+  assert.ok(!/<figure class="ba">/.test(p), 'old Vorher/Nachher slider removed');
 });
 
 // R3 (December release): the embedded run-log became one teaser card (the tool page and the sample report);

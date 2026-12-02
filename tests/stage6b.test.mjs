@@ -48,9 +48,9 @@ test('references: the course card (Claudia Witticke, approved 25.11.2026) with s
   assert.ok(!/Workflows, 0/.test(course), 'no invented numbers');
 });
 
-test('prices: chooser rows with an arrow, rows with a small outline «Anfragen», «Beispiel ansehen» on the KI row', () => {
+test('prices: WF-16 selector, rows with a small outline «Anfragen», «Beispiel ansehen» on the KI row', () => {
   const h = byFile['index.html'];
-  assert.equal((h.match(/<a class="chooser__row" href="#pkg-\w+"><span>[^<]+<\/span><span class="chooser__to"><span aria-hidden="true">→<\/span> <strong>/g) || []).length, 5);
+  assert.match(h, /<select class="wf16__select" id="wf16-goal"[^>]*>[\s\S]*meinen nächsten Launch[\s\S]*eine kaputte Verbindung[\s\S]*einen kompletten Neuaufbau/);
   assert.equal((h.match(/class="btn btn--secondary btn--sm row__ask"/g) || []).length, 3);
   // Stage 6e: a visible secondary button with a small mail icon.
   assert.match(h, /<a class="btn btn--secondary btn--sm row__example" href="\/ki-antwortentwuerfe\/#ki-demo"><svg class="row__icon"[^>]*>[\s\S]*?<\/svg>Beispiel ansehen<\/a>/);

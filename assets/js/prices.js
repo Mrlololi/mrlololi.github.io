@@ -9,6 +9,7 @@
 import { demo } from './kit/motion.js';
 
 export function init() {
+  initWf16();
   const cards = document.querySelector('.pkgs-wrap[data-demo="prices"]');
   if (cards) {
     chain(cards, [['.viz--quick', 0, 1800], ['.viz--check', 1000, 2300], ['.viz--flow', 2100, 1700], ['.days', 2600, 1800]], {
@@ -18,11 +19,36 @@ export function init() {
   }
   const more = document.querySelector('.more[data-demo="more"]');
   if (more) {
-    chain(more, [['.viz--site', 0, 1500], ['.viz--chat', 2500, 1900, typer]], {
-      tap: '.viz',
-      rest: 1000,
-    });
+    const fold = more.querySelector('.more__fold');
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      chain(more, [['.viz--site', 0, 1500], ['.viz--chat', 2500, 1900, typer]], { tap: '.viz', rest: 1000 });
+    };
+    if (!fold || fold.open) start();
+    else fold.addEventListener('toggle', () => { if (fold.open) start(); });
   }
+}
+
+// WF-16: sentence builder with native <select> highlights the matching tariff card and updates its contact link.
+function initWf16() {
+  const box = document.querySelector('[data-wf16]');
+  const sel = box?.querySelector('#wf16-goal');
+  if (!sel) return;
+  const outName = box.querySelector('.wf16__name');
+  const go = box.querySelector('.wf16__go');
+  const home = box.dataset.home || '/';
+  const pkgs = ['quick', 'check', 'launch'].map((id) => [id, document.getElementById(`pkg-${id}`)]);
+  const sync = () => {
+    const id = sel.value;
+    const opt = sel.selectedOptions[0];
+    if (outName && opt) outName.textContent = opt.dataset.name || opt.textContent;
+    if (go) go.href = `${home}?paket=${id}#contact`;
+    for (const [k, el] of pkgs) el?.classList.toggle('is-picked', k === id);
+  };
+  sel.addEventListener('change', sync);
+  sync();
 }
 
 // parts: [selector, start in ms, length in ms, extra?]. The round ends when the last part ends.

@@ -785,6 +785,23 @@ export default {
       // R1.4: under the price section.
       b2b: 'Meine Leistungen richten sich an Unternehmen und Selbstständige.',
       chooser: 'Welches Paket passt?',
+      wf16: {
+        prefix: 'Ich brauche Hilfe für',
+        label: 'Wobei brauchen Sie Hilfe?',
+        match: 'Passendes Paket:',
+        go: 'Anfragen',
+        options: [
+          ['check', 'meinen nächsten Launch'],
+          ['quick', 'eine kaputte Verbindung'],
+          ['launch', 'einen kompletten Neuaufbau'],
+        ],
+      },
+      moreHint: 'Website, KI, Betreuung',
+      access: {
+        lead: 'Ich bitte Sie nie um Ihr Passwort.',
+        label: 'So arbeite ich in Ihren Konten',
+        steps: ['Eigener Zugang', 'Testmodus', 'Doku', 'Übergabe'],
+      },
       cards: {
         quick: { line: 'Ein klar umrissener Fehler: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.', scope: 'Eine konkrete Aufgabe, Aufwand bis zu 4 Stunden.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
         check: { line: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.', note: 'Ich bitte Sie nie um Ihr Passwort. Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', 'Liste mit Prioritäten, Aufwand und Preisen', '45-Minuten-Auswertungsgespräch', 'Bei Auftrag innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.'] },
@@ -805,6 +822,8 @@ export default {
       labels: { course: 'Online-Kurse', site: 'Website', shop: 'E-Commerce', earlier: 'Frühere Tätigkeit' },
       earlier: 'Kundensupport auf Deutsch bei CMX Solutions',
       note: 'Zitate aus schriftlichen Referenzen, Original auf Anfrage.',
+      moreProjects: 'Weitere Projekte',
+      ditomaLogoAlt: 'Logo Ditoma GmbH',
     },
     projects: {
       // R5 «Zum Ausprobieren» (docs/PROMPT_R5_Zum_Ausprobieren_2026-11-25.md)

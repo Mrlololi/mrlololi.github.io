@@ -20,14 +20,17 @@ test('disappearing-block bug fixed (Stage 0): .is-fading never sets opacity:0 an
   assert.ok(!/classList\.add\(['"]is-fading['"]\)/.test(read('assets/js/kit/motion.js')), 'motion.js never adds is-fading');
 });
 
-test('hero has balanced dual client quotes (Claudia Witticke + Alexandra Fry with circular portraits)', () => {
+test('UX-04 (Stage 2): Claudia once on home, Alexandra once on home (no Alexandra logo), Ditoma logo only next to Ditoma quote', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     const hero = html.slice(html.indexOf('<section class="hero'), html.indexOf('</section>'));
-    assert.match(hero, /class="wrap hero__quotes"/, `${label}: hero__quotes row present`);
-    assert.ok(hero.includes('claudia-photo-56.jpg'), `${label}: Claudia circular photo in hero`);
-    assert.ok(hero.includes('alexandra-photo-56.jpg'), `${label}: Alexandra circular photo in hero`);
-    assert.ok(hero.includes('Claudia Witticke'), `${label}: Claudia quote in hero`);
-    assert.ok(hero.includes('Alexandra Fry'), `${label}: Alexandra quote in hero`);
+    assert.ok(!hero.includes('hero__quotes'), `${label}: no duplicate quotes in hero`);
+    const refs = html.slice(html.indexOf('id="references"'), html.indexOf('id="about"'));
+    assert.equal((refs.match(/claudia-photo-56\.jpg/g) || []).length, 1, `${label}: Claudia quoted once on home`);
+    assert.equal((refs.match(/alexandra-photo-56\.jpg/g) || []).length, 1, `${label}: Alexandra quoted once on home`);
+    assert.ok(!/alexandra[^"]*logo/i.test(html), `${label}: no Alexandra logo`);
+    assert.equal((html.match(/ditoma-logo-110\.png/g) || []).length, 1, `${label}: Ditoma logo appears once`);
+    assert.match(refs, /class="quote quote--ditoma">[\s\S]*ditoma-logo-110\.png[\s\S]*Ditoma GmbH, Ludwigsburg/, `${label}: Ditoma logo only next to Ditoma quote`);
+    assert.ok(!/cmx[^"]*logo/i.test(html), `${label}: no CMX logo`);
   }
 });
 

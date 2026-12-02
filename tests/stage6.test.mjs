@@ -120,10 +120,13 @@ test('problem cards: solved HTML, card 3 never says «fehlgeschlagen» there, li
   assert.equal(de.problems.intro, 'Typische Stellen, an denen Launches haken.');
 });
 
-test('prices: chooser, three main cards with at most four bullets, more services as rows, promise, small print', () => {
+test('prices: WF-16 sentence builder, three main cards with at most four bullets, WF-14 access line, more services under disclosure, promise, small print', () => {
   const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="process"'));
-  assert.match(s, /<nav class="chooser card"/);
-  assert.equal((s.match(/<li><a class="chooser__row" href="#pkg-(quick|check|launch|website|ki)">/g) || []).length, 5);
+  assert.match(s, /<div class="wf16 card" data-wf16/);
+  assert.match(s, /<select class="wf16__select" id="wf16-goal"/);
+  assert.equal((s.match(/<option value="(check|quick|launch)"/g) || []).length, 3);
+  assert.match(s, /<div class="access-line card" data-enter[\s\S]*Eigener Zugang[\s\S]*Testmodus[\s\S]*Doku[\s\S]*Übergabe/);
+  assert.match(s, /<details class="more__fold">/);
   const cards = s.match(/<li class="item item--(\w+) card card--lift" id="pkg-\1">[\s\S]*?<\/li>\n(?=<li class="item|<\/ul>)/g);
   assert.deepEqual(cards.map((c) => c.match(/item--(\w+)/)[1]), ['quick', 'check', 'launch']);
   for (const c of cards) {
@@ -149,9 +152,9 @@ test('process right under the prices, then the CTA strip; references with their 
   assert.match(process, /<div class="ctastrip">\n<p class="ctastrip__text">Nicht sicher, was passt\? 20 Minuten, kostenlos\. Ich sage ehrlich, ob ich helfen kann\.<\/p>/);
   const refs = deHome.slice(deHome.indexOf('id="references"'), deHome.indexOf('id="projects"'));
   const cards = refs.match(/<li class="ref card ref--(\w+)(?:\s[^"]*)?">/g).map((c) => c.match(/ref--(\w+)/)[1]);
-  assert.deepEqual(cards, ['course', 'site', 'shop']);
-  // Symmetrical Claudia + Alexandra cards above; three non-repetitive quotes in the fanned stack below.
-  assert.match(refs, /<li class="qcard qcard--lav">[\s\S]*Claudia Witticke[\s\S]*<li class="qcard qcard--blue">[\s\S]*Ditoma GmbH[\s\S]*<li class="qcard qcard--pist"><span class="label label--peach">Frühere Tätigkeit<\/span>[\s\S]*CMX Solutions/);
+  assert.deepEqual(cards, ['course', 'site']);
+  // UX-04: Claudia & Alexandra on top; Ditoma (with official logo) and CMX under «Weitere Projekte».
+  assert.match(refs, /<details class="refs__more">[\s\S]*<summary class="refs__more-sum">Weitere Projekte<\/summary>[\s\S]*ref--shop[\s\S]*<li class="qcard qcard--blue">[\s\S]*ditoma-logo-110\.png[\s\S]*Ditoma GmbH[\s\S]*<li class="qcard qcard--pist"><span class="label label--peach">Frühere Tätigkeit<\/span>[\s\S]*CMX Solutions/);
   assert.ok(!refs.includes('Daher kenne ich Support-Teams'), 'removed out-of-place support-teams line');
   assert.match(refs, /Zitate aus schriftlichen Referenzen, Original auf Anfrage\./);
   assert.ok(!/class="ctastrip"/.test(refs), 'Stage 6f: the second CTA band is gone');

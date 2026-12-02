@@ -1,6 +1,5 @@
 import { esc, accent, fill } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
-import { beforeAfter } from './slider.mjs';
 
 // Stage 6: each problem card is a mini-demo of its fix that ends looking solved. The HTML is the
 // solved frame (no JS, reduced motion); assets/js/fixdemos.js resets a card to «broken» while it is
@@ -96,7 +95,6 @@ ${kind === 'signup' ? `<p class="fd-note" aria-hidden="true">${esc(t.s6.b.simpli
 <div class="section__head">
 <h2 id="problems-title" data-enter="lines">${accent(t.problems.h2)}</h2>
 </div>
-${beforeAfter(t)}
 <ul class="pcs" role="list" data-demo="problems" data-enter="stagger">
 ${cards}
 </ul>

@@ -87,8 +87,17 @@ ${VIZ[it.id] ? VIZ[it.id](t) : ''}
 
 export function pricing(t, config) {
   const p = t.s6.pricing;
+  const w = p.wf16;
   const items = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it]));
-  const chooser = t.finder.static.map(([text, id]) => `<li><a class="chooser__row" href="#pkg-${id}"><span>${esc(text)}</span><span class="chooser__to"><span aria-hidden="true">→</span> <strong>${esc(items[id].name)}</strong></span></a></li>`).join('\n');
+  const firstId = w.options[0][0];
+  const wf16 = `<div class="wf16 card" data-wf16 data-home="${esc(t.paths.home)}">
+<p class="wf16__row"><label class="wf16__prefix" for="wf16-goal">${esc(w.prefix)}</label><select class="wf16__select" id="wf16-goal" aria-label="${esc(w.label)}">${w.options.map(([id, text]) => `<option value="${id}" data-name="${esc(items[id].name)}">${esc(text)}</option>`).join('')}</select></p>
+<p class="wf16__out" aria-live="polite"><span class="wf16__match">${esc(w.match)}</span> <strong class="wf16__name">${esc(items[firstId].name)}</strong> <a class="btn btn--secondary btn--sm wf16__go" href="${esc(`${t.paths.home}?paket=${firstId}#contact`)}">${esc(w.go)}</a></p>
+</div>`;
+  const access = `<div class="access-line card" data-enter role="group" aria-label="${esc(p.access.label)}">
+<p class="access-line__lead">${esc(p.access.lead)}</p>
+<ol class="access-line__steps" role="list">${p.access.steps.map((s, i) => `<li class="access-line__step access-line__step--${i + 1}"><span class="access-line__dot" aria-hidden="true"></span><span>${esc(s)}</span></li>`).join('')}</ol>
+</div>`;
   return `<section class="section services bg-pink edge" id="services" aria-labelledby="services-title">
 <div class="wrap">
 <div class="section__head">
@@ -97,16 +106,12 @@ export function pricing(t, config) {
 <p class="services__audience">${esc(p.audience)}</p>` : ''}
 </div>
 <div class="tariff" id="pricing">
-<nav class="chooser card" aria-labelledby="chooser-title">
-<p class="chooser__title" id="chooser-title">${esc(p.chooser)}</p>
-<ul class="chooser__list" role="list">
-${chooser}
-</ul>
-</nav>
+${wf16}
 <div class="pkgs-wrap demo" data-demo="prices">
 <ul class="pkgs" role="list">
 ${MAIN.map((id) => card(t, items[id], config.contact_email, config)).join('\n')}
 </ul>
+${access}
 <div class="promise-row">
 <div class="promise"><p>${esc(p.promise)}</p>
 <ol class="days" role="list" aria-hidden="true">${t.s6.c.days.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
@@ -114,10 +119,13 @@ ${MAIN.map((id) => card(t, items[id], config.contact_email, config)).join('\n')}
 </div>
 </div>
 <div class="more demo" data-demo="more">
-<div class="more__head"><h3 class="more__title">${esc(p.more)}</h3></div>
+<details class="more__fold">
+<summary class="more__sum"><span class="more__sum-title">${esc(p.more)}</span><span class="more__sum-hint">${esc(p.moreHint)}</span></summary>
+<h3 class="sr-only">${esc(p.more)}</h3>
 <ul class="rows" role="list">
 ${MORE.map((id) => row(t, items[id], config.contact_email)).join('\n')}
 </ul>
+</details>
 </div>
 <div class="tariff__foot">
 <p class="notdo-line">${esc(t.s6.b.notDo)}</p>

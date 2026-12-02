@@ -1,13 +1,17 @@
 import { esc, quoted, accent, extLink } from './util.mjs';
 
-function quote(t, q) {
+const ditomaLogo = (t) => `<picture class="quote__logo"><source type="image/avif" srcset="/assets/img/ditoma-logo-110.avif 1x, /assets/img/ditoma-logo-220.avif 2x"><source type="image/webp" srcset="/assets/img/ditoma-logo-110.webp 1x, /assets/img/ditoma-logo-220.webp 2x"><img src="/assets/img/ditoma-logo-110.png" srcset="/assets/img/ditoma-logo-220.png 2x" width="110" height="32" loading="lazy" decoding="async" alt="${esc(t.s6.refs.ditomaLogoAlt)}"></picture>`;
+
+function quote(t, q, { logo } = {}) {
   const langAttr = q.lang !== t.lang ? ` lang="${q.lang}"` : '';
   const translation = q.translation
     ? `\n<p class="quote__translation">${esc(t.ui.translation)} ${esc(quoted(q.translation, t.lang))}</p>`
     : '';
-  return `<figure class="quote">
+  const cls = logo === 'ditoma' ? ' quote--ditoma' : '';
+  const cap = logo === 'ditoma' ? `${ditomaLogo(t)}<span>${esc(q.source)}</span>` : esc(q.source);
+  return `<figure class="quote${cls}">
 <blockquote${langAttr}><p>${esc(quoted(q.text, q.lang))}</p></blockquote>${translation}
-<figcaption>${esc(q.source)}</figcaption>
+<figcaption>${cap}</figcaption>
 </figure>`;
 }
 
@@ -64,9 +68,9 @@ const toolMarquee = (items) => {
 export function references(t, config) {
   const r = t.refs;
   const L = t.s6.refs.labels;
+  // UX-04 (Design v7 Stage 2): two top case cards (Claudia once with logo + quote, Alexandra with photo + quote,
+  // no Alexandra logo); Ditoma (with official logo next to Ditoma GmbH quote only) and CMX under «Weitere Projekte».
   const cards = [
-    // Symmetrical 2-column client showcase: Claudia Witticke (left) and Alexandra Fry (right), both with
-    // scrolling full-page browser previews, calm tool marquees and client quotes with circular portraits.
     `<li class="ref card ref--course ref--claudia ref--scroll"><div class="ref__head"><span class="label label--lav">${esc(r.case2.tag)}</span>${claudiaLogo(r.case2)}</div>
 <h3>${esc(r.case2.title)}</h3>
 ${extLink(config.case2_url, esc(r.case2.domain), t, { cls: 'ref__site' })}
@@ -83,17 +87,12 @@ ${toolMarquee(r.case1.tools)}
 ${scrollShot('case-alexandrafry-long', r.case1.domain, t.ui.caseImageAlt)}
 ${clientQuote(t, 'alexandra-photo', r.case1.quote)}
 <p class="ref__honest">${esc(r.case1.honest)}</p></li>`,
-    `<li class="ref card ref--shop"><span class="label label--blue">${esc(L.shop)}</span>
-<h3>${esc(r.case3.title)}</h3>
-<p>${esc(r.case3.text)}</p></li>`,
   ];
-  // Three non-repetitive client quotes in the fanned stack below: Claudia (automation), Ditoma, CMX.
   const qcards = [
-    `<li class="qcard qcard--lav">${quote(t, r.case2.acQuote)}</li>`,
-    `<li class="qcard qcard--blue">${quote(t, r.case3.quote)}</li>`,
+    `<li class="qcard qcard--blue">${quote(t, r.case3.quote, { logo: 'ditoma' })}</li>`,
     `<li class="qcard qcard--pist"><span class="label label--peach">${esc(L.earlier)}</span>${quote(t, r.quote4)}</li>`,
   ];
-  if (t.lang === 'en') qcards.unshift(qcards.splice(qcards.length - 1, 1)[0]);
+  if (t.lang === 'en') qcards.reverse();
   return `<section class="section refs bg-pist edge" id="references" aria-labelledby="refs-title">
 <div class="wrap">
 <div class="section__head">
@@ -103,9 +102,17 @@ ${clientQuote(t, 'alexandra-photo', r.case1.quote)}
 <ul class="refs__list" role="list" data-enter="stagger">
 ${cards.join('\n')}
 </ul>
+<details class="refs__more">
+<summary class="refs__more-sum">${esc(t.s6.refs.moreProjects)}</summary>
+<div class="refs__more-body">
+<div class="ref card ref--shop"><span class="label label--blue">${esc(L.shop)}</span>
+<h3>${esc(r.case3.title)}</h3>
+<p>${esc(r.case3.text)}</p></div>
 <ul class="qcards" role="list" aria-label="${esc(t.s4.refs.quotes)}">
 ${qcards.join('\n')}
 </ul>
+</div>
+</details>
 ${config.case_study ? study(t, config.case_study) : ''}
 </div>
 </section>`;

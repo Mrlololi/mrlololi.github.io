@@ -736,6 +736,23 @@ export default {
       audience: 'Selling to German-speaking customers? I set up double opt-in, German-language emails and your legal pages (with your texts).',
       b2b: 'My services are for businesses and the self-employed.',
       chooser: 'Which package fits?',
+      wf16: {
+        prefix: 'I need help with',
+        label: 'What do you need help with?',
+        match: 'Matching package:',
+        go: 'Enquire',
+        options: [
+          ['check', 'my next launch'],
+          ['quick', 'a broken connection'],
+          ['launch', 'a complete new setup'],
+        ],
+      },
+      moreHint: 'One-pager, AI, Support',
+      access: {
+        lead: 'I never ask for your password.',
+        label: 'How I work in your accounts',
+        steps: ['Own access', 'Test mode', 'Docs', 'Handover'],
+      },
       cards: {
         quick: { line: 'One clearly defined fault: fixed, tested and documented. Fixed price, no meter running.', scope: 'One specific task, up to 4 hours of work.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
         check: { line: 'I test your launch before your customers do.', note: 'I never ask for your password. Where a tool has no separate access, we work together via screen sharing.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'A list of priorities, effort and prices', 'A 45-minute review call', 'Fully credited if you order within 30 days, 60 days if a client referred you.'] },
@@ -755,6 +772,8 @@ export default {
       labels: { course: 'Online courses', site: 'Website', shop: 'E-commerce', earlier: 'Earlier work' },
       earlier: 'Customer support in German at CMX Solutions',
       note: 'Quotes from written references, originals on request.',
+      moreProjects: 'More projects',
+      ditomaLogoAlt: 'Ditoma GmbH logo',
     },
     projects: {
       // R5 «Zum Ausprobieren» (docs/PROMPT_R5_Zum_Ausprobieren_2026-11-25.md)

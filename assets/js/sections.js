@@ -129,7 +129,7 @@ const FAN_STEP = 150;
 const TURN = [-5, 4, -2, 6];
 function quoteFan() {
   const box = document.querySelector('.qcards');
-  if (!box || !('IntersectionObserver' in window)) return;
+  if (!box || box.closest('.refs__more') || !('IntersectionObserver' in window)) return;
   const cards = [...box.querySelectorAll('.qcard')];
   const wide = matchMedia('(min-width: 900px)');
   let delay = 0;
