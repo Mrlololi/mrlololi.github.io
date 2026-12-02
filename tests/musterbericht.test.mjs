@@ -27,7 +27,7 @@ test('the path is permanent; check_report_url points to it and answers 200 local
   try {
     const r = await fetch(`${server.url}${config.check_report_url}`);
     assert.equal(r.status, 200);
-    assert.ok((await r.text()).includes('<h1 id="mb-h">So sieht ein <em class="accent">Technik-Check</em> aus</h1>'), 'the built file is the report');
+    assert.ok((await r.text()).includes('<h1 id="mb-h"><span class="nowrap">Beispiel-Protokoll:</span> <em class="accent">Launch-Generalprobe</em></h1>'), 'the built file is the report');
     const pdf = await fetch(`${server.url}${M.pdf}`);
     assert.equal(pdf.status, 200);
   } finally {
@@ -49,7 +49,7 @@ test('DE only, indexable, in the sitemap with its own date, title and descriptio
   assert.ok(html.includes('<link rel="canonical" href="https://mrlololi.com/musterbericht/technik-check/">'));
   assert.ok(!/hreflang=/.test(html.slice(0, html.indexOf('</head>'))), 'no alternates');
   assert.match(sitemap(config), new RegExp(`<loc>https://mrlololi.com/musterbericht/technik-check/</loc>\\s*<lastmod>${config.page_dates.musterbericht}</lastmod>`));
-  assert.ok(html.includes('<title>Technik-Check: Beispielbericht | mrlololi</title>'));
+  assert.ok(html.includes('<title>Beispiel-Protokoll: Launch-Generalprobe | mrlololi</title>'));
   // The description is the brief's Entwurf, word for word (171 characters; the report to Iva names the length).
   assert.ok(html.includes(`<meta name="description" content="${M.description}">`));
   assert.ok(html.includes('content="https://mrlololi.com/assets/og/de-musterbericht.png"'));
@@ -86,20 +86,21 @@ test('no mascot scene and no motion hooks in the body; the footer keeps its thre
   assert.ok(html.slice(html.indexOf('<footer')).includes('footer-mascots'));
 });
 
-test('JSON-LD: a CreativeWork by the Person, about the Technik-Check, the PDF as encoding; no rating', () => {
+test('JSON-LD: a CreativeWork by the Person, about the Launch-Generalprobe, the PDF as encoding; no rating', () => {
   const w = ld(html).find((n) => n['@type'] === 'CreativeWork');
   assert.equal(w.author['@id'], 'https://mrlololi.com/#iva');
-  assert.equal(w.about.name, 'Technik-Check');
+  assert.equal(w.about.name, 'Launch-Generalprobe');
   assert.equal(w.encoding.contentUrl, 'https://mrlololi.com/musterbericht/technik-check.pdf');
   assert.equal(w.isBasedOn, undefined);
   assert.ok(!/"@type":"(AggregateRating|Review|Rating)"/.test(html));
+  assert.ok(html.includes('<span aria-current="page">Launch-Generalprobe</span>'), 'breadcrumb shows Launch-Generalprobe');
 });
 
 // R2 (December release, «Eine Tür»): home hero and card, the five service pages in DE and EN, Ein Kauf.
 test('links to the report: home (DE, EN), the service pages (DE, EN) and /werkzeuge/ein-kauf/; no other page', () => {
   const linking = Object.entries(by).filter(([f, h]) => f !== 'musterbericht/technik-check/index.html' && h.includes('href="/musterbericht/technik-check/"')).map(([f]) => f).sort();
   assert.deepEqual(linking, ['activecampaign-einrichten/index.html', 'e-mails-landen-im-spam/index.html', 'en/activecampaign-setup/index.html', 'en/ai-reply-drafts/index.html', 'en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/index.html', 'en/one-page-website/index.html', 'index.html', 'ki-antwortentwuerfe/index.html', 'launch-technik/index.html', 'website-one-pager/index.html', 'werkzeuge/ein-kauf/index.html']);
-  assert.ok(by['index.html'].includes('<a class="item__report text-link" href="/musterbericht/technik-check/">Beispielbericht ansehen</a>'));
+  assert.ok(by['index.html'].includes('<a class="item__report text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   assert.ok(by['activecampaign-einrichten/index.html'].includes('<a class="text-link" href="/musterbericht/technik-check/">So sieht ein Bericht aus</a>'));
   const ek = by['werkzeuge/ein-kauf/index.html'];
   assert.match(ek, /<h2>Wenn Sie das nicht selbst prüfen möchten<\/h2>\n<p>[^<]+<\/p>\n<p><a class="text-link" href="\/musterbericht\/technik-check\/">So sieht ein Bericht aus<\/a><\/p>/);

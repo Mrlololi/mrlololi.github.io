@@ -18,11 +18,12 @@ export const serviceTitle = (s) => (s.title || (`${s.h1} | mrlololi`.length <= 6
 const ask = (t, it) => `${t.paths.home}?paket=${it.id}#contact`;
 const amount = (price) => Number(price.replace(/[^\d]/g, ''));
 
-// «ab 1.190 €» becomes a minPrice, «45 € pro Stunde» a price per hour, «190 € fix» a plain price.
+// Stage P (02.12.2026): fixed amounts («290 € fix», «490 € fix») emit numeric price + EUR;
+// custom fixed prices («Festpreis nach Erstgespräch», «Auf Anfrage») emit Offer.description without price 0.
 function offer(t, it, url) {
+  if (!/\d/.test(it.price)) return { '@type': 'Offer', name: it.name, url, description: it.price };
   const base = { '@type': 'Offer', name: it.name, url, priceCurrency: 'EUR' };
   if (/^(ab|from) /.test(it.price)) return { ...base, priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(it.price), priceCurrency: 'EUR' } };
-  if (it.id === 'support') return { ...base, priceSpecification: { '@type': 'UnitPriceSpecification', price: amount(it.price), priceCurrency: 'EUR', unitCode: 'HUR', unitText: it.price } };
   return { ...base, price: amount(it.price) };
 }
 

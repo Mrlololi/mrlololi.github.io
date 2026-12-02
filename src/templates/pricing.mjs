@@ -6,11 +6,8 @@ import { esc, accent, note } from './util.mjs';
 // then «Weitere Leistungen» as plain rows, the 30-day promise as one line, the tax line as small print.
 const check = '<svg class="viz-check" viewBox="0 0 16 16" focusable="false"><circle cx="8" cy="8" r="7.5"/><path d="M4.6 8.3l2.2 2.2 4.6-5"/></svg>';
 const MAIN = ['quick', 'check', 'launch'];
-const MORE = ['website', 'ki', 'support'];
 
-// Pictures of the solved state (HTML = end frame). Stage 6d: they move again (assets/js/prices.js
-// through loops.js). 30.10.2026: two chains, each with its pause button beside it: the three cards
-// and the 30-day strip (.pkgs-wrap), and «Weitere Leistungen» (One-Pager, KI) on its own.
+// Pictures of the solved state (HTML = end frame). Stage 3: lazy loaded via assets/js/scenes.js.
 const VIZ = {
   quick: (t) => {
     const q = t.s4.starter.quick;
@@ -33,14 +30,6 @@ const VIZ = {
 <span class="thread__stem"></span>
 <p class="thread__out"><span class="thread__act">${esc(th.action)}</span><span class="thread__badge">${esc(th.sent)}</span></p>
 </div>`;
-  },
-  website: (t) => {
-    const w = t.s4.projects.site;
-    return `<div class="viz viz--site" aria-hidden="true"><div class="mini-browser"><p class="mini-browser__bar"><i></i><i></i><i></i><span>${esc(w.url)}</span></p><div class="mini-browser__page">${w.blocks.map((b, i) => `<span class="blk blk--${i + 1}">${esc(b)}</span>`).join('')}</div></div></div>`;
-  },
-  ki: (t) => {
-    const c = t.s4.projects.chat;
-    return `<div class="viz viz--chat" aria-hidden="true"><p class="tchat__q">${esc(c.q)}</p><p class="tchat__a"><span class="tchat__tag">${esc(c.tag)}</span><span class="tchat__text"><span class="tchat__full">${esc(c.a)}</span><span class="tchat__typed">${esc(c.a)}</span></span></p></div>`;
   },
 };
 
@@ -82,19 +71,6 @@ ${extra}
 </li>`;
 }
 
-function row(t, it, email) {
-  const ki = t.services.pages.find((p) => p.key === 'ki');
-  // Stage 6e: a visible secondary button with a small mail icon, to the demo on the KI page.
-  const example = it.id === 'ki' ? `<a class="btn btn--secondary btn--sm row__example" href="${ki.path}#ki-demo"><svg class="row__icon" viewBox="0 0 24 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="21" height="15" rx="3"/><path d="M3 3.5l9 7 9-7"/></svg>${esc(t.s6.b.example)}</a>` : '';
-  return `<li class="row card${VIZ[it.id] ? ' row--viz' : ''}" id="pkg-${it.id}">
-${VIZ[it.id] ? VIZ[it.id](t) : ''}
-<div class="row__text"><h4 class="row__name">${esc(it.name)}</h4><p class="row__line">${esc(t.s6.pricing.rows[it.id])}</p></div>
-<p class="row__price">${esc(it.price)}</p>
-<p class="row__links">${moreLink(t, it.id, 'row__more')}${example}</p>
-<a class="btn btn--secondary btn--sm row__ask" href="${ask(t, email, it)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
-</li>`;
-}
-
 export function pricing(t, config) {
   const p = t.s6.pricing;
   const w = p.wf16;
@@ -128,16 +104,8 @@ ${access}
 </div>
 </div>
 </div>
-<div class="more demo" data-demo="more">
-<details class="more__fold">
-<summary class="more__sum"><span class="more__sum-title">${esc(p.more)}</span><span class="more__sum-hint">${esc(p.moreHint)}</span></summary>
-<h3 class="sr-only">${esc(p.more)}</h3>
-<ul class="rows" role="list">
-${MORE.map((id) => row(t, items[id], config.contact_email)).join('\n')}
-</ul>
-</details>
-</div>
 <div class="tariff__foot">
+<p class="tariff__ongoing">${esc(p.ongoing)}</p>
 <p class="notdo-line">${esc(t.s6.b.notDo)}</p>
 <p class="small tariff__tax">${esc(t.pricing.smallPrint)}</p>
 <p class="tariff__b2b">${esc(p.b2b)}</p>

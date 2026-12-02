@@ -1782,6 +1782,14 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .site-header[data-variant="light"].is-scrolled .site-header__in { background: var(--header-pill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: var(--line); box-shadow: var(--shadow-hover); }
 }
 
+/* 4. Dual balanced client quotes row at bottom of Hero (Claudia + Alexandra) */
+.hero__quotes { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+@media (min-width: 800px) {
+  .hero__quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+}
+.hero__quotes .hero__quote { margin-top: 0; max-width: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-soft); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hero__quote--alex { border-left-color: var(--pink-ink); }
+
 /* 5. Symmetric reference cards (Claudia & Alexandra) + calm tool marquee inside card */
 .ref--scroll { display: flex; flex-direction: column; }
 .ref--scroll > p:first-of-type { flex: 1; }
@@ -1806,6 +1814,7 @@ html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: w
 
 /* 6. Centered pricing small-print block aligned with the 30-day promise strip */
 .tariff__foot { width: 100%; max-width: 51.25rem; margin-inline: auto; padding: var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--paper); border: 1px solid var(--line); display: grid; gap: var(--space-2); justify-items: center; text-align: center; }
+.tariff__ongoing { max-width: 46rem; margin: 0; font-weight: 700; color: var(--ink); }
 .tariff__foot .notdo-line, .tariff__foot .tariff__tax, .tariff__foot .tariff__b2b { max-width: 46rem; margin: 0; }
 
 /* 7. Elevated interactive process step cards (Wispr Flow-inspired active highlight) */

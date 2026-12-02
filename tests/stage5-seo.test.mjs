@@ -150,10 +150,14 @@ test('service pages: Service JSON-LD with provider, area and EUR offer; Breadcru
     offers.forEach((o, i) => {
       const it = pk[s.packages[i]];
       assert.equal(o['@type'], 'Offer');
-      assert.equal(o.priceCurrency, 'EUR');
-      const n = Number(it.price.replace(/[^\d]/g, ''));
-      if (/^(ab|from) /.test(it.price)) assert.equal(o.priceSpecification.minPrice, n, `${s.path} minPrice`);
-      else assert.equal(o.price ?? o.priceSpecification.price, n, `${s.path} price`);
+      if (/\d/.test(it.price)) {
+        assert.equal(o.priceCurrency, 'EUR');
+        const n = Number(it.price.replace(/[^\d]/g, ''));
+        if (/^(ab|from) /.test(it.price)) assert.equal(o.priceSpecification.minPrice, n, `${s.path} minPrice`);
+        else assert.equal(o.price ?? o.priceSpecification.price, n, `${s.path} price`);
+      } else {
+        assert.equal(o.description, it.price, `${s.path} offer description`);
+      }
     });
     const crumbs = graph.find((n) => n['@type'] === 'BreadcrumbList');
     assert.deepEqual(crumbs.itemListElement.map((c) => c.position), [1, 2, 3]);
@@ -178,14 +182,15 @@ test('service pages: visible breadcrumb «Startseite › Leistungen › …»', 
   }
 });
 
-test('prices on the service pages equal the home page', () => {
+test('prices on the service pages match pricing.groups and never introduce unknown euro amounts', () => {
+  const HOME_CARDS = new Set(['quick', 'check', 'launch']);
   for (const s of SERVICES) {
     const h = byFile[s.file];
     const home = byFile[fileOf(s.t.paths.home)];
     const pk = items(s.t);
     for (const id of s.packages) {
       const price = pk[id].price;
-      assert.ok(home.includes(`<p class="item__price">${price}</p>`) || home.includes(`<p class="row__price">${price}</p>`), `home shows ${price}`);
+      if (HOME_CARDS.has(id)) assert.ok(home.includes(`<p class="item__price">${price}</p>`), `home shows ${price}`);
       assert.ok(h.includes(`<span class="svc-price__value">${price}</span>`), `${s.path} shows ${price}`);
     }
     // No other euro amount than the ones on the home page.
@@ -261,8 +266,8 @@ test('service pages: structure (problem, what I do, steps, example, 3 to 5 FAQ, 
   const enBox = explain(by(en, 'spam'));
   assert.ok(enBox && enBox.includes('>In short</h3>') && /Since 2024 Gmail and Yahoo/.test(enBox) && /since 2025 Microsoft/.test(enBox));
   for (const k of ['activecampaign', 'ki', 'website']) assert.ok(!by(de, k).includes('<aside class="svc-explain"'), k);
-  // Stage 6h: /launch-technik/ has its «Gut zu wissen» box (launch day, the dated February note).
-  assert.match(by(de, 'launch'), /<h3 id="svc-explain">Gut zu wissen<\/h3>\n<ul class="svc-facts__list" role="list"><li><strong>Enthalten \(ab 1\.190 €\):<\/strong>[\s\S]*?<strong>Launch-Tag:<\/strong> Ich bin in einem vorher vereinbarten Zeitfenster telefonisch und per Chat erreichbar\.[\s\S]*?<p class="svc-facts__note">Technik-Check: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\./);
+  // Stage 6h / Stage P: /launch-technik/ has its «Gut zu wissen» box (launch day, the dated February note).
+  assert.match(by(de, 'launch'), /<h3 id="svc-explain">Gut zu wissen<\/h3>\n<ul class="svc-facts__list" role="list"><li><strong>Enthalten:<\/strong>[\s\S]*?<strong>Launch-Tag:<\/strong> Ich bin in einem vorher vereinbarten Zeitfenster telefonisch und per Chat erreichbar\.[\s\S]*?<p class="svc-facts__note">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\./);
   assert.match(by(en, 'launch'), /<h3 id="svc-explain">Good to know<\/h3>[\s\S]*?Launch setup: project start from 22 February 2027\./);
   // ActiveCampaign page names the three countries once.
   const ac = by(de, 'activecampaign').replace(/<[^>]+>/g, ' ');
@@ -285,13 +290,13 @@ test('service pages: own OG image, canonical, hreflang and x-default (DE)', () =
 });
 
 /* ---------- Home page links ---------- */
-test('home: each package card links «Mehr zu …» to its page; problem links stay on the packages', () => {
+test('home: main package cards link «Mehr zu …» to their service page; problem links stay on the packages', () => {
   for (const t of [de, en]) {
     const h = byFile[fileOf(t.paths.home)];
-    // Stage 6b: Technik-Check and Betreuung have no «Mehr …» link; the others in the right case.
-    for (const [id, key] of Object.entries(t.services.byPackage).filter(([id]) => !['check', 'support'].includes(id))) {
+    // Stage P: home shows the 3 main cards (quick, check, launch); quick -> spam, launch -> launch; check has no «Mehr …».
+    for (const [id, key] of Object.entries(t.services.byPackage).filter(([id]) => ['quick', 'launch'].includes(id))) {
       const p = t.services.pages.find((x) => x.key === key);
-      const card = tag(h, new RegExp(`(<li class="(?:item item--${id} card card--lift|row card[^"]*)" id="pkg-${id}"[\\s\\S]*?</li>\\n(?=<li|</ul>))`));
+      const card = tag(h, new RegExp(`(<li class="item item--${id} card card--lift" id="pkg-${id}"[\\s\\S]*?</li>\\n(?=<li|</ul>))`));
       assert.ok(card, `${t.lang} ${id}`);
       assert.ok(card.includes(`__more" href="${p.path}">${p.moreLabel ?? `${t.services.ui.more} ${p.short}`}</a>`), `${t.lang} ${id}`);
     }

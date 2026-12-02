@@ -63,11 +63,17 @@ test('3. «Anfragen» links to /?paket=<id>#contact everywhere; no package mailt
     assert.ok(!/class="[^"]*(item__cta|row__ask)[^"]*" href="mailto:/.test(h), f);
     assert.ok(!/href="mailto:[^"]*subject=Anfrage%3A/.test(h), `${f}: package mailto`);
   }
-  for (const id of ['quick', 'check', 'launch', 'website', 'ki', 'support']) {
+  for (const id of ['quick', 'check', 'launch']) {
     assert.ok(deHome.includes(`href="/?paket=${id}#contact"`), id);
     assert.ok(enHome.includes(`href="/en/?paket=${id}#contact"`), id);
   }
-  assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="quick">Quick-Fix<\/option>/);
+  for (const id of ['quick', 'check', 'launch', 'website', 'ki', 'support']) {
+    assert.ok(deHome.includes(`<option value="${id}">`), `DE select option ${id}`);
+    assert.ok(enHome.includes(`<option value="${id}">`), `EN select option ${id}`);
+  }
+  assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="quick">Quick-Fix<\/option><option value="check">Launch-Generalprobe<\/option>/);
+  assert.match(deHome, /<option value="support">Begleitung für Bestandskund:innen<\/option>/);
+  assert.match(enHome, /<option value="check">Launch rehearsal<\/option>/);
   assert.match(js('contact.js'), /new URLSearchParams\(location\.search\)\.get\('paket'\)/);
 });
 
@@ -106,10 +112,7 @@ test('4. next step: CTA text, preferred time, «So kommt Ihre Anfrage bei mir an
   assert.match(deHome, /<div class="contact__errsum" role="alert" tabindex="-1" hidden>/);
 });
 
-test('6. KI card: the full text reserves the height; equal picture heights; KI page: 2.5 s, 6 s, no rotation', () => {
-  assert.match(deHome, /<span class="tchat__text"><span class="tchat__full">[^<]+<\/span><span class="tchat__typed">[^<]+<\/span><\/span>/);
-  assert.match(css, /\.tchat__full, \.tchat__typed \{ grid-area: 1 \/ 1; \}/);
-  assert.match(css, /\.row--viz \.viz \{ min-height: 7\.25rem; \}/);
+test('6. KI page: 2.5 s read, 6 s rest, no rotation (home KI row removed in Stage P)', () => {
   const k = js('kidemo.js');
   assert.match(k, /const READ = 2500;/);
   assert.match(k, /rest: 6000/);

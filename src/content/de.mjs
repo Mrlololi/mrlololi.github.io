@@ -66,8 +66,8 @@ export default {
   hero: {
     eyebrow: 'Für Online-Kursanbieter:innen im DACH-Raum',
     h1: 'Die Technik hinter Ihrem *Kurs-Launch.*',
-    // Stage 6h: the one positioning line first.
-    lead: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Ich verbinde Formular, E-Mail-Tool, Zahlung und Kursplattform, damit beim Verkaufsstart keine Anmeldung verloren geht. Feste Preise ab 190 €.',
+    // Stage 6h / Stage P (02.12.2026): the one positioning line first.
+    lead: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Ich verbinde Formular, E-Mail-Tool, Zahlung und Kursplattform, damit beim Verkaufsstart keine Anmeldung verloren geht. Feste Preise, ohne laufende Uhr.',
     primary: 'Kostenloses Erstgespräch anfragen',
     floatCta: 'Kostenloses Erstgespräch',
     secondary: 'Preise ansehen',
@@ -165,44 +165,40 @@ export default {
           {
             "id": "quick",
             "name": "Quick-Fix",
-            "price": "190 € fix",
-            "summary": "Eine konkrete Aufgabe mit bis zu 4 Stunden Aufwand: DNS- und E-Mail-Einträge (SPF, DKIM, DMARC), defekte Links oder Formulare, Termine oder eine Automation."
+            "price": "290 € fix",
+            "summary": "Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr."
           },
           {
             "id": "check",
-            "name": "Technik-Check",
-            "price": "290 € fix",
+            "name": "Launch-Generalprobe",
+            "price": "490 € fix",
             "summary": "Ein Tag Analyse im Testmodus: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen.",
-            "details": "Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Beauftragen Sie innerhalb von 30 Tagen ein Projekt, rechne ich die 290 € voll an."
+            "details": "Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage."
           }
         ]
       },
       {
         "title": "Projekte",
-        "note": "Festpreis nach dem Briefing.",
+        "note": "Festpreis nach Erstgespräch.",
         "items": [
           {
             "id": "launch",
             "name": "Launch-Setup",
-            "price": "ab 1.190 €",
+            "price": "Festpreis nach Erstgespräch",
             "bullets": ["Landingpages und Checkout", "ActiveCampaign-Abläufe für Anmeldung, Erinnerung, Start, Onboarding und Zahlungsausfall", "Formulare mit Double-Opt-In und Tags", "Verbindungen über Zapier oder Apps Script zu CRM und Mitgliederbereich", "Kurs-Einrichtung in Ihrem Mitgliederbereich, Zoom und Kalender"],
-            "summary": "Zum Verkaufsstart ist alles startklar."
+            "summary": "Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert. Nach dem kostenlosen 20-Minuten-Gespräch bekommen Sie ein Festpreis-Angebot."
           },
           {
             "id": "website",
             "name": "Website als One-Pager",
-            "price": "ab 990 €",
+            "price": "Festpreis nach kurzem Gespräch",
             "summary": "Wix, Leadpages oder eigenes HTML, responsiv, mit Calendly, Cookie-Banner, SEO-Grundlagen, Impressum- und Datenschutzseite angelegt und eingebunden (Texte von Ihnen), Domain, Veröffentlichung, Übergabe-Gespräch und drei Korrekturschleifen."
           },
           {
             "id": "ki",
             "name": "KI im Kundenservice",
-            "price": "ab 590 €",
+            "price": "Festpreis nach kurzem Gespräch",
             "summary": "Wissensbasis aus Ihren FAQ und Kursregeln, Ablauf in Make oder Zapier, Antwortentwürfe mit Thema und Dringlichkeit in GrooveHQ, Gmail oder Help Scout, Test mit 50 Beispiel-E-Mails aus Ihrem Postfach, anonymisiert, Übergabe. Es entstehen nur Entwürfe: Ihr Team prüft und versendet jede Antwort selbst. Den Datenschutz klären wir vor dem Start, mit einem KI-Anbieter, der Daten in der EU verarbeitet, wo möglich.",
-            "extra": {
-              "label": "Optional: Pflege 90 € pro Monat",
-              "text": "monatlich kündbar: bis 2 Stunden für Wissensbasis, Qualitätskontrolle und einen kurzen Bericht zur gesparten Zeit; darüber 45 € pro Stunde; API-Kosten zahlen Sie direkt."
-            },
             "calc": true
           }
         ]
@@ -212,16 +208,16 @@ export default {
         "items": [
           {
             "id": "support",
-            "name": "Betreuung nach Stunden",
-            "price": "45 € pro Stunde",
-            "summary": "45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Zum Beispiel Pflege Ihrer Automationen, kleine Landingpages, Fehlerbehebung. Abrechnung am Monatsende. Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen; wird es mehr, frage ich vorher."
+            "name": "Begleitung für Bestandskund:innen",
+            "price": "Auf Anfrage",
+            "summary": "Begleitung für Bestandskund:innen auf Anfrage: Pflege Ihrer Automationen, kleine Anpassungen und Fehlerbehebung."
           }
         ]
       }
     ],
     cta: "Anfragen",
     subjectPrefix: "Anfrage: ",
-    hourly: "45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen.",
+    hourly: "Begleitung für Bestandskund:innen auf Anfrage.",
     promise: "Zusätzlich zur gesetzlichen Gewährleistung: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nicht wie vereinbart, behebe ich das ohne Berechnung. Das gilt für meine Arbeit, nicht für Ausfälle der Tools selbst.",
     smallPrint: 'Alle Preise sind Endpreise. Als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG weise ich keine Umsatzsteuer aus. Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über (Reverse Charge).',
   },
@@ -393,6 +389,11 @@ export default {
       honest: 'Abgeschlossenes Projekt.',
       quote: {
         lang: 'de',
+        text: 'Sollte ich wieder Unterstützung in Zusammenhang mit einer Website benötigen, werde ich auf jeden Fall wieder mit Iva Tsatskrialashvili arbeiten.',
+        source: 'Alexandra Fry, Geschäftsführerin FRY-CPC GmbH, Bern',
+      },
+      heroQuote: {
+        lang: 'de',
         text: 'Sehr gerne bestätige ich, dass Iva Tsatskrialashvili diese Aufgabe hervorragend erfüllt und die Erwartungen übertroffen hat.',
         source: 'Alexandra Fry, Geschäftsführerin FRY-CPC GmbH, Bern',
       },
@@ -467,14 +468,14 @@ export default {
       { q: 'Brauche ich bestimmte Tools?', a: 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.' },
       { q: 'Wie gehen Sie mit Daten um?', a: 'Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.' },
       { q: 'Übernehmen Sie auch den Kundensupport?', a: 'Nein. Ich baue die Technik, die Ihren Support entlastet, zum Beispiel Antwortentwürfe für wiederkehrende Fragen.' },
-      // Stage 6h (5.11.2026): the launch-day window.
-      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Ja, telefonisch und per Chat in einem Zeitfenster, das wir vorher festlegen: zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Cart Close. Dieses Fenster rechne ich nach Aufwand ab (45 € pro Stunde). Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen. Ich begleite höchstens einen Launch pro Woche, damit ich wirklich da bin.' },
+      // Stage 6h / Stage P (02.12.2026): the launch-day window without hourly rate.
+      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Ja, telefonisch und per Chat in einem Zeitfenster, das wir vorher festlegen: zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Cart Close. Dieses Fenster rechne ich gesondert ab (nach Aufwand, den Preis kennen Sie vorher). Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen. Ich begleite höchstens einen Launch pro Woche, damit ich wirklich da bin.' },
       { q: 'Was, wenn mein Problem in kein Paket passt?', a: 'Schreiben Sie mir kurz, was nicht funktioniert. Sie erfahren den Preis, bevor ich anfange.' },
       // Stage 6f (4.11.2026): two new questions.
-      { q: 'Ich nutze ein anderes Tool. Geht das?', a: 'Viele Kursplattformen lassen sich über ActiveCampaign, Zapier oder Make anbinden, z. B. Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. Im Technik-Check schaue ich mir Ihr Tool zuerst an und sage Ihnen ehrlich, ob ich helfen kann.' },
+      { q: 'Ich nutze ein anderes Tool. Geht das?', a: 'Viele Kursplattformen lassen sich über ActiveCampaign, Zapier oder Make anbinden, z. B. Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. In der Launch-Generalprobe schaue ich mir Ihr Tool zuerst an und sage Ihnen ehrlich, ob ich helfen kann.' },
       { q: 'Gibt es einen Auftragsverarbeitungsvertrag?', a: 'Ja. Vor Projektstart schließen wir einen AVV nach Art. 28 DSGVO (Muster der WKO), inklusive der Unterauftragsverarbeiter.' },
       { q: 'Und wenn Sie ausfallen?', a: 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Ihre Assistenz kann damit weiterarbeiten.' },
-      { q: 'Mein Setup ist schon da, aber unübersichtlich. Räumen Sie auch auf?', a: 'Ja. Ich prüfe Tags, Automationen und Zaps, räume auf und dokumentiere, was wo passiert. Am besten starten wir mit dem Technik-Check.' },
+      { q: 'Mein Setup ist schon da, aber unübersichtlich. Räumen Sie auch auf?', a: 'Ja. Ich prüfe Tags, Automationen und Zaps, räume auf und dokumentiere, was wo passiert. Am besten starten wir mit der Launch-Generalprobe.' },
     ],
   },
 
@@ -539,7 +540,7 @@ export default {
       typing: 'tippt…',
       ask: 'Anfragen',
       lines: {
-        quick: 'Eine konkrete Aufgabe, Aufwand bis zu 4 Stunden.',
+        quick: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup.',
         check: 'Ein Tag Analyse, danach wissen Sie, wo es hakt.',
         launch: 'Zum Verkaufsstart ist alles startklar.',
         website: 'Ein One-Pager, fertig veröffentlicht.',
@@ -666,12 +667,11 @@ export default {
       quick: { title: 'Checkout', broken: 'Link defekt', fixed: 'Alles läuft', pay: 'Bezahlen' },
       check: ['ActiveCampaign', 'Zapier/Make', 'Zahlung', 'Landingpages', 'Double-Opt-In'],
       recommended: 'Vor dem nächsten Launch',
-      // Stage 6h: the Technik-Check card's own button and its small line.
-      checkAsk: 'Technik-Check anfragen',
-      // R1 (December release): the referral line merged into the crediting bullet (brief R1.2); the same
-      // bullet on the service pages' Technik-Check card.
-      checkCredit: 'Bei Auftrag innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.',
-      checkReport: 'Beispielbericht ansehen',
+      // Stage 6h / Stage P: the Launch-Generalprobe card's own button and its small line.
+      checkAsk: 'Launch-Generalprobe anfragen',
+      // R1 / Stage P: the referral line merged into the crediting bullet (РЕШЕНИЕ 02.12.2026).
+      checkCredit: 'Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.',
+      checkReport: 'Beispiel-Protokoll ansehen',
     },
   },
 
@@ -812,20 +812,20 @@ export default {
         steps: ['Eigener Zugang', 'Testmodus', 'Doku', 'Übergabe'],
       },
       cards: {
-        quick: { line: 'Ein klar umrissener Fehler: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.', scope: 'Eine konkrete Aufgabe, Aufwand bis zu 4 Stunden.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
-        check: { line: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.', note: 'Ich bitte Sie nie um Ihr Passwort. Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', 'Liste mit Prioritäten, Aufwand und Preisen', '45-Minuten-Auswertungsgespräch', 'Bei Auftrag innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.'] },
-        launch: { line: 'Zum Verkaufsstart ist alles startklar. Festpreis nach dem Briefing.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
+        quick: { line: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
+        check: { line: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.', note: 'Ich bitte Sie nie um Ihr Passwort. Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', '1-2 kleine Punkte behebe ich direkt.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.'] },
+        launch: { line: 'Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert. Nach dem kostenlosen 20-Minuten-Gespräch bekommen Sie ein Festpreis-Angebot.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
       },
       promise: '30-Tage-Zusage: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nach Übergabe nicht wie vereinbart, behebe ich das ohne Berechnung. Zusätzlich zur gesetzlichen Gewährleistung.',
-      more: 'Weitere Leistungen',
+      ongoing: 'Begleitung für Bestandskund:innen auf Anfrage.',
       // Stage 6f: the Launch-Setup picture, four steps that light one after another.
       flow: ['Formular', 'Zahlung', 'Zugang', 'E-Mails'],
       scanner: { label: 'Beispiel', nodes: ['Formular', 'SPF & Mail', 'Kurszugang'], bad: 'Prüfen', ok: 'geprüft' },
       thread: { trigger: 'Zahlung: 3 Raten gewählt', action: 'Erinnerungs-Ablauf aktiv', sent: 'Gesendet' },
       rows: {
         website: 'Ein One-Pager, fertig veröffentlicht.',
-        ki: 'Antwortentwürfe, die Ihr Team nur noch prüft. Pflege optional 90 € pro Monat.',
-        support: '45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen.',
+        ki: 'Antwortentwürfe, die Ihr Team nur noch prüft.',
+        support: 'Begleitung für Bestandskund:innen auf Anfrage.',
       },
     },
     cta: { text: 'Nicht sicher, was passt? 20 Minuten, kostenlos. Ich sage ehrlich, ob ich helfen kann.', button: 'Kostenloses Erstgespräch anfragen' },
@@ -845,7 +845,7 @@ export default {
       all: 'Weitere Projekte', // R3: Language Starter and GeoAPP are reached from there
       tryItems: [
         { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Käuferin erlebt.', alt: 'Vorschau: Ein Kauf mit ausgeschaltetem Schritt Zugang und Hinweis fehlt' },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht', href: '/musterbericht/technik-check/', name: 'So sieht ein Technik-Check aus', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Vorschau: Musterbericht Technik-Check mit Hinweis Fiktives Beispiel und Übersicht' },
+        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Vorschau: Beispiel-Protokoll Launch-Generalprobe mit Hinweis Fiktives Beispiel und Übersicht' },
         { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Vorschau: KI im Kundenservice mit Postfach, Kundenmail und Antwortentwurf' },
       ],
       // Shortened from the «Was es zeigt» lines on mrlololi.com/Webprojekte/.
@@ -914,12 +914,12 @@ export default {
       problem: 'Das Problem',
       does: 'Was ich mache',
       steps: 'So läuft es ab',
-      // R2 (December release): the door to the Technik-Check before «So läuft es ab», by page (s.door).
+      // R2 / Stage P: the door to the Launch-Generalprobe before «So läuft es ab», by page (s.door).
       door: {
-        check: ['Noch nicht sicher, was fehlt?', 'Im Technik-Check gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 290 € fix, bei Auftrag angerechnet.'],
-        checkAsk: 'Technik-Check anfragen',
-        quick: 'Ein klares Problem? Quick-Fix, 190 € fix.',
-        several: 'Hakt es an mehreren Stellen? Technik-Check, 290 €',
+        check: ['Noch nicht sicher, was fehlt?', 'In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix, bei Auftrag angerechnet.'],
+        checkAsk: 'Launch-Generalprobe anfragen',
+        quick: 'Ein klares Problem? Quick-Fix, 290 € fix.',
+        several: 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 €',
         report: 'So sieht ein Bericht aus',
         reportShort: 'So sieht ein Technik-Bericht aus',
       },
@@ -944,33 +944,32 @@ export default {
         moreLabel: 'Mehr zur Launch-Technik',
         h1: 'Launch-Technik für Online-Kurse',
         h1Accent: 'Launch-Technik für *Online-Kurse*',
-        description: 'Launch-Technik für Online-Kurse: Landingpages, Checkout, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Ab 1.190 €.',
+        description: 'Launch-Technik für Online-Kurse: Landingpages, Checkout, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Start. Festpreis nach Erstgespräch.',
         promise: 'Ich verbinde Formulare, ActiveCampaign, Zapier, Checkout und Mitgliederbereich und teste alles, damit zum Verkaufsstart keine Anmeldung verloren geht.',
         packages: ['launch'],
         problem: ['Anmeldungen verschwinden zwischen Formular und CRM.', 'Die Ratenzahlung ist fehlgeschlagen, der Zugang bleibt trotzdem offen.', 'Jeder dieser Fehler fällt erst auf, wenn eine Kundin schreibt.'],
-        // Stage 6h (6f section 15): the launch facts, right after the package. R1 (December release): the
-        // availability line from config.notes (one value, also on the Technik-Check card and above the form).
+        // Stage 6h / Stage P: the launch facts, right after the package.
         explain: {
           title: 'Gut zu wissen',
           place: 'does',
           parts: [
-            ['Enthalten (ab 1.190 €)', 'Landingpages und Checkout, ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall, Formulare mit Double-Opt-In und Tags, Verbindungen über Zapier oder Make, Zahlung und Rechnung, Kurszugang im Mitgliederbereich, Tests mit Testkontakten, Dokumentation und Übergabe, Erreichbarkeit am Launch-Tag in einem vereinbarten Zeitfenster, 30-Tage-Zusage. Den Festpreis bekommen Sie nach dem Briefing.'],
+            ['Enthalten', 'Landingpages und Checkout, ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall, Formulare mit Double-Opt-In und Tags, Verbindungen über Zapier oder Make, Zahlung und Rechnung, Kurszugang im Mitgliederbereich, Tests mit Testkontakten, Dokumentation und Übergabe, Erreichbarkeit am Launch-Tag in einem vereinbarten Zeitfenster, 30-Tage-Zusage. Den Festpreis bekommen Sie nach dem Erstgespräch.'],
             ['Nicht enthalten', 'Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Tools.'],
             ['Zeitplan', 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
             ['Zahlung', '50 % bei Auftrag, 50 % nach dem Livegang. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen.'],
-            ['Launch-Tag', 'Ich bin in einem vorher vereinbarten Zeitfenster telefonisch und per Chat erreichbar. Arbeit in diesem Fenster: 45 € pro Stunde, vorher abgesprochen. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Ich begleite höchstens einen Launch pro Woche.'],
+            ['Launch-Tag', 'Ich bin in einem vorher vereinbarten Zeitfenster telefonisch und per Chat erreichbar. Arbeit in diesem Fenster nach Aufwand, den Preis kennen Sie vorher. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Ich begleite höchstens einen Launch pro Woche.'],
           ],
           note: 'availability',
         },
         steps: [
           ['Erstgespräch, 20 Minuten, kostenlos.', 'Sie erzählen, was für Ihren Launch geplant ist. Ich sage ehrlich, ob ich helfen kann.'],
-          ['Angebot.', 'Nach dem Briefing bekommen Sie einen Festpreis.'],
+          ['Angebot.', 'Nach dem Erstgespräch bekommen Sie ein Festpreis-Angebot.'],
           ['Umsetzung.', 'Ich arbeite in Ihren Konten und teste mit Testkontakten, bevor echte Anmeldungen durchlaufen.'],
           ['Übergabe.', 'Eine schriftliche Anleitung, auf Wunsch ein kurzes Video, damit Ihr Team alles selbst pflegen kann.'],
         ],
         example: 'case2',
         faq: [
-          ['Was kostet ein Launch-Setup?', 'Ab 1.190 €. Den Festpreis bekommen Sie nach dem Briefing.'],
+          ['Was kostet ein Launch-Setup?', 'Nach dem kostenlosen 20-Minuten-Erstgespräch bekommen Sie ein Festpreis-Angebot.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
           ['Wie schnell können Sie starten?', 'Projekte nach Absprache, weil ich bewusst nur wenige gleichzeitig annehme.'],
           ['Was, wenn ein Ablauf nach dem Start nicht läuft?', 'Zusätzlich zur gesetzlichen Gewährleistung: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nicht wie vereinbart, behebe ich das ohne Berechnung. Das gilt für meine Arbeit, nicht für Ausfälle der Tools selbst.'],
@@ -985,7 +984,7 @@ export default {
         short: 'E-Mails im Spam',
         h1: 'E-Mails landen im Spam? SPF, DKIM und DMARC einrichten',
         h1Accent: 'E-Mails landen im *Spam?* SPF, DKIM und DMARC einrichten',
-        description: 'Launch-Mails landen im Spam? Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung. Quick-Fix mit bis zu 4 Stunden Aufwand, 190 € fix.',
+        description: 'Launch-Mails landen im Spam? Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung. Quick-Fix, 290 € fix.',
         promise: 'Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung.',
         packages: ['quick'],
         problem: ['Launch-Mails landen im Spam.', 'Dieser Fehler kostet bei einem Launch Anmeldungen, Umsatz oder Nerven.'],
@@ -1005,7 +1004,7 @@ export default {
         need: ['Was ich von Ihnen brauche:', 'Zugang zu Ihrem Domain-Anbieter und die Absenderadresse.'],
         faq: [
           ['Wie schnell können Sie starten?', 'Einen Quick-Fix plane ich innerhalb einer Woche nach Ihrer Zusage ein.'],
-          ['Was, wenn 4 Stunden nicht reichen?', '45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Sie erfahren den Preis, bevor ich anfange.'],
+          ['Was, wenn es mehr als ein Fehler ist?', 'Dann sprechen wir kurz darüber und Sie bekommen einen Festpreis, bevor ich anfange.'],
           ['Bekommen Sie mein Passwort?', 'Nein. Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.'],
           ['Muss ich mich mit Technik auskennen?', 'Nein. Sie sagen mir, was passieren soll, ich kümmere mich um den Rest und erkläre alles in einfachen Worten.'],
         ],
@@ -1018,21 +1017,21 @@ export default {
         short: 'ActiveCampaign einrichten',
         h1: 'ActiveCampaign einrichten und betreuen',
         h1Accent: 'ActiveCampaign *einrichten* und betreuen',
-        description: 'ActiveCampaign einrichten und betreuen: ein Tag Technik-Check für 290 €, danach Pflege Ihrer Automationen für 45 € pro Stunde. Aus Graz, remote.',
+        description: 'ActiveCampaign einrichten und betreuen: Launch-Generalprobe für 490 € fix, danach Begleitung für Bestandskund:innen auf Anfrage. Aus Graz, remote.',
         promise: 'Ich prüfe Ihr ActiveCampaign-Konto, richte Abläufe ein und betreue sie danach, remote für Kund:innen in Österreich, Deutschland und der Schweiz.',
         packages: ['check', 'support'],
         problem: ['Anmeldungen verschwinden zwischen Formular und CRM.', 'Und niemand weiß genau, wo das Problem liegt.', 'Jeder dieser Fehler fällt erst auf, wenn eine Kundin schreibt.'],
-        does: ['Ein Tag Analyse im Testmodus: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen', 'Abläufe, die jede Anmeldung prüfen und bei Fehlern automatisch neu senden, auch wenn viele gleichzeitig kommen', 'Laufende Pflege Ihrer Automationen, kleine Landingpages, Fehlerbehebung'],
+        does: ['Ein Tag Analyse im Testmodus: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen', 'Abläufe, die jede Anmeldung prüfen und bei Fehlern automatisch neu senden, auch wenn viele gleichzeitig kommen', 'Begleitung für Bestandskund:innen auf Anfrage: Pflege Ihrer Automationen, kleine Anpassungen und Fehlerbehebung'],
         steps: [
           ['Erstgespräch, 20 Minuten, kostenlos.', 'Sie erzählen, was in ActiveCampaign hakt. Ich sage ehrlich, ob ich helfen kann.'],
-          ['Technik-Check oder Angebot.', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen.'],
+          ['Launch-Generalprobe oder Angebot.', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen.'],
           ['Umsetzung.', 'Ich arbeite in Ihren Konten, dokumentiere jeden Schritt und teste mit Testkontakten.'],
-          ['Betreuung.', 'Danach pflege ich Ihre Automationen nach Stunden, abgerechnet am Monatsende.'],
+          ['Betreuung.', 'Danach begleite ich Bestandskund:innen auf Anfrage bei Pflege und Anpassungen.'],
         ],
         example: 'case2',
         faq: [
-          ['Was bekomme ich beim Technik-Check?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Beauftragen Sie innerhalb von 30 Tagen ein Projekt, rechne ich die 290 € voll an.'],
-          ['Wie wird die Betreuung abgerechnet?', '45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Die Rechnung kommt am Monatsende. Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen.'],
+          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. 1-2 kleine Punkte behebe ich direkt. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen rechne ich die 490 € voll an.'],
+          ['Wie funktioniert die Begleitung nach dem Projekt?', 'Begleitung für Bestandskund:innen biete ich auf Anfrage an. Sie erfahren den Preis immer vorab.'],
           ['Arbeiten Sie auch remote?', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
           ['Wie gehen Sie mit Daten um?', 'Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.'],
@@ -1047,7 +1046,7 @@ export default {
         moreLabel: 'Mehr zu KI-Antwortentwürfen',
         h1: 'KI-Antwortentwürfe für Ihren Kundenservice',
         h1Accent: 'KI-Antwortentwürfe für Ihren *Kundenservice*',
-        description: 'KI-Antwortentwürfe für Ihren Kundenservice: Wissensbasis aus Ihren FAQ, Entwürfe in GrooveHQ, Gmail oder Help Scout, Ihr Team gibt frei. Ab 590 €.',
+        description: 'KI-Antwortentwürfe für Ihren Kundenservice: Wissensbasis aus Ihren FAQ, Entwürfe in GrooveHQ, Gmail oder Help Scout. Festpreis nach kurzem Gespräch.',
         promise: 'Antwortentwürfe für wiederkehrende Fragen, die Ihr Team nur noch prüft und selbst versendet.',
         packages: ['ki'],
         problem: ['Ihr Postfach ist zu voll.', 'Viele Anfragen sind Standardfragen, und jede Antwort von Hand kostet Ihr Team Zeit.'],
@@ -1063,7 +1062,7 @@ export default {
         faq: [
           ['Versendet die KI Antworten selbst?', 'Nein. Es entstehen nur Entwürfe: Ihr Team prüft und versendet jede Antwort selbst.'],
           ['Wie steht es um den Datenschutz?', 'Den Datenschutz klären wir vor dem Start, mit einem KI-Anbieter, der Daten in der EU verarbeitet, wo möglich.'],
-          ['Was kostet die laufende Pflege?', 'Optional 90 € pro Monat, monatlich kündbar: bis 2 Stunden für Wissensbasis, Qualitätskontrolle und einen kurzen Bericht zur gesparten Zeit; darüber 45 € pro Stunde. API-Kosten zahlen Sie direkt.'],
+          ['Was kostet die laufende Pflege?', 'Laufende Pflege und Anpassungen biete ich für Bestandskund:innen auf Anfrage an. API-Kosten zahlen Sie direkt.'],
           ['Übernehmen Sie auch den Kundensupport?', 'Nein. Ich baue die Technik, die Ihren Support entlastet, zum Beispiel Antwortentwürfe für wiederkehrende Fragen.'],
         ],
         related: ['activecampaign', 'launch'],
@@ -1079,7 +1078,7 @@ export default {
         title: 'Website als One-Pager: Leadpages, Wix, WordPress | mrlololi',
         h1: 'Website als One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML',
         h1Accent: 'Website als *One-Pager* mit Leadpages, Wix, WordPress oder eigenem HTML',
-        description: 'Website als One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML: responsiv, mit Terminbuchung, Domain und Rechtstexten. Ab 990 €.',
+        description: 'Website als One-Pager mit Leadpages, Wix, WordPress oder HTML: responsiv, mit Terminbuchung, Domain und Rechtstexten. Festpreis nach kurzem Gespräch.',
         promise: 'Ein One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML, fertig veröffentlicht.',
         packages: ['website'],
         problem: ['Sie brauchen eine Website.', 'Design, Terminbuchung, Rechtsseiten und Domain kosten Zeit und Nerven, bevor die Seite überhaupt online ist.'],
@@ -1249,8 +1248,8 @@ export default {
         'Schalten Sie oben einen Schritt aus. Rechts sehen Sie, was Ihre Käuferin in diesem Fall erlebt, was Sie davon mitbekommen und wie ein Testkauf den Fehler vorher findet. Das Beispiel ist vereinfacht und gilt für keinen bestimmten Anbieter.',
       ]],
       ['Wenn Sie das nicht selbst prüfen möchten', [
-        'Im Technik-Check gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch und gebe Ihnen eine Liste mit Prioritäten, Aufwand und Preisen.',
-      ], 'report'], // Musterbericht 24.11.2026: «So sieht ein Bericht aus» (config.check_report_url)
+        'In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch und gebe Ihnen eine Liste mit Prioritäten, Aufwand und Preisen.',
+      ], 'report'],
     ],
   },
 
@@ -1264,20 +1263,20 @@ export default {
     beispiel: true,
     path: '/musterbericht/technik-check/',
     pdf: '/musterbericht/technik-check.pdf',
-    title: 'Technik-Check: Beispielbericht | mrlololi',
-    description: 'So sieht ein Technik-Check aus: ein vollständiger Beispielbericht für eine erfundene Online-Kurs-Schule, mit Befunden, Risiko, Aufwand und den drei Punkten vor dem Launch.',
+    title: 'Beispiel-Protokoll: Launch-Generalprobe | mrlololi',
+    description: 'Beispiel-Protokoll einer Launch-Generalprobe: ein vollständiger Beispielbericht für eine erfundene Online-Kurs-Schule, mit Befunden, Risiko, Aufwand und den drei Punkten vor dem Launch.',
     pdfLink: 'Als PDF ansehen',
     linkText: 'So sieht ein Bericht aus',
     head: {
-      title: 'Technik-Check vor dem Launch',
+      title: 'Launch-Generalprobe vor dem Launch',
       lines: ['für: Lichtwerk Fotoakademie (erfunden)', 'geprüft: an 1 Tag, eigener Lesezugang', 'Iva Tsatskrialashvili · Techniker für Marketing-Automation · Graz'],
     },
-    crumbs: ['Start', 'Musterbericht', 'Technik-Check'],
-    h1: 'So sieht ein Technik-Check aus',
-    h1Accent: 'So sieht ein *Technik-Check* aus',
+    crumbs: ['Start', 'Musterbericht', 'Launch-Generalprobe'],
+    h1: 'Beispiel-Protokoll: Launch-Generalprobe',
+    h1Accent: 'Beispiel-Protokoll: *Launch-Generalprobe*',
     moreBtn: 'Alle 12 Prüfpunkte',
     moreRegion: 'Weitere 9 Befunde',
-    fake: ['Fiktives Beispiel.', 'Die Schule, alle Daten und Befunde sind erfunden. Solche Stolpersteine findet ein Technik-Check. Ein echter Bericht ist genauso aufgebaut. Ein echter Bericht kann auch nur zwei Befunde haben.'],
+    fake: ['Fiktives Beispiel.', 'Die Schule, alle Daten und Befunde sind erfunden. Solche Stolpersteine findet eine Launch-Generalprobe. Ein echter Bericht ist genauso aufgebaut. Ein echter Bericht kann auch nur zwei Befunde haben.'],
     cards: [
       ['Der Launch', 'Online-Kurs „Licht verstehen“, Webinar am Dienstag, danach 5 Tage Verkaufsphase. Einmalzahlung oder 3 Raten.'],
       ['Die Technik', 'Landingpage (Leadpages), E-Mails (ActiveCampaign), Verbindungen (Zapier), Zahlung (Stripe), Rechnungen (Quaderno), Mitgliederbereich.'],
@@ -1321,13 +1320,13 @@ export default {
       ['Bis 14 Tage vor dem Launch', 'Befunde 1 bis 4 beheben: Zustellung, Kurszugang, Ratenzahlung. Danach erneuter Testkauf mit allen 3 Testadressen.'],
       ['Bis 7 Tage vorher', 'Befunde 5 bis 9: Danke-Seite, Zeitzone, Links, Abmeldelink, Cookie-Banner am Handy. Danach „Freeze“: keine Änderungen mehr an Formularen und Automationen.'],
       ['Wenn Zeit bleibt', 'Befunde 10 bis 12: Absender der Rechnungsmail, Testkontakte trennen, Antwortvorlage „Zugang fehlt“ (Teil der Notfallkarte).'],
-      ['Am Launch-Tag', 'Notfallkarte mit fertigen Antworten für die erwartbaren Fragen. Auf Wunsch bin ich in einem vorher vereinbarten Zeitfenster erreichbar (nach Aufwand, 45 € pro Stunde).'],
+      ['Am Launch-Tag', 'Notfallkarte mit fertigen Antworten für die erwartbaren Fragen. Auf Wunsch bin ich in einem vorher vereinbarten Zeitfenster erreichbar (nach Aufwand, den Preis kennen Sie vorher).'],
     ],
     priceTitle: 'Was das kosten würde',
     price: [
-      'Geschätzter Aufwand für alle 12 Befunde: rund 7 Stunden. Als Paket über das Launch-Setup oder einzeln: ein einzelner Fehler als Quick-Fix für 190 € (bis 4 Stunden), alles andere nach Aufwand mit 45 € pro Stunde.',
-      'Diese rund 7 Stunden betreffen nur die gezielte Behebung in einem bestehenden System, nach Aufwand mit 45 € pro Stunde. Das Launch-Setup ab 1.190 € gilt für den kompletten Aufbau einer Launch-Strecke.',
-      'Der Technik-Check kostet 290 € und wird angerechnet, wenn Sie innerhalb von 30 Tagen die Umsetzung beauftragen.',
+      '1-2 kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt.',
+      'Für einzelne abgeschlossene Punkte danach gilt der Quick-Fix für 290 € fix. Für größere Umbauten oder den kompletten Aufbau Ihrer Launch-Technik bekommen Sie ein Festpreis-Angebot nach Erstgespräch.',
+      'Die Launch-Generalprobe kostet 490 € fix und wird bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.',
     ],
     notTitle: 'Was dieser Check nicht ist',
     not: 'Keine Rechts- oder Steuerberatung (zum Beispiel Impressum, Datenschutzerklärung, Umsatzsteuer). Keine Bewertung von Inhalten, Preisen oder Werbeanzeigen. Ich prüfe, ob die Technik so funktioniert, wie eine Käuferin sie erlebt.',
@@ -1335,11 +1334,11 @@ export default {
     sigLine: 'Iva Tsatskrialashvili · Techniker für Marketing-Automation · Herbersteinstraße 4/4181 · 8020 Graz',
     // The PDF: page header and footer (as in the approved PDF).
     pdfHeader: 'Fiktives Beispiel',
-    pdfFooter: 'Technik-Check vor dem Launch · Beispielbericht · mrlololi.com',
+    pdfFooter: 'Launch-Generalprobe · Beispiel-Protokoll · mrlololi.com',
     pdfPage: 'Seite {page} von {pages}',
     exitLead: 'Ihren Launch so prüfen lassen:',
-    // R2 (December release): the booking block on top and the quiet text link under the priced exit.
-    book: ['Technik-Check, 290 € fix. Ein Tag, eigener Zugang, bei Auftrag angerechnet.', 'Technik-Check anfragen'],
+    // R2 / Stage P: the booking block on top and the quiet text link under the priced exit.
+    book: ['Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang, bei Auftrag angerechnet.', 'Launch-Generalprobe anfragen'],
     bookHref: '/?paket=check&quelle=musterbericht#contact',
     talk: 'Lieber erst reden? 20 Minuten, kostenlos',
     talkHref: '/?quelle=musterbericht#contact',

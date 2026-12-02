@@ -64,7 +64,7 @@ export default {
   hero: {
     eyebrow: 'For online course creators selling in Austria, Germany and Switzerland',
     h1: 'The tech behind your *course launch.*',
-    lead: 'I test your launch before your customers do. I connect your form, email tool, payments and course platform, so no sign-up gets lost when sales open. Fixed prices from €190.',
+    lead: 'I test your launch before your customers do. I connect your form, email tool, payments and course platform, so no sign-up gets lost when sales open. Fixed prices, no meter running.',
     primary: 'Request a free call',
     floatCta: 'Request a free call',
     secondary: 'See pricing',
@@ -161,44 +161,40 @@ export default {
           {
             "id": "quick",
             "name": "Quick fix",
-            "price": "€190 fixed",
-            "summary": "One specific task with up to 4 hours of work: DNS and email records (SPF, DKIM, DMARC), broken links or forms, bookings or an automation."
+            "price": "€290 fixed",
+            "summary": "One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running."
           },
           {
             "id": "check",
-            "name": "Tech check",
-            "price": "€290 fixed",
+            "name": "Launch rehearsal",
+            "price": "€490 fixed",
             "summary": "One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents.",
-            "details": "You get a list with priorities, effort and prices and a 45-minute review call. If you book a project within 30 days, the €290 is fully credited."
+            "details": "You get a list with priorities, effort and prices and a 45-minute review call. Fully credited towards a launch setup within 30 days, 60 days if a client referred you."
           }
         ]
       },
       {
         "title": "Projects",
-        "note": "Fixed price after the briefing.",
+        "note": "Fixed price after intro call.",
         "items": [
           {
             "id": "launch",
             "name": "Launch setup",
-            "price": "from €1,190",
+            "price": "Fixed price after intro call",
             "bullets": ["Landing pages and checkout", "ActiveCampaign flows for sign-up, reminders, launch, onboarding and failed payments", "Forms with double opt-in and tags", "Connections via Zapier or Apps Script to your CRM and members area", "Course setup in your members area, Zoom and calendar"],
-            "summary": "Everything is ready when sales open."
+            "summary": "Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented. After the free 20-minute call you get a fixed-price quote."
           },
           {
             "id": "website",
             "name": "One-page website",
-            "price": "from €990",
+            "price": "Fixed price after a short call",
             "summary": "Wix, Leadpages or custom HTML, responsive, with Calendly, cookie banner, SEO basics, legal notice and privacy pages set up and linked (texts from you), domain, publishing, a handover call and three rounds of revisions."
           },
           {
             "id": "ki",
             "name": "AI in customer support",
-            "price": "from €590",
+            "price": "Fixed price after a short call",
             "summary": "A knowledge base from your FAQ and course rules, a flow in Make or Zapier, draft replies with topic and urgency in GrooveHQ, Gmail or Help Scout, a test with 50 sample emails from your inbox, anonymised, handover. Only drafts are created: your team reviews and sends every reply itself. We settle data protection before the start, with an AI provider that processes data in the EU where possible.",
-            "extra": {
-              "label": "Optional: care plan €90 per month",
-              "text": "cancellable monthly: up to 2 hours for the knowledge base, quality checks and a short report on time saved; beyond that €45 per hour; you pay API costs directly."
-            },
             "calc": true
           }
         ]
@@ -208,16 +204,16 @@ export default {
         "items": [
           {
             "id": "support",
-            "name": "Support by the hour",
-            "price": "€45 per hour",
-            "summary": "€45 per hour for care and anything outside the packages, billed by effort in 15-minute steps. For example care for your automations, small landing pages, troubleshooting. Billed at the end of the month. I only start hourly work once you know my estimate of the hours; if it turns out to be more, I ask you first."
+            "name": "Ongoing support for existing clients",
+            "price": "On request",
+            "summary": "Ongoing support for existing clients on request: care for your automations, small adjustments and troubleshooting."
           }
         ]
       }
     ],
     cta: "Enquire",
     subjectPrefix: "Enquiry: ",
-    hourly: "€45 per hour for care and anything outside the packages, billed by effort in 15-minute steps. I only start hourly work once you know my estimate of the hours.",
+    hourly: "Ongoing support for existing clients on request.",
     promise: "On top of statutory warranty rights: if a flow I built does not work as agreed within the first 30 days, I fix it free of charge. This covers my work, not outages of the tools themselves.",
     smallPrint: 'All prices are final. As a small business under Austrian VAT law (§ 6 (1) Z 27 UStG) I do not charge VAT. For businesses with a valid VAT ID in another EU member state, the reverse charge applies.',
   },
@@ -387,6 +383,12 @@ export default {
       honest: 'Completed project.',
       quote: {
         lang: 'de',
+        text: 'Sollte ich wieder Unterstützung in Zusammenhang mit einer Website benötigen, werde ich auf jeden Fall wieder mit Iva Tsatskrialashvili arbeiten.',
+        translation: 'Should I need support with a website again, I will definitely work with Iva Tsatskrialashvili again.',
+        source: 'Alexandra Fry, Managing Director, FRY-CPC GmbH, Bern',
+      },
+      heroQuote: {
+        lang: 'de',
         text: 'Sehr gerne bestätige ich, dass Iva Tsatskrialashvili diese Aufgabe hervorragend erfüllt und die Erwartungen übertroffen hat.',
         translation: 'I am happy to confirm that Iva Tsatskrialashvili completed this task excellently and exceeded expectations.',
         source: 'Alexandra Fry, Managing Director, FRY-CPC GmbH, Bern',
@@ -461,13 +463,13 @@ export default {
       { q: 'Do I need specific tools?', a: 'No. I work with what you already have and only suggest a switch when it pays off.' },
       { q: 'How do you handle data?', a: 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.' },
       { q: 'Do you also do customer support?', a: 'No. I build the tech that takes load off your support, for example draft replies for recurring questions.' },
-      { q: 'Are you available on launch day?', a: 'Yes, by phone and chat in a time window we agree beforehand: for example two hours from the start of sales and the last two hours before cart close. I bill this window by effort (€45 per hour). Outside it I reply by 3 pm the next day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers. I support at most one launch per week, so that I am really there.' },
+      { q: 'Are you available on launch day?', a: 'Yes, by phone and chat in a time window we agree beforehand: for example two hours from the start of sales and the last two hours before cart close. I bill this window separately (by effort, you know the price beforehand). Outside it I reply by 3 pm the next day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers. I support at most one launch per week, so that I am really there.' },
       { q: "What if my problem doesn't fit a package?", a: "Send me a short note on what isn't working. You get the price before I start." },
       // Stage 6f (4.11.2026): two new questions.
-      { q: 'I use a different tool. Does that work?', a: 'Many course platforms connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. In the tech check I look at your tool first and tell you honestly whether I can help.' },
+      { q: 'I use a different tool. Does that work?', a: 'Many course platforms connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. In the launch rehearsal I look at your tool first and tell you honestly whether I can help.' },
       { q: 'Is there a data processing agreement?', a: 'Yes. Before the project starts we sign a data processing agreement under Art. 28 GDPR (the WKO template), including the sub-processors.' },
       { q: 'And if you are unavailable?', a: 'Everything I set up is documented in your account from the first day. Your assistant can carry on with it.' },
-      { q: "My setup already exists, but it's messy. Do you clean up too?", a: 'Yes. I check tags, automations and Zaps, clean them up and document what happens where. The best start is the tech check.' },
+      { q: "My setup already exists, but it's messy. Do you clean up too?", a: 'Yes. I check tags, automations and Zaps, clean them up and document what happens where. The best start is the launch rehearsal.' },
     ],
   },
 
@@ -532,7 +534,7 @@ export default {
       typing: 'typing…',
       ask: 'Enquire',
       lines: {
-        quick: 'One specific task, up to 4 hours of work.',
+        quick: 'One clearly defined fault in your course or email setup.',
         check: 'One day of analysis, then you know where it breaks.',
         launch: 'Everything is ready when sales open.',
         website: 'A one-pager, published and handed over.',
@@ -650,9 +652,9 @@ export default {
       quick: { title: 'Checkout', broken: 'Broken link', fixed: 'All working', pay: 'Pay' },
       check: ['ActiveCampaign', 'Zapier/Make', 'Payment', 'Landing pages', 'Double opt-in'],
       recommended: 'Before your next launch',
-      checkAsk: 'Request a tech check',
-      // Stage 7b-S (Entwurf).
-      checkCredit: 'Fully credited if you order within 30 days, 60 days if a client referred you.',
+      checkAsk: 'Request a launch rehearsal',
+      // Stage P (02.12.2026).
+      checkCredit: 'Fully credited towards a launch setup within 30 days, 60 days if a client referred you.',
       checkReport: 'See a sample report',
     },
   },
@@ -763,19 +765,19 @@ export default {
         steps: ['Own access', 'Test mode', 'Docs', 'Handover'],
       },
       cards: {
-        quick: { line: 'One clearly defined fault: fixed, tested and documented. Fixed price, no meter running.', scope: 'One specific task, up to 4 hours of work.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
-        check: { line: 'I test your launch before your customers do.', note: 'I never ask for your password. Where a tool has no separate access, we work together via screen sharing.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'A list of priorities, effort and prices', 'A 45-minute review call', 'Fully credited if you order within 30 days, 60 days if a client referred you.'] },
-        launch: { line: 'Everything is ready when sales open. Fixed price after the briefing.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
+        quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
+        check: { line: 'I test your launch before your customers do.', note: 'I never ask for your password. Where a tool has no separate access, we work together via screen sharing.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'I fix 1-2 small items right away.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup within 30 days, 60 days if a client referred you.'] },
+        launch: { line: 'Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented. After the free 20-minute call you get a fixed-price quote.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
       },
       promise: '30-day promise: if a flow I built does not work as agreed within the first 30 days after handover, I fix it free of charge. On top of statutory warranty rights.',
-      more: 'More services',
+      ongoing: 'Ongoing support for existing clients on request.',
       flow: ['Form', 'Payment', 'Access', 'Emails'],
       scanner: { label: 'Example', nodes: ['Form', 'SPF & email', 'Course access'], bad: 'Check', ok: 'checked' },
       thread: { trigger: 'Payment: 3 instalments chosen', action: 'Reminder flow active', sent: 'Sent' },
       rows: {
         website: 'A one-pager, published and handed over.',
-        ki: 'Draft replies your team only has to check. Optional care €90 a month.',
-        support: '€45 per hour for care and anything outside the packages, billed by effort in 15-minute steps. I only start hourly work once you know my estimate of the hours.',
+        ki: 'Draft replies your team only has to check.',
+        support: 'Ongoing support for existing clients on request.',
       },
     },
     cta: { text: "Not sure what fits? 20 minutes, free. I'll tell you honestly whether I can help.", button: 'Request a free call' },
@@ -795,7 +797,7 @@ export default {
       all: 'More projects', // R3
       tryItems: [
         { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off one step and see what your buyer experiences.', alt: 'Preview: Ein Kauf with step Zugang switched off' },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht', href: '/musterbericht/technik-check/', name: 'What a tech check looks like (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Preview: Sample tech check report with fictional example notice' },
+        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Preview: Sample launch rehearsal report with fictional example notice' },
         { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Preview: AI in customer service inbox and reply draft' },
       ],
       // Shortened from the «What it shows» lines on mrlololi.com/Webprojekte/.
@@ -860,12 +862,12 @@ export default {
       problem: 'The problem',
       does: 'What I do',
       steps: 'How it works',
-      // R2 (December release): the door to the tech check (EN twins of the German texts, Entwurf).
+      // R2 / Stage P: the door to the launch rehearsal.
       door: {
-        check: ['Not sure yet what is missing?', 'In the tech check I go through your flow for one day like a buyer, in test mode all the way into the course. €290 fixed, credited if you order.'],
-        checkAsk: 'Request a tech check',
-        quick: 'One clear problem? Quick fix, €190 fixed.',
-        several: 'Stuck in several places? Tech check, €290',
+        check: ['Not sure yet what is missing?', 'In the launch rehearsal I go through your flow for one day like a buyer, in test mode all the way into the course. €490 fixed, credited if you order.'],
+        checkAsk: 'Request a launch rehearsal',
+        quick: 'One clear problem? Quick fix, €290 fixed.',
+        several: 'Stuck in several places? Launch rehearsal, €490',
         report: 'Sample report (in German)',
         reportShort: 'Sample report (in German)',
       },
@@ -888,7 +890,7 @@ export default {
         short: 'Launch tech',
         h1: 'Launch tech for online courses',
         h1Accent: 'Launch tech for *online courses*',
-        description: 'Launch tech for online courses: landing pages, checkout, ActiveCampaign, double opt-in and course access, ready when sales open. From €1,190.',
+        description: 'Launch tech for online courses: landing pages, checkout, ActiveCampaign, double opt-in and course access, ready for launch. Fixed price after intro call.',
         promise: 'I connect forms, ActiveCampaign, Zapier, checkout and your members area and test everything, so no sign-up gets lost when sales open.',
         packages: ['launch'],
         problem: ['Sign-ups get lost between the form and the CRM.', 'The instalment payment failed, but access is still open.', 'Each of these failures only shows up when a customer writes to you.'],
@@ -896,23 +898,23 @@ export default {
           title: 'Good to know',
           place: 'does',
           parts: [
-            ['Included (from €1,190)', 'Landing pages and checkout, ActiveCampaign flows from sign-up to failed payments, forms with double opt-in and tags, connections via Zapier or Make, payment and invoices, course access in the members area, tests with test contacts, documentation and handover, availability on launch day in an agreed time window, the 30-day promise. You get the fixed price after the briefing.'],
+            ['Included', 'Landing pages and checkout, ActiveCampaign flows from sign-up to failed payments, forms with double opt-in and tags, connections via Zapier or Make, payment and invoices, course access in the members area, tests with test contacts, documentation and handover, availability on launch day in an agreed time window, the 30-day promise. You get the fixed price after the intro call.'],
             ['Not included', 'Copy for emails and sales pages, ads, course content and videos, legal texts, the costs of your tools.'],
             ['Timing', 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
             ['Payment', '50% when you place the order, 50% after go-live. Invoice by email, payable within 14 days.'],
-            ['Launch day', 'I am available by phone and chat in a time window agreed beforehand. Work in this window: €45 per hour, agreed in advance. Outside it I reply by 3 pm the next day. I support at most one launch per week.'],
+            ['Launch day', 'I am available by phone and chat in a time window agreed beforehand. Work in this window by effort, you know the price beforehand. Outside it I reply by 3 pm the next day. I support at most one launch per week.'],
           ],
           note: 'availability',
         },
         steps: [
           ['First call, 20 minutes, free.', 'You tell me what you are planning for your launch. I tell you honestly whether I can help.'],
-          ['Quote.', 'After the briefing you get a fixed price.'],
+          ['Quote.', 'After the intro call you get a fixed-price quote.'],
           ['Build.', 'I work in your accounts and test with test contacts before real sign-ups go through.'],
           ['Handover.', 'Written instructions, and a short video on request, so your team can maintain everything.'],
         ],
         example: 'case2',
         faq: [
-          ['What does a launch setup cost?', 'From €1,190. You get the fixed price after the briefing.'],
+          ['What does a launch setup cost?', 'After the free 20-minute intro call you get a fixed-price quote.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How soon can you start?', 'Projects by arrangement, because I take on only a few at a time.'],
           ['What if a flow does not work after the launch?', 'On top of statutory warranty rights: if a flow I built does not work as agreed within the first 30 days, I fix it free of charge. This covers my work, not outages of the tools themselves.'],
@@ -927,7 +929,7 @@ export default {
         short: 'Emails in spam',
         h1: 'Emails going to spam? Set up SPF, DKIM and DMARC',
         h1Accent: 'Emails going to *spam?* Set up SPF, DKIM and DMARC',
-        description: 'Launch emails landing in spam? I set up SPF, DKIM and DMARC correctly and test delivery. A quick fix with up to 4 hours of work, €190 fixed.',
+        description: 'Launch emails landing in spam? I set up SPF, DKIM and DMARC correctly and test delivery. Quick fix, €290 fixed.',
         promise: 'I set up SPF, DKIM and DMARC correctly and test delivery.',
         packages: ['quick'],
         problem: ['Launch emails land in spam.', 'At a launch, this failure costs sign-ups, revenue or nerves.'],
@@ -946,7 +948,7 @@ export default {
         need: ['What I need from you:', 'access to your domain provider and the sender address.'],
         faq: [
           ['How soon can you start?', 'I schedule a quick fix within one week of your go-ahead.'],
-          ['What if 4 hours are not enough?', '€45 per hour for care and anything outside the packages, billed by effort in 15-minute steps. You get the price before I start.'],
+          ['What if it is more than one fault?', 'Then we talk briefly and you get a fixed price before I start.'],
           ['Do you need my password?', 'No. I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
           ['Do I need to know about tech?', 'No. You tell me what should happen, I take care of the rest and explain everything in plain words.'],
         ],
@@ -959,21 +961,21 @@ export default {
         short: 'ActiveCampaign setup',
         h1: 'ActiveCampaign setup and support',
         h1Accent: 'ActiveCampaign *setup* and support',
-        description: 'ActiveCampaign setup and support: a one-day tech check for €290, then care for your automations at €45 per hour. From Graz, remotely.',
+        description: 'ActiveCampaign setup and support: launch rehearsal for €490 fixed, then ongoing support for existing clients on request. From Graz, remotely.',
         promise: 'I check your ActiveCampaign account, set up flows and look after them afterwards, remotely for clients in Austria, Germany and Switzerland.',
         packages: ['check', 'support'],
         problem: ['Sign-ups get lost between the form and the CRM.', 'And nobody knows exactly where the problem is.', 'Each of these failures only shows up when a customer writes to you.'],
-        does: ['One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Ongoing care for your automations, small landing pages, troubleshooting'],
+        does: ['One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Ongoing support for existing clients on request: care for your automations, small adjustments and troubleshooting'],
         steps: [
           ['First call, 20 minutes, free.', 'You tell me what is not working in ActiveCampaign. I tell you honestly whether I can help.'],
-          ['Tech check or quote.', 'You get a list with priorities, effort and prices.'],
+          ['Launch rehearsal or quote.', 'You get a list with priorities, effort and prices.'],
           ['Build.', 'I work in your accounts, document every step and test with test contacts.'],
-          ['Support.', 'Afterwards I look after your automations by the hour, billed at the end of the month.'],
+          ['Support.', 'Afterwards I support existing clients on request with care and adjustments.'],
         ],
         example: 'case2',
         faq: [
-          ['What do I get from the tech check?', 'You get a list with priorities, effort and prices and a 45-minute review call. If you book a project within 30 days, the €290 is fully credited.'],
-          ['How is support billed?', '€45 per hour for care and anything outside the packages, billed by effort in 15-minute steps. The invoice comes at the end of the month. I only start hourly work once you know my estimate of the hours.'],
+          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix 1-2 small items right away. If you book a launch setup within 30 days, the €490 is fully credited.'],
+          ['How does ongoing support work?', 'I offer ongoing support for existing clients on request. You always know the price beforehand.'],
           ['Do you work remotely?', 'Yes. I work remotely across Europe. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How do you handle data?', 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
@@ -987,7 +989,7 @@ export default {
         short: 'AI reply drafts',
         h1: 'AI reply drafts for your customer support',
         h1Accent: 'AI reply drafts for your *customer support*',
-        description: 'AI reply drafts for your customer support: a knowledge base from your FAQ, drafts in GrooveHQ, Gmail or Help Scout, your team approves. From €590.',
+        description: 'AI reply drafts for customer support: knowledge base from your FAQ, drafts in GrooveHQ, Gmail or Help Scout. Fixed price after a short call.',
         promise: 'Draft replies for recurring questions that your team only reviews and sends itself.',
         packages: ['ki'],
         problem: ['Your inbox is overflowing.', 'Many requests are standard questions, and every reply written by hand costs your team time.'],
@@ -1003,7 +1005,7 @@ export default {
         faq: [
           ['Does the AI send replies on its own?', 'No. Only drafts are created: your team reviews and sends every reply itself.'],
           ['What about data protection?', 'We settle data protection before the start, with an AI provider that processes data in the EU where possible.'],
-          ['What does ongoing care cost?', 'Optionally €90 per month, cancellable monthly: up to 2 hours for the knowledge base, quality checks and a short report on time saved; beyond that €45 per hour. You pay API costs directly.'],
+          ['What does ongoing care cost?', 'I offer ongoing care and adjustments for existing clients on request. You pay API costs directly.'],
           ['Do you also do customer support?', 'No. I build the tech that takes load off your support, for example draft replies for recurring questions.'],
         ],
         related: ['activecampaign', 'launch'],
@@ -1016,7 +1018,7 @@ export default {
         title: 'One-page website: Leadpages, Wix, WordPress | mrlololi',
         h1: 'One-page website with Leadpages, Wix, WordPress or custom HTML',
         h1Accent: '*One-page website* with Leadpages, Wix, WordPress or custom HTML',
-        description: 'One-page website with Leadpages, Wix, WordPress or custom HTML: responsive, with booking, domain and legal texts linked. From €990.',
+        description: 'One-page website with Leadpages, Wix, WordPress or custom HTML: responsive, with booking, domain and legal texts linked. Fixed price after a short call.',
         promise: 'A one-pager in Leadpages, Wix, WordPress or custom HTML, published and ready.',
         packages: ['website'],
         problem: ['You need a website.', 'Design, booking, legal pages and the domain cost time and nerves before the page is even online.'],

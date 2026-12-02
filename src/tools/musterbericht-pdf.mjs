@@ -20,7 +20,10 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   await page.goto(`${server.url}${M.path}`, { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    document.querySelectorAll('details.mb-more').forEach((d) => { d.open = true; });
+    return document.fonts.ready;
+  });
   await page.emulateMedia({ media: 'print' });
   await page.pdf({ path: out, format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate, footerTemplate, margin: { top: '18mm', right: '18mm', bottom: '20mm', left: '18mm' } });
   console.log(`pdf: ${path.relative(repoRoot, out)} (${Math.round(statSync(out).size / 1024)} KB)`);

@@ -105,8 +105,7 @@ test('wording: new strings exist in DE and EN alike', () => {
   for (const t of [de, en]) {
     assert.equal(t.pricing.groups[1].items[0].bullets.length, 5);
     assert.ok(t.contact.free.includes('20'));
-    // R1 (December release): the brief's Musterbericht sentence «… einer Launch-Strecke.» is the one exception.
-    assert.ok(!/Cart-Open|cart open|\(DSGVO\)\.|\(GDPR\)\.|Strecke/.test(JSON.stringify(t).replace('Das Launch-Setup ab 1.190 € gilt für den kompletten Aufbau einer Launch-Strecke.', '')));
+    assert.ok(!/Cart-Open|cart open|\(DSGVO\)\.|\(GDPR\)\.|Strecke/.test(JSON.stringify(t)));
   }
   assert.match(deHome, /<p class="contact__free">Das Erstgespräch \(20 Minuten\) ist kostenlos\.<\/p>/);
   assert.match(deHome, /„\[…\] halten wir Iva Tsatskrialashvili/);

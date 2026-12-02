@@ -20,13 +20,17 @@ test('disappearing-block bug fixed (Stage 0): .is-fading never sets opacity:0 an
   assert.ok(!/classList\.add\(['"]is-fading['"]\)/.test(read('assets/js/kit/motion.js')), 'motion.js never adds is-fading');
 });
 
-test('UX-04 (Stage 2): Claudia once on home, Alexandra once on home (no Alexandra logo), Ditoma logo only next to Ditoma quote', () => {
+test('Hero dual quotes + separate Alexandra case quote + Ditoma logo only next to Ditoma quote (no Alexandra/CMX logo)', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     const hero = html.slice(html.indexOf('<section class="hero'), html.indexOf('</section>'));
-    assert.ok(!hero.includes('hero__quotes'), `${label}: no duplicate quotes in hero`);
+    assert.ok(hero.includes('hero__quotes'), `${label}: dual quotes in hero`);
+    assert.ok(hero.includes('claudia-photo-56.jpg') && hero.includes('Iva ist ein angenehmer und lösungsorientierter Partner.'), `${label}: Claudia quote in hero`);
+    assert.ok(hero.includes('alexandra-photo-56.jpg') && hero.includes('Sehr gerne bestätige ich, dass Iva Tsatskrialashvili diese Aufgabe hervorragend erfüllt und die Erwartungen übertroffen hat.'), `${label}: Alexandra hero quote`);
     const refs = html.slice(html.indexOf('id="references"'), html.indexOf('id="about"'));
-    assert.equal((refs.match(/claudia-photo-56\.jpg/g) || []).length, 1, `${label}: Claudia quoted once on home`);
-    assert.equal((refs.match(/alexandra-photo-56\.jpg/g) || []).length, 1, `${label}: Alexandra quoted once on home`);
+    assert.equal((refs.match(/claudia-photo-56\.jpg/g) || []).length, 1, `${label}: Claudia quoted once in references`);
+    assert.equal((refs.match(/alexandra-photo-56\.jpg/g) || []).length, 1, `${label}: Alexandra quoted once in references`);
+    assert.ok(refs.includes('Sollte ich wieder Unterstützung in Zusammenhang mit einer Website benötigen, werde ich auf jeden Fall wieder mit Iva Tsatskrialashvili arbeiten.'), `${label}: Alexandra distinct 05.08.2026 quote in case card`);
+    assert.ok(!refs.includes('Sehr gerne bestätige ich'), `${label}: Alexandra hero quote not repeated in case card`);
     assert.ok(!/alexandra[^"]*logo/i.test(html), `${label}: no Alexandra logo`);
     assert.equal((html.match(/ditoma-logo-110\.png/g) || []).length, 1, `${label}: Ditoma logo appears once`);
     assert.match(refs, /class="quote quote--ditoma">[\s\S]*ditoma-logo-110\.png[\s\S]*Ditoma GmbH, Ludwigsburg/, `${label}: Ditoma logo only next to Ditoma quote`);

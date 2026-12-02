@@ -25,7 +25,7 @@ test('pause: no button on the pictures, the global toggle in header and footer, 
   assert.match(byFile['ki-antwortentwuerfe/index.html'], /class="loopctl btn btn--secondary btn--sm" type="button"/);
   assert.ok(!deHome.includes('class="rl__ctl"'), 'R3: the run-log left home (teaser card)');
   assert.ok(!/class="replay\b/.test(deHome), 'no «Nochmal ansehen» button while it loops');
-  for (const f of ['main.js', 'prices.js', 'fixdemos.js', 'sections.js']) assert.match(js(f), /tap: /, f);
+  for (const f of ['main.js', 'scenes.js', 'fixdemos.js', 'sections.js']) assert.match(js(f), /tap: /, f);
 });
 
 test('loops.js: loop while visible, pause kept for the visit, no cap on plays', () => {
@@ -49,8 +49,10 @@ test('tool row: marquee again with its copy hidden from screen readers; the labe
   assert.match(js('motion.js'), /!before\.classList\.contains\('tools'\)/, 'the band does not drift');
 });
 
-test('prices (Stage 3): MRL-05 scanner, EXT-09 thread, small pictures on One-Pager and KI rows, 30-day strip', () => {
-  for (const c of ['viz--quick', 'viz--scan', 'viz--thread', 'viz--site', 'viz--chat']) assert.ok(deHome.includes(c), c);
+test('prices (Stage 3 + Stage P): MRL-05 scanner, EXT-09 thread, Quick-Fix card, 30-day strip (no One-Pager/KI rows on home)', () => {
+  for (const c of ['viz--quick', 'viz--scan', 'viz--thread']) assert.ok(deHome.includes(c), c);
+  const homeBody = deHome.slice(deHome.indexOf('<main'), deHome.indexOf('</main>'));
+  assert.ok(!homeBody.includes('viz--site') && !homeBody.includes('viz--chat'), 'Stage P: One-Pager and KI rows removed from home');
   assert.match(deHome, /<span class="scan-ex">Beispiel<\/span>[\s\S]*<span class="scan-beam"><\/span>[\s\S]*Formular[\s\S]*SPF &amp; Mail[\s\S]*geprüft[\s\S]*Kurszugang/);
   assert.match(deHome, /<ol class="days" role="list" aria-hidden="true"><li>Tag 1<\/li><li>Tag 14<\/li><li>Tag 30<\/li><\/ol>/);
   assert.ok(!/item__cta::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8')), 'the price card is not one big link (calm cursor)');

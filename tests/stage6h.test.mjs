@@ -62,28 +62,28 @@ test('3. showcase: the KI card first, «Spielwiese und Lernprojekte» with GeoAP
   assert.ok(!de.s6.projects.items.some((x) => x.key === 'kittycats'), 'Stage 7a: KittyCats gone from the sources');
 });
 
-test('4. Technik-Check card: badge, own button, call line, dated availability, report link only with a URL', () => {
+test('4. Launch-Generalprobe card: badge, own button, dated availability, report link only with a URL', () => {
   const c = deHome.slice(deHome.indexOf('id="pkg-check"'), deHome.indexOf('id="pkg-launch"'));
   assert.match(c, /<span class="label label--lav item__badge">Vor dem nächsten Launch<\/span>/);
-  assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Technik-Check anfragen<\/a>/);
+  assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Launch-Generalprobe anfragen<\/a>/);
   // R1 (December release): no 20-minute line; the one availability value (tests/dezember-r1.test.mjs).
   assert.ok(!c.includes('item__call') && !c.includes('20-Minuten-Gespräch'));
-  assert.match(c, /<p class="item__when">Technik-Check: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\.(?: Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.)?<\/p>/);
-  // Musterbericht 24.11.2026: the URL is set, so the link is there; with an empty URL it is not.
-  assert.match(c, /<a class="item__report text-link" href="\/musterbericht\/technik-check\/">Beispielbericht ansehen<\/a>/);
+  assert.match(c, /<p class="item__when">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\.(?: Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.)?<\/p>/);
+  // Musterbericht 24.11.2026 / Stage P: the URL is set, so the link is there; with an empty URL it is not.
+  assert.match(c, /<a class="item__report text-link" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
   const noReport = pages({ ...config, check_report_url: '' }, { live: {} }).find((x) => x.file === 'index.html').html;
   assert.ok(!/item__report/.test(noReport.slice(noReport.indexOf('id="pkg-check"'), noReport.indexOf('id="pkg-launch"'))), 'no report link while the URL is empty');
-  assert.match(enHome, /Before your next launch[\s\S]*?Request a tech check[\s\S]*?Tech check: request now, dates in January 2027\./);
+  assert.match(enHome, /Before your next launch[\s\S]*?Request a launch rehearsal[\s\S]*?Launch rehearsal: request now, dates in January 2027\./);
   assert.equal(note(config, 'availability', 'de', new Date('2027-02-01T12:00:00Z')), '', 'gone after 31.01.2027');
   const withReport = pages({ ...config, check_report_url: 'https://example.com/bericht.pdf' }, { live: {} }).find((x) => x.file === 'index.html').html;
-  assert.match(withReport, /<a class="item__report text-link" href="https:\/\/example\.com\/bericht\.pdf">Beispielbericht ansehen<\/a>/);
+  assert.match(withReport, /<a class="item__report text-link" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);
 });
 
-test('4. launch day: the new FAQ answer (DE/EN) and «Gut zu wissen» on /launch-technik/', () => {
+test('4. launch day: the FAQ answer (DE/EN, no hourly rate) and «Gut zu wissen» on /launch-technik/', () => {
   const a = de.faq.items.find((x) => x.q === 'Sind Sie am Launch-Tag erreichbar?').a;
-  assert.equal(a, 'Ja, telefonisch und per Chat in einem Zeitfenster, das wir vorher festlegen: zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Cart Close. Dieses Fenster rechne ich nach Aufwand ab (45 € pro Stunde). Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen. Ich begleite höchstens einen Launch pro Woche, damit ich wirklich da bin.');
+  assert.equal(a, 'Ja, telefonisch und per Chat in einem Zeitfenster, das wir vorher festlegen: zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Cart Close. Dieses Fenster rechne ich gesondert ab (nach Aufwand, den Preis kennen Sie vorher). Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen. Ich begleite höchstens einen Launch pro Woche, damit ich wirklich da bin.');
   assert.ok(deHome.includes('Notfallkarte mit fertigen Antworten'));
-  assert.match(en.faq.items.find((x) => x.q === 'Are you available on launch day?').a, /cart close[\s\S]*€45 per hour[\s\S]*at most one launch per week/);
+  assert.match(en.faq.items.find((x) => x.q === 'Are you available on launch day?').a, /cart close[\s\S]*you know the price beforehand[\s\S]*at most one launch per week/);
   // R1 (December release): the February sentence is gone; «Gut zu wissen» shows the one availability value.
   assert.match(byFile['launch-technik/index.html'], /Gut zu wissen[\s\S]*?Launch-Setup: Projektstart ab 22\. Februar 2027\./);
   assert.ok(!JSON.stringify(config.notes).includes('Im Februar 2027 plane ich keine Launches ein'));
@@ -113,10 +113,10 @@ test('6. one positioning line: hero, Technik-Check card, meta and OG description
   assert.ok(deHome.includes('Logik, Lösung, Live'), 'the brand slogan stays');
 });
 
-test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, the hourly rule in 15-minute steps', () => {
+test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, no hourly rate anywhere (Stage P)', () => {
   for (const [file, labels, when] of [
-    ['launch-technik/index.html', ['Enthalten (ab 1.190 €)', 'Nicht enthalten', 'Zeitplan', 'Zahlung', 'Launch-Tag'], 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
-    ['en/course-launch-tech/index.html', ['Included (from €1,190)', 'Not included', 'Timing', 'Payment', 'Launch day'], 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
+    ['launch-technik/index.html', ['Enthalten', 'Nicht enthalten', 'Zeitplan', 'Zahlung', 'Launch-Tag'], 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
+    ['en/course-launch-tech/index.html', ['Included', 'Not included', 'Timing', 'Payment', 'Launch day'], 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
   ]) {
     const h = byFile[file];
     const box = h.slice(h.indexOf('<aside class="svc-explain svc-facts"'), h.indexOf('</aside>', h.indexOf('<aside class="svc-explain svc-facts"')));
@@ -135,8 +135,8 @@ test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, the 
     assert.equal(t.faq.items.find((y) => y.q === q)?.a, x);
   }
   assert.ok(deHome.includes('Und wenn Sie ausfallen?') && enHome.includes('And if you are unavailable?') && !deHome.includes('krank'));
-  for (const h of Object.values(byFile)) assert.ok(!/ab 5 Stunden|from 5 hours/i.test(h));
-  assert.equal(de.s6.pricing.rows.support, '45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen.');
-  assert.equal(en.pricing.hourly, '€45 per hour for care and anything outside the packages, billed by effort in 15-minute steps. I only start hourly work once you know my estimate of the hours.');
-  assert.ok(deHome.includes('in 15-Minuten-Schritten') && enHome.includes('in 15-minute steps'));
+  for (const h of Object.values(byFile)) assert.ok(!/ab 5 Stunden|from 5 hours|45\s?€|€\s?45/i.test(h));
+  assert.equal(de.s6.pricing.ongoing, 'Begleitung für Bestandskund:innen auf Anfrage.');
+  assert.equal(en.s6.pricing.ongoing, 'Ongoing support for existing clients on request.');
+  assert.ok(deHome.includes('Begleitung für Bestandskund:innen auf Anfrage.') && enHome.includes('Ongoing support for existing clients on request.'));
 });

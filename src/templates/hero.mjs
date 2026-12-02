@@ -1,3 +1,4 @@
+import { claudiaQuote, clientQuote } from './references.mjs';
 import { esc, headline } from './util.mjs';
 import { heroMascots, heroTrio } from './mascots.mjs';
 
@@ -63,7 +64,11 @@ ${h.flow.nodes.map((n, i) => {
 <ul class="hf__lines" role="list">${h.flow.lines.map((l, i) => `<li id="hf-line-${i + 1}">${esc(l)}</li>`).join('')}</ul>
 </figure>
 </div>
-</div>
+</div>${t.refs?.case2?.heroQuote || t.refs?.case1?.heroQuote ? `
+<div class="wrap hero__quotes">
+${t.refs?.case2?.heroQuote ? claudiaQuote(t, t.refs.case2, t.refs.case2.heroQuote, 'hero__quote') : ''}
+${t.refs?.case1?.heroQuote ? clientQuote(t, 'alexandra-photo', t.refs.case1.heroQuote, 'hero__quote hero__quote--alex') : ''}
+</div>` : ''}
 </section>`;
 }
 

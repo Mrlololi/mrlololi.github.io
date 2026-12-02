@@ -40,7 +40,7 @@ test('hero: eyebrow, H1, one primary button, prices as a text link, micro line, 
   // Stage 6b: the micro line right under the button, then the prices link; no «seit 2026» in the hero.
   assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">20 Minuten · Antwort in 2 Werktagen<\/p>\n<a class="text-link" href="#pricing">Preise ansehen<\/a>/);
   for (const h of [deHome, enHome]) assert.ok(!/seit 2026|since 2026/.test(h.slice(h.indexOf('<section class="hero'), h.indexOf('</section>'))), 'no «seit 2026» in the hero');
-  assert.match(hero, /keine Anmeldung verloren geht\. Feste Preise ab 190\u00a0€\./);
+  assert.match(hero, /keine Anmeldung verloren geht\. Feste Preise, ohne laufende Uhr\./);
   assert.match(hero, /Hallo, ich bin Iva/);
   assert.match(deHome, /<ul class="tools__list" role="list">(<li>[^<]+<\/li>){9}<\/ul>/); // Stage 6f: one tool less
   assert.ok(!/data-magnet|data-wave|data-tilt/.test(deHome), 'no magnet, letter wave or tilt');
@@ -120,13 +120,13 @@ test('problem cards: solved HTML, card 3 never says «fehlgeschlagen» there, li
   assert.equal(de.problems.intro, 'Typische Stellen, an denen Launches haken.');
 });
 
-test('prices: WF-16 sentence builder, three main cards with at most four bullets, WF-14 access line, more services under disclosure, promise, small print', () => {
+test('prices: WF-16 sentence builder, three main cards with at most four bullets, WF-14 access line, no «Weitere Leistungen», promise, ongoing line, small print', () => {
   const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="process"'));
   assert.match(s, /<div class="wf16 card" data-wf16/);
   assert.match(s, /<select class="wf16__select" id="wf16-goal"/);
   assert.equal((s.match(/<option value="(check|quick|launch)"/g) || []).length, 3);
   assert.match(s, /<div class="access-line card" data-enter[\s\S]*Eigener Zugang[\s\S]*Testmodus[\s\S]*Doku[\s\S]*Übergabe/);
-  assert.match(s, /<details class="more__fold">/);
+  assert.ok(!s.includes('more__fold') && !s.includes('Weitere Leistungen'), 'Stage P: no Weitere Leistungen on home');
   const cards = s.match(/<li class="item item--(\w+) card card--lift" id="pkg-\1">[\s\S]*?<\/li>\n(?=<li class="item|<\/ul>)/g);
   assert.deepEqual(cards.map((c) => c.match(/item--(\w+)/)[1]), ['quick', 'check', 'launch']);
   for (const c of cards) {
@@ -136,11 +136,11 @@ test('prices: WF-16 sentence builder, three main cards with at most four bullets
     assert.match(c, /class="btn btn--sm btn--primary item__cta" href="\/\?paket=[a-z]+#contact"/);
   }
   assert.match(cards[1], /Vor dem nächsten Launch/); // Stage 6h
-  assert.ok(!/item__more/.test(cards[1]), 'Technik-Check without «Mehr …»');
-  assert.match(s, /Mehr zu KI-Antwortentwürfen/);
+  assert.ok(!/item__more/.test(cards[1]), 'Launch-Generalprobe without «Mehr …»');
   assert.match(s, /<p class="notdo-line">Was ich nicht mache: Werbetexte, Werbeanzeigen und laufenden Kundensupport\./);
   assert.match(s, /30-Tage-Zusage: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nach Übergabe/);
-  assert.deepEqual([...s.matchAll(/<li class="row card[^"]*" id="pkg-(\w+)">/g)].map((m) => m[1]), ['website', 'ki', 'support']);
+  assert.ok(!s.includes('id="pkg-website"') && !s.includes('id="pkg-ki"') && !s.includes('id="pkg-support"'), 'no One-Pager/KI/Betreuung rows on home');
+  assert.match(s, /<p class="tariff__ongoing">Begleitung für Bestandskund:innen auf Anfrage\.<\/p>/);
   assert.match(s, /<div class="promise">[\s\S]*?30-Tage-Zusage/);
   assert.match(s, /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG/);
   assert.ok(!/Garantie/.test(text(s)));

@@ -52,9 +52,9 @@ test('the home card: tag, logo, link on its own line, title, text, seven tools, 
   assert.ok(card.includes('<p class="ref__honest">Zusammenarbeit 2026.</p>'));
 });
 
-test('Claudia once on home (UX-04), the /launch-technik/ case (list, long quote, two shots), the /activecampaign-einrichten/ card, «Über mich»', () => {
+test('Claudia in hero and case card on home, the /launch-technik/ case (list, long quote, two shots), the /activecampaign-einrichten/ card, «Über mich»', () => {
   const h = by['index.html'];
-  assert.equal((h.match(/claudia-photo-56\.jpg/g) || []).length, 1, 'Claudia quote once on home (in her case card)');
+  assert.equal((h.match(/claudia-photo-56\.jpg/g) || []).length, 2, 'Claudia photo in hero quote and case card');
   const l = text(by['launch-technik/index.html']);
   for (const x of c.changes) assert.ok(l.includes(x), x);
   assert.equal(c.changes.length, 6);

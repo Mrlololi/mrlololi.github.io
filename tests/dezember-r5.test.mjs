@@ -20,7 +20,7 @@ test('R5 home DE and EN: heading, subline with Beispieldaten, three clickable ca
   const cards = deP.match(/<li class="proj proj--try">[\s\S]*?<\/li>/g) || [];
   assert.equal(cards.length, 3);
   assert.ok(cards[0].includes('href="/werkzeuge/ein-kauf/"') && cards[0].includes('preview-ein-kauf-400.jpg') && cards[0].includes('Ein Kauf: Was, wenn ein Teil fehlt?'));
-  assert.ok(cards[1].includes('href="/musterbericht/technik-check/"') && cards[1].includes('preview-musterbericht-400.jpg') && cards[1].includes('So sieht ein Technik-Check aus'));
+  assert.ok(cards[1].includes('href="/musterbericht/technik-check/"') && cards[1].includes('preview-musterbericht-400.jpg') && cards[1].includes('Beispiel-Protokoll: Launch-Generalprobe'));
   assert.ok(cards[2].includes('ki-kundenservice/') && cards[2].includes('project-ki-400.jpg') && cards[2].includes('KI im Kundenservice'));
   assert.ok(deP.includes('href="https://mrlololi.com/Webprojekte/"') && deP.includes('>Weitere Projekte<'));
 

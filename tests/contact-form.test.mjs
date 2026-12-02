@@ -77,15 +77,17 @@ test('Datenschutz: section «Kontaktformular» / «Contact form» before «Termi
   }
 });
 
-test('prices: two chains with their pause buttons beside them; the 30-day box centred (max 820 px)', () => {
+test('prices: main cards chain with WF-16, 30-day box centred (max 820 px), no «Weitere Leistungen» disclosure (Stage P)', () => {
   const h = byFile['index.html'];
   assert.match(h, /<div class="pkgs-wrap demo" data-demo="prices">\n<ul class="pkgs"/);
   // Stage 6g: no pause buttons on the pictures (the global toggle and a tap on the picture).
   assert.match(h, /<div class="promise-row">\n<div class="promise">[\s\S]*?<\/div>\n<\/div>/);
-  assert.match(h, /<div class="more demo" data-demo="more">\n<details class="more__fold">\n<summary class="more__sum"><span class="more__sum-title">Weitere Leistungen<\/span>/);
+  const body = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+  assert.ok(!body.includes('more__fold') && !body.includes('Weitere Leistungen'), 'Stage P: Weitere Leistungen removed from home');
+  assert.match(h, /<p class="tariff__ongoing">Begleitung für Bestandskund:innen auf Anfrage\.<\/p>/);
   assert.match(css, /\.promise-row \.promise \{ width: 100%; max-width: 51\.25rem;/);
   const p = readFileSync(new URL('../assets/js/prices.js', import.meta.url), 'utf8');
-  assert.match(p, /\['\.viz--site', 0, 1500\], \['\.viz--chat', 2500, 1900, typer\]/);
+  assert.match(p, /initWf16/);
   assert.ok(!/ambient: true/.test(p), 'Stage 6f: one conductor, no exception');
 });
 

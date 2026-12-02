@@ -31,9 +31,9 @@ test('softer claims: no «nichts bricht», no «nie Ihr Passwort», no course cl
   }
   assert.ok(de.hero.flow.lines[1].includes('Willkommens-Mail wird verschickt'));
   assert.match(byFile['launch-technik/index.html'], /damit zum Verkaufsstart keine Anmeldung verloren geht\./);
-  // R1 (December release): the lead line frames the fault; the 4-hour scope is the small line under it.
-  assert.equal(de.s6.pricing.cards.quick.line, 'Ein klar umrissener Fehler: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.');
-  assert.equal(de.s6.pricing.cards.quick.scope, 'Eine konkrete Aufgabe, Aufwand bis zu 4 Stunden.');
+  // Stage P (Preise 2027): Quick-Fix lead line without the 4-hour scope.
+  assert.equal(de.s6.pricing.cards.quick.line, 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.');
+  assert.equal(de.s6.pricing.cards.quick.scope, undefined);
   assert.equal(de.s6.pricing.cards.quick.bullets[0], 'E-Mail-Zustellung (SPF, DKIM, DMARC)');
 });
 
@@ -48,15 +48,12 @@ test('references: the course card (Claudia Witticke, approved 25.11.2026) with s
   assert.ok(!/Workflows, 0/.test(course), 'no invented numbers');
 });
 
-test('prices: WF-16 selector, rows with a small outline «Anfragen», «Beispiel ansehen» on the KI row', () => {
+test('prices: WF-16 selector recommends Launch-Generalprobe, no «Weitere Leistungen» rows on home (Stage P)', () => {
   const h = byFile['index.html'];
   assert.match(h, /<select class="wf16__select" id="wf16-goal"[^>]*>[\s\S]*meinen nächsten Launch[\s\S]*eine kaputte Verbindung[\s\S]*einen kompletten Neuaufbau/);
-  assert.equal((h.match(/class="btn btn--secondary btn--sm row__ask"/g) || []).length, 3);
-  // Stage 6e: a visible secondary button with a small mail icon.
-  assert.match(h, /<a class="btn btn--secondary btn--sm row__example" href="\/ki-antwortentwuerfe\/#ki-demo"><svg class="row__icon"[^>]*>[\s\S]*?<\/svg>Beispiel ansehen<\/a>/);
-  const support = h.match(/<li class="row card[^"]*" id="pkg-support">[\s\S]*?<\/li>/)[0];
-  // Stage 7b-S: the Betreuung row links its page, so the home body links all five service pages.
-  assert.match(support, /<a class="row__more" href="\/activecampaign-einrichten\/">/, 'Betreuung with its «Mehr …» link');
+  assert.match(h, /<strong class="wf16__name">Launch-Generalprobe<\/strong>/);
+  assert.equal((h.match(/class="btn btn--secondary btn--sm row__ask"/g) || []).length, 0);
+  assert.ok(!h.includes('id="pkg-support"'), 'Betreuung row replaced by single line in tariff__foot');
 });
 
 test('video: flat posters from the film, a quiet CTA line under the block', () => {

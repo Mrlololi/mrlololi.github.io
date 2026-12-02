@@ -193,8 +193,8 @@
     }
   ],
   "prices": {
-    "about": "Every «… €» amount in visible text must equal a price of the package data (pricing.groups[*].items[*].price and .extra.label) or the hourly 45 €.",
-    "hourly": 45,
+    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (290 € Quick-Fix, 490 € Launch-Generalprobe). Old prices (190, 45, 90, 590, 990, 1.190) fail.",
+    "hourly": null,
     "allow": [
       {
         "pages": [

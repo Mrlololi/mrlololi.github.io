@@ -211,7 +211,6 @@ export async function checkStage6(browser, base) {
   const DEMOS = (w) => [
     ['/', w >= 1100 ? '.pcs' : '.fixdemo--signup', w >= 1100 ? 21000 : 9000],
     ['/', '.pkgs-wrap', 12000],
-    ['/', '.more', 12000],
     ['/', '.steps-wrap', 9000],
     ['/ki-antwortentwuerfe/', '.kidemo', 14000],
   ];
@@ -220,7 +219,6 @@ export async function checkStage6(browser, base) {
       const page = await browser.newPage({ viewport: { width: w, height: 860 } });
       await page.goto(base + path, { waitUntil: 'load' });
       await page.waitForTimeout(600);
-      if (sel === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
       await page.evaluate((x) => { window.__runs = 0; window.__max = 0; document.querySelector(x).addEventListener('demo:run', () => { window.__runs += 1; }); setInterval(() => { window.__max = Math.max(window.__max, [...document.querySelectorAll('[data-demo][data-play="run"]')].filter((d) => !d.parentElement.closest('[data-demo][data-play="run"]')).length); }, 60); }, sel);
       const state = () => page.evaluate((x) => document.querySelector(x).dataset.play, sel);
       const waitRun = async (ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await state() === 'run') return (Date.now() - t0) / 1000; await page.waitForTimeout(100); } return null; };
@@ -248,7 +246,6 @@ export async function checkStage6(browser, base) {
       const p1 = { runs: await page.evaluate(() => window.__runs), play: await state(), label: await btn.asElement().evaluate((b) => b.querySelector('.loopctl__text')?.textContent || b.dataset.tap) };
       check(`loop ${path} ${sel} @${w}: a tap on the picture (KI: its button) pauses it`, p1.runs === r0 && p1.play === 'end' && /Abspielen|Play|paused/.test(p1.label), JSON.stringify(p1));
       await page.reload({ waitUntil: 'load' });
-      if (sel === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
       const still = await waitRun(3000);
       check(`loop ${path} ${sel} @${w}: still paused after a reload`, still == null, String(still));
@@ -314,10 +311,9 @@ export async function checkStage6(browser, base) {
       check(`${sel}: the row moves; a tap holds it`, x2 < x1 - 2 && Math.abs(x4 - x3) < 1, `${x1} -> ${x2}; after the tap ${x3} -> ${x4}`);
       await page.click(`${sel} .marquee`, { position: { x: 10, y: 10 } });
     }
-    // Price pictures: each one runs during its chain (Stage 6f: the two chains one at a time).
+    // Price pictures: each one runs during its chain (Stage P: 3 main cards + 30-day promise).
     const seen = new Set();
-    for (const chain of ['.pkgs-wrap', '.more']) {
-      if (chain === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
+    for (const chain of ['.pkgs-wrap']) {
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), chain);
       // Stage 7b: the pointer away from the pictures (a pointer inside holds a loop, conductor v2).
       await page.mouse.move(2, 2);
@@ -326,7 +322,7 @@ export async function checkStage6(browser, base) {
         await page.waitForTimeout(200);
       }
     }
-    check('price pictures: every picture moves (checkout, list, launch, One-Pager, KI, 30 days)', seen.size >= 6, [...seen].join(' | '));
+    check('price pictures: every picture moves (checkout, list, launch, 30 days)', seen.size >= 4, [...seen].join(' | '));
     await page.close();
   }
   // Design v7 Stage 3 (MRL-04): wires «Aufräumen» toggles tangled <-> clean on desktop and phone, both states in sr-only.
@@ -555,10 +551,9 @@ export async function checkStage6(browser, base) {
     await ctx.close();
   }
   // Stage 6f: after each round at least 2.5 s on the end frame; every picture of a chain runs each round (desktop >= 800 px).
-  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz, .days'], [1440, '.more', '.viz'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
+  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz, .days'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
-    if (sel === '.more') await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; });
     await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
     await page.waitForTimeout(1500);
     const m = await page.evaluate(async ({ sel, parts }) => {
@@ -577,25 +572,6 @@ export async function checkStage6(browser, base) {
       return { rests, runs };
     }, { sel, parts });
     check(`rest ${sel} @${w}: at least 2.5 s on the end frame after each round; every picture runs each round`, m.rests.length >= 1 && m.rests.every((x) => x >= 2400) && m.runs.every((x) => x >= 1), JSON.stringify(m));
-    await page.close();
-  }
-  // KI card: the same height over three rounds (±2 px).
-  {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await page.evaluate(() => { const d = document.querySelector('.more__fold'); if (d) d.open = true; document.querySelector('.more').scrollIntoView({ block: 'center' }); });
-    const hs = await page.evaluate(async () => {
-      const v = document.querySelector('.viz--chat');
-      let runs = 0; let was = false; const out = [];
-      const t0 = performance.now();
-      while (performance.now() - t0 < 26000 && runs < 4) {
-        const r = v.dataset.play === 'run'; if (r && !was) runs += 1; was = r;
-        out.push(v.getBoundingClientRect().height);
-        await new Promise((res) => setTimeout(res, 60));
-      }
-      return { min: Math.min(...out), max: Math.max(...out), runs };
-    });
-    check('KI card: height constant over three rounds (±2 px)', hs.runs >= 3 && hs.max - hs.min <= 2, JSON.stringify(hs));
     await page.close();
   }
   // ?paket=check#contact: the package chosen, the form in view, the focus on the name (DE desktop, EN phone).

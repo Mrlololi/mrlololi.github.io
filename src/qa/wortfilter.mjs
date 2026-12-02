@@ -73,9 +73,10 @@ export function wordHits(page, text, rules = RULES) {
 const PRICE_RE = /(\d{1,3}(?:[.,  ]\d{3})*|\d+)\s?€|€\s?(\d{1,3}(?:[.,]\d{3})*|\d+)/gu;
 const amount = (s) => Number(String(s).replace(/[.,  ]/g, ''));
 
-// Every amount named in the package data (DE), plus the hourly rate.
+// Every amount named in the package data (DE), plus the hourly rate if configured.
 export function packagePrices(de, rules = RULES) {
-  const out = new Set([rules.prices.hourly]);
+  const out = new Set();
+  if (rules.prices.hourly) out.add(rules.prices.hourly);
   for (const g of de.pricing.groups) {
     for (const it of g.items) {
       for (const s of [it.price, it.extra?.label]) for (const m of String(s || '').matchAll(PRICE_RE)) out.add(amount(m[1] || m[2]));

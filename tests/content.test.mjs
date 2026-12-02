@@ -71,20 +71,22 @@ test('en: hero copy is verbatim', () => {
 });
 
 test('en: German quotes keep the original plus a translation', () => {
+  assert.equal(en.refs.case1.heroQuote.lang, 'de');
+  assert.ok(en.refs.case1.heroQuote.translation.startsWith('I am happy to confirm'));
   assert.equal(en.refs.case1.quote.lang, 'de');
-  assert.ok(en.refs.case1.quote.translation.startsWith('I am happy to confirm'));
+  assert.ok(en.refs.case1.quote.translation.startsWith('Should I need support'));
   assert.equal(en.refs.case3.quote.lang, 'de');
   assert.ok(en.refs.case3.quote.translation.startsWith('[…] we consider'));
   assert.equal(en.refs.quote4.lang, 'en');
 });
 
-test('prices as decided by Iva (16.10.2026)', () => {
+test('prices as decided by Iva (Stage P, Preise 2027, 02.12.2026)', () => {
   const prices = (t) => t.pricing.groups.flatMap((g) => g.items.map((i) => i.price));
-  assert.deepEqual(prices(de), ['190 € fix', '290 € fix', 'ab 1.190 €', 'ab 990 €', 'ab 590 €', '45 € pro Stunde']);
-  assert.deepEqual(prices(en), ['€190 fixed', '€290 fixed', 'from €1,190', 'from €990', 'from €590', '€45 per hour']);
-  assert.equal(de.pricing.groups[1].note, 'Festpreis nach dem Briefing.');
-  assert.equal(de.pricing.hourly, '45 € pro Stunde für Pflege und alles außerhalb der Pakete, abgerechnet nach Aufwand in 15-Minuten-Schritten. Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen.'); // Stage 6h; 7b-S: the estimate
-  assert.equal(de.pricing.groups[1].items[2].extra.label, 'Optional: Pflege 90 € pro Monat');
+  assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'Festpreis nach Erstgespräch', 'Festpreis nach kurzem Gespräch', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
+  assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'Fixed price after intro call', 'Fixed price after a short call', 'Fixed price after a short call', 'On request']);
+  assert.equal(de.pricing.groups[1].note, 'Festpreis nach Erstgespräch.');
+  assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
+  assert.equal(de.pricing.groups[1].items[2].extra, undefined);
   assert.equal(de.faq.items[0].q, 'Muss ich mich mit Technik auskennen?');
   // Stage 6b: softer, without absolute promises.
   assert.equal(de.faq.items[4].a, 'Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.');

@@ -52,13 +52,17 @@ test('whole words only; allow-list by phrase', () => {
   assert.equal(hitsOf([page('/impressum/', '<p>GitHub ist unter dem EU-US Data Privacy Framework zertifiziert.</p>')]).length, 1, 'allowed on /datenschutz/ only');
 });
 
-test('prices: a planted wrong price fails, package prices and 45 € pass, calculator pages are allowed', () => {
-  assert.equal(hitsOf([page('/', '<p>Nur 123 € statt 990 €.</p>')]).map((h) => h.word).join(), '123 €');
-  assert.equal(hitsOf([page('/en/', '<p>from €1,190 or €45 per hour, €290 fixed, €90 per month</p>')]).length, 0);
-  assert.equal(hitsOf([page('/', '<p>ab 1.190 €, 190 €, 590 €</p>')]).length, 0);
+test('prices (Stage P): only 290 € and 490 € pass; all old and invented prices fail; calculator pages allowed', () => {
+  assert.equal(hitsOf([page('/', '<p>Nur 123 € statt 490 €.</p>')]).map((h) => h.word).join(), '123 €');
+  assert.equal(hitsOf([page('/en/', '<p>€290 fixed or €490 fixed</p>')]).length, 0);
+  assert.equal(hitsOf([page('/', '<p>290 € fix, 490 € fix</p>')]).length, 0);
+  // Every retired 2026 price must fail Wortfilter now:
+  for (const old of ['190 €', '45 €', '90 €', '590 €', '990 €', '1.190 €', '€190', '€45', '€90', '€590', '€990', '€1,190']) {
+    assert.equal(hitsOf([page('/', `<p>${old}</p>`)]).length, 1, `old price must fail: ${old}`);
+  }
   assert.equal(hitsOf([page('/ki-antwortentwuerfe/', '<p>Ersparnis: 546 € pro Monat</p>')]).length, 0);
-  assert.equal(hitsOf([page('/brief/', '<p>290 €</p>')]).length, 1, '/brief/: no price at all');
-  assert.deepEqual(RULES.prices.hourly, 45);
+  assert.equal(hitsOf([page('/brief/', '<p>490 €</p>')]).length, 1, '/brief/: no price at all');
+  assert.equal(RULES.prices.hourly, null);
 });
 
 test('labels: a «beispiel» entry without its label fails, a «drittanbieter» entry needs «Stand: <Datum>»', () => {

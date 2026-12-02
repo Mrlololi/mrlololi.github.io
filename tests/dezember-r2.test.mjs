@@ -15,16 +15,16 @@ const before = (h, a, b) => h.indexOf(a) >= 0 && h.indexOf(a) < h.indexOf(b);
 test('1. /launch-technik/: the check door before «So läuft es ab», report and local request', () => {
   const h = by['launch-technik/index.html'];
   const d = door(h);
-  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> Im Technik-Check gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 290 € fix, bei Auftrag angerechnet.</p>'));
+  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix, bei Auftrag angerechnet.</p>'));
   assert.ok(d.includes(`<a class="text-link" href="${R}">So sieht ein Bericht aus</a>`));
-  assert.ok(d.includes('<a class="text-link" href="/launch-technik/?paket=check#svc-form">Technik-Check anfragen</a>'));
+  assert.ok(d.includes('<a class="text-link" href="/launch-technik/?paket=check#svc-form">Launch-Generalprobe anfragen</a>'));
   assert.ok(before(h, '<div class="svc-door', '>So läuft es ab</h2>'));
 });
 
-test('1. spam and ActiveCampaign: Quick-Fix first, then the Technik-Check with the report; KI and website: one link', () => {
+test('1. spam and ActiveCampaign: Quick-Fix first, then Launch-Generalprobe with the report; KI and website: one link', () => {
   for (const f of ['e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html']) {
     const d = door(by[f]);
-    assert.ok(before(d, 'Ein klares Problem? Quick-Fix, 190 € fix.', 'Hakt es an mehreren Stellen? Technik-Check, 290 €'), f);
+    assert.ok(before(d, 'Ein klares Problem? Quick-Fix, 290 € fix.', 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 €'), f);
     assert.ok(d.includes(`<a class="text-link" href="${R}">So sieht ein Bericht aus</a>`), f);
   }
   for (const f of ['website-one-pager/index.html', 'ki-antwortentwuerfe/index.html']) {
@@ -46,19 +46,19 @@ test('2. home hero: «Preise ansehen» stays, one text link under the trust line
   assert.ok(by['en/index.html'].includes(`<p class="hero__report"><a class="text-link" href="${R}">Sample report (in German)</a></p>`));
 });
 
-test('3. Technik-Check card: buyer sentence and password sentence, no «Lesezugriff»; price, talk and crediting stay', () => {
+test('3. Launch-Generalprobe card: buyer sentence and password sentence, no «Lesezugriff»; 490 € fix, talk, 1-2 fixes and crediting', () => {
   const h = by['index.html'];
   const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
   assert.ok(c.includes('Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.'));
   assert.ok(c.includes('<p class="item__note small">Ich bitte Sie nie um Ihr Passwort. Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.</p>'));
-  assert.ok(c.includes('290 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('Bei Auftrag innerhalb von 30 Tagen voll angerechnet'));
+  assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('1-2 kleine Punkte behebe ich direkt.') && c.includes('Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet'));
   for (const [f, x] of Object.entries(by)) assert.ok(!/Lesezugriff|read access/.test(x), f);
 });
 
 test('4. Musterbericht: booking block on top, the quiet talk link under the priced exit; Ein Kauf the same; one button each', () => {
   const m = by['musterbericht/technik-check/index.html'];
   const top = m.slice(m.indexOf('<main'), m.indexOf('</section>'));
-  assert.ok(top.includes('<p class="mb-book">Technik-Check, 290 € fix. Ein Tag, eigener Zugang, bei Auftrag angerechnet. <a class="text-link" href="/?paket=check&amp;quelle=musterbericht#contact">Technik-Check anfragen</a></p>'));
+  assert.ok(top.includes('<p class="mb-book">Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang, bei Auftrag angerechnet. <a class="text-link" href="/?paket=check&amp;quelle=musterbericht#contact">Launch-Generalprobe anfragen</a></p>'));
   assert.ok(m.includes('</a>\n<p class="mb-talk"><a class="text-link" href="/?quelle=musterbericht#contact">Lieber erst reden? 20 Minuten, kostenlos</a></p>'));
   const e = by['werkzeuge/ein-kauf/index.html'];
   assert.ok(e.includes('</a>\n<p class="ek-talk"><a class="text-link" href="/?quelle=ein-kauf#contact">Lieber erst reden? 20 Minuten, kostenlos</a></p>'));
@@ -68,10 +68,10 @@ test('4. Musterbericht: booking block on top, the quiet talk link under the pric
   }
 });
 
-test('5. /qualitaet/: the claim under the H1, the Technik-Check exit; linked from the footer only', () => {
+test('5. /qualitaet/: the claim under the H1, the Launch-Generalprobe exit; linked from the footer only', () => {
   const q = by['qualitaet/index.html'];
   assert.ok(q.includes('<h1 id="q-h">Prüfprotokoll dieser Website</h1>\n<p class="q-claim">So arbeite ich auch in Ihren Konten: erst prüfen, dann veröffentlichen.</p>'));
-  assert.ok(q.includes('<p class="q-exit__lead">Ihren Launch vor dem Start prüfen lassen:</p>\n<a class="btn btn--primary" href="/?paket=check&amp;quelle=qualitaet#contact">Technik-Check, 290 €</a>'));
+  assert.ok(q.includes('<p class="q-exit__lead">Ihren Launch vor dem Start prüfen lassen:</p>\n<a class="btn btn--primary" href="/?paket=check&amp;quelle=qualitaet#contact">Launch-Generalprobe, 490 €</a>'));
   for (const [f, h] of Object.entries(by)) {
     // The website pages keep their «So teste ich diese Website» link (svc-testlink, Stage 7b-S); no other body link.
     if (f === 'qualitaet/index.html' || /svc-testlink/.test(h)) continue;

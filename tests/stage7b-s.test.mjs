@@ -78,16 +78,12 @@ test('4. form sources in the new order (DE and EN), the letter option still pres
   assert.ok(by['index.html'].includes("if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}"));
 });
 
-test('5. referral line under the Technik-Check (home and /activecampaign-einrichten/), estimate before hourly work', () => {
-  // R1 (December release): the referral merged into the crediting bullet; no separate line.
-  const ref = 'Bei Auftrag innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.';
+test('5. referral crediting under Launch-Generalprobe (home and /activecampaign-einrichten/), ongoing support on request (Stage P)', () => {
+  const ref = 'Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.';
   for (const f of ['index.html', 'activecampaign-einrichten/index.html']) assert.ok(by[f].includes(ref) && !by[f].includes('Auf Empfehlung einer Kundin: Der Technik-Check'), f);
-  assert.ok(by['en/index.html'].includes('Fully credited if you order within 30 days, 60 days if a client referred you.'));
-  const short = 'Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen.';
-  const long = 'Arbeit nach Stunden beginne ich erst, wenn Sie meine Schätzung der Stundenzahl kennen; wird es mehr, frage ich vorher.';
-  assert.ok(de.pricing.groups[2].items[0].summary.endsWith(long));
-  assert.ok(de.pricing.hourly.endsWith(short) && de.s6.pricing.rows.support.endsWith(short));
-  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.endsWith(`Die Rechnung kommt am Monatsende. ${short}`)));
+  assert.ok(by['en/index.html'].includes('Fully credited towards a launch setup within 30 days, 60 days if a client referred you.'));
+  assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
+  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Begleitung für Bestandskund:innen biete ich auf Anfrage an.')));
 });
 
 test('6. IndexNow: key in config, key file at both roots, a server-to-server payload; robots.txt blocks no AI or search bot', () => {
@@ -102,10 +98,11 @@ test('6. IndexNow: key in config, key file at both roots, a server-to-server pay
   assert.match(r, /User-agent: \*\nAllow: \//);
 });
 
-test('7. internal links: the home body links all five service pages', () => {
+test('7. internal links: home footer links all five service pages; home body links launch and spam (Stage P)', () => {
   const body = (h) => h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-  for (const p of de.services.pages) assert.ok(body(by['index.html']).includes(`href="${p.path}"`), p.path);
-  assert.ok(body(by['en/index.html']).includes('href="/en/one-page-website/"'));
+  for (const p of ['/launch-technik/', '/e-mails-landen-im-spam/']) assert.ok(body(by['index.html']).includes(`href="${p}"`), p);
+  for (const p of de.services.pages) assert.ok(by['index.html'].includes(`href="${p.path}"`), p.path);
+  for (const p of en.services.pages) assert.ok(by['en/index.html'].includes(`href="${p.path}"`), p.path);
 });
 
 // Section 8, UPDATE 25.11.2026: Claudia Witticke approved her named reference (docs/PROMPT_Referenz_Claudia_live_2026-11-25.md).

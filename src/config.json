@@ -35,10 +35,10 @@
   "google_dpf_checked": "2026-10-21: dataprivacyframework.gov/participant/5780 Google LLC: EU-U.S. DPF Active, next due 09/13/2027",
   "notes": {
     "availability": {
-      "about": "R1 (December release, Iva 24.11.2026): ONE value, shown on the Technik-Check card, in «Gut zu wissen» of /launch-technik/ and above the contact form. tests/dezember-r1.test.mjs fails once a month named in the line is over.",
+      "about": "R1 / Stage P (02.12.2026): ONE value, shown on the Launch-Generalprobe card, in «Gut zu wissen» of /launch-technik/ and above the contact form. tests/dezember-r1.test.mjs fails once a month named in the line is over.",
       "until": "2027-01-31",
-      "de": "Technik-Check: jetzt anfragen, Termine im Januar 2027. Launch-Setup: Projektstart ab 22. Februar 2027.",
-      "en": "Tech check: request now, dates in January 2027. Launch setup: project start from 22 February 2027."
+      "de": "Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027. Launch-Setup: Projektstart ab 22. Februar 2027.",
+      "en": "Launch rehearsal: request now, dates in January 2027. Launch setup: project start from 22 February 2027."
     },
     "holiday": {
       "about": "Appended to the availability line on builds from 15.12 to 03.01 (static site: the line follows the build day).",
@@ -48,10 +48,10 @@
       "en": "Requests sent between 21 December and 3 January will be answered from 4 January."
     },
     "credit_winter": {
-      "about": "Iva 24.11.2026: Technik-Checks until 31.01.2027 are credited until 15.03.2027 (crediting bullet and Musterbericht).",
+      "about": "Stage P (02.12.2026): Generalproben until 31.01.2027 are credited until 15.03.2027 (crediting bullet and Musterbericht).",
       "until": "2027-01-31",
-      "de": "Für Technik-Checks bis 31. Januar 2027 gilt die Anrechnung bis 15. März 2027.",
-      "en": "For tech checks until 31 January 2027, the credit applies until 15 March 2027."
+      "de": "Für Generalproben bis 31. Januar 2027 gilt die Anrechnung bis 15. März 2027.",
+      "en": "For launch rehearsals until 31 January 2027, the credit applies until 15 March 2027."
     }
   },
   "check_report_url": "/musterbericht/technik-check/",
