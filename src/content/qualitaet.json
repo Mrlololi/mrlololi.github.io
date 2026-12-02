@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
-  "measured": "2026-11-27",
-  "measuredAt": "2026-11-27T06:43:14.514Z",
-  "commit": "832638d",
+  "measured": "2026-12-02",
+  "measuredAt": "2026-12-02T06:44:38.079Z",
+  "commit": "47b771c",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -25,22 +25,22 @@
   "summary": {
     "pages": 20,
     "perfLimit": 95,
-    "perfMin": 98,
+    "perfMin": 96,
     "perfMax": 100,
-    "clsMax": 0.0005,
+    "clsMax": 0,
     "keyboardPassed": 60,
     "keyboardTotal": 60,
     "axeSerious": 0,
     "cookies": 0,
     "external": 0,
-    "budget": "JS 99.4 KB gzip (limit 100)",
+    "budget": "JS 98.4 KB gzip (limit 100)",
     "budgetOk": true
   },
   "form_live": "2026-11-18",
   "pages": [
     {
       "page": "/",
-      "cls": 0.0005,
+      "cls": 0,
       "cookies": 0,
       "external": 0,
       "externalUrls": [],
@@ -52,7 +52,7 @@
           "pass": true
         },
         {
-          "name": "91 tab stops with a visible focus ring",
+          "name": "96 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -65,8 +65,8 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.25,
-      "tbt": 0,
+      "lcp": 2.26,
+      "tbt": 9,
       "clsLighthouse": 0
     },
     {
@@ -83,7 +83,7 @@
           "pass": true
         },
         {
-          "name": "88 tab stops with a visible focus ring",
+          "name": "89 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -92,12 +92,12 @@
           "pass": true
         }
       ],
-      "perf": 99,
+      "perf": 96,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.18,
-      "tbt": 0,
+      "lcp": 2.26,
+      "tbt": 57,
       "clsLighthouse": 0
     },
     {
@@ -127,7 +127,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -158,7 +158,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -189,7 +189,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -220,7 +220,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.95,
+      "lcp": 1.96,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -282,7 +282,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 63,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -313,7 +313,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 63,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -344,7 +344,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
+      "lcp": 1.66,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -437,8 +437,8 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
-      "tbt": 0,
+      "lcp": 1.66,
+      "tbt": 1,
       "clsLighthouse": 0
     },
     {
@@ -468,7 +468,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -499,7 +499,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
+      "lcp": 1.66,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -526,7 +526,7 @@
           "pass": true
         }
       ],
-      "perf": 100,
+      "perf": 99,
       "a11y": 100,
       "best": 100,
       "seo": 100,
@@ -561,7 +561,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
+      "lcp": 1.66,
       "tbt": 0,
       "clsLighthouse": 0
     },
