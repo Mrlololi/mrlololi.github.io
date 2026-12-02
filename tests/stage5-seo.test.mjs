@@ -224,7 +224,7 @@ test('service pages: structure (problem, what I do, steps, example, 3 to 5 FAQ, 
     const h = byFile[s.file];
     const L = s.t.services.ui;
     for (const head of [L.problem, L.does, L.steps, L.faq, L.related]) assert.ok(h.includes(`>${head}</h2>`), `${s.path}: ${head}`);
-    assert.equal((h.match(/<li class="svc-step">/g) || []).length, 4, `${s.path}: 4 steps`);
+    assert.equal((h.match(/<li class="svc-step\b/g) || []).length, 4, `${s.path}: 4 steps`);
     const faq = (h.match(/<details class="faq__item/g) || []).length;
     assert.ok(faq >= 3 && faq <= 5, `${s.path}: ${faq} FAQ items`);
     assert.equal(s.related.length, 2);

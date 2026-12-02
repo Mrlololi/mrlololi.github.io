@@ -25,8 +25,8 @@ test('required are only name, e-mail and «Was hakt? Ein Satz reicht.»; everyth
     assert.ok(more.includes('<summary class="cf-more__sum">Mehr Details (freiwillig)</summary>'), f);
     for (const id of ['brief-what', 'brief-via', 'brief-issue', 'brief-start', 'cf-paket', 'cf-termin', 'cf-gefunden']) assert.ok(more.includes(`id="${id}"`), `${f} ${id}`);
   }
-  // The preview stays (home), right under the details.
-  assert.ok(form('index.html').includes('</details>\n<div class="brief__preview">\n<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an</p>'));
+  // Design v7 Stage 4 (UX-07): the preview sits cleanly inside «Mehr Details (freiwillig)».
+  assert.ok(form('index.html').includes('<div class="brief__preview">\n<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an</p>'));
   assert.ok(js.includes("if (key === 'text') return v ? '' : f.dataset.errText;"));
 });
 

@@ -52,7 +52,7 @@ test('3. Ein Kauf: the label on top and at the end, the short tag per panel, ste
   assert.equal((e.match(/<figcaption class="label label--peach">erfundene Nachricht<\/figcaption>/g) || []).length, 6);
   assert.ok(e.includes('<span class="ek-switch__nr" aria-hidden="true">1</span><span class="sr-only">Schritt ausschalten: </span><span class="ek-switch__text">Bestellformular</span><span class="ek-switch__off" aria-hidden="true">aus</span>'));
   assert.ok(e.includes('<title>Testkauf vor dem Launch: Was passiert, wenn ein Schritt fehlt? | mrlololi</title>'));
-  assert.ok(e.includes('<h1 id="ek-h">Ein Kauf: Was, wenn ein Teil fehlt?</h1>'), 'H1 unchanged');
+  assert.ok(e.includes('<h1 id="ek-h">Ein Kauf: Was, wenn ein <em class="accent">Teil fehlt?</em></h1>'), 'H1 wording unchanged, italic accent');
 });
 
 test('3. Wortfilter: the short tag counts only with the full label on the page', () => {

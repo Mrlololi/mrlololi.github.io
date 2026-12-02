@@ -186,17 +186,16 @@ test('about: two paragraphs, photo, four-point timeline; no tool rows, no projec
   assert.ok(!/class="trow|about__project/.test(a));
 });
 
-test('FAQ: every question visible, no inner scroll box, the reading Logik at 40 px', () => {
+test('FAQ: Iva round photo + «Antworten von Iva», 3 themes, all 12 collapsed, no mascot speech', () => {
   const f = deHome.slice(deHome.indexOf('id="faq"'), deHome.indexOf('id="contact"'));
   assert.equal((f.match(/<details class="faq__item"/g) || []).length, 12);
+  assert.equal((f.match(/<div class="faq__group"/g) || []).length, 3);
   assert.match(f, /Sind Sie am Launch-Tag erreichbar\?/);
-  // Stage 6d: the chat panel is back; Logik types about 0.8 s before each answer.
-  assert.match(f, /class="wrap faq__grid faqbox" data-also="Auch gefragt:" data-related="/);
-  assert.match(readFileSync(new URL('../assets/js/faq.js', import.meta.url), 'utf8'), /const TYPE = 800;/);
-  assert.ok(!/faq__list[^>]*style=/.test(f), 'no inner scroll box (the chat panel of Stage 6d sits beside the list)');
+  assert.match(f, /Antworten von Iva/);
+  assert.match(f, /avatar-44\.jpg/);
+  assert.ok(!/faq__list[^>]*style=/.test(f), 'no inner scroll box');
   assert.ok(!/\.faq__list[^{]*\{[^}]*overflow/.test(css), 'no scroll container');
-  assert.match(f, /<template id="faq-reader">/);
-  assert.match(css, /\.faq__logik \{ width: 2\.5rem;/);
+  assert.ok(!/faq-reader|faq__logik|faq__chat/.test(f), 'no mascot speech or typing chat in FAQ');
 });
 
 test('contact: the address stays visible under «E-Mail öffnen», «Text kopieren» with a read-only fallback', () => {

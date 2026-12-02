@@ -374,19 +374,22 @@ export async function checkStage6(browser, base) {
     check('run-log (tool page), reduced motion: nothing plays, one step off, a switch moves it', r.running === 0 && r.pressed === 1 && after === 'zahlung', JSON.stringify({ ...r, after }));
     await ctx.close();
   }
-  // FAQ: Logik types (three dots), then the answer.
+  // FAQ (Design v7 Stage 4, CHOICE 9 A + C): Iva's round photo + «Antworten von Iva», 3 themes, all 12 collapsed, no mascot speech.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.locator('#faq').scrollIntoViewIfNeeded();
-    await page.waitForSelector('.faqbox.is-chat');
+    const faqInit = await page.evaluate(() => ({
+      groups: document.querySelectorAll('#faq .faq__group').length,
+      items: document.querySelectorAll('#faq .faq__item').length,
+      open: document.querySelectorAll('#faq .faq__item[open]').length,
+      byline: document.querySelector('#faq .faq__byline-text')?.textContent || '',
+      photo: Boolean(document.querySelector('#faq .faq__byline img')),
+      mascots: document.querySelectorAll('#faq .mascot, #faq .faq__chat').length,
+    }));
     await page.locator('#faq summary').nth(3).click();
-    await page.waitForTimeout(150);
-    const dots = await page.evaluate(() => Boolean(document.querySelector('.faq__chat .bubble--typing .faq__dots')) && !document.querySelector('.faq__chat .bubble--iva'));
-    const logik = await page.evaluate(() => document.querySelector('.faq__chat .bubble--typing .faq__logik')?.getBoundingClientRect().width || 0);
-    await page.waitForTimeout(1000);
-    const answer = await page.evaluate(() => document.querySelector('.faq__chat .bubble--iva')?.textContent || '');
-    check('FAQ: Logik (40 px) types with three dots, then the answer', dots && logik >= 39.5 && answer.length > 20, `${dots} ${logik} ${answer.slice(0, 30)}`);
+    const opened = await page.evaluate(() => document.querySelector('#faq .faq__item[open] .faq__a p')?.textContent || '');
+    check('FAQ (CHOICE 9 A + C): Iva photo + byline, 3 themes, 12 collapsed, opens natively, no mascot speech', faqInit.groups === 3 && faqInit.items === 12 && faqInit.open === 0 && /Antworten von Iva/.test(faqInit.byline) && faqInit.photo && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
     const listFits = await page.evaluate(() => { const l = document.querySelector('.faq__list'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
     check('FAQ: every question visible (no inner scroll box)', listFits, String(listFits));
     await page.close();
@@ -899,51 +902,30 @@ export async function checkStage6(browser, base) {
     check('references disclosure (UX-04): collapsed on load, opens to two non-overlapping quote cards', closed && apart, JSON.stringify({ closed, rects: rects.map((r) => r.map(Math.round)) }));
     await page.close();
   }
-  // Stage 6i: FAQ categories (real toggle buttons), filtering only hides and shows questions, the chat
-  // panel stays where it is, «Auch gefragt» opens a question of another category; one focus ring.
+  // Design v7 Stage 4 (CHOICE 9 A + C): 3 themes, one rounded focus ring, works on phones and without JS.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.locator('#faq').scrollIntoViewIfNeeded();
-    await page.waitForSelector('.faqbox.is-chat');
-    await page.waitForTimeout(1500);
-    const chatTop = () => page.evaluate(() => Math.round(document.querySelector('.faq__chat').getBoundingClientRect().top - document.querySelector('.faqbox').getBoundingClientRect().top));
-    const visible = () => page.evaluate(() => [...document.querySelectorAll('.faq__list .faq__item')].filter((x) => !x.hidden && x.getBoundingClientRect().height).map((x) => x.id));
-    const oneRow = await page.evaluate(() => new Set([...document.querySelectorAll('.faq__cat')].map((b) => Math.round(b.getBoundingClientRect().top))).size === 1);
-    // R3: home is shorter now; bring the category row into view first, so the click itself does not scroll
-    // (a scroll moves the sticky chat panel, which is not what this check is about).
-    await page.evaluate(() => document.querySelector('.faq__cat').scrollIntoView({ block: 'center' }));
-    await page.waitForTimeout(600);
-    const t0 = await chatTop();
-    await page.click('.faq__cat[data-cat="3"]'); await page.waitForTimeout(1200);
-    const launch = await visible();
-    const pressed = await page.evaluate(() => [...document.querySelectorAll('.faq__cat')].map((b) => b.getAttribute('aria-pressed')).join());
-    const t1 = await chatTop();
-    const shown = await page.evaluate(() => document.querySelector('.faq__chat .bubble--visitor')?.textContent || '');
-    // «Auch gefragt» chip to a question outside «Launch» («Wie schnell können Sie starten?»).
-    const chip = page.locator('.faq__chat .faq__chip', { hasText: 'Wie schnell' });
-    await chip.click(); await page.waitForTimeout(1200);
-    const after = await page.evaluate(() => ({ open: [...document.querySelectorAll('.faq__list .faq__item')].find((x) => x.open)?.id, all: document.querySelector('.faq__cat[data-cat="0"]').getAttribute('aria-pressed'), hidden: document.querySelectorAll('.faq__list .faq__item[hidden]').length }));
-    check('FAQ categories: one row, «Launch» shows its two questions, aria-pressed, the panel keeps its place and shows one of them', oneRow && launch.join() === 'faq-7,faq-11' && pressed === 'false,false,false,true,false' && t0 === t1 && /Launch-Tag/.test(shown), JSON.stringify({ oneRow, launch, pressed, t0, t1, shown }));
-    check('FAQ categories: «Auch gefragt» opens a question of another category (back to «Alle»)', after.open === 'faq-3' && after.all === 'true' && after.hidden === 0, JSON.stringify(after));
+    const titles = await page.evaluate(() => [...document.querySelectorAll('#faq .faq__group-title')].map((h) => h.textContent));
+    check('FAQ themes: three grouped headings', titles.join(' | ') === 'Zugang und Sicherheit | Ablauf und Preis | Technik', titles.join(' | '));
     // One focus ring: no outline on the summary, a 3 px ring on the rounded question.
     await page.focus('#faq-2 > summary'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
     const ring = await page.evaluate(() => { const sm = document.activeElement; const it = sm.closest('.faq__item'); return { id: it?.id, summary: getComputedStyle(sm).outlineStyle, item: getComputedStyle(it).outlineStyle + ' ' + getComputedStyle(it).outlineWidth, radius: getComputedStyle(it).borderTopLeftRadius }; });
     check('FAQ: one rounded focus ring on the question (none on the summary)', ring.id === 'faq-2' && ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '16px', JSON.stringify(ring));
     await page.close();
-    // Phones: the chips wrap, filtering works in the accordion. Without JS: no chips, all 12 questions.
     const ph = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await ph.goto(base + '/', { waitUntil: 'load' });
-    await ph.locator('#faq').scrollIntoViewIfNeeded(); await ph.waitForTimeout(1500);
-    await ph.click('.faq__cat[data-cat="4"]'); await ph.waitForTimeout(300);
-    const phone = await ph.evaluate(() => ({ v: [...document.querySelectorAll('.faq__list .faq__item')].filter((x) => !x.hidden).map((x) => x.id).join(), over: document.documentElement.scrollWidth - innerWidth }));
-    check('FAQ categories @390: «Daten und Verträge» shows two questions, nothing wider than the screen', phone.v === 'faq-5,faq-10' && phone.over <= 0, JSON.stringify(phone));
+    await ph.locator('#faq').scrollIntoViewIfNeeded();
+    await ph.click('#faq-5 > summary');
+    const phone = await ph.evaluate(() => ({ open: document.querySelector('#faq-5').open, over: document.documentElement.scrollWidth - innerWidth }));
+    check('FAQ @390: question opens natively, nothing wider than the screen', phone.open && phone.over <= 0, JSON.stringify(phone));
     await ph.close();
     const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const np = await nj.newPage();
     await np.goto(base + '/', { waitUntil: 'load' });
-    const nojs = await np.evaluate(() => ({ cats: getComputedStyle(document.querySelector('.faq__cats')).display, items: [...document.querySelectorAll('.faq__list .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
-    check('FAQ without JS: no category chips, all 12 questions visible', nojs.cats === 'none' && nojs.items === 12, JSON.stringify(nojs));
+    const nojs = await np.evaluate(() => ({ groups: document.querySelectorAll('#faq .faq__group').length, items: [...document.querySelectorAll('.faq__list .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
+    check('FAQ without JS: all 3 themes and 12 questions visible', nojs.groups === 3 && nojs.items === 12, JSON.stringify(nojs));
     await nj.close();
   }
   // Design v7 Stage 0 (nothing ever disappears): at 360, 390 and 1280 px, sample every 100 ms for 15 s

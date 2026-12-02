@@ -51,9 +51,10 @@ test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: unchanged, no second photo)
   assert.equal(count(de, /<li class="path__stop">/g), 4);
 });
 
-test('faq: seven details, the tech question first', () => {
-  assert.equal(count(de, /<details class="faq__item" id="faq-\d+" data-cat="\d">/g), 12); // Stage 6i: data-cat
-  assert.ok(de.indexOf('Muss ich mich mit Technik auskennen?') < de.indexOf('Arbeiten Sie auch remote?'));
+test('faq: twelve details grouped in three themes (Zugang und Sicherheit, Ablauf und Preis, Technik)', () => {
+  assert.equal(count(de, /<details class="faq__item" id="faq-\d+" data-cat="\d">/g), 12);
+  assert.ok(de.indexOf('>Zugang und Sicherheit</h3>') < de.indexOf('>Ablauf und Preis</h3>'));
+  assert.ok(de.indexOf('>Ablauf und Preis</h3>') < de.indexOf('>Technik</h3>'));
 });
 
 test('contact: mailto with prefilled subject, LinkedIn and Malt', () => {

@@ -561,6 +561,7 @@ export default {
     },
     about: {
       line: 'Logik, Lösung, Live: so arbeite ich.',
+      plates: ['Graz · Österreich', 'DE & EN'],
       stories: [
         'Schule mit Deutsch-Schwerpunkt, danach IT-Studium in Tbilisi.',
         'Vertrieb für den DACH-Raum, später stellvertretende Teamleitung; danach Kundensupport auf Deutsch bei CMX Solutions.',
@@ -571,11 +572,12 @@ export default {
     },
     faq: {
       intro: 'Kurze Antworten vor der Zusammenarbeit.',
+      byline: 'Antworten von Iva',
       also: 'Auch gefragt:',
       missing: 'Frage nicht dabei? → Schreiben Sie mir',
       related: [[3, 7], [2, 6], [6, 1], [8, 11], [3, 9], [7, 0], [10, 2], [2, 0], [3, 11], [4, 5], [6, 4], [8, 0]],
-      // Stage 6i: small category chips above the list, «Alle» first (indices into faq.items).
-      cats: { label: 'Fragen nach Thema', all: 'Alle', groups: [['Zusammenarbeit', [1, 2, 5, 7]], ['Technik und Tools', [0, 3, 8, 11]], ['Launch', [6, 10]], ['Daten und Verträge', [4, 9]]] },
+      // Design v7 Stage 4 (CHOICE 9 A + C): 12 questions in three themes, all collapsed to one line each.
+      cats: { label: 'Fragen nach Thema', all: 'Alle', groups: [['Zugang und Sicherheit', [4, 9, 10]], ['Ablauf und Preis', [1, 2, 5, 6, 7]], ['Technik', [0, 3, 8, 11]]] },
     },
     contact: {
       builderLabel: 'Kurzes Briefing',
@@ -651,8 +653,8 @@ export default {
       copy: 'Kopieren',
       copied: 'Kopiert',
       photoAlt: 'Iva Tsatskrialashvili',
-      // Stage 6f: the right column under the card.
-      after: { title: 'Was nach dem Klick passiert', steps: ['Ich lese Ihre Anfrage selbst.', 'Sie bekommen zwei, drei Terminvorschläge.', 'Im Gespräch klären wir alles, den Preis erfahren Sie vor dem Start.'] },
+      // Stage 6f / Design v7 Stage 4 (UX-07): the right column under the card.
+      after: { title: 'So geht es weiter', steps: ['Ich lese Ihre Anfrage selbst.', 'Sie bekommen zwei, drei Terminvorschläge.', 'Im Gespräch klären wir alles, den Preis erfahren Sie vor dem Start.'] },
     },
     projects: {
       hub: { centre: 'Ihr Launch', parts: ['Checkout', 'E-Mail-Tool', 'Kursplattform', 'Zahlungsanbieter'] },
@@ -908,6 +910,7 @@ export default {
       home: 'Startseite',
       services: 'Leistungen',
       crumbs: 'Sie sind hier',
+      summaryTitle: 'Auf einen Blick',
       problem: 'Das Problem',
       does: 'Was ich mache',
       steps: 'So läuft es ab',
@@ -940,6 +943,7 @@ export default {
         short: 'Launch-Technik',
         moreLabel: 'Mehr zur Launch-Technik',
         h1: 'Launch-Technik für Online-Kurse',
+        h1Accent: 'Launch-Technik für *Online-Kurse*',
         description: 'Launch-Technik für Online-Kurse: Landingpages, Checkout, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Ab 1.190 €.',
         promise: 'Ich verbinde Formulare, ActiveCampaign, Zapier, Checkout und Mitgliederbereich und teste alles, damit zum Verkaufsstart keine Anmeldung verloren geht.',
         packages: ['launch'],
@@ -980,6 +984,7 @@ export default {
         path: '/e-mails-landen-im-spam/',
         short: 'E-Mails im Spam',
         h1: 'E-Mails landen im Spam? SPF, DKIM und DMARC einrichten',
+        h1Accent: 'E-Mails landen im *Spam?* SPF, DKIM und DMARC einrichten',
         description: 'Launch-Mails landen im Spam? Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung. Quick-Fix mit bis zu 4 Stunden Aufwand, 190 € fix.',
         promise: 'Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung.',
         packages: ['quick'],
@@ -1012,6 +1017,7 @@ export default {
         path: '/activecampaign-einrichten/',
         short: 'ActiveCampaign einrichten',
         h1: 'ActiveCampaign einrichten und betreuen',
+        h1Accent: 'ActiveCampaign *einrichten* und betreuen',
         description: 'ActiveCampaign einrichten und betreuen: ein Tag Technik-Check für 290 €, danach Pflege Ihrer Automationen für 45 € pro Stunde. Aus Graz, remote.',
         promise: 'Ich prüfe Ihr ActiveCampaign-Konto, richte Abläufe ein und betreue sie danach, remote für Kund:innen in Österreich, Deutschland und der Schweiz.',
         packages: ['check', 'support'],
@@ -1040,6 +1046,7 @@ export default {
         short: 'KI-Antwortentwürfe',
         moreLabel: 'Mehr zu KI-Antwortentwürfen',
         h1: 'KI-Antwortentwürfe für Ihren Kundenservice',
+        h1Accent: 'KI-Antwortentwürfe für Ihren *Kundenservice*',
         description: 'KI-Antwortentwürfe für Ihren Kundenservice: Wissensbasis aus Ihren FAQ, Entwürfe in GrooveHQ, Gmail oder Help Scout, Ihr Team gibt frei. Ab 590 €.',
         promise: 'Antwortentwürfe für wiederkehrende Fragen, die Ihr Team nur noch prüft und selbst versendet.',
         packages: ['ki'],
@@ -1071,6 +1078,7 @@ export default {
         testLink: 'So prüfe ich diese Website',
         title: 'Website als One-Pager: Leadpages, Wix, WordPress | mrlololi',
         h1: 'Website als One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML',
+        h1Accent: 'Website als *One-Pager* mit Leadpages, Wix, WordPress oder eigenem HTML',
         description: 'Website als One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML: responsiv, mit Terminbuchung, Domain und Rechtstexten. Ab 990 €.',
         promise: 'Ein One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML, fertig veröffentlicht.',
         packages: ['website'],
@@ -1206,6 +1214,8 @@ export default {
     description: 'Sechs Schritte eines Online-Kurs-Kaufs: Bestellung, Zahlung, Rechnung, Markierung, Zugang, Willkommens-Mail. Schalten Sie einen aus und sehen Sie, was Ihre Käuferin erlebt.',
     crumbs: ['Start', 'Werkzeuge', 'Ein Kauf'],
     h1: 'Ein Kauf: Was, wenn ein Teil fehlt?',
+    h1Accent: 'Ein Kauf: Was, wenn ein *Teil fehlt?*',
+    summaryLink: 'Direkt zum Ablauf',
     lead: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Käuferin dann erlebt.',
     label: 'Vereinfachtes Beispiel mit Beispieldaten. Keine Aussage über einen bestimmten Anbieter.',
     // R3: once on top and once at the end; each panel only the short tag.
@@ -1262,7 +1272,11 @@ export default {
       title: 'Technik-Check vor dem Launch',
       lines: ['für: Lichtwerk Fotoakademie (erfunden)', 'geprüft: an 1 Tag, eigener Lesezugang', 'Iva Tsatskrialashvili · Techniker für Marketing-Automation · Graz'],
     },
+    crumbs: ['Start', 'Musterbericht', 'Technik-Check'],
     h1: 'So sieht ein Technik-Check aus',
+    h1Accent: 'So sieht ein *Technik-Check* aus',
+    moreBtn: 'Alle 12 Prüfpunkte',
+    moreRegion: 'Weitere 9 Befunde',
     fake: ['Fiktives Beispiel.', 'Die Schule, alle Daten und Befunde sind erfunden. Solche Stolpersteine findet ein Technik-Check. Ein echter Bericht ist genauso aufgebaut. Ein echter Bericht kann auch nur zwei Befunde haben.'],
     cards: [
       ['Der Launch', 'Online-Kurs „Licht verstehen“, Webinar am Dienstag, danach 5 Tage Verkaufsphase. Einmalzahlung oder 3 Raten.'],

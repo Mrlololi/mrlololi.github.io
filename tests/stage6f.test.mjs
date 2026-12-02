@@ -100,7 +100,7 @@ test('4. next step: CTA text, preferred time, «So kommt Ihre Anfrage bei mir an
   assert.match(deHome, /<label for="cf-termin">Wann passt es Ihnen am besten\? \(optional\)<\/label><input id="cf-termin" name="termin" type="text" maxlength="160" autocomplete="off" placeholder="z\. B\. vormittags, Di oder Do">/);
   assert.match(deHome, /<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an<\/p>/);
   assert.ok(!/class="brief__meta"|<span>An:<\/span>/.test(deHome), 'no mail headers');
-  assert.match(deHome, /<h3 class="contact__after-title">Was nach dem Klick passiert<\/h3>/);
+  assert.match(deHome, /<h3 class="contact__after-title">So geht es weiter<\/h3>/);
   for (const s of de.s4.contact.after.steps) assert.ok(deHome.includes(s), s);
   assert.match(css, /section\[id\], h2\[id\], \.contact__form input/);
   assert.match(deHome, /<div class="contact__errsum" role="alert" tabindex="-1" hidden>/);

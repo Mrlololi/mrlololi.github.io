@@ -94,11 +94,11 @@ test('«Über mich» row: what clients can rely on; the access item in the FAQ w
   assert.equal(de.s6.e.aboutRow.length, 5);
 });
 
-test('FAQ chat: question list and chat panel, F1 photo, «Auch gefragt» for all eight questions', () => {
-  assert.equal(de.s4.faq.related.length, 12);
-  assert.ok(de.s4.faq.related.flat().every((i) => i >= 0 && i < 12));
-  assert.match(deHome, /data-photo="\/assets\/img\/avatar-88\.webp"/);
-  assert.match(js('faq.js'), /bubble--typing/);
+test('FAQ (Design v7 Stage 4): Iva small round photo, 3 themes, all 12 questions covered, no mascot speech', () => {
+  assert.equal(de.s4.faq.cats.groups.length, 3);
+  assert.equal(de.s4.faq.cats.groups.flatMap(([, ids]) => ids).length, 12);
+  assert.match(deHome, /<div class="faq__byline">[\s\S]*avatar-88\.webp[\s\S]*Antworten von Iva/);
+  assert.ok(!deHome.includes('faq__chat') && !deHome.includes('faq__logik'));
 });
 
 test('references: the long screenshot scrolls in its frame; the stack opens from the first moment', () => {

@@ -76,8 +76,10 @@
 .js .ek-reset { display: inline-flex; }
 
 .ek-sec { padding-block: var(--section); background: var(--sec-paper); }
-.ek-text { max-width: var(--measure); }
-.ek-text p { margin: 0; }
+.ek-text { max-width: var(--measure); gap: var(--space-4); }
+.ek-card { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
+.ek-card__body { display: grid; gap: var(--space-3); min-width: 0; }
+.ek-card__body h2, .ek-text p { margin: 0; }
 .ek-exit { display: grid; justify-items: start; gap: var(--space-3); margin-top: var(--space-6); }
 .ek-exit__lead { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
 

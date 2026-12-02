@@ -1,4 +1,4 @@
-import { esc, accent, absUrl, extLink, quoted, keepHyphenated, note } from './util.mjs';
+import { esc, accent, headline, absUrl, extLink, quoted, note } from './util.mjs';
 import { shotFrame, claudiaQuote } from './references.mjs';
 import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
@@ -192,7 +192,7 @@ ${it.extra ? `<p class="item__extra"><strong>${esc(it.extra.label)}</strong>, ${
 <p class="item__referral small">${esc([t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' '))}</p>` : ''}
 <a class="btn btn--sm btn--primary" href="${esc(`${s.path}?paket=${it.id}#svc-form`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
 </li>`).join('\n');
-  const steps = s.steps.map(([title, line], i) => `<li class="svc-step"><span class="svc-step__n" aria-hidden="true">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(line)}</p></li>`).join('\n');
+  const steps = s.steps.map(([title, line], i) => `<li class="svc-step card card--row"><span class="svc-step__n" aria-hidden="true">${i + 1}</span><div class="svc-step__body"><h3>${esc(title)}</h3><p>${esc(line)}</p></div></li>`).join('\n');
   const faq = s.faq.map(([q, a]) => `<details class="faq__item svc-faq__item">
 <summary>${esc(q)}</summary>
 <p>${esc(a)}</p>
@@ -202,14 +202,20 @@ ${it.extra ? `<p class="item__extra"><strong>${esc(it.extra.label)}</strong>, ${
   const subjectOnly = `mailto:${config.contact_email}?subject=${t.contact.subject}`;
 
   return `<section class="svc-hero bg-hero">
-<div class="wrap svc-hero__in">
+<div class="wrap svc-hero__in sub-hero__grid">
+<div class="sub-hero__main">
 ${crumbs(t, s)}
-<h1>${keepHyphenated(s.h1)}</h1>
+<h1>${headline(s.h1Accent || s.h1)}</h1>
 <p class="lead">${esc(s.promise)}</p>
+<p><a class="btn btn--primary" href="#svc-form">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(pkgs[0].name)}</span></a></p>
+</div>
+<aside class="sub-summary card" aria-label="${esc(L.summaryTitle)}">
+<p class="sub-summary__k">${esc(L.summaryTitle)}</p>
 <div class="svc-prices">
 ${pkgs.map(priceChip).join('\n')}
 </div>
-<p><a class="btn btn--primary" href="#svc-form">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(pkgs[0].name)}</span></a></p>
+<p class="sub-summary__note">${esc(pkgs[0].summary)}</p>
+</aside>
 </div>
 </section>
 ${s.key === 'launch' && t.s6.video ? `<section class="svc-sec svc-video bg-pist edge" aria-labelledby="svc-video">
@@ -219,13 +225,13 @@ ${s.key === 'launch' && t.s6.video ? `<section class="svc-sec svc-video bg-pist 
 ${videoFigure(t)}
 </div>
 </section>` : ''}
-${section('problem', 'bg-pink', L.problem, `<p class="svc-text">${s.problem.map(esc).join(' ')}</p>${s.explain && !s.explain.place ? `
+${section('problem', 'bg-pink', L.problem, `<div class="card card--row svc-box"><p class="svc-text">${s.problem.map(esc).join(' ')}</p></div>${s.explain && !s.explain.place ? `
 <aside class="svc-explain" aria-labelledby="svc-explain">
 <h3 id="svc-explain">${esc(s.explain.title)}</h3>
 <p>${esc(s.explain.text)}${s.explain.note ? ` ${esc(note(config, s.explain.note, t.lang))}` : ''}</p>
 </aside>` : ''}`)}
-${section('does', 'bg-blue', L.does, `<ul class="svc-list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${text.map((p) => `<p class="svc-text">${esc(p)}</p>`).join('\n')}${s.need ? `\n<p class="svc-text svc-need"><strong>${esc(s.need[0])}</strong> ${esc(s.need[1])}</p>` : ''}
+${section('does', 'bg-blue', L.does, `<div class="card card--row svc-box"><div class="svc-box__body"><ul class="svc-list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${text.map((p) => `<p class="svc-text">${esc(p)}</p>`).join('\n')}${s.need ? `\n<p class="svc-text svc-need"><strong>${esc(s.need[0])}</strong> ${esc(s.need[1])}</p>` : ''}</div></div>
 <ul class="svc-pkgs" role="list">
 ${cards}
 </ul>${s.explain?.place === 'does' ? `

@@ -27,7 +27,7 @@ test('the path is permanent; check_report_url points to it and answers 200 local
   try {
     const r = await fetch(`${server.url}${config.check_report_url}`);
     assert.equal(r.status, 200);
-    assert.ok((await r.text()).includes(`<h1 id="mb-h">${M.h1}</h1>`), 'the built file is the report');
+    assert.ok((await r.text()).includes('<h1 id="mb-h">So sieht ein <em class="accent">Technik-Check</em> aus</h1>'), 'the built file is the report');
     const pdf = await fetch(`${server.url}${M.pdf}`);
     assert.equal(pdf.status, 200);
   } finally {
@@ -64,10 +64,11 @@ test('the label «Fiktives Beispiel.» comes first, before any section of the re
   assert.ok(!html.includes('Werbeagentur'));
 });
 
-test('status and risk as words (never colour alone); all 12 findings in a table that scrolls on phones', () => {
+test('status and risk as words (never colour alone); top 3 visible, other 9 under «Alle 12 Prüfpunkte», all 12 in HTML', () => {
   for (const w of ['kritisch', 'beheben', 'hoch', 'mittel', 'niedrig']) assert.ok(main.includes(`mb-tag">${w}</span>`), w);
   assert.equal((main.match(/<th scope="row" class="mb-nr">\d+<\/th>/g) || []).length, 12);
   assert.ok(main.includes('<div class="mb-scroll" role="region" aria-labelledby="mb-find-h" tabindex="0">'));
+  assert.ok(main.includes('<details class="mb-more">\n<summary class="btn btn--secondary btn--sm mb-more__btn">Alle 12 Prüfpunkte</summary>'));
   assert.match(readFileSync(new URL('assets/css/musterbericht.css', root), 'utf8'), /\.mb-scroll \{ overflow-x: auto;/);
 });
 

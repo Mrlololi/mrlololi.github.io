@@ -18,8 +18,6 @@ test('1. nothing changes height near the video: no content-visibility, steady co
   assert.match(css, /\.sig__n \{ display: inline-block; min-width: 2ch;/);
   assert.match(js('contact.js'), /contact__ghost/);
   assert.match(css, /\.contact__ghost \{ color: transparent; \}/);
-  // The FAQ columns stand before faq.js: the panel is in the HTML, the grid comes from CSS.
-  assert.match(byFile['index.html'], /<div class="faq__chat" aria-hidden="true"><\/div>/);
   assert.ok(!/\.faqbox\.is-chat/.test(css));
 });
 
@@ -33,20 +31,20 @@ test('2. quote fan: stacked, then fanned out one after another (transforms only)
   assert.match(s, /if \(!wide\.matches \|\| calm\(\)/);
 });
 
-test('3. FAQ categories: four groups plus «Alle», every question in exactly one, real buttons, hidden without JS', () => {
+test('3. FAQ themes (Design v7 Stage 4): three groups, every question in exactly one, Iva byline, all collapsed', () => {
   for (const t of [de, en]) {
     const ids = t.s4.faq.cats.groups.flatMap(([, x]) => x).sort((a, b) => a - b);
     assert.deepEqual(ids, t.faq.items.map((_, i) => i));
   }
-  assert.deepEqual(de.s4.faq.cats.groups.map(([n]) => n), ['Zusammenarbeit', 'Technik und Tools', 'Launch', 'Daten und Verträge']);
-  assert.deepEqual(en.s4.faq.cats.groups.map(([n]) => n), ['Working together', 'Tech and tools', 'Launch', 'Data and contracts']);
+  assert.deepEqual(de.s4.faq.cats.groups.map(([n]) => n), ['Zugang und Sicherheit', 'Ablauf und Preis', 'Technik']);
+  assert.deepEqual(en.s4.faq.cats.groups.map(([n]) => n), ['Access and security', 'Process and pricing', 'Tech']);
   const h = byFile['index.html'];
-  assert.match(h, /<div class="faq__cats" role="group" aria-label="Fragen nach Thema"><button class="chip faq__cat" type="button" data-cat="0" aria-pressed="true">Alle<\/button><button class="chip faq__cat" type="button" data-cat="1" aria-pressed="false">Zusammenarbeit<\/button>/);
-  assert.match(h, /<details class="faq__item" id="faq-11" data-cat="3">\n<summary>Und wenn Sie ausfallen\?<\/summary>/); // R4
-  assert.match(h, /<details class="faq__item" id="faq-10" data-cat="4">\n<summary>Gibt es einen Auftragsverarbeitungsvertrag\?/);
-  assert.match(css, /html:not\(\.js\) \.faq__cats \{ display: none; \}/);
-  assert.match(js('faq.js'), /if \(items\[k\]\.hidden\) filter\('0'\);/);
-  assert.match(byFile['en/index.html'], /aria-label="Questions by topic"><button class="chip faq__cat" type="button" data-cat="0" aria-pressed="true">All<\/button>/);
+  assert.match(h, /<p class="faq__byline-text">Antworten von Iva<\/p>/);
+  assert.match(h, /<h3 class="faq__group-title">Zugang und Sicherheit<\/h3>/);
+  assert.match(h, /<details class="faq__item" id="faq-11" data-cat="1">\n<summary>Und wenn Sie ausfallen\?<\/summary>/);
+  assert.match(h, /<details class="faq__item" id="faq-10" data-cat="1">\n<summary>Gibt es einen Auftragsverarbeitungsvertrag\?/);
+  assert.match(byFile['en/index.html'], /<p class="faq__byline-text">Answers from Iva<\/p>/);
+  assert.match(byFile['en/index.html'], /<h3 class="faq__group-title">Access and security<\/h3>/);
 });
 
 test('3. one rounded focus ring on a question', () => {

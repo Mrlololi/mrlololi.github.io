@@ -24,7 +24,10 @@ test('1a. photos (Iva 5.11): badge and contact from the Hallstatt lake portrait,
   assert.match(deHome, /<a class="hero__chip" href="#about"><picture><source type="image\/avif" srcset="\/assets\/img\/avatar-44\.avif 1x, \/assets\/img\/avatar-88\.avif 2x">/);
   assert.match(deHome, /<img src="\/assets\/img\/about-340\.jpg"[^>]*width="340" height="425"/);
   assert.ok(!deHome.includes('about__second'), 'no second photo in «Über mich»');
-  assert.match(deHome, /<picture class="contact__iva">[\s\S]*?<img src="\/assets\/img\/contact-iva-340\.jpg" srcset="\/assets\/img\/contact-iva-340\.jpg 340w, \/assets\/img\/contact-iva-573\.jpg 573w" sizes="5\.5rem" width="340" height="456" loading="lazy" decoding="async" alt="Iva Tsatskrialashvili">/);
+  // Design v7 Stage 4 (UX-07): ONE photo of Iva in Kontakt (round avatar in .contact__card, no duplicate .contact__iva).
+  const cSec = deHome.slice(deHome.indexOf('id="contact"'));
+  assert.equal((cSec.match(/<img\b/g) || []).length, 1, 'one photo of Iva in Kontakt');
+  assert.ok(!cSec.includes('contact__iva'), 'no duplicate second photo in .contact__after');
 });
 
 test('1a. OG cards and Person.image stay as they were', async () => {

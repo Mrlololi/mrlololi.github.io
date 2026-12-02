@@ -2,7 +2,6 @@ import { esc, accent, extLink, fill, absUrl, note } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { ctaStrip } from './pricing.mjs';
 import { briefMail } from '../../assets/js/pure.js';
-import { MASCOTS, mascotSvg } from '../../assets/js/kit/mascot-art.js';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
 // Stage 7b: the four step pictograms come from the icon module (design system 3.6), written inline at
@@ -47,20 +46,24 @@ function brandLine(text) {
   return esc(text).replace(/\p{L}+/gu, (word) => (w < 3 ? `<span class="${cls[w++]}">${word.slice(0, 2)}</span>${word.slice(2)}` : word));
 }
 
-// Stage 6: two short paragraphs, the photo and the four-point timeline. Stage 6e: a calm moving row
-// again, with what matters to clients instead of tools (same component as the tool row).
+// Stage 6 / Design v7 Stage 4 (MRL-08): double-layer portrait card with two static truth plates
+// («Graz · Österreich» and «DE & EN»), no tilt, no floating on phones.
 export function about(t) {
   const s = t.s4.about;
+  const plates = (s.plates || []).map((p) => `<li class="about__plate">${esc(p)}</li>`).join('');
   return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
 <div class="wrap about__grid">
 <div class="about__photo" data-enter>
-<span class="about__blob" aria-hidden="true"></span>
+<span class="about__layer" aria-hidden="true"></span>
+<div class="about__frame card">
 <div class="about__mask">
 <picture>
 <source type="image/avif" srcset="/assets/img/about-340.avif 340w, /assets/img/about-680.avif 680w" sizes="(min-width: 800px) 21rem, 80vw">
 <source type="image/webp" srcset="/assets/img/about-340.webp 340w, /assets/img/about-680.webp 680w" sizes="(min-width: 800px) 21rem, 80vw">
 <img src="/assets/img/about-340.jpg" srcset="/assets/img/about-340.jpg 340w, /assets/img/about-680.jpg 680w" sizes="(min-width: 800px) 21rem, 80vw" width="340" height="425" loading="lazy" decoding="async" alt="${esc(t.about.photoAlt)}">
 </picture>
+</div>
+<ul class="about__plates" role="list">${plates}</ul>
 </div>
 </div>
 <div class="about__text">
@@ -79,39 +82,43 @@ ${t.about.path.map((stop, i) => `<li class="path__stop"><span class="path__label
 </section>`;
 }
 
-// FAQ (Stage 6d: the chat panel is back). All questions visible as <details> (no inner scroll box).
-// Wide screens: the chosen question as a bubble on the right, Logik (40 px) types for about 0.8 s,
-// then Iva's answer (F1 photo) and «Auch gefragt» chips. Phones: the accordion with the same
-// typing beat on the first open. Reduced motion: instant (assets/js/faq.js). Without JS: details.
-// Stage 6i: category chips above the list (real buttons, aria-pressed; hidden without JS, where all
-// questions stay visible). The chat panel is in the HTML from the start, so the three columns stand
-// before faq.js arrives and nothing below moves.
+// FAQ (Design v7 Stage 4, CHOICE 9 A + C): small round photo of Iva with «Antworten von Iva» on top,
+// the 12 questions split into 3 themes, all collapsed to one line each (<details>). No mascot speech,
+// zero JS required.
 export function faq(t) {
   const s = t.s4.faq;
-  const catOf = (i) => s.cats.groups.findIndex(([, ids]) => ids.includes(i)) + 1;
-  const cats = `<div class="faq__cats" role="group" aria-label="${esc(s.cats.label)}"><button class="chip faq__cat" type="button" data-cat="0" aria-pressed="true">${esc(s.cats.all)}</button>${s.cats.groups.map(([name], k) => `<button class="chip faq__cat" type="button" data-cat="${k + 1}" aria-pressed="false">${esc(name)}</button>`).join('')}</div>`;
-  const items = t.faq.items
+  const groups = s.cats.groups
     .map(
-      (f, i) => `<details class="faq__item" id="faq-${i + 1}" data-cat="${catOf(i)}">
+      ([name, ids], gIdx) => `<div class="faq__group" data-group="${gIdx + 1}">
+<h3 class="faq__group-title">${esc(name)}</h3>
+<div class="faq__items">
+${ids
+  .map((i) => {
+    const f = t.faq.items[i];
+    return `<details class="faq__item" id="faq-${i + 1}" data-cat="${gIdx + 1}">
 <summary>${esc(f.q)}</summary>
 <div class="faq__a"><p>${esc(f.a)}</p></div>
-</details>`
+</details>`;
+  })
+  .join('\n')}
+</div>
+</div>`
     )
     .join('\n');
-  const reader = mascotSvg(0, 'think', `class="mascot mascot--${MASCOTS[0].key} faq__logik" data-base="think" focusable="false"`, '-faq');
   return `<section class="section faq bg-lav edge" id="faq" aria-labelledby="faq-title">
-<div class="wrap faq__grid faqbox" data-also="${esc(s.also)}" data-related="${esc(JSON.stringify(s.related))}" data-photo="/assets/img/avatar-88.webp" data-typing="${esc(t.s6.c.faqTyping)}">
+<div class="wrap faq__grid faqbox">
 <div class="faq__side">
+<div class="faq__byline">
+<picture><source type="image/avif" srcset="/assets/img/avatar-44.avif 1x, /assets/img/avatar-88.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-44.webp 1x, /assets/img/avatar-88.webp 2x"><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture>
+<p class="faq__byline-text">${esc(s.byline)}</p>
+</div>
 <h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
 <p class="faq__intro">${esc(s.intro)}</p>
 <a class="faq__more" href="#contact">${esc(s.missing)}</a>
 </div>
-${cats}
 <div class="faq__list">
-${items}
+${groups}
 </div>
-<div class="faq__chat" aria-hidden="true"></div>
-<template id="faq-reader"><span class="faq__reading" aria-hidden="true">${reader}<span class="faq__dots"><i></i><i></i><i></i></span></span></template>
 </div>
 </section>`;
 }
@@ -178,9 +185,8 @@ ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="fals
 <div class="field field--wide"><label for="cf-paket">${esc(f.paket)}</label><select class="field__select" id="cf-paket" name="paket">${pkgOptions}</select></div>
 <div class="field field--wide"><label for="cf-termin">${esc(f.termin)}</label><input id="cf-termin" name="termin" type="text" maxlength="160" autocomplete="off" placeholder="${esc(f.terminPlaceholder)}"></div>
 <div class="field field--wide"><label for="cf-gefunden">${esc(f.gefunden)}</label><select class="field__select" id="cf-gefunden" name="gefunden"><option value="">${esc(f.gefundenPick)}</option>${f.gefundenOptions.map((o) => `<option${/^(Brief per Post|Letter by post)$/.test(o) ? ' data-letter' : ''}>${esc(o)}</option>`).join('')}</select></div>
-</div>
+</div>${preview ? `\n${preview}` : ''}
 </details>
-${preview}
 <p class="contact__info small">${fill(esc(f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
 <input type="hidden" name="consent" value="true">
 <div class="contact__fields contact__fields--hp">
@@ -238,7 +244,6 @@ ${contactForm(t, config, { page: t.paths.home })}
 </ul>
 </div>
 <div class="contact__after card">
-<picture class="contact__iva"><source type="image/avif" srcset="/assets/img/contact-iva-340.avif 340w, /assets/img/contact-iva-573.avif 573w" sizes="5.5rem"><source type="image/webp" srcset="/assets/img/contact-iva-340.webp 340w, /assets/img/contact-iva-573.webp 573w" sizes="5.5rem"><img src="/assets/img/contact-iva-340.jpg" srcset="/assets/img/contact-iva-340.jpg 340w, /assets/img/contact-iva-573.jpg 573w" sizes="5.5rem" width="340" height="456" loading="lazy" decoding="async" alt="${esc(c.photoAlt)}"></picture>
 <h3 class="contact__after-title">${esc(c.after.title)}</h3>
 <ol class="contact__steps" role="list">${c.after.steps.map((s, i) => `<li><span class="contact__step-n" aria-hidden="true">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}</ol>
 </div>

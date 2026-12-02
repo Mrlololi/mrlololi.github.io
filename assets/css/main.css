@@ -508,12 +508,16 @@ html:not(.js) .mascot-btn { display: none; }
 .browser__bar span { margin-inline-start: var(--space-2); padding: 0.05rem 0.6rem; border-radius: 6px; background: #fff; }
 .browser__view { aspect-ratio: 16 / 10; overflow: hidden; }
 .browser__view img { width: 100%; height: auto; border: 0; border-radius: 0; background: none; }
-/* ---------- Stage 4: Über mich (sticky photo, mask reveal, blob, timeline stories, tool rows) ---------- */
+/* ---------- Stage 4 / Design v7 Stage 4 (MRL-08): Über mich double-layer portrait card ---------- */
 .about__grid { align-items: start; }
-.about__photo { margin: var(--space-4) var(--space-4) 0 0; }
-.about__blob { position: absolute; inset: -1.1rem -1.1rem 2rem 2rem; z-index: 0; background: var(--lav); border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; opacity: 0.85; }
-.about__mask { position: relative; z-index: 1; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-soft); }
+.about__photo { position: relative; margin: var(--space-2) var(--space-3) var(--space-3) 0; }
+.about__layer { position: absolute; inset: 0.75rem -0.75rem -0.75rem 0.75rem; z-index: 0; background: var(--lav); border: var(--surface-line); border-radius: var(--radius-big); }
+.about__frame { position: relative; z-index: 1; display: grid; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-big); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); }
+.about__mask { position: relative; border-radius: var(--radius-card); overflow: hidden; }
 .about__mask img { border-radius: 0; box-shadow: none; }
+.about__plates { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.about__plate { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--peach-tint); border: var(--surface-line); font-size: var(--step--1); font-weight: 700; color: var(--ink); }
+.about__plate:nth-child(2) { background: var(--blue-tint); }
 @media (min-width: 800px) { .about__photo { position: sticky; top: calc(var(--header-h) + var(--space-6)); } }
 .about__line { font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: var(--step-1); }
 .mscene--about { position: relative; vertical-align: bottom; margin-inline-start: var(--space-3); display: inline-flex; align-items: flex-end; gap: 0.1rem; width: 4.6rem; height: 3.4rem; }
@@ -981,38 +985,27 @@ html:not(.js) .brief__preview { display: none; }
 .proj__label { font-weight: 700; color: var(--ink); }
 @media (hover: hover) { .proj__link:hover { border-color: var(--lav-ink); color: var(--ink); } .proj__link:hover .proj__name { text-decoration: underline; } }
 
-/* FAQ: every question visible; the answer's height is reserved during the reading beat. */
+/* FAQ (Design v7 Stage 4, CHOICE 9 A + C): small round photo of Iva with byline, 3 themes, all collapsed to 1 line. */
 .faq__grid { display: grid; gap: var(--space-6); }
 @media (min-width: 960px) { .faq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-7); align-items: start; } }
 .faq__side { display: grid; gap: var(--space-4); align-content: start; }
+.faq__byline { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border-radius: var(--radius-pill); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); justify-self: start; }
+.faq__byline picture, .faq__byline img { display: block; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-pill); object-fit: cover; flex: none; }
+.faq__byline-text { font-size: var(--step--1); font-weight: 700; color: var(--ink); }
 .faq__intro { color: var(--ink-soft); }
 .faq__more { font-weight: 700; display: inline-flex; align-items: center; min-height: 2.75rem; }
-.faq__list { display: grid; gap: var(--space-3); }
-.faq__item { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding-inline: var(--space-5); }
-.faq__item summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); min-height: 3rem; padding-block: var(--space-4); cursor: pointer; list-style: none; font-family: var(--font-display); font-size: var(--step-1); font-weight: 650; line-height: 1.3; }
+.faq__list { display: grid; gap: var(--space-6); }
+.faq__group { display: grid; gap: var(--space-2); }
+.faq__group-title { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--lav-ink); padding-inline-start: var(--space-2); }
+.faq__items { display: grid; gap: var(--space-2); }
+.faq__item { background: var(--card); border: var(--surface-line); border-radius: 16px; padding-inline: var(--space-5); }
+.faq__item summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); min-height: 3rem; padding-block: var(--space-3); cursor: pointer; list-style: none; font-family: var(--font-display); font-size: var(--step-0); font-weight: 650; line-height: 1.3; }
 .faq__item summary::-webkit-details-marker { display: none; }
 .faq__item summary::after { content: "+"; flex: none; color: var(--lav-ink); font-size: 1.25em; line-height: 1; }
 .faq__item[open] summary::after { content: "\2212"; }
 @media (hover: hover) { .faq__item summary:hover { color: var(--lav-ink); } }
-.faq__a { position: relative; padding-bottom: var(--space-5); }
+.faq__a { position: relative; padding-bottom: var(--space-4); }
 .faq__a p { max-width: var(--measure); color: var(--ink-soft); }
-.faq__reading { display: flex; align-items: center; gap: var(--space-2); flex: none; }
-.faq__a:has(.faq__reading) { display: flex; align-items: flex-start; gap: var(--space-3); }
-.faq__logik { width: 2.5rem; height: auto; overflow: visible; }
-.faq__dots { position: absolute; left: calc(2.5rem + var(--space-3)); top: 0.7rem; display: inline-flex; gap: 0.3rem; }
-.faq__dots i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--lav-ink); }
-.faq__item.is-reading .faq__a p { visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .faq__item.is-reading .faq__logik { animation: read 0.35s ease-in-out both; transform-origin: 50% 100%; }
-  .faq__item.is-reading .faq__logik [data-part="eyes"] { animation: scan 0.35s ease-in-out both; }
-  .faq__dots i { animation: dot 0.5s ease-in-out infinite; }
-  .faq__dots i:nth-child(2) { animation-delay: 0.12s; } .faq__dots i:nth-child(3) { animation-delay: 0.24s; }
-  .faq__item[open]:not(.is-reading) .faq__a p { animation: answer 0.25s ease-out both; }
-}
-@keyframes read { 0%, 100% { transform: none; } 40% { transform: rotate(-7deg); } 75% { transform: rotate(4deg); } }
-@keyframes scan { 0%, 100% { transform: none; } 30% { transform: translateX(-2.5px); } 70% { transform: translateX(2.5px); } }
-@keyframes dot { 50% { transform: translateY(-3px); } }
-@keyframes answer { from { opacity: 0; transform: translateY(4px); } }
 
 /* Contact: the fallback under «E-Mail öffnen». */
 .contact__fallback { display: grid; gap: var(--space-2); justify-items: start; }
@@ -1347,36 +1340,6 @@ html:not(.js) .calc__fields { display: none; }
 
 /* FAQ: the chat panel on wide screens; the list stays fully visible, the panel stays in view. */
 .faqbox { display: grid; gap: var(--space-6); }
-.faq__chat { display: none; }
-@media (min-width: 960px) {
-  .js .faqbox { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 5fr); grid-template-areas: "side list chat"; align-items: start; }
-  .js .faqbox .faq__side { grid-area: side; }
-  .js .faqbox .faq__list { grid-area: list; }
-  .js .faqbox .faq__item .faq__a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .js .faqbox .faq__item summary { font-size: var(--step-0); padding-block: var(--space-3); }
-  .js .faqbox .faq__item summary::after { content: "\2192"; }
-  .js .faqbox .faq__item[open] { border-color: var(--lav-ink); }
-  .js .faqbox .faq__item[open] summary { color: var(--lav-ink); }
-  .js .faqbox .faq__chat { grid-area: chat; position: sticky; top: calc(var(--header-h) + var(--space-5)); display: grid; align-content: start; gap: var(--space-3); min-height: 22rem; padding: var(--space-5); border-radius: 22px; background: #fff; border: 1px solid var(--line); }
-}
-.bubble { max-width: 92%; margin: 0; padding: var(--space-3) var(--space-4); border-radius: 18px; line-height: 1.5; }
-.bubble--visitor { justify-self: end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; font-weight: 600; }
-.bubble--typing { justify-self: start; position: relative; display: flex; align-items: center; min-height: 3.5rem; background: var(--lav-tint); }
-.bubble--typing .faq__dots { position: static; margin-inline-start: var(--space-2); }
-.bubble-row { display: flex; align-items: flex-end; gap: var(--space-2); }
-.bubble__photo { width: 2.25rem; height: 2.25rem; border-radius: 50%; object-fit: cover; flex: none; }
-.bubble--iva { background: var(--lav-tint); border-bottom-left-radius: 6px; }
-.faq__also { display: grid; gap: var(--space-2); }
-.faq__also-title { font-size: var(--step--1); font-weight: 700; color: var(--ink-soft); }
-.faq__also-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.faq__chip { text-align: left; }
-.faq__chat .bubble--link { justify-self: start; background: var(--pist-tint); font-weight: 700; color: var(--ink); text-decoration: none; }
-@media (hover: hover) { .faq__chat .bubble--link:hover { text-decoration: underline; color: var(--ink); } }
-@media (prefers-reduced-motion: no-preference) {
-  .faq__chat .bubble { animation: bubble-in 0.3s var(--ease-soft) both; }
-}
-@keyframes bubble-in { from { opacity: 0; transform: translateY(0.4rem); } }
-
 /* 404: its pause button under the caption. */
 .nf__ctl .loopctl { margin: 0; }
 
@@ -1657,16 +1620,6 @@ html[data-motion="paused"] .ref--scroll .browser__view { overflow-y: auto; }
 .loopctl.loopctl--icon { width: var(--target); min-width: var(--target); flex: none; }
 #references { overflow-x: clip; }
 
-/* Stage 6g: the photo in «Was nach dem Klick passiert» (in the side column, so it never pushes the
-   form down). */
-.contact__after { grid-template-columns: minmax(0, 1fr); }
-.contact__iva { justify-self: start; }
-.contact__iva img { display: block; width: 5.5rem; height: auto; border-radius: 16px; border: 3px solid #fff; box-shadow: 0 6px 16px rgb(43 42 51 / 0.12); transform: rotate(-3deg); }
-@media (min-width: 480px) {
-  .contact__after { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
-  .contact__iva { grid-row: 1 / span 2; }
-}
-
 /* Stage 6g: the chapters as a small list inside the transcript. */
 .vid__chapters-title { margin-top: var(--space-3); font-weight: 700; font-size: var(--step--1); }
 .vid__text .vid__chapters { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 var(--space-4); }
@@ -1702,7 +1655,6 @@ html[data-motion="paused"] [data-tap] { cursor: auto; }
 [data-poke][role="button"] { min-width: var(--target); min-height: var(--target); border-radius: 14px; }
 [data-poke]:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .site-footer [data-poke]:focus-visible { outline-color: #fff; }
-svg.faq__logik { cursor: pointer; }
 .fixdemo .mscene[data-poke] { pointer-events: auto; }
 /* R7 (25.11.2026): quiet row of the three mascots on phones (<800 px) in the first screen of home. */
 .hero__trio { display: inline-flex; align-items: flex-end; gap: var(--space-2); justify-self: start; }
@@ -1754,8 +1706,8 @@ html:not(.js) .motion-toggle { display: none !important; }
 /* R6 Handy-Fixes (25.11.2026): hide «Mein Weg» timeline on phones (<800 px); stays on desktop. */
 @media (max-width: 799.98px) { .path { display: none; } }
 /* Stage 6h: long German words (Auftragsverarbeitungsvertrag) wrap in the FAQ at 320 px. */
-.faq__side, .faq__list, .faq__chat { min-width: 0; }
-.faq summary, .faq__a, .faq__chat .bubble { overflow-wrap: anywhere; hyphens: auto; }
+.faq__side, .faq__list { min-width: 0; }
+.faq summary, .faq__a { overflow-wrap: anywhere; hyphens: auto; }
 @media (min-width: 760px) {
   .proj__link--main { grid-template-rows: 1fr 1fr; }
   .proj__link--main .proj__name { align-self: end; font-size: var(--step-2); }
@@ -1768,20 +1720,9 @@ html:not(.js) .motion-toggle { display: none !important; }
 .svc-facts__list li { line-height: 1.5; }
 .svc-facts__note { margin-top: var(--space-3); font-weight: 700; }
 
-/* ---------- Stage 6i: nothing moves near the video; FAQ categories; one focus ring ---------- */
+/* ---------- Stage 6i: steady counter; one focus ring on FAQ questions ---------- */
 /* The sign-up counter: «0» to «47» never changes the width of the line. */
 .sig__n { display: inline-block; min-width: 2ch; text-align: right; }
-/* FAQ categories: one row of small chips above the questions, wrapping on phones. */
-.faq__cats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-1); }
-/* Wide: the chips stand in one row over the questions and the chat panel. */
-@media (min-width: 960px) {
-  .js .faqbox { grid-template-areas: "side cats cats" "side list chat"; row-gap: var(--space-5); }
-  .js .faqbox .faq__side { grid-row: 1 / span 2; }
-  .js .faqbox .faq__cats { grid-area: cats; margin: 0; }
-}
-html:not(.js) .faq__cats { display: none; }
-.faq__cat { min-height: var(--target); }
-.faq__item[hidden] { display: none; }
 /* One rounded focus ring on the question (not a rectangle on the summary plus the open border). */
 .faq__item summary:focus-visible { outline: none; }
 .faq__item:has(> summary:focus-visible) { outline: 3px solid var(--ink); outline-offset: -1px; }
@@ -1874,19 +1815,12 @@ html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: w
   .steps-wrap .steps__line { top: 2.35rem; }
 }
 
-/* 8. FAQ crisp color hierarchy: opaque white cards on lavender, dark active question in chat mode */
-.faq__item { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-soft); transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+/* 8. FAQ crisp color hierarchy: opaque white cards on lavender */
+.faq__item { background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
 .faq__item[open] { border-color: var(--lav-ink); box-shadow: var(--shadow-hover); }
 @media (hover: hover) {
   .faq__item:not([open]):hover { border-color: var(--lav-ink); background: var(--lav-tint); }
 }
-@media (min-width: 960px) {
-  .js .faqbox .faq__item[open] { background: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-hover); }
-  .js .faqbox .faq__item[open] summary { color: var(--card); }
-  .js .faqbox .faq__item[open] summary::after { color: var(--lav); }
-  .js .faqbox .faq__chat { box-shadow: var(--shadow-raised); border-top: 4px solid var(--lav-ink); }
-}
-.bubble--iva { border: 1px solid var(--lav); }
 
 /* 9. Claudia-inspired floating sticky CTA pill (desktop only, hides whenever any primary CTA or #contact is visible) */
 .float-cta { display: none; }
@@ -1996,3 +1930,19 @@ html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: w
   .viz--thread[data-play="run"] .thread__stem { animation: thread-grow 0.8s var(--ease-soft) 1 both; }
 }
 @keyframes thread-grow { from { transform: scaleY(0.15); background: var(--wire); } to { transform: scaleY(1); background: var(--done); } }
+
+/* ---------- Design v7 Stage 4: unified subpages (CHOICE 2 A: hero summary card + .card--row blocks) ---------- */
+.sub-hero__grid { display: grid; gap: var(--space-6); align-items: start; }
+.sub-hero__main { display: grid; gap: var(--space-4); justify-items: start; min-width: 0; }
+.sub-summary { justify-self: stretch; width: 100%; display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-top: 4px solid var(--lav-ink); box-shadow: var(--shadow-soft); min-width: 0; }
+.sub-summary__k { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--lav-ink); }
+.sub-summary__note { font-size: var(--step--1); color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .sub-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); align-items: center; }
+}
+.svc-box { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
+.svc-box__body { display: grid; gap: var(--space-3); min-width: 0; }
+.svc-step.card--row { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding: var(--space-5); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); }
+.svc-step__body { display: grid; gap: var(--space-1); min-width: 0; }
+.svc-pkg { background: var(--card); border-top: 4px solid var(--pist-ink); box-shadow: var(--shadow-soft); }
+.cf-more .brief__preview { margin-top: var(--space-3); }

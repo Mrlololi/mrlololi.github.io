@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { esc, absUrl } from './util.mjs';
+import { esc, headline, absUrl } from './util.mjs';
 import { runlog } from './runlog.mjs';
 import { mascotScene } from './mascots.mjs';
 import { kauf } from '../content/kerne/launch.de.mjs';
@@ -45,11 +45,26 @@ export function einKaufPage(t, config = {}) {
   const E = t.einKauf;
   const pkg = t.pricing.groups.flatMap((g) => g.items).find((it) => it.id === E.exitPackage);
   const switches = kauf.map((k) => `<li><button class="ek-switch btn btn--secondary btn--sm" type="button" aria-pressed="false" data-step="${k.id}" data-missing="${k.kommtNichtAn.join(' ')}"><span class="ek-switch__nr" aria-hidden="true">${k.nr}</span><span class="sr-only">${esc(E.switchOff)}: </span><span class="ek-switch__text">${esc(k.titel)}</span><span class="ek-switch__off" aria-hidden="true">${esc(E.switchOn)}</span></button></li>`).join('\n');
+  const sep = '<span class="crumbs__sep" aria-hidden="true">›</span>';
+  const crumbs = `<nav class="crumbs" aria-label="${esc(t.services.ui.crumbs)}">
+<ol role="list">
+<li><a href="/">${esc(E.crumbs[0])}</a></li>
+<li>${sep}<span>${esc(E.crumbs[1])}</span></li>
+<li>${sep}<span aria-current="page">${esc(E.crumbs[2])}</span></li>
+</ol>
+</nav>`;
   return `<section class="ek-head bg-hero" aria-labelledby="ek-h">
-<div class="wrap ek-wrap">
-<h1 id="ek-h">${esc(E.h1)}</h1>
+<div class="wrap ek-wrap sub-hero__grid">
+<div class="sub-hero__main">
+${crumbs}
+<h1 id="ek-h">${headline(E.h1Accent || E.h1)}</h1>
 <p class="lead">${esc(E.lead)}</p>
+</div>
+<aside class="sub-summary card" aria-label="${esc(E.toolTitle)}">
+<p class="sub-summary__k">${esc(E.toolTitle)}</p>
 <p class="ek-label">${esc(E.label)}</p>
+<p><a class="text-link" href="#ek-tool-h">${esc(E.summaryLink)}</a></p>
+</aside>
 </div>
 </section>
 <section class="ek-tool bg-pist edge" aria-labelledby="ek-tool-h">
@@ -78,7 +93,10 @@ ${kauf.map((k) => panel(E, k)).join('\n')}
 </section>
 <section class="ek-sec bg-paper" aria-labelledby="ek-text-h">
 <div class="wrap ek-wrap ek-text">
-${E.text.map(([h, ps, report], i) => `<h2${i === 0 ? ' id="ek-text-h"' : ''}>${esc(h)}</h2>\n${ps.map((p) => `<p>${esc(p)}</p>`).join('\n')}${report && config.check_report_url ? `\n<p><a class="text-link" href="${esc(config.check_report_url)}">${esc(t.musterbericht.linkText)}</a></p>` : ''}`).join('\n')}
+${E.text.map(([h, ps, report], i) => `<div class="card card--row ek-card"><div class="ek-card__body">
+<h2${i === 0 ? ' id="ek-text-h"' : ''}>${esc(h)}</h2>
+${ps.map((p) => `<p>${esc(p)}</p>`).join('\n')}${report && config.check_report_url ? `\n<p><a class="text-link" href="${esc(config.check_report_url)}">${esc(t.musterbericht.linkText)}</a></p>` : ''}
+</div></div>`).join('\n')}
 <p class="ek-label ek-label--end">${esc(E.label)}</p>
 <div class="ek-exit">
 <p class="ek-exit__lead">${esc(E.exitLead)}</p>
