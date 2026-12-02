@@ -61,8 +61,8 @@ function measure() {
     if (!n.textContent.trim() || seen.has(el) || !visible(el)) continue;
     seen.add(el);
     const o = opacity(el);
-    const fading = () => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) if (e.getAnimations?.().some((a) => a.playState === 'running')) return true; return false; };
-    if (o < 0.7 && !fading()) out.faint.push(`${name(el)} ${o.toFixed(2)}`);
+    // Design v7 Stage 0: never skip elements with running animations (nothing ever fades out).
+    if (o < 0.7) out.faint.push(`${name(el)} ${o.toFixed(2)}`);
   }
   // The drawn size without transforms (a start frame may scale a mascot down on purpose).
   for (const m of document.querySelectorAll('svg.mascot')) {
@@ -206,7 +206,8 @@ export async function checkStage6(browser, base) {
   }
 
   log('loops');
-  // 5. Stage 6c: every demo runs within 3 s of coming into view, loops, comes back, pauses.
+  // 5. Stage 6c / Design v7 Stage 0: desktop (>= 800 px) runs within 3 s, loops while visible, comes back, pauses;
+  // below 800 px (R6 rule) NO scene loops at all and every finite scene stays on its end frame.
   const DEMOS = (w) => [
     ['/', w >= 1100 ? '.pcs' : '.fixdemo--signup', w >= 1100 ? 21000 : 9000],
     ['/', '.pkgs-wrap', 12000],
@@ -214,7 +215,7 @@ export async function checkStage6(browser, base) {
     ['/', '.steps-wrap', 9000],
     ['/ki-antwortentwuerfe/', '.kidemo', 14000],
   ];
-  for (const w of [1440, 390]) {
+  for (const w of [1440]) {
     for (const [path, sel, cycle] of DEMOS(w)) {
       const page = await browser.newPage({ viewport: { width: w, height: 860 } });
       await page.goto(base + path, { waitUntil: 'load' });
@@ -250,6 +251,28 @@ export async function checkStage6(browser, base) {
       const still = await waitRun(3000);
       check(`loop ${path} ${sel} @${w}: still paused after a reload`, still == null, String(still));
       await page.evaluate(() => sessionStorage.clear());
+      await page.close();
+    }
+  }
+  // Design v7 Stage 0 (R6 rule): below 800 px no scene loops at all; scenes show their end frame.
+  for (const w of [360, 390]) {
+    for (const p of ['/', '/ki-antwortentwuerfe/', '/diese-seite-gibt-es-nicht/']) {
+      const page = await browser.newPage({ viewport: { width: w, height: 844 } });
+      await page.goto(base + p, { waitUntil: 'load' });
+      await page.evaluate(() => {
+        window.__sceneRuns = [];
+        document.addEventListener('demo:run', (e) => {
+          if (e.target.dataset.demo !== 'tools') window.__sceneRuns.push(e.target.dataset.demo || e.target.className);
+        }, true);
+      });
+      await walk(page);
+      await page.waitForTimeout(2500);
+      const ph = await page.evaluate(() => ({
+        runs: window.__sceneRuns,
+        states: [...document.querySelectorAll('[data-demo]')].filter((d) => d.dataset.demo !== 'tools').map((d) => `${d.dataset.demo || d.className}:${d.dataset.play || 'none'}`),
+      }));
+      const allEnd = ph.states.every((s) => s.endsWith(':end') || s.endsWith(':none'));
+      check(`phone ${p} @${w}: no scene loops below 800 px, every scene on end frame`, ph.runs.length === 0 && allEnd, JSON.stringify(ph));
       await page.close();
     }
   }
@@ -545,8 +568,8 @@ export async function checkStage6(browser, base) {
     check('contact form, no JS: the form is there (it posts natively) and «E-Mail öffnen» too', r.fields !== 'none' && r.send !== 'none' && r.open !== 'none', JSON.stringify(r));
     await ctx.close();
   }
-  // Stage 6f: after each round at least 2.5 s on the end frame; every picture of a chain runs each round.
-  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz, .days'], [390, '.pkgs-wrap', '.viz, .days'], [1440, '.more', '.viz'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
+  // Stage 6f: after each round at least 2.5 s on the end frame; every picture of a chain runs each round (desktop >= 800 px).
+  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz, .days'], [1440, '.more', '.viz'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
@@ -952,6 +975,65 @@ export async function checkStage6(browser, base) {
     const nojs = await np.evaluate(() => ({ cats: getComputedStyle(document.querySelector('.faq__cats')).display, items: [...document.querySelectorAll('.faq__list .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
     check('FAQ without JS: no category chips, all 12 questions visible', nojs.cats === 'none' && nojs.items === 12, JSON.stringify(nojs));
     await nj.close();
+  }
+  // Design v7 Stage 0 (nothing ever disappears): at 360, 390 and 1280 px, sample every 100 ms for 15 s
+  // on the home page, Technik-Check page and 404; no visible element of a scene below opacity 0.9.
+  log('stage0 opacity >= 0.9');
+  for (const w of [360, 390, 1280]) {
+    for (const p of ['/', '/musterbericht/technik-check/', '/launch-technik/', '/diese-seite-gibt-es-nicht/']) {
+      const page = await browser.newPage({ viewport: { width: w, height: w < 800 ? 844 : 900 } });
+      await page.goto(base + p, { waitUntil: 'load' });
+      await page.mouse.move(2, 2);
+      const dips = await page.evaluate(async (isHome) => {
+        const SCENE_SEL = '[data-demo], .hero__flow, .fixdemo, .pkgs-wrap, .viz, .days, .more, .steps-wrap, .ref--scroll .browser, .nf__scene, .rl';
+        const effOpacity = (el) => {
+          let o = 1;
+          for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
+          return o;
+        };
+        const isVis = (el) => {
+          if (el.closest('.sr-only, [hidden], template, defs, symbol, svg.i-defs')) return false;
+          for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+            const cs = getComputedStyle(e);
+            if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+          }
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+        };
+        const bad = new Map();
+        const totalMs = 15000;
+        const stepMs = 100;
+        const ticks = Math.round(totalMs / stepMs);
+        for (let i = 0; i < ticks; i += 1) {
+          if (isHome && i === 45) document.querySelector('#pkg-check')?.scrollIntoView({ block: 'center' });
+          if (isHome && i === 120) document.querySelector('.pcs')?.scrollIntoView({ block: 'center' });
+          const roots = [...document.querySelectorAll(SCENE_SEL)];
+          const checked = new Set();
+          for (const root of roots) {
+            for (const el of [root, ...root.querySelectorAll('*')]) {
+              if (checked.has(el)) continue;
+              checked.add(el);
+              // Internal static shading shapes (blush, highlight, shadow) and 220 ms pose crossfade layers
+              // ([data-fading]/[data-pose-in]) inside svg.mascot are excluded; svg.mascot itself and its parts are checked.
+              const m = el.closest('svg.mascot');
+              if (m && el !== m && (el.hasAttribute('opacity') || el.closest('[data-fading], [data-pose-in]'))) continue;
+              if (!isVis(el)) continue;
+              const o = effOpacity(el);
+              if (o < 0.9) {
+                const cls = String(el.className?.baseVal ?? el.className ?? '').trim().split(/\s+/).filter(Boolean).join('.');
+                const key = `${el.tagName.toLowerCase()}${cls ? `.${cls}` : ''}`;
+                const prev = bad.get(key);
+                if (prev == null || o < prev.o) bad.set(key, { o, t: i * stepMs });
+              }
+            }
+          }
+          await new Promise((r) => setTimeout(r, stepMs));
+        }
+        return [...bad.entries()].map(([k, v]) => `${k}=${v.o.toFixed(2)}@${v.t}ms`);
+      }, p === '/');
+      check(`stage0 ${p} @${w}: no visible scene element below opacity 0.9 over 15 s`, dips.length === 0, dips.slice(0, 10).join('; '));
+      await page.close();
+    }
   }
   return results;
 }

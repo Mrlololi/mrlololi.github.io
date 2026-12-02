@@ -103,12 +103,14 @@ function browserPan() {
       finish: () => { anim?.finish(); },
       play: () => {
         const y = pan();
+        // Stage 0 (nothing ever disappears): pan smoothly down and smoothly back to top (end frame = start frame, zero fade).
         anim = shot.animate([
           { transform: 'translateY(0)' },
           { transform: 'translateY(0)', offset: 1.5 / 15.5 },
+          { transform: `translateY(${y}px)`, offset: 11.5 / 15.5 },
           { transform: `translateY(${y}px)`, offset: 13.5 / 15.5 },
-          { transform: `translateY(${y}px)` },
-        ], { duration: T, fill: 'forwards', easing: 'linear' });
+          { transform: 'translateY(0)' },
+        ], { duration: T, fill: 'forwards', easing: 'ease-in-out' });
         if (inside) anim.pause();
         return T;
       },

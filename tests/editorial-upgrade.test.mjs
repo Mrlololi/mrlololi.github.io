@@ -15,10 +15,9 @@ const de = read('index.html');
 const en = read('en/index.html');
 const css = read('assets/css/main.css');
 
-test('disappearing-block bug fixed: .is-fading never sets opacity:0 on outer .demo / [data-demo] containers', () => {
-  assert.ok(!/\.demo\.is-fading\s*,\s*\[data-demo\]\.is-fading\s*\{[^}]*opacity:\s*0/.test(css), 'outer .demo must never fade to opacity: 0');
-  assert.match(css, /\.more\.is-fading\s+\.viz/, 'only .viz inside .more fades');
-  assert.match(css, /\.pkgs-wrap\.is-fading\s+:is\(\.viz,\s*\.days\)/, 'only .viz and .days inside .pkgs-wrap fade');
+test('disappearing-block bug fixed (Stage 0): .is-fading never sets opacity:0 anywhere in main.css or motion.js', () => {
+  assert.ok(!/\.is-fading\b[^}]*opacity:\s*0/.test(css), 'no .is-fading rule sets opacity: 0');
+  assert.ok(!/classList\.add\(['"]is-fading['"]\)/.test(read('assets/js/kit/motion.js')), 'motion.js never adds is-fading');
 });
 
 test('hero has balanced dual client quotes (Claudia Witticke + Alexandra Fry with circular portraits)', () => {

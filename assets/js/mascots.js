@@ -24,7 +24,7 @@ export function initMascots() {
     document.querySelector(`.hf__btn--${b.dataset.node}`)?.addEventListener('click', () => jump(svg, 18));
   }
   const flow = document.querySelector('.hero__flow');
-  if (flow && spots.length && !reduceMotion.matches && !motion.paused) {
+  if (flow && spots.length && !reduceMotion.matches && !motion.paused && matchMedia('(min-width: 800px)').matches) {
     let timers = [];
     const hops = (since = 0) => {
       timers.forEach(clearTimeout);

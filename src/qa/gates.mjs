@@ -182,9 +182,11 @@ export async function runGates({ which = 'all', quick = false, log = console.log
       }
       await ctx.close();
       // 7. The vendored kit is the main site's.
-      const tool = path.resolve(fileURLToPath(new URL('../../../../webprojekte/site/tools/sync-mrl-kit.mjs', import.meta.url)));
+      const wpSite = process.env.WEBPROJEKTE_SITE || path.resolve(fileURLToPath(new URL('../../../../webprojekte/site', import.meta.url)));
+      const tool = path.join(wpSite, 'tools', 'sync-mrl-kit.mjs');
+      const kitSrc = path.resolve(fileURLToPath(new URL('../../assets/js/kit', import.meta.url)));
       let ok = false; let out = '';
-      if (existsSync(tool)) { try { out = execFileSync(process.execPath, [tool, '--check'], { encoding: 'utf8' }); ok = true; } catch (e) { out = String(e.stderr || e.message); } }
+      if (existsSync(tool)) { try { out = execFileSync(process.execPath, [tool, '--check'], { encoding: 'utf8', env: { ...process.env, MRL_KIT: process.env.MRL_KIT || kitSrc } }); ok = true; } catch (e) { out = String(e.stderr || e.message); } }
       check('Webprojekte mrl-kit equals the main kit', ok, out.trim());
     }
     if (which !== 'wp') {

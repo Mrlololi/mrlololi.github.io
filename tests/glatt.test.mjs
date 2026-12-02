@@ -48,8 +48,8 @@ test('the fixes of 18.11.2026 stay in the code', () => {
   assert.match(kit, /\{ transform: from\(svg\), easing: 'ease-in-out' \}/, 'the hop starts from the current pose');
   assert.match(kit, /duration: 1800, easing: 'ease-in-out'/, 'the wrench turns slowly enough');
   assert.match(read('assets/js/kit/motion.js'), /\[data-poke\]'\)\) return;/, 'a click on a mascot never pauses the picture');
-  assert.match(read('assets/js/kit/motion.js'), /if \(d\.phase !== 'end'\) \{ cycle\(d\); return; \}/, 'a finished frame always fades before a new round');
-  assert.match(read('assets/css/main.css'), /\.hero__flow\.is-fading \.hf-wrap, \.fixdemo\.is-fading \.fixdemo__art[\s\S]*?filter: grayscale\(1\); opacity: 0;/);
+  assert.ok(!/is-fading/.test(read('assets/js/kit/motion.js')), 'Stage 0: motion.js never fades elements to transparency');
+  assert.ok(!/\.is-fading\b[^}]*opacity:\s*0/.test(read('assets/css/main.css')), 'Stage 0: main.css never fades scenes to opacity 0');
   assert.match(read('assets/js/notfound.js'), /duration: 3000/);
   assert.match(read('assets/js/mascots.js'), /duration: 0\.11, yoyo: true, repeat: 1, ease: 'sine\.inOut'/);
 });
