@@ -461,6 +461,11 @@ export async function budget() {
     total += kb;
     parts.push(`${f.replace('assets/', '')} ${kb.toFixed(1)}`);
   }
-  // Stage 7b budget (design system, brief 7b item 1b): all JS incl. the lazy section modules and the kit <= 100 KB.
-  return [ok(`budget: JS ${total.toFixed(1)} KB gzip (limit 100)`, total <= 100, parts.join(', '))];
+  const out = [ok(`budget: JS ${total.toFixed(1)} KB gzip (limit 100)`, total <= 100, parts.join(', '))];
+  const scenesPath = path.join(repoRoot, 'assets/js/scenes.js');
+  try {
+    const skb = gzipSync(await readFile(scenesPath), { level: 9 }).length / 1024;
+    out.push(ok(`budget: lazy scenes.js ${skb.toFixed(1)} KB gzip (limit 25)`, skb <= 25));
+  } catch { /* before Stage 3 */ }
+  return out;
 }

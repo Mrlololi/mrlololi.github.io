@@ -329,41 +329,19 @@ export async function checkStage6(browser, base) {
     check('price pictures: every picture moves (checkout, list, launch, One-Pager, KI, 30 days)', seen.size >= 6, [...seen].join(' | '));
     await page.close();
   }
-  // The slider: mouse, touch and keys (only when legacy .ba slider exists; replaced in Design v7 Stage 2/3).
-  for (const touch of [false, true]) {
-    const ctx = await browser.newContext({ viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: touch, isMobile: touch });
-    const page = await ctx.newPage();
+  // Design v7 Stage 3 (MRL-04): wires «Aufräumen» toggles tangled <-> clean on desktop and phone, both states in sr-only.
+  for (const w of [1440, 390]) {
+    const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
-    if (!(await page.locator('.ba').count())) { await page.close(); await ctx.close(); continue; }
-    await page.locator('.ba').scrollIntoViewIfNeeded();
-    await page.waitForSelector('.ba.is-ready');
-    await page.waitForTimeout(1600);
-    const b = await page.locator('.ba__stage').boundingBox();
-    const y = b.y + b.height / 2;
-    if (touch) {
-      const id = 7;
-      const ev = (type, x) => page.locator('.ba__stage').dispatchEvent(type, { pointerId: id, pointerType: 'touch', isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y, bubbles: true });
-      await ev('pointerdown', b.x + b.width * 0.5);
-      await ev('pointermove', b.x + b.width * 0.8);
-      await ev('pointerup', b.x + b.width * 0.8);
-    } else {
-      await page.mouse.move(b.x + b.width * 0.5, y);
-      await page.mouse.down();
-      await page.mouse.move(b.x + b.width * 0.8, y, { steps: 6 });
-      await page.mouse.up();
-    }
-    const v1 = Number(await page.locator('.ba__range').inputValue());
-    check(`slider: ${touch ? 'touch' : 'mouse'} drag moves the divider`, v1 >= 75, String(v1));
-    if (!touch) {
-      await page.locator('.ba__range').focus();
-      await page.keyboard.press('ArrowLeft');
-      await page.keyboard.press('ArrowLeft');
-      const v2 = Number(await page.locator('.ba__range').inputValue());
-      const now = await page.locator('.ba__range').getAttribute('aria-valuenow');
-      check('slider: arrow keys move it, aria-valuenow follows', v2 === v1 - 2 && now === String(v2), `${v1} -> ${v2}, ${now}`);
-    }
+    await page.locator('.wires').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2400);
+    const s0 = await page.evaluate(() => document.querySelector('.wires').dataset.state);
+    await page.click('.wires__btn');
+    const s1 = await page.evaluate(() => ({ state: document.querySelector('.wires').dataset.state, btn: document.querySelector('.wires__btn').textContent }));
+    await page.click('.wires__btn');
+    const s2 = await page.evaluate(() => document.querySelector('.wires').dataset.state);
+    check(`wires (MRL-04) @${w}: button toggles tangled <-> clean`, s0 === 'clean' && s1.state === 'chaos' && /Aufräumen/.test(s1.btn) && s2 === 'clean', JSON.stringify({ s0, s1, s2 }));
     await page.close();
-    await ctx.close();
   }
   // R3 (December release): the run-log tab left home; one teaser card leads to /werkzeuge/ein-kauf/ (where the
   // run-log lives, tested in tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.

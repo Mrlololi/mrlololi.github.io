@@ -62,6 +62,26 @@ function cardScene(kind) {
   return mascotScene('problems', [lead, [2, 'joy', 'mscene__live']], 'mscene--pair', `problems-${kind}`);
 }
 
+// Stage 3 (MRL-04): tangled lines -> one clean line with button «Aufräumen». HTML = clean end frame;
+// both states are always readable as text for screen readers; scenes.js animates once on desktop >= 800 px.
+function wiresBlock(t) {
+  const w = t.s6.wires;
+  return `<figure class="wires card demo" data-demo="wires" data-state="clean" data-before="${esc(w.before)}" data-after="${esc(w.after)}" data-tidy="${esc(w.btnTidy)}" data-show-before="${esc(w.btnBefore)}">
+<div class="wires__head">
+<p class="wires__status" aria-live="polite">${esc(w.after)}</p>
+<button class="wires__btn btn btn--secondary btn--sm" type="button" aria-pressed="true">${esc(w.btnBefore)}</button>
+</div>
+<svg class="wires__svg" viewBox="0 0 360 76" aria-hidden="true" focusable="false">
+<path class="wires__p wires__p--1" d="M44 32C130 32 230 32 316 32"/>
+<path class="wires__p wires__p--2" d="M44 32C130 32 230 32 316 32"/>
+<g class="wires__node wires__node--1"><circle cx="44" cy="32" r="9"/><text x="44" y="62" text-anchor="middle">${esc(w.nodes[0])}</text></g>
+<g class="wires__node wires__node--2"><circle cx="180" cy="32" r="10"/><text x="180" y="62" text-anchor="middle">${esc(w.nodes[1])}</text></g>
+<g class="wires__node wires__node--3"><circle cx="316" cy="32" r="9"/><text x="316" y="62" text-anchor="middle">${esc(w.nodes[2])}</text></g>
+</svg>
+<figcaption class="sr-only">${esc(w.before)} ${esc(w.after)}</figcaption>
+</figure>`;
+}
+
 export function problems(t) {
   const names = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it.name]));
   const fd = t.s4.fixDemo;
@@ -95,6 +115,7 @@ ${kind === 'signup' ? `<p class="fd-note" aria-hidden="true">${esc(t.s6.b.simpli
 <div class="section__head">
 <h2 id="problems-title" data-enter="lines">${accent(t.problems.h2)}</h2>
 </div>
+${wiresBlock(t)}
 <ul class="pcs" role="list" data-demo="problems" data-enter="stagger">
 ${cards}
 </ul>

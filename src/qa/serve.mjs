@@ -50,7 +50,7 @@ export function startServer({ root, port = 0, rewriteOrigin = null, noCache = fa
     server.listen(port, '127.0.0.1', () => {
       const { port: p } = server.address();
       localOrigin = `http://127.0.0.1:${p}`;
-      resolve({ url: localOrigin, close: () => new Promise((r) => server.close(r)) });
+      resolve({ url: localOrigin, close: () => new Promise((r) => { server.close(r); server.closeAllConnections?.(); }) });
     });
   });
 }

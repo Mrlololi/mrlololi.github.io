@@ -134,8 +134,8 @@ test('8/9/10. chips, tools marquee, quotes, home order, four projects, transcrip
   assert.match(js('sections.js'), /once\(path, 0\.3,/);
 });
 
-test('11/12/13/14. Launch flow picture, EN audience line, 404 order, video and eyebrow', () => {
-  assert.match(deHome, /<div class="viz viz--flow" aria-hidden="true"><ol class="flow4" role="list"><li class="flow4__n flow4__n--1"><span class="flow4__dot"><\/span><span class="flow4__name">Formular<\/span>/);
+test('11/12/13/14. Launch thread picture (EXT-09), EN audience line, 404 order, video and eyebrow', () => {
+  assert.match(deHome, /<div class="viz viz--flow viz--thread" aria-hidden="true">\n<p class="thread__trig">Zahlung: 3 Raten gewählt<\/p>\n<span class="thread__stem"><\/span>\n<p class="thread__out"><span class="thread__act">Erinnerungs-Ablauf aktiv<\/span><span class="thread__badge">Gesendet<\/span><\/p>/);
   assert.ok(!/class="viz viz--hub"/.test(deHome));
   assert.match(enHome, /For online course creators selling in Austria, Germany and Switzerland/);
   assert.match(enHome, /<p class="services__audience">Selling to German-speaking customers\? I set up double opt-in, German-language emails and your legal pages \(with your texts\)\.<\/p>/);

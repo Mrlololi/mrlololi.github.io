@@ -725,6 +725,13 @@ export default {
       repaired: 'Repaired. This way:',
     },
     fixDemo: { paid: 'Instalment 2 paid', inboxOk: 'arrived' },
+    wires: {
+      before: 'Before: tangled connections, faults only show up during launch.',
+      after: 'After: one clean line from the form to the course.',
+      btnTidy: 'Tidy up',
+      btnBefore: 'Show before',
+      nodes: ['Form', 'ActiveCampaign', 'Course'],
+    },
     // The English video comes later: until then the four steps as a static strip.
     strip: {
       h2: 'The path of a *sign-up*',
@@ -761,6 +768,8 @@ export default {
       promise: '30-day promise: if a flow I built does not work as agreed within the first 30 days after handover, I fix it free of charge. On top of statutory warranty rights.',
       more: 'More services',
       flow: ['Form', 'Payment', 'Access', 'Emails'],
+      scanner: { label: 'Example', nodes: ['Form', 'SPF & email', 'Course access'], bad: 'Check', ok: 'checked' },
+      thread: { trigger: 'Payment: 3 instalments chosen', action: 'Reminder flow active', sent: 'Sent' },
       rows: {
         website: 'A one-pager, published and handed over.',
         ki: 'Draft replies your team only has to check. Optional care €90 a month.',

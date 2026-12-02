@@ -10,13 +10,6 @@ import { demo } from './kit/motion.js';
 
 export function init() {
   initWf16();
-  const cards = document.querySelector('.pkgs-wrap[data-demo="prices"]');
-  if (cards) {
-    chain(cards, [['.viz--quick', 0, 1800], ['.viz--check', 1000, 2300], ['.viz--flow', 2100, 1700], ['.days', 2600, 1800]], {
-      tap: '.viz, .days',
-      rest: 600,
-    });
-  }
   const more = document.querySelector('.more[data-demo="more"]');
   if (more) {
     const fold = more.querySelector('.more__fold');

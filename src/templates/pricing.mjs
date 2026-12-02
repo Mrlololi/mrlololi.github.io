@@ -20,10 +20,20 @@ const VIZ = {
 <p class="mini-co__pay">${esc(q.pay)}</p>
 </div>`;
   },
-  check: (t) => `<div class="viz viz--check" aria-hidden="true"><ul class="scan" role="list">${t.s4.starter.check.map((l, i) => `<li style="--i:${i}">${esc(l)}</li>`).join('')}</ul><span class="scan__lens"></span></div>`,
-  // Stage 6f: four nodes on a line that light one after another (the hub with its tools was the
-  // emptiest picture).
-  launch: (t) => `<div class="viz viz--flow" aria-hidden="true"><ol class="flow4" role="list">${t.s6.pricing.flow.map((n, i) => `<li class="flow4__n flow4__n--${i + 1}"><span class="flow4__dot"></span><span class="flow4__name">${esc(n)}</span></li>`).join('')}</ol></div>`,
+  // Design v7 Stage 3 (MRL-05): scanner passes Formular, SPF & Mail, Kurszugang; red node turns green «geprüft».
+  check: (t) => {
+    const s = t.s6.pricing.scanner;
+    return `<div class="viz viz--check viz--scan" aria-hidden="true"><span class="scan-ex">${esc(s.label)}</span><div class="scan-stage"><span class="scan-beam"></span><ul class="scan-nodes" role="list"><li class="scan-node scan-node--ok">${esc(s.nodes[0])}</li><li class="scan-node scan-node--target"><span>${esc(s.nodes[1])}</span><span class="scan-pill" data-bad="${esc(s.bad)}" data-ok="${esc(s.ok)}">${esc(s.ok)}</span></li><li class="scan-node scan-node--ok">${esc(s.nodes[2])}</li></ul></div></div>`;
+  },
+  // Design v7 Stage 3 (EXT-09): growing thin vertical thread from payment trigger to reminder flow + «Gesendet».
+  launch: (t) => {
+    const th = t.s6.pricing.thread;
+    return `<div class="viz viz--flow viz--thread" aria-hidden="true">
+<p class="thread__trig">${esc(th.trigger)}</p>
+<span class="thread__stem"></span>
+<p class="thread__out"><span class="thread__act">${esc(th.action)}</span><span class="thread__badge">${esc(th.sent)}</span></p>
+</div>`;
+  },
   website: (t) => {
     const w = t.s4.projects.site;
     return `<div class="viz viz--site" aria-hidden="true"><div class="mini-browser"><p class="mini-browser__bar"><i></i><i></i><i></i><span>${esc(w.url)}</span></p><div class="mini-browser__page">${w.blocks.map((b, i) => `<span class="blk blk--${i + 1}">${esc(b)}</span>`).join('')}</div></div></div>`;

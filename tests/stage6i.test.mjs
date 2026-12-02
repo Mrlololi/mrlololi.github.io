@@ -13,9 +13,7 @@ const byFile = Object.fromEntries(all.map((p) => [p.file, p.html]));
 const css = readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8');
 const js = (f) => readFileSync(new URL(`../assets/js/${f}`, import.meta.url), 'utf8');
 
-test('1. nothing changes height near the video: slider range kept, no content-visibility, steady counter and bubble', () => {
-  assert.match(css, /\.js \.ba__control \{ display: grid; visibility: hidden; \}/);
-  assert.match(css, /\.js \.ba\.is-ready \.ba__control \{ visibility: visible; \}/);
+test('1. nothing changes height near the video: no content-visibility, steady counter and bubble', () => {
   assert.ok(!/content-visibility:\s*auto/.test(css), 'no section is measured at a placeholder height');
   assert.match(css, /\.sig__n \{ display: inline-block; min-width: 2ch;/);
   assert.match(js('contact.js'), /contact__ghost/);

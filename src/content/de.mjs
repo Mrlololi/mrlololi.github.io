@@ -758,6 +758,13 @@ export default {
       repaired: 'Repariert. Hier geht es weiter:',
     },
     fixDemo: { paid: 'Rate 2 bezahlt', inboxOk: 'angekommen' },
+    wires: {
+      before: 'Vorher: lose Verbindungen, Fehler fallen erst im Launch auf.',
+      after: 'Nachher: eine klare Leitung vom Formular bis in den Kurs.',
+      btnTidy: 'Aufräumen',
+      btnBefore: 'Vorher zeigen',
+      nodes: ['Formular', 'ActiveCampaign', 'Kurs'],
+    },
     video: {
       h2: 'Der Weg einer *Anmeldung*',
       text: 'Was zwischen Anmeldung und Kurszugang passiert, in 50 Sekunden und ohne Ton.',
@@ -811,6 +818,8 @@ export default {
       more: 'Weitere Leistungen',
       // Stage 6f: the Launch-Setup picture, four steps that light one after another.
       flow: ['Formular', 'Zahlung', 'Zugang', 'E-Mails'],
+      scanner: { label: 'Beispiel', nodes: ['Formular', 'SPF & Mail', 'Kurszugang'], bad: 'Prüfen', ok: 'geprüft' },
+      thread: { trigger: 'Zahlung: 3 Raten gewählt', action: 'Erinnerungs-Ablauf aktiv', sent: 'Gesendet' },
       rows: {
         website: 'Ein One-Pager, fertig veröffentlicht.',
         ki: 'Antwortentwürfe, die Ihr Team nur noch prüft. Pflege optional 90 € pro Monat.',

@@ -49,16 +49,18 @@ test('tool row: marquee again with its copy hidden from screen readers; the labe
   assert.match(js('motion.js'), /!before\.classList\.contains\('tools'\)/, 'the band does not drift');
 });
 
-test('prices: pictures animated again, small pictures on the One-Pager and KI rows, the 30-day strip', () => {
-  for (const c of ['viz--quick', 'viz--check', 'viz--hub', 'viz--site', 'viz--chat']) assert.ok(deHome.includes(c), c);
-  assert.match(deHome, /<span class="scan__lens"><\/span>/);
+test('prices (Stage 3): MRL-05 scanner, EXT-09 thread, small pictures on One-Pager and KI rows, 30-day strip', () => {
+  for (const c of ['viz--quick', 'viz--scan', 'viz--thread', 'viz--site', 'viz--chat']) assert.ok(deHome.includes(c), c);
+  assert.match(deHome, /<span class="scan-ex">Beispiel<\/span>[\s\S]*<span class="scan-beam"><\/span>[\s\S]*Formular[\s\S]*SPF &amp; Mail[\s\S]*geprüft[\s\S]*Kurszugang/);
   assert.match(deHome, /<ol class="days" role="list" aria-hidden="true"><li>Tag 1<\/li><li>Tag 14<\/li><li>Tag 30<\/li><\/ol>/);
   assert.ok(!/item__cta::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8')), 'the price card is not one big link (calm cursor)');
 });
 
-test('problems (Stage 2): repeated slider block above the three problem cards is removed', () => {
+test('problems (Stage 3): MRL-04 wires with «Aufräumen» button replaces legacy slider; both states readable as text', () => {
   const p = deHome.slice(deHome.indexOf('id="problems"'), deHome.indexOf('<ul class="pcs"'));
   assert.ok(!/<figure class="ba">/.test(p), 'old Vorher/Nachher slider removed');
+  assert.match(p, /<figure class="wires card demo" data-demo="wires"[^>]*data-tidy="Aufräumen"/);
+  assert.match(p, /<figcaption class="sr-only">Vorher:[\s\S]*Nachher:[\s\S]*<\/figcaption>/);
 });
 
 // R3 (December release): the embedded run-log became one teaser card (the tool page and the sample report);
