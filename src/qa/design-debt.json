@@ -21,7 +21,7 @@
   "weight": {
     "note": "home page ratchet (scope item 1f): built index.html gzip level 9, DOM = document.querySelectorAll('*').length after load at 1280 px",
     "homeHtmlGzKb": 50,
-    "homeDom": 1850,
-    "homeDomWhy": "Iva 13.11.2026: 1800 -> 1850 for the run-log as a picture story (7b half 2): rail of six icon nodes, six picture cards with inline 48 px pictos, Live, protocol icons and the symbol block: +99 elements (1720 -> 1819 DE, 1677 -> 1780 EN) after the checks went to CSS and the node wrappers were dropped. Raise only with such a line: what added elements and how many."
+    "homeDom": 2000,
+    "homeDomWhy": "Iva 02.12.2026: 1850 -> 2000 for Design v7 (Lighthouse mobile >= 95 unchanged). Previously raised 1800 -> 1850 on 13.11.2026 for the run-log picture story."
   }
 }

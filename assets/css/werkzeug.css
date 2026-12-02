@@ -56,8 +56,8 @@
 .ek-logik .mascot { display: block; width: 3.5rem; height: auto; overflow: visible; }
 .ek-panels { display: grid; gap: var(--space-4); }
 .ek-panel { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
-.ek-ready .ek-panel { grid-area: 1 / 1; visibility: hidden; }
-.ek-ready .ek-panel.is-active { visibility: visible; }
+.js .ek-panel { grid-area: 1 / 1; visibility: hidden; }
+.js .ek-panel.is-active { visibility: visible; }
 .ek-panel h3 { font-size: var(--step-1); line-height: 1.25; }
 .ek-panel p, .ek-panel dl { margin: 0; }
 .ek-panel__step { font-size: var(--step--1); font-weight: 700; color: var(--ink-soft); }
@@ -70,10 +70,10 @@
 .ek-mail figcaption { justify-self: start; }
 .ek-mail blockquote { margin: 0; font-family: var(--font-accent); font-style: italic; font-size: var(--step-1); }
 .ek-panel--intact { display: none; }
-.ek-ready .ek-panel--intact { display: grid; }
+.js .ek-panel--intact { display: grid; }
 .ek-actions { margin: 0; }
 .ek-reset { display: none; }
-.ek-ready .ek-reset { display: inline-flex; }
+.js .ek-reset { display: inline-flex; }
 
 .ek-sec { padding-block: var(--section); background: var(--sec-paper); }
 .ek-text { max-width: var(--measure); }

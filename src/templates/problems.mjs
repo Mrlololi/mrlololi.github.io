@@ -91,6 +91,7 @@ ${kind === 'signup' ? `<p class="fd-note" aria-hidden="true">${esc(t.s6.b.simpli
     .join('\n');
 
   return `<section class="section problems bg-blue edge" id="problems" aria-labelledby="problems-title">
+<div class="cable" data-enter aria-hidden="true"></div>
 <div class="wrap">
 <div class="section__head">
 <h2 id="problems-title" data-enter="lines">${accent(t.problems.h2)}</h2>

@@ -6,12 +6,20 @@ import { footerMascots } from './mascots.mjs';
 import { iconSymbols } from '../../assets/js/kit/icons.mjs';
 
 // Sources of truth: assets/css/components.css (tokens and shared components, Stage 6), kit.css (card
-// kinds and icons, Stage 7b) and main.css, inlined in this order; comments and indentation stripped.
-const css = ['components', 'kit', 'main'].map((f) => readFileSync(new URL(`../../assets/css/${f}.css`, import.meta.url), 'utf8')).join('\n')
-  .replace(/\/\*[\s\S]*?\*\//g, '')
-  .replace(/\n\s*/g, '\n')
-  .replace(/\n{2,}/g, '\n')
-  .trim();
+// kinds and icons, Stage 7b) and main.css, inlined in this order; comments and safe whitespace stripped.
+const minifyCss = (s) => {
+  const strings = [];
+  return s
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(["'])(?:\\.|(?!\1).)*\1/g, (m) => `\0${strings.push(m) - 1}\0`)
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>~])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
+    .replace(/;}/g, '}')
+    .replace(/\0(\d+)\0/g, (_, i) => strings[i])
+    .trim();
+};
+const css = minifyCss(['components', 'kit', 'main'].map((f) => readFileSync(new URL(`../../assets/css/${f}.css`, import.meta.url), 'utf8')).join('\n'));
 
 // page: { key, path, altPath, title, description, noindex?, ogImage?, ld? }. Every indexable page has a
 // canonical; hreflang only where a DE/EN pair exists (the Ratgeber is German only).

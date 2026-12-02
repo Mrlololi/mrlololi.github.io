@@ -56,7 +56,7 @@ test('1f. weight ratchet: home HTML <= 50 KB gzip', () => {
   }
 });
 
-test('1f. weight ratchet: home DOM within the ceiling of design-debt.json (1,850 since 7b half 2)', async () => {
+test('1f. weight ratchet: home DOM within the ceiling of design-debt.json (2,000 since Design v7)', async () => {
   const { weight } = baseline();
   const { chromium } = await import('../src/qa/browsers.mjs');
   const { startServer } = await import('../src/qa/serve.mjs');

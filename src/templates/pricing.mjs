@@ -108,7 +108,7 @@ ${chooser}
 ${MAIN.map((id) => card(t, items[id], config.contact_email, config)).join('\n')}
 </ul>
 <div class="promise-row">
-<div class="promise">${check}<p>${esc(p.promise)}</p>
+<div class="promise"><p>${esc(p.promise)}</p>
 <ol class="days" role="list" aria-hidden="true">${t.s6.c.days.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
 </div>
 </div>

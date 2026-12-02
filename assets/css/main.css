@@ -868,10 +868,9 @@ html:not(.js) .brief__preview { display: none; }
 @media (min-width: 900px) { .chooser__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .chooser__list a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.3em; min-height: 2.75rem; color: var(--ink); }
 .pkgs { display: grid; gap: var(--space-4); }
-.item { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); scroll-margin-top: calc(var(--header-h) + var(--space-5)); }
+.item { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--card); border-bottom: 4px solid var(--line); scroll-margin-top: calc(var(--header-h) + var(--space-5)); }
 @media (min-width: 900px) {
-  .pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .item { gap: 0; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-3); }
+  .pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
 }
 .item__head { display: grid; gap: var(--space-1); align-content: start; }
 .item__badge { justify-self: start; }
@@ -905,10 +904,19 @@ html:not(.js) .brief__preview { display: none; }
 .claudia-shots img { width: 100%; height: auto; }
 @media (min-width: 800px) { .claudia-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .rl-teaser { display: grid; gap: var(--space-2); max-width: 46rem; margin: var(--space-5) auto 0; padding: var(--space-4); }
-.item__actions { display: grid; justify-items: start; align-content: end; gap: var(--space-1); }
+.item__actions { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.item:not(.item--check) .item__cta { margin-top: auto; }
 .item__more { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--step--1); font-weight: 700; }
 .item__cta { margin: 0; }
-.item--check { border: 2px solid var(--lav-ink); }
+.item--quick { border-bottom-color: var(--blue-ink); }
+.item--check { border: 2px solid var(--pink-ink); border-bottom-width: 4px; box-shadow: var(--shadow-raised); }
+.item--launch { border-bottom-color: var(--pist-ink); }
+.pkgs .item .viz { order: -1; margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-1); padding: var(--space-5) var(--space-4) var(--space-4); min-height: 9rem; border: 0; border-bottom: var(--surface-line); border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0; }
+.item--quick .viz { background: var(--blue-tint); }
+.item--check .viz { background: var(--pink-tint); padding-top: var(--space-6); }
+.item--launch .viz { background: var(--pist-tint); }
+.item--check .item__bullets li:last-child { margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-field); background: var(--card); border: var(--surface-line); border-left: 3px solid var(--pink-ink); box-shadow: var(--shadow-soft); align-items: flex-start; }
+.item--check .item__bullets li:last-child::before { width: 1.75rem; height: 1.75rem; margin-top: 0; border-radius: 0; background: var(--deko-siegel) center / contain no-repeat; }
 .item:target, .row:target { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) { .item:target, .row:target { animation: target-ring 1.2s ease-out both; } }
 @keyframes target-ring { from { outline-color: transparent; } 17% { outline-color: var(--ink); } }
@@ -927,8 +935,9 @@ html:not(.js) .brief__preview { display: none; }
 .viz--hub { grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; gap: 0.35rem 0.5rem; }
 .hub__centre { grid-column: 1 / -1; justify-self: center; padding: 0.35rem 0.6rem; border-radius: 10px; background: var(--pink); border: 1.5px solid var(--ink); font-weight: 700; white-space: nowrap; }
 .hub__sat { padding: 0.1rem 0.45rem; border-radius: 6px; background: #fff; border: 1px solid var(--lav-ink); white-space: nowrap; justify-self: center; }
-.promise { display: flex; align-items: flex-start; gap: var(--space-2); max-width: 46rem; padding: var(--space-3) var(--space-4); border-radius: var(--radius-field); background: var(--pist-tint); font-weight: 600; }
-.promise .viz-check { width: 1.1rem; height: 1.1rem; margin-top: 0.2em; }
+.promise { display: flex; align-items: center; gap: var(--space-3); max-width: 46rem; padding: var(--space-4) var(--space-5); border-radius: var(--radius-field); background: var(--card); border: var(--surface-line); border-left: 4px solid var(--pist-ink); box-shadow: var(--shadow-soft); font-weight: 600; }
+.promise::before { content: ""; flex: none; width: 2.5rem; height: 2.5rem; background: var(--deko-siegel) center / contain no-repeat; }
+.promise .viz-check { display: none; }
 .more { display: grid; gap: var(--space-3); }
 .more__title { font-size: var(--step-1); }
 .rows { display: grid; gap: var(--space-2); }
@@ -1164,8 +1173,8 @@ html:not(.js) .calc__fields { display: none; }
 .rl-toollink { display: flex; width: fit-content; margin: var(--space-3) auto 0; text-align: center; color: var(--ink); }
 .vid__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-6); color: var(--ink); }
 /* Prices: «Empfohlener Start» sits on the top border, so names and prices share one line. */
-.item--check .item__badge { position: absolute; top: 0; left: var(--space-5); transform: translateY(-50%); margin: 0; background: #EEEAF8; border: 1px solid var(--lav-ink); }
-.item--check { border-width: 2px; }
+.item--check .item__badge { position: absolute; top: 0; left: var(--space-5); transform: translateY(-50%); z-index: 2; margin: 0; background: var(--pink-tint); color: var(--pink-ink); border: 1px solid var(--pink-ink); }
+.item--check { border-width: 2px; border-bottom-width: 4px; }
 .chooser__list { gap: var(--space-2) var(--space-4); }
 .chooser__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem var(--space-3); min-height: 2.75rem; height: 100%; padding: var(--space-2) var(--space-4); border-radius: 14px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .chooser__to { white-space: nowrap; color: var(--lav-ink); }
@@ -1217,13 +1226,12 @@ html:not(.js) .calc__fields { display: none; }
 .tools__copy { display: none; }
 .tools__list { row-gap: var(--space-2); }
 @media (prefers-reduced-motion: no-preference) {
-  .js .tools__in:is([data-play="start"], [data-play="run"]) .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .js .tools__in:is([data-play="start"], [data-play="run"]) .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 4rem, var(--ink) calc(100% - 4rem), transparent); mask-image: linear-gradient(90deg, transparent, var(--ink) 4rem, var(--ink) calc(100% - 4rem), transparent); }
   .js .tools__in:is([data-play="start"], [data-play="run"]) .marquee__track { width: max-content; }
-  .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__list { flex-wrap: nowrap; padding-inline-end: var(--space-2); }
+  .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__list { flex-wrap: nowrap; padding-inline-end: var(--space-6); }
   .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__copy { display: flex; }
-  /* Stage 6f: about 20 px a second (main.js sets --marquee-s from the row width), soft edges, it holds
-     under the pointer and while a chip has the focus. */
-  .tools__in[data-play="run"] .marquee__track { animation: marquee var(--marquee-s, 60s) linear infinite; }
+  /* Stage 1 (ВЫБОР 7 A): slower ambient marquee, soft edge fade, pauses on hover, focus and global pause. */
+  .tools__in[data-play="run"] .marquee__track { animation: marquee calc(var(--marquee-s, 60s) * 1.5) linear infinite; }
   .tools__in[data-play="run"] .marquee:is(:hover, :focus-within) .marquee__track { animation-play-state: paused; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -1856,13 +1864,48 @@ html:not(.js) .faq__cats { display: none; }
 /* ---------- Editorial & Motion Upgrade (27.11.2026): full-bleed texture, ribbons, dual hero quotes,
    symmetric references with tool marquees, FAQ hierarchy, floating pill header & sticky CTA ---------- */
 
-/* 1. Full-bleed subtle dot texture & sweeping organic ribbons (pure CSS tokens, zero DOM cost) */
-.bg-hero { background-image: var(--ribbon-hero), var(--sec-hero); background-size: cover, auto; background-position: center; background-repeat: no-repeat; }
-.bg-pink, .bg-blue, .bg-pist, .bg-lav, .bg-peach { background-image: var(--tex-dots); background-size: 24px 24px; }
-#process.bg-blue, #projects.bg-lav { background-image: var(--ribbon-band), var(--tex-dots); background-size: 100% auto, 24px 24px; background-position: center bottom, top left; background-repeat: no-repeat, repeat; }
+/* 1. Design v7 Stage 1 (CL-01): very soft blurred colour clouds (brand pastels; no dots, crosses, grid, ribbons, Lesefeld). */
+.bg-hero { background-image: var(--clouds-hero), var(--sec-hero); background-repeat: no-repeat; }
+.bg-pink, .bg-peach { background-image: var(--clouds-warm); background-repeat: no-repeat; }
+.bg-blue, .bg-pist, .bg-lav { background-image: var(--clouds-cool); background-repeat: no-repeat; }
 
-/* 2. Claudia-inspired subtle pastel highlighter sweep under italic accent headings */
-h1 .accent, h2 .accent { background-image: linear-gradient(transparent 74%, var(--hl-mark) 74%, var(--hl-mark) 94%, transparent 94%); padding-inline: 0.06em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* 2. H1 hand-drawn double pen stroke under italic accent (drawn once in 0.6 s after first paint; H2 plain italic) */
+h1 .accent { position: relative; display: inline-block; padding-inline: 0.04em; }
+h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.14em; height: 0.34em; background: var(--pen-stroke) center / 100% 100% no-repeat; pointer-events: none; transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion="paused"]) h1 .accent::after { animation: pen-draw 0.6s var(--ease-soft) 0.2s 1 both; }
+}
+@keyframes pen-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 2b. Section join cable (ВЫБОР 4 A + C: at most twice on home, pulse runs once when entering view) */
+.cable { position: relative; width: min(100% - 2 * var(--gutter), 26rem); height: 1.5rem; margin: calc(-1 * var(--space-4)) auto var(--space-5); background: var(--cable-svg) center / contain no-repeat; overflow: hidden; pointer-events: none; }
+.cable::after { content: ""; position: absolute; left: 3%; top: 50%; width: 3.5rem; height: 3px; margin-top: -1.5px; border-radius: var(--radius-pill); background: var(--lav-ink); visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+  html.js:not([data-motion="paused"]) .cable[data-entered]::after { animation: cable-pulse 1.4s var(--ease-io) 0.2s 1 both; }
+}
+@keyframes cable-pulse {
+  0% { visibility: hidden; transform: translateX(0); }
+  1% { visibility: visible; transform: translateX(0); }
+  99% { visibility: visible; transform: translateX(20rem); }
+  100% { visibility: hidden; transform: translateX(20rem); }
+}
+
+/* 2c. Tools strip «Ich arbeite mit» (ВЫБОР 7 A): 24 px monochrome category icons from our line set, colour on hover */
+.tools__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+.tools__list li { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: var(--step--1); line-height: 1.5rem; white-space: nowrap; transition: color var(--t-ui) ease; }
+.tools__list li::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background-color: currentColor; -webkit-mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; }
+.tools__list li:nth-child(2)::before, .tools__list li:nth-child(3)::before { -webkit-mask-position: -1.5rem 0; mask-position: -1.5rem 0; }
+.tools__list li:nth-child(4)::before, .tools__list li:nth-child(7)::before, .tools__list li:nth-child(8)::before { -webkit-mask-position: -3rem 0; mask-position: -3rem 0; }
+.tools__list li:nth-child(5)::before { -webkit-mask-position: -4.5rem 0; mask-position: -4.5rem 0; }
+.tools__list li:nth-child(6)::before { -webkit-mask-position: -6rem 0; mask-position: -6rem 0; }
+.tools__list li:nth-child(9)::before { -webkit-mask-position: -7.5rem 0; mask-position: -7.5rem 0; }
+@media (hover: hover) {
+  .tools__list li:nth-child(1):hover, .tools__list li:nth-child(7):hover { color: var(--blue-ink); }
+  .tools__list li:nth-child(2):hover { color: var(--peach-ink); }
+  .tools__list li:nth-child(3):hover, .tools__list li:nth-child(4):hover, .tools__list li:nth-child(5):hover { color: var(--lav-ink); }
+  .tools__list li:nth-child(6):hover, .tools__list li:nth-child(9):hover { color: var(--pist-ink); }
+  .tools__list li:nth-child(8):hover { color: var(--ink); }
+}
 
 /* 3. Wispr Flow-inspired floating rounded-pill header on desktop scroll (constant padding-inline -> exact 0 CLS) */
 @media (min-width: 800px) {
@@ -1885,7 +1928,7 @@ h1 .accent, h2 .accent { background-image: linear-gradient(transparent 74%, var(
 .ref__head { min-height: 3rem; }
 .ref__marquee { width: 100%; overflow: hidden; contain: inline-size; }
 .ref__marquee-track { display: flex; width: max-content; }
-.ref__tools { flex-wrap: nowrap; padding-inline-end: var(--space-2); }
+.ref__marquee .ref__tools { flex-wrap: nowrap; padding-inline-end: var(--space-2); }
 .ref__tools li { white-space: nowrap; }
 .ref__tools--copy { display: none; }
 @media (prefers-reduced-motion: no-preference) {
