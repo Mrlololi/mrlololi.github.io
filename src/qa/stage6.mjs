@@ -325,19 +325,57 @@ export async function checkStage6(browser, base) {
     check('price pictures: every picture moves (checkout, list, launch, 30 days)', seen.size >= 4, [...seen].join(' | '));
     await page.close();
   }
-  // Design v7 Stage 3 (MRL-04): wires «Aufräumen» toggles tangled <-> clean on desktop and phone, both states in sr-only.
-  for (const w of [1440, 390]) {
-    const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
+  // Design v7 polish (03.12.2026): Variant B header (pill from y=0, never hides, transparent nav list on desktop),
+  // .tools__copy hidden when paused/reduced, and Claudia/Alexandra reference cards aligned via subgrid.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.locator('.wires').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(2400);
-    const s0 = await page.evaluate(() => document.querySelector('.wires').dataset.state);
-    await page.click('.wires__btn');
-    const s1 = await page.evaluate(() => ({ state: document.querySelector('.wires').dataset.state, btn: document.querySelector('.wires__btn').textContent }));
-    await page.click('.wires__btn');
-    const s2 = await page.evaluate(() => document.querySelector('.wires').dataset.state);
-    check(`wires (MRL-04) @${w}: button toggles tangled <-> clean`, s0 === 'clean' && s1.state === 'chaos' && /Aufräumen/.test(s1.btn) && s2 === 'clean', JSON.stringify({ s0, s1, s2 }));
+    await page.waitForTimeout(400);
+    const topState = await page.evaluate(() => {
+      const h = document.querySelector('.site-header');
+      const hi = h.querySelector('.site-header__in');
+      const list = h.querySelector('.site-nav__list');
+      return {
+        navBg: getComputedStyle(list).backgroundColor,
+        pillRadius: parseFloat(getComputedStyle(hi).borderRadius),
+        hidden: h.classList.contains('is-hidden'),
+        transform: getComputedStyle(h).transform,
+      };
+    });
+    await page.evaluate(() => scrollTo(0, 600));
+    await page.waitForTimeout(350);
+    const midState = await page.evaluate(() => {
+      const h = document.querySelector('.site-header');
+      const hi = h.querySelector('.site-header__in');
+      return {
+        scrolled: h.classList.contains('is-scrolled'),
+        hidden: h.classList.contains('is-hidden'),
+        transform: getComputedStyle(h).transform,
+        top: Math.round(hi.getBoundingClientRect().top),
+      };
+    });
+    check('header (Variant B) @1440: pill from y=0, transparent nav list, never hides on scroll',
+      topState.navBg === 'rgba(0, 0, 0, 0)' && topState.pillRadius > 20 && !topState.hidden && topState.transform === 'none'
+      && midState.scrolled && !midState.hidden && midState.transform === 'none' && midState.top >= 8 && midState.top <= 24,
+      JSON.stringify({ topState, midState }));
+    await page.evaluate(() => document.getElementById('references').scrollIntoView({ block: 'start' }));
+    await page.waitForTimeout(400);
+    const refAlign = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.refs__list > .ref--scroll')];
+      const tops = (sel) => cards.map((c) => Math.round(c.querySelector(sel).getBoundingClientRect().top));
+      return { h3: tops('h3'), marquee: tops('.ref__marquee'), browser: tops('.browser'), quote: tops('.quote'), honest: tops('.ref__honest') };
+    });
+    const aligned = Object.values(refAlign).every(([a, b]) => Math.abs(a - b) <= 2);
+    check('references subgrid @1440: Claudia and Alexandra rows (title, tags, browser, quote, footer) align horizontally', aligned, JSON.stringify(refAlign));
     await page.close();
+  }
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto(base + '/', { waitUntil: 'load' });
+    const copyDisplay = await page.evaluate(() => getComputedStyle(document.querySelector('.tools__copy')).display);
+    check('tools strip (reduced motion): .tools__copy stays display:none (no duplicate block)', copyDisplay === 'none', copyDisplay);
+    await ctx.close();
   }
   // R3 (December release): the run-log tab left home; one teaser card leads to /werkzeuge/ein-kauf/ (where the
   // run-log lives, tested in tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.

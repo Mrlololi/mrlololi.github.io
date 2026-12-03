@@ -46,7 +46,7 @@ test('loops.js: loop while visible, pause kept for the visit, no cap on plays', 
 test('tool row: marquee again with its copy hidden from screen readers; the label inside the band', () => {
   assert.match(deHome, /<div class="wrap tools__in demo" data-demo="tools">\n<p class="tools__label" id="tools-title">Ich arbeite mit<\/p>\n<div class="marquee">/);
   assert.match(deHome, /<ul class="tools__list tools__copy" role="list" aria-hidden="true">/);
-  assert.match(js('motion.js'), /!before\.classList\.contains\('tools'\)/, 'the band does not drift');
+  assert.ok(!/0\.06 \* innerHeight/.test(js('motion.js')), 'no upward drift on any section');
 });
 
 test('prices (Stage 3 + Stage P): MRL-05 scanner, EXT-09 thread, Quick-Fix card, 30-day strip (no One-Pager/KI rows on home)', () => {
@@ -58,11 +58,11 @@ test('prices (Stage 3 + Stage P): MRL-05 scanner, EXT-09 thread, Quick-Fix card,
   assert.ok(!/item__cta::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8')), 'the price card is not one big link (calm cursor)');
 });
 
-test('problems (Stage 3): MRL-04 wires with «Aufräumen» button replaces legacy slider; both states readable as text', () => {
+test('problems: directly the three problem cards under H2 (wires and .cable archived in _alt/)', () => {
   const p = deHome.slice(deHome.indexOf('id="problems"'), deHome.indexOf('<ul class="pcs"'));
   assert.ok(!/<figure class="ba">/.test(p), 'old Vorher/Nachher slider removed');
-  assert.match(p, /<figure class="wires card demo" data-demo="wires"[^>]*data-tidy="Aufräumen"/);
-  assert.match(p, /<figcaption class="sr-only">Vorher:[\s\S]*Nachher:[\s\S]*<\/figcaption>/);
+  assert.ok(!/<figure class="wires/.test(p), 'MRL-04 wires card removed and archived');
+  assert.ok(!/class="cable"/.test(deHome), 'decorative .cable dividers removed and archived');
 });
 
 // R3 (December release): the embedded run-log became one teaser card (the tool page and the sample report);

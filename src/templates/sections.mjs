@@ -223,7 +223,6 @@ export function contact(t, config) {
   const email = config.contact_email;
   const subjectOnly = `mailto:${email}?subject=${t.contact.subject}`;
   return `<section class="section contact bg-pink edge" id="contact" aria-labelledby="contact-title">
-<div class="cable" data-enter aria-hidden="true"></div>
 <div class="wrap contact__grid">
 <div class="contact__main">
 <h2 class="contact__title" id="contact-title" data-enter="lines">${accent(t.contact.h2)}</h2>

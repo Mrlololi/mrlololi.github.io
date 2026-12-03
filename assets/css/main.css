@@ -79,7 +79,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  scroll-padding-top: calc(var(--header-h) + var(--space-5));
   background: var(--sec-pink);
 }
 /* A full-height column: on short pages the dark footer still ends at the bottom of the window. */
@@ -151,10 +151,9 @@ main:focus { outline: none; }
   position: sticky; top: 0; z-index: 50;
   background: var(--sec-pink);
   border-bottom: 1px solid transparent;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
-.site-header.is-hidden { transform: translateY(-100%); }
 .site-header__in {
   width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto;
   min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
@@ -223,7 +222,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 
 /* ---------- Sections and cards ---------- */
 .section { padding-block: var(--section); }
-.section__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); max-width: 46rem; }
+.section__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); max-width: 46rem; }
 
 
 /* ---------- Footer ---------- */
@@ -398,8 +397,8 @@ html:not(.js) .site-nav__toggle { display: none; }
   :root { --dock-r: 24px; }
 }
 .edge { position: relative; margin-top: calc(-1 * var(--dock-r)); border-radius: calc(var(--dock, 1) * var(--dock-r)) calc(var(--dock, 1) * var(--dock-r)) 0 0; }
-.tools { padding-block: var(--space-6) calc(var(--space-6) + var(--dock-r)); }
-.section { padding-bottom: calc(var(--section) + var(--dock-r) - 2rem); }
+.tools { padding-block: var(--space-4) calc(var(--space-4) + var(--dock-r)); }
+.section { padding-bottom: calc(var(--section) + var(--dock-r) - 1rem); }
 .site-footer.bg-ink { border-top: 0; padding-top: calc(var(--space-6) + 1rem); }
 .bg-ink .site-footer__links a, .site-footer.bg-ink { color: var(--on-ink); }
 .bg-ink .site-footer__links a:hover { color: #fff; }
@@ -1610,9 +1609,8 @@ html[data-motion="paused"] .ref--scroll .browser__view { overflow-y: auto; }
 @media (min-width: 900px) { .nf__main { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); } }
 .nf__text { display: grid; gap: var(--space-4); justify-items: start; text-align: left; }
 .nf__pic { display: grid; gap: var(--space-2); justify-items: center; }
-/* Accessibility leftovers: an opaque phone menu (the eyebrow reads --pink-ink since Stage 7b). */
-.site-header[data-variant="light"] .site-nav__list { background: #FDF9F6; }
-@media (max-width: 799.98px) { .js .site-nav__list { background: #FDF9F6; } }
+/* Accessibility leftovers: an opaque phone menu ONLY on phones (< 800 px). */
+@media (max-width: 799.98px) { .js .site-nav__list, .site-header[data-variant="light"] .site-nav__list { background: #FDF9F6; } }
 
 /* Stage 6f fixes: the round pause buttons keep 44 x 44 px wherever they sit; the current run-log
    step is marked without a thicker border (no 2 px height change); the tilted quotes never widen
@@ -1745,21 +1743,13 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 }
 @keyframes pen-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* 2b. Section join cable (ВЫБОР 4 A + C: at most twice on home, pulse runs once when entering view) */
-.cable { position: relative; width: min(100% - 2 * var(--gutter), 26rem); height: 1.5rem; margin: calc(-1 * var(--space-4)) auto var(--space-5); background: var(--cable-svg) center / contain no-repeat; overflow: hidden; pointer-events: none; }
-.cable::after { content: ""; position: absolute; left: 3%; top: 50%; width: 3.5rem; height: 3px; margin-top: -1.5px; border-radius: var(--radius-pill); background: var(--lav-ink); visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
-  html.js:not([data-motion="paused"]) .cable[data-entered]::after { animation: cable-pulse 1.4s var(--ease-io) 0.2s 1 both; }
-}
-@keyframes cable-pulse {
-  0% { visibility: hidden; transform: translateX(0); }
-  1% { visibility: visible; transform: translateX(0); }
-  99% { visibility: visible; transform: translateX(20rem); }
-  100% { visibility: hidden; transform: translateX(20rem); }
-}
-
 /* 2c. Tools strip «Ich arbeite mit» (ВЫБОР 7 A): 24 px monochrome category icons from our line set, colour on hover */
 .tools__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+.tools__list.tools__copy { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__list { flex-wrap: nowrap; padding-inline-end: var(--space-6); }
+  .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__list.tools__copy { display: flex; }
+}
 .tools__list li { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: var(--step--1); line-height: 1.5rem; white-space: nowrap; transition: color var(--t-ui) ease; }
 .tools__list li::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background-color: currentColor; -webkit-mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; }
 .tools__list li:nth-child(2)::before, .tools__list li:nth-child(3)::before { -webkit-mask-position: -1.5rem 0; mask-position: -1.5rem 0; }
@@ -1775,11 +1765,14 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .tools__list li:nth-child(8):hover { color: var(--ink); }
 }
 
-/* 3. Wispr Flow-inspired floating rounded-pill header on desktop scroll (constant padding-inline -> exact 0 CLS) */
+/* 3. Always-pill floating desktop header (Variant B: pill from y=0, never hides, no backdrop-filter swap, shadow strengthens on scroll) */
 @media (min-width: 800px) {
-  .site-header__in { padding-inline: var(--space-5); border: 1px solid transparent; border-radius: var(--radius-pill); transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-  .site-header[data-variant="light"].is-scrolled { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .site-header[data-variant="light"].is-scrolled .site-header__in { background: var(--header-pill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: var(--line); box-shadow: var(--shadow-hover); }
+  .site-header[data-variant="light"] { position: fixed; inset-inline: 0; top: 0; padding-top: var(--space-3); background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+  .site-header[data-variant="light"] .site-header__in { pointer-events: auto; padding-inline: var(--space-5); background: var(--header-pill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: var(--radius-pill); box-shadow: var(--shadow-soft); transition: box-shadow 0.25s ease; }
+  .site-header[data-variant="light"].is-scrolled .site-header__in { box-shadow: var(--shadow-hover); }
+  .site-header[data-variant="light"] .site-nav__list { background: transparent; }
+  .hero { padding-top: calc(var(--header-h) + var(--space-6)); }
+  .svc-hero, .mb-head, .ek-head, .q-head, .doc { padding-top: calc(var(--header-h) + var(--space-7)); }
 }
 
 /* 4. Dual balanced client quotes row at bottom of Hero (Claudia + Alexandra) */
@@ -1790,10 +1783,13 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 .hero__quotes .hero__quote { margin-top: 0; max-width: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-soft); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .hero__quote--alex { border-left-color: var(--pink-ink); }
 
-/* 5. Symmetric reference cards (Claudia & Alexandra) + calm tool marquee inside card */
-.ref--scroll { display: flex; flex-direction: column; }
-.ref--scroll > p:first-of-type { flex: 1; }
-.ref__head { min-height: 3rem; }
+/* 5. Symmetric reference cards (Claudia & Alexandra) aligned row-by-row via CSS subgrid + calm tool marquee */
+.ref__head { min-height: 3rem; align-items: center; }
+@media (min-width: 860px) {
+  .refs__list { grid-template-areas: none; row-gap: var(--space-3); column-gap: var(--space-5); }
+  .refs__list > .ref--course, .refs__list > .ref--site { grid-area: auto; display: grid; grid-row: span 8; grid-template-rows: subgrid; align-items: start; }
+  .refs__list > .ref--scroll > .quote { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+}
 .ref__marquee { width: 100%; overflow: hidden; contain: inline-size; }
 .ref__marquee-track { display: flex; width: max-content; }
 .ref__marquee .ref__tools { flex-wrap: nowrap; padding-inline-end: var(--space-2); }
@@ -1889,21 +1885,7 @@ html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: w
 .quote__logo { flex: none; display: block; }
 .quote__logo img { display: block; width: 96px; height: auto; border-radius: var(--radius-tag); }
 
-/* ---------- Design v7 Stage 3: MRL-04 wires, MRL-05 scanner, EXT-09 thread (zero opacity drops) ---------- */
-.wires { display: grid; gap: var(--space-3); max-width: 44rem; margin: 0 auto var(--space-6); padding: var(--space-4) var(--space-5); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); }
-.wires__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
-.wires__status { font-weight: 700; font-size: var(--step--1); color: var(--pist-ink); }
-.wires[data-state="chaos"] .wires__status { color: var(--pink-ink); }
-.wires__svg { width: 100%; height: auto; overflow: visible; }
-.wires__p { fill: none; stroke: var(--done); stroke-width: 2.6; stroke-linecap: round; transition: stroke 0.4s ease; }
-.wires[data-state="chaos"] .wires__p--1 { stroke: var(--error); }
-.wires[data-state="chaos"] .wires__p--2 { stroke: var(--peach-ink); stroke-dasharray: 5 4; }
-.wires__node circle { stroke: var(--ink); stroke-width: 2; transition: fill 0.4s ease; }
-.wires__node--1 circle { fill: var(--pink); }
-.wires__node--2 circle { fill: var(--blue); }
-.wires__node--3 circle { fill: var(--pist); }
-.wires[data-state="chaos"] .wires__node--2 circle { fill: var(--pink); }
-.wires__node text { font-family: var(--font-body); font-size: 12px; font-weight: 700; fill: var(--ink); }
+/* ---------- Design v7 Stage 3: MRL-05 scanner, EXT-09 thread (zero opacity drops; MRL-04 wires archived in _alt/) ---------- */
 
 /* MRL-05: Technik-Check scanner (light beam passes Formular, SPF & Mail, Kurszugang) */
 .viz--scan { align-content: center; gap: var(--space-2); }

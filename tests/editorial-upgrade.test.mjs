@@ -46,9 +46,13 @@ test('references: Claudia and Alexandra are symmetric with scrolling previews, t
     assert.ok(refs.includes('case-claudia-long-640.jpg'), `${label}: Claudia long scrolling screenshot`);
     assert.ok(refs.includes('case-alexandrafry-long-640.jpg'), `${label}: Alexandra long scrolling screenshot`);
     assert.ok(refs.includes('alexandra-photo-56.jpg'), `${label}: Alexandra portrait in reference card`);
+    assert.ok(refs.includes(label === 'DE' ? '<li>Animationen</li>' : '<li>Animations</li>'), `${label}: Alexandra Animationen tag`);
     assert.ok(!html.includes('Support-Teams von innen'), `${label}: DE Support-Teams line removed`);
     assert.ok(!html.includes('support teams from the inside'), `${label}: EN support teams line removed`);
   }
+  assert.match(css, /\.tools__list\.tools__copy \{ display: none; \}/, 'tools copy stays hidden when marquee is not running');
+  assert.match(css, /grid-template-rows: subgrid;/, 'reference cards aligned via subgrid on desktop');
+  assert.ok(!/\.site-header\.is-hidden/.test(css), 'header never hides on scroll');
 });
 
 test('Zum Ausprobieren KI card uses 400x250 16:10 full-UI preview; pricing small-print centered in .tariff__foot; floating CTA present', () => {

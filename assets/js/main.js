@@ -29,7 +29,7 @@ const mascots = document.querySelector('.mascot') ? import('./mascots.js').then(
 const motion = home ? loadMotion() : Promise.resolve(null);
 const ctx = { motion, reduceMotion, locale };
 lazy('#problems', () => import('./fixdemos.js'));
-lazy('#problems, #pricing', () => import('./scenes.js'));
+lazy('#pricing', () => import('./scenes.js'));
 lazy('[data-video]', () => import('./video.js'));
 lazy('#pricing', () => import('./prices.js'));
 lazy('.kidemo', () => import('./kidemo.js'));
@@ -168,26 +168,19 @@ function initFlowNodes() {
   });
 }
 
-/* ---------- Header: hides on scroll down, returns on scroll up (CSS transition) ---------- */
+/* ---------- Header: always visible; strengthens pill shadow on scroll ---------- */
 function initHeader() {
   const header = document.querySelector('[data-header]');
   if (!header) return;
-  const nav = header.querySelector('.site-nav');
-  let lastY = scrollY;
   let ticking = false;
   const update = () => {
-    const y = scrollY;
-    const keep = header.contains(document.activeElement) || nav?.classList.contains('is-open');
-    header.classList.toggle('is-scrolled', y > 8);
-    if (keep || y < 120 || y < lastY - 4) header.classList.remove('is-hidden');
-    else if (y > lastY + 4) header.classList.add('is-hidden');
-    lastY = y;
+    header.classList.toggle('is-scrolled', scrollY > 8);
     ticking = false;
   };
+  update();
   addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
-  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 }
 
 function initFloatCta() {

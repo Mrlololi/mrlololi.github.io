@@ -2,7 +2,8 @@
    src/templates/musterbericht.mjs through page.css, so no other page changes). Tokens only. A calm document:
    no motion, no mascot scene. The findings table scrolls sideways on phones (.mb-scroll). The print rules at the
    end make the PDF (src/tools/musterbericht-pdf.mjs, A4). */
-.mb-head { padding-block: var(--space-7) var(--space-8); }
+.mb-head { padding-block: var(--space-6) var(--space-7); }
+@media (min-width: 800px) { .mb-head { padding-top: calc(var(--header-h) + var(--space-7)); } }
 .mb-wrap { display: grid; gap: var(--space-4); }
 .mb-wrap > * { margin: 0; }
 .mb-meta { display: grid; gap: 0.1rem; font-size: var(--step--1); color: var(--ink-soft); }
@@ -12,7 +13,7 @@
 .mb-summary p { margin: 0; }
 .mb-fake { --tint: var(--pink-tint); max-width: var(--measure); padding: var(--space-4); border: 1px solid var(--pink); }
 .mb-fake strong { color: var(--pink-ink); }
-.mb-sec { padding-block: var(--space-8); background: var(--sec-paper); }
+.mb-sec { padding-block: var(--section); background: var(--sec-paper); }
 .mb-sec + .mb-sec { padding-top: 0; }
 .mb-sec h2 { font-size: var(--step-2); margin-top: var(--space-4); }
 .mb-sec h3 { font-size: var(--step-1); margin: 0; }

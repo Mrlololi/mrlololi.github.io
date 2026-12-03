@@ -1,6 +1,7 @@
 /* Qualität 17.11.2026: /qualitaet/ only (inlined by src/templates/qualitaet.mjs through page.css, so no other
    page changes). Tokens only. One table in the DOM: rows are cards on phones, a table from 768 px. */
-.q-head { padding-block: var(--space-8) var(--space-9); }
+.q-head { padding-block: var(--space-6) var(--space-7); }
+@media (min-width: 800px) { .q-head { padding-top: calc(var(--header-h) + var(--space-7)); } }
 .q-wrap { display: grid; gap: var(--space-4); }
 .q-head h1 { font-size: var(--step-3); line-height: 1.08; }
 .q-label { margin: 0; max-width: var(--measure); font-size: var(--step--1); color: var(--ink-soft); }

@@ -384,8 +384,8 @@ export default {
       domain: 'alexandrafry.ch',
       // Iva 18.11.2026: the title without the domain; the site link stands on its own line under it.
       title: 'Website für eine Executive-Coachin in Bern',
-      text: 'One-Pager mit Leadpages: responsives Design, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten, Domain und Übergabe-Gespräch.',
-      tools: ['Leadpages', 'Calendly', 'Domain & DNS', 'SEO', 'Cookie-Hinweis', 'Recht'],
+      text: 'One-Pager mit Leadpages für eine Executive-Coachin in Bern: Startbereich mit Video (von 15 auf 3 MB verkleinert), Kundenstimmen-Slider mit Fotos, interaktive Szenen wie Wendekarten und eine Mikrofon-Szene, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten mit AGB, Domain und Übergabe-Gespräch.',
+      tools: ['Leadpages', 'Calendly', 'Animationen', 'Domain & DNS', 'SEO', 'Cookie-Hinweis', 'Recht'],
       honest: 'Abgeschlossenes Projekt.',
       quote: {
         lang: 'de',

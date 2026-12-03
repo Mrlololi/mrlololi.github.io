@@ -49,17 +49,10 @@ export function initMotion(gsap, ScrollTrigger, loadScript) {
 // screens the section before drifts up a little. Sections that hold a pin are left still: a
 // transform on an ancestor would break the pinned element's fixed position. The thin tool band does
 // not drift either: it would carry «Ich arbeite mit» out of its peach band (Iva 29.10.2026).
-function dock(gsap, wide) {
+function dock(gsap) {
   for (const sec of document.querySelectorAll('main > .edge, .site-footer.edge')) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
     tl.fromTo(sec, { '--dock': 1 }, { '--dock': 0, ease: 'none' }, 0);
-    const before = sec.previousElementSibling;
-    const inner = before?.querySelector(':scope > .wrap');
-    // Stage 6i: nor do sections that open and close (the video transcript, the FAQ with its categories):
-    // their height change moved the next section and with it the drift, so the content jumped.
-    if (wide && inner && !before.querySelector('[data-pin], details') && !before.classList.contains('tools')) {
-      tl.fromTo(inner, { y: 0 }, { y: () => -0.06 * innerHeight, ease: 'none', immediateRender: false }, 0);
-    }
   }
 }
 

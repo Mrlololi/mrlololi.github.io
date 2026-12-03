@@ -3,7 +3,8 @@
    R4 fix (25.11.2026): the switch row takes its place from the first paint (.js, set in the head), so the run-log never
    moves down when the script is ready (a cold load shifted it by 0.06 at 390 px).
    With JS: one panel visible at a time; all panels share one grid cell (height = the tallest, CLS 0). */
-.ek-head { padding-block: var(--space-8) var(--space-9); }
+.ek-head { padding-block: var(--space-6) var(--space-7); }
+@media (min-width: 800px) { .ek-head { padding-top: calc(var(--header-h) + var(--space-7)); } }
 .ek-wrap { display: grid; gap: var(--space-4); }
 .ek-head h1 { font-size: var(--step-3); line-height: 1.08; }
 .ek-label { margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
