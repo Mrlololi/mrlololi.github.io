@@ -41,7 +41,10 @@ export function startBoth(port = 8790) {
       } catch { res.writeHead(404); res.end('not found'); }
     }
   });
-  return new Promise((resolve) => server.listen(port, () => resolve({ server, url: `http://localhost:${port}`, close: () => new Promise((r) => server.close(r)) })));
+  return new Promise((resolve) => server.listen(port, () => {
+    const p = server.address().port;
+    resolve({ server, url: `http://localhost:${p}`, close: () => new Promise((r) => { server.closeAllConnections?.(); server.close(r); }) });
+  }));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

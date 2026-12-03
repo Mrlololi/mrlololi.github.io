@@ -17,7 +17,7 @@ const signals = () => ({
 });
 
 test('Webprojekte: rendered canonical, title, html lang and og:url equal the server HTML (DE and EN locale)', { timeout: 300000 }, async () => {
-  const server = await startBoth(8798);
+  const server = await startBoth(0);
   const browser = await chromium.launch();
   const report = [];
   try {
@@ -47,7 +47,7 @@ test('Webprojekte: rendered canonical, title, html lang and og:url equal the ser
 });
 
 test('every <loc> of both sitemaps answers 200 locally', { timeout: 120000 }, async () => {
-  const server = await startBoth(8799);
+  const server = await startBoth(0);
   try {
     const main = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
     const wp = readFileSync(new URL('../../../webprojekte/site/sitemap.xml', import.meta.url), 'utf8');
