@@ -388,6 +388,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 .bg-pist { background: var(--sec-pist); }
 .bg-lav { background: var(--sec-lav); }
 .bg-peach { background: var(--sec-peach); }
+.bg-paper { background: var(--sec-paper); }
 .bg-ink { background: var(--sec-ink); color: var(--on-ink); }
 /* Each section after the hero lays its rounded top over the one before (which keeps that much extra room).
    Stage 4 docking: motion.js scrubs --dock from 1 to 0 as the section reaches the top of the window. */
@@ -586,33 +587,52 @@ html:not(.js) .brief__preview { display: none; }
 .svc-price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .svc-price__value, .svc-pkg__price { font-family: var(--font-display); font-size: var(--step-2); font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
 .svc-sec { padding-block: var(--section) var(--section-end); }
-.svc-sec__in { display: grid; gap: var(--space-5); }
-.svc-sec__in > * { width: 100%; max-width: var(--content); margin-inline: auto; }
-.svc-sec__in > .svc-pkgs, .svc-sec__in > .svc-steps, .svc-sec__in > .svc-rels { max-width: none; }
-.svc-sec__in > :is(.kidemo, .calc, .vid) { max-width: none; }
-.svc-text { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); }
+.svc-band { display: grid; gap: var(--space-7); }
+.svc-row { display: grid; gap: var(--space-5); align-items: start; }
+.svc-row--split { padding-top: var(--space-7); border-top: 1px solid var(--line); }
+.svc-row__head { display: grid; gap: var(--space-3); }
+.svc-sec__body { display: grid; gap: var(--space-5); min-width: 0; }
+.svc-text { font-size: var(--step-0); line-height: 1.55; color: var(--ink-soft); max-width: var(--measure); }
 .svc-list { padding-inline-start: 1.2rem; display: grid; gap: var(--space-2); line-height: 1.5; }
-.svc-pkgs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.svc-pkg { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-5); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.svc-pkgs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.svc-pkg { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-top: 4px solid var(--pist-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.svc-pkg .btn { margin-top: auto; }
 .svc-pkg__name { font-size: var(--step-1); }
-.svc-steps { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.svc-step { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-card); }
-.svc-step__n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
+.svc-steps { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.svc-step { display: grid; gap: var(--space-2) var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.svc-step__n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-pill); background: var(--ink); color: var(--card); font-weight: 700; }
 .svc-step h3 { font-size: var(--step-1); }
 .svc-step p { color: var(--ink-soft); }
-.svc-card, .svc-case { display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.svc-card, .svc-case, .svc-spam-wrap { display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
 .svc-card h3, .svc-case h3 { font-size: var(--step-1); }
+.svc-case__head, .svc-case__changes, .svc-case__proof, .svc-case__info { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.svc-case__cols { display: grid; gap: var(--space-5); }
 .svc-case .browser img { width: 100%; height: auto; }
-.svc-figure { padding: var(--space-5); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.svc-figure { padding: var(--space-4); background: var(--sec-paper); border: var(--surface-line); border-radius: var(--radius-card); justify-self: start; }
 .svc-spam { width: 100%; max-width: 26rem; height: auto; font-family: var(--font-body); }
 .svc-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .svc-faq { display: grid; gap: var(--space-3); }
-.svc-rels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.svc-rel { display: flex; align-items: center; min-height: 3.5rem; height: 100%; padding: var(--space-4) var(--space-5); background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.svc-rels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.svc-rel { display: flex; align-items: center; min-height: 3.5rem; height: 100%; padding: var(--space-4) var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); font-weight: 700; color: var(--ink); text-decoration: none; }
 .svc-rel::after { content: "\2192"; margin-inline-start: auto; padding-inline-start: var(--space-3); color: var(--lav-ink); }
 .svc-rel:hover { color: var(--lav-ink); border-color: var(--lav-ink); }
-.svc-contact { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+.svc-contact__intro { display: grid; gap: var(--space-4); align-content: start; }
 .svc-contact__title { font-size: var(--step-3); }
+.svc-facts { display: grid; gap: var(--space-3); background: transparent; border: 0; padding: 0; }
+.svc-facts__list { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+.svc-fact { display: grid; gap: var(--space-1); padding: var(--space-4); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); align-content: start; }
+.svc-fact strong { font-family: var(--font-display); font-size: var(--step-0); color: var(--ink); }
+.svc-fact span { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.5; }
+@media (min-width: 768px) {
+  .svc-steps, .svc-facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .svc-case--claudia .svc-case__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+  .svc-case--alex { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+}
+@media (min-width: 960px) {
+  .svc-row:not(.svc-row--full) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-7); }
+  .svc-row:not(.svc-row--full) > .svc-row__h, .svc-contact__intro { position: sticky; top: calc(var(--header-h) + var(--space-7)); }
+}
 /* Home price cards: «Mehr zu …» stays clickable above the card-wide «Anfragen» link. */
 .item__more { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--step--1); font-weight: 700; }
 /* Footer: the «Leistungen» column, its own row above the copyright line. */
@@ -640,9 +660,9 @@ html:not(.js) .brief__preview { display: none; }
 .ratgeber-teaser h2 { font-size: var(--step-2); }
 .ratgeber-more ul { display: grid; gap: var(--space-1); }
 /* Iva 29.10.2026: «Kurz erklärt» box under «Das Problem» (spam pages). */
-.svc-explain { display: grid; gap: var(--space-2); padding: var(--space-5); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.svc-explain:not(.svc-facts) { display: grid; gap: var(--space-2); padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
 .svc-explain h3 { font-size: var(--step-1); }
-.svc-explain p { line-height: 1.6; }
+.svc-explain p { line-height: 1.6; max-width: var(--measure); }
 
 /* ---------- Stage 6 (29.10.2026): «Klarer und kürzer» ---------- */
 /* One message per block, one focus per moment. Demos: the HTML is the end frame; loops.js sets
@@ -879,11 +899,10 @@ html:not(.js) .brief__preview { display: none; }
 .item__bullets li::before { content: ''; flex: none; width: 0.9rem; height: 0.9rem; margin-top: 0.2em; border-radius: var(--radius-pill); background: var(--done) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 8.3l2.2 2.2 4.6-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .item__note { margin-top: var(--space-1); }
 .hero__report { margin-top: var(--space-2); }
-.svc-door-sec { padding-block: 0 var(--section-end); }
-.svc-door { padding: var(--space-4); border-radius: var(--radius-card); background: var(--card); width: 100%; max-width: var(--content); margin-inline: auto; }
+.svc-door { padding: var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); width: 100%; }
 .svc-door p + p { margin-top: var(--space-2); }
 .svc-door__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
-.svc-door--link { background: none; padding: 0; }
+.svc-door--link { background: transparent; border: 0; box-shadow: none; padding: 0; }
 .q-claim { margin-top: var(--space-2); font-weight: 700; }
 /* R3 (December release): the Ein Kauf teaser card on home. */
 /* R3 (Iva 25.11.2026): the former problem headline as the subline under the buyer's words. */
@@ -1470,7 +1489,7 @@ html:not(.js) .calc__fields { display: none; }
 .contact__steps { display: grid; gap: var(--space-3); }
 .contact__steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); align-items: start; }
 .contact__step-n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
-.svc-form { display: grid; gap: var(--space-4); margin-top: var(--space-4); padding: var(--space-5); border-radius: 24px; background: rgb(255 255 255 / 0.72); border: 1px solid var(--line); }
+.svc-form { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-big); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); }
 section[id], h2[id], .contact__form input, .contact__form select, .contact__form textarea { scroll-margin-top: calc(var(--header-h) + var(--space-5)); }
 
 /* Stage 6f (4.11.2026): the video frame with two tabs, «Video | Schritt für Schritt». Without JS both
@@ -1708,12 +1727,6 @@ html:not(.js) .motion-toggle { display: none !important; }
   .proj__link--main .proj__shows { align-self: start; font-size: var(--step-0); }
 }
 
-/* Stage 6h: «Gut zu wissen» on /launch-technik/, right after the package: one fact per line. */
-.svc-facts { margin-top: var(--space-5); }
-.svc-facts__list { display: grid; gap: var(--space-3); }
-.svc-facts__list li { line-height: 1.5; }
-.svc-facts__note { margin-top: var(--space-3); font-weight: 700; }
-
 /* ---------- Stage 6i: steady counter; one focus ring on FAQ questions ---------- */
 /* The sign-up counter: «0» to «47» never changes the width of the line. */
 .sig__n { display: inline-block; min-width: 2ch; text-align: right; }
@@ -1929,7 +1942,6 @@ html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: w
 }
 .svc-box { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
 .svc-box__body { display: grid; gap: var(--space-3); min-width: 0; }
-.svc-step.card--row { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding: var(--space-5); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); }
+.svc-step.card--row { grid-template-columns: auto minmax(0, 1fr); }
 .svc-step__body { display: grid; gap: var(--space-1); min-width: 0; }
-.svc-pkg { background: var(--card); border-top: 4px solid var(--pist-ink); box-shadow: var(--shadow-soft); }
 .cf-more .brief__preview { margin-top: var(--space-3); }

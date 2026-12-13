@@ -4,18 +4,16 @@ import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
 import { contactForm } from './sections.mjs';
 
-// Stage 5 (28.10.2026): one light template for the five service pages (DE and EN). No mascots here:
-// the pages show prices and must stay fast (Lighthouse mobile >= 95). Stage 6: the KI page carries
-// the one KI demo and the calculator, the German launch page the video under the promise; their
-// scripts load only when they come near (main.js).
+// Stage 5 / v8 Phase 2: unified two-column service page template (DE and EN).
+// Desktop (>= 960 px): sticky H2 left (4fr), structured content right (8fr); video, KI demo and
+// calculator full width. At most two pastel colour bands (bg-blue, bg-pink) plus neutral bg-paper.
+// No mascots on service pages so pages with prices stay fast (Lighthouse mobile >= 95).
 
 export const packagesOf = (t) => Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it]));
 
 // «Focus phrase | mrlololi», or explicit s.title when H1 would pass 60 characters.
 export const serviceTitle = (s) => (s.title || (`${s.h1} | mrlololi`.length <= 60 ? `${s.h1} | mrlololi` : s.h1));
 
-// Stage 6f: «Anfragen» leads to the form with the package preselected (assets/js/contact.js reads ?paket=).
-const ask = (t, it) => `${t.paths.home}?paket=${it.id}#contact`;
 const amount = (price) => Number(price.replace(/[^\d]/g, ''));
 
 // Stage P (02.12.2026): fixed amounts («290 € fix», «490 € fix») emit numeric price + EUR;
@@ -104,21 +102,28 @@ function quote(t, q) {
 }
 
 function example(t, config, s, live) {
-  const L = t.services.ui;
   if (s.example === 'case2') {
-    // Referenz Claudia (25.11.2026): the named case on /launch-technik/, the short card on /activecampaign-einrichten/.
+    // Referenz Claudia (25.11.2026): two-column compact case on /launch-technik/, short card on /activecampaign-einrichten/.
     const c = t.refs.case2;
     const head = `<h3>${esc(c.title)}</h3>
 ${extLink(config.case2_url, esc(c.domain), t, { cls: 'ref__site' })}`;
     if (s.key === 'launch') {
       return `<article class="svc-case svc-case--claudia">
+<div class="svc-case__head">
 ${head}
 <p>${esc(c.text)}</p>
+</div>
+<div class="svc-case__cols">
+<div class="svc-case__changes">
 <h4>${esc(c.changesTitle)}</h4>
 <ul class="svc-list">${c.changes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+</div>
+<div class="svc-case__proof">
 ${claudiaQuote(t, c, c.longQuote)}
 <div class="claudia-shots">
-${c.shots.map(([n, alt]) => shotFrame(n, c.domain, alt, '(min-width: 800px) 20rem, 100vw')).join('\n')}
+${c.shots.map(([n, alt]) => shotFrame(n, c.domain, alt, '(min-width: 800px) 18rem, 100vw')).join('\n')}
+</div>
+</div>
 </div>
 <p class="ref__honest">${esc(c.honest)}</p>
 </article>`;
@@ -132,36 +137,42 @@ ${claudiaQuote(t, c, c.acQuote)}
   }
   if (s.example === 'case1') {
     const c1 = t.refs.case1;
-    return `<article class="svc-case">
+    return `<article class="svc-case svc-case--alex card">
+<div class="svc-case__media">
 <div class="browser"><div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(c1.domain)}</span></div>
 <picture>
-<source type="image/avif" srcset="/assets/img/case-alexandrafry-640.avif 640w, /assets/img/case-alexandrafry-1280.avif 1280w" sizes="(min-width: 800px) 40rem, 100vw">
-<source type="image/webp" srcset="/assets/img/case-alexandrafry-640.webp 640w, /assets/img/case-alexandrafry-1280.webp 1280w" sizes="(min-width: 800px) 40rem, 100vw">
-<img src="/assets/img/case-alexandrafry-640.jpg" srcset="/assets/img/case-alexandrafry-640.jpg 640w, /assets/img/case-alexandrafry-1280.jpg 1280w" sizes="(min-width: 800px) 40rem, 100vw" width="640" height="400" loading="lazy" decoding="async" alt="${esc(t.ui.caseImageAlt)}">
+<source type="image/avif" srcset="/assets/img/case-alexandrafry-640.avif 640w, /assets/img/case-alexandrafry-1280.avif 1280w" sizes="(min-width: 800px) 26rem, 100vw">
+<source type="image/webp" srcset="/assets/img/case-alexandrafry-640.webp 640w, /assets/img/case-alexandrafry-1280.webp 1280w" sizes="(min-width: 800px) 26rem, 100vw">
+<img src="/assets/img/case-alexandrafry-640.jpg" srcset="/assets/img/case-alexandrafry-640.jpg 640w, /assets/img/case-alexandrafry-1280.jpg 1280w" sizes="(min-width: 800px) 26rem, 100vw" width="640" height="400" loading="lazy" decoding="async" alt="${esc(t.ui.caseImageAlt)}">
 </picture>
 </div>
+</div>
+<div class="svc-case__info">
 <h3>${esc(c1.title)}</h3>
 ${extLink(config.case1_url, esc(c1.domain), t, { cls: 'ref__site' })}
 <p>${esc(c1.text)}</p>
 ${quote(t, c1.quote)}
+</div>
 </article>`;
   }
-  if (s.example === 'spam') return `${s.exampleText ? `<p class="svc-text">${esc(s.exampleText)}</p>\n` : ''}<figure class="svc-figure">${spamSvg(t)}</figure>`;
+  if (s.example === 'spam') return `<div class="svc-spam-wrap card">
+${s.exampleText ? `<p class="svc-text">${esc(s.exampleText)}</p>\n` : ''}<figure class="svc-figure">${spamSvg(t)}</figure>
+</div>`;
   if (s.example === 'ki') return `${kiDemo(t, config, { live })}
 ${calculator(t)}`;
   return '';
 }
 
-const section = (id, bg, title, body) => `<section class="svc-sec ${bg} edge" aria-labelledby="svc-${id}">
-<div class="wrap svc-sec__in">
-<h2 id="svc-${id}" data-enter="lines">${esc(title)}</h2>
+const row = (id, title, body, { full = false, split = false } = {}) => `<div class="svc-row${full ? ' svc-row--full' : ''}${split ? ' svc-row--split' : ''}" aria-labelledby="svc-${id}">
+<h2 id="svc-${id}" class="svc-row__h" data-enter="lines">${esc(title)}</h2>
+<div class="svc-sec__body">
 ${body}
 </div>
-</section>`;
+</div>`;
 
-// R2 (December release): one door to the Technik-Check before «So läuft es ab». launch: the check block with
-// the report and a local «Technik-Check anfragen»; spam and ActiveCampaign: Quick-Fix first, then the Technik-Check
-// with the report; KI and website: one text link to the report. EN: the same, the report marked as German.
+// R2 / v8 Phase 2: the door to the Launch-Generalprobe right at the end of Band 1 (before «So läuft es ab»).
+// launch: full check door; activecampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no self-sell);
+// ki and website: one clean link to the sample report.
 function door(t, config, s) {
   const D = t.services.ui.door;
   const report = config.check_report_url;
@@ -174,10 +185,13 @@ function door(t, config, s) {
       ? `<p>${esc(D.quick)}</p>
 <p>${esc(D.several)}</p>
 <p class="svc-door__links">${link(D.report)}</p>`
-      : `<p class="svc-door__links">${link(D.reportShort)}</p>`;
-  return `<div class="svc-sec svc-door-sec bg-blue"><div class="wrap svc-sec__in"><div class="svc-door${s.door === 'link' ? ' svc-door--link' : ''}">
+      : s.door === 'checkonly'
+        ? `<p>${esc(D.several)}</p>
+<p class="svc-door__links">${link(D.report)}</p>`
+        : `<p class="svc-door__links">${link(D.reportShort)}</p>`;
+  return `<div class="svc-door${s.door === 'link' ? ' svc-door--link' : ''}">
 ${body}
-</div></div></div>`;
+</div>`;
 }
 
 export function servicePage(t, config, s, { live = {} } = {}) {
@@ -196,11 +210,45 @@ ${it.extra ? `<p class="item__extra"><strong>${esc(it.extra.label)}</strong>, ${
   const steps = s.steps.map(([title, line], i) => `<li class="svc-step card card--row"><span class="svc-step__n" aria-hidden="true">${i + 1}</span><div class="svc-step__body"><h3>${esc(title)}</h3><p>${esc(line)}</p></div></li>`).join('\n');
   const faq = s.faq.map(([q, a]) => `<details class="faq__item svc-faq__item">
 <summary>${esc(q)}</summary>
-<p>${esc(a)}</p>
+<p>${esc(a.replace(/\{creditWinter\}/g, note(config, 'credit_winter', t.lang) ? ` ${note(config, 'credit_winter', t.lang)}` : ''))}</p>
 </details>`).join('\n');
   const related = s.related.map((k) => t.services.pages.find((p) => p.key === k)).map((p) => `<li><a class="svc-rel" href="${p.path}">${esc(p.h1)}</a></li>`).join('\n');
   const ex = example(t, config, s, live);
   const subjectOnly = `mailto:${config.contact_email}?subject=${t.contact.subject}`;
+  const summaryNote = s.summaryNote ?? pkgs[0].summary;
+
+  const problemBody = `<div class="card card--row svc-box"><p class="svc-text">${s.problem.map(esc).join(' ')}</p></div>${s.explain && !s.explain.place ? `
+<aside class="svc-explain" aria-labelledby="svc-explain">
+<h3 id="svc-explain">${esc(s.explain.title)}</h3>
+<p>${esc(s.explain.text)}${s.explain.note ? ` ${esc(note(config, s.explain.note, t.lang))}` : ''}</p>
+</aside>` : ''}`;
+
+  const doesBody = `<div class="card card--row svc-box"><div class="svc-box__body"><ul class="svc-list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${text.map((p) => `<p class="svc-text">${esc(p)}</p>`).join('\n')}${s.need ? `\n<p class="svc-text svc-need"><strong>${esc(s.need[0])}</strong> ${esc(s.need[1])}</p>` : ''}</div></div>
+<ul class="svc-pkgs" role="list">
+${cards}
+</ul>${s.explain?.place === 'does' ? `
+<aside class="svc-explain svc-facts" aria-labelledby="svc-explain">
+<h3 id="svc-explain">${esc(s.explain.title)}</h3>
+<ul class="svc-facts__list" role="list">${s.explain.parts.map(([label, x]) => `<li class="svc-fact"><strong>${esc(label)}:</strong> <span>${esc(x)}</span></li>`).join('')}</ul>${s.explain.note && note(config, s.explain.note, t.lang) ? `
+<p class="svc-facts__note">${esc(note(config, s.explain.note, t.lang))}</p>` : ''}
+</aside>` : ''}
+${door(t, config, s)}`;
+
+  const videoRow = s.key === 'launch' && t.s6.video ? `<div class="svc-row svc-row--full svc-video" aria-labelledby="svc-video">
+<div class="svc-row__head">
+<h2 id="svc-video" data-enter="lines">${accent(t.s6.video.h2)}</h2>
+<p class="svc-text">${esc(t.s6.video.text)}</p>
+</div>
+<div class="svc-sec__body">
+${videoFigure(t)}
+</div>
+</div>` : '';
+
+  const stepsBody = `<ol class="svc-steps" role="list">
+${steps}
+</ol>${s.testLink && live.qualitaet ? `
+<p class="svc-testlink"><a class="text-link" href="/qualitaet/">${esc(s.testLink)}</a></p>` : ''}`;
 
   return `<section class="svc-hero bg-hero">
 <div class="wrap svc-hero__in sub-hero__grid">
@@ -215,59 +263,43 @@ ${crumbs(t, s)}
 <div class="svc-prices">
 ${pkgs.map(priceChip).join('\n')}
 </div>
-<p class="sub-summary__note">${esc(pkgs[0].summary)}</p>
+<p class="sub-summary__note">${esc(summaryNote)}</p>
 </aside>
 </div>
 </section>
-${s.key === 'launch' && t.s6.video ? `<section class="svc-sec svc-video bg-pist edge" aria-labelledby="svc-video">
-<div class="wrap svc-sec__in">
-<h2 id="svc-video" data-enter="lines">${accent(t.s6.video.h2)}</h2>
-<p class="svc-text">${esc(t.s6.video.text)}</p>
-${videoFigure(t)}
+<section class="svc-sec bg-blue edge" aria-labelledby="svc-problem">
+<div class="wrap svc-band">
+${row('problem', L.problem, problemBody)}
+${row('does', L.does, doesBody, { split: true })}
 </div>
-</section>` : ''}
-${section('problem', 'bg-pink', L.problem, `<div class="card card--row svc-box"><p class="svc-text">${s.problem.map(esc).join(' ')}</p></div>${s.explain && !s.explain.place ? `
-<aside class="svc-explain" aria-labelledby="svc-explain">
-<h3 id="svc-explain">${esc(s.explain.title)}</h3>
-<p>${esc(s.explain.text)}${s.explain.note ? ` ${esc(note(config, s.explain.note, t.lang))}` : ''}</p>
-</aside>` : ''}`)}
-${section('does', 'bg-blue', L.does, `<div class="card card--row svc-box"><div class="svc-box__body"><ul class="svc-list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${text.map((p) => `<p class="svc-text">${esc(p)}</p>`).join('\n')}${s.need ? `\n<p class="svc-text svc-need"><strong>${esc(s.need[0])}</strong> ${esc(s.need[1])}</p>` : ''}</div></div>
-<ul class="svc-pkgs" role="list">
-${cards}
-</ul>${s.explain?.place === 'does' ? `
-<aside class="svc-explain svc-facts" aria-labelledby="svc-explain">
-<h3 id="svc-explain">${esc(s.explain.title)}</h3>
-<ul class="svc-facts__list" role="list">${s.explain.parts.map(([label, x]) => `<li><strong>${esc(label)}:</strong> ${esc(x)}</li>`).join('')}</ul>${note(config, s.explain.note, t.lang) ? `
-<p class="svc-facts__note">${esc(note(config, s.explain.note, t.lang))}</p>` : ''}
-</aside>` : ''}`)}
-${door(t, config, s)}
-${section('steps', 'bg-pist', L.steps, `<ol class="svc-steps" role="list">
-${steps}
-</ol>${s.testLink && t.qualitaet && live.qualitaet ? `
-<p class="svc-testlink"><a class="text-link" href="${t.qualitaet.path}">${esc(s.testLink)}</a></p>` : ''}`)}
-${ex ? section('example', 'bg-lav', L.example, ex) : ''}
-${section('faq', 'bg-peach', L.faq, `<div class="svc-faq">
-${faq}
-</div>`)}
+</section>
+<section class="svc-sec bg-paper edge" aria-labelledby="${videoRow ? 'svc-video' : 'svc-steps'}">
+<div class="wrap svc-band">
+${videoRow}
+${row('steps', L.steps, stepsBody, { split: Boolean(videoRow) })}
+${ex ? row('example', L.example, ex, { full: s.example === 'ki' || s.key === 'launch', split: true }) : ''}
+${row('faq', L.faq, `<div class="svc-faq">\n${faq}\n</div>`, { split: true })}
+</div>
+</section>
 <section class="svc-sec bg-pink edge" id="svc-contact" aria-labelledby="svc-related">
-<div class="wrap svc-sec__in">
-<h2 id="svc-related" data-enter="lines">${esc(L.related)}</h2>
-<ul class="svc-rels" role="list">
-${related}
-</ul>
-<div class="svc-contact">
-<h2 class="svc-contact__title">${accent(t.contact.h2)}</h2>
+<div class="wrap svc-band">
+${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul>`)}
+<div class="svc-row svc-row--split svc-contact-row" aria-labelledby="svc-contact-title">
+<div class="svc-contact__intro">
+<h2 class="svc-contact__title" id="svc-contact-title">${accent(t.contact.h2)}</h2>
 <p class="lead">${esc(t.contact.text)} ${esc(t.contact.free)}</p>
-<div class="svc-form" id="svc-form">${note(config, 'availability', t.lang) ? `
-<p class="contact__when">${esc(note(config, 'availability', t.lang))}</p>` : ''}
-${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true })}
-</div>
 <ul class="svc-links" role="list">
 <li><a class="text-link" href="${esc(subjectOnly)}">${esc(config.contact_email)}</a></li>
 <li>${extLink(config.linkedin, esc(t.contact.linkedin), t, { me: true })}</li>
 <li>${extLink(config.malt, esc(t.contact.malt), t, { me: true })}</li>
 </ul>
+</div>
+<div class="svc-sec__body">
+<div class="svc-form" id="svc-form">${note(config, 'availability', t.lang) ? `
+<p class="contact__when">${esc(note(config, 'availability', t.lang))}</p>` : ''}
+${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true })}
+</div>
+</div>
 </div>
 </div>
 </section>`;

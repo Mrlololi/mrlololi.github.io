@@ -24,8 +24,8 @@ export const KI_EXAMPLES = {
         { text: "bis morgen", type: "dringlichkeit", reason: "Klare Frist: Sie braucht beides bis morgen.", action: "Das Ticket wird als dringend markiert und kommt nach oben." },
       ],
       drafts: {
-        sie: "Liebe Anna, danke für Ihre Nachricht und entschuldigen Sie den Ärger. Ihren Zugang schicke ich Ihnen gleich neu, die Rechnung schicke ich Ihnen gleich mit. Bei Fragen bin ich gern da.",
-        du: "Liebe Anna, danke für deine Nachricht und sorry für den Ärger. Deinen Zugang schicke ich dir gleich neu, die Rechnung schicke ich dir gleich mit. Melde dich gern bei Fragen.",
+        sie: "Liebe Anna, danke für Ihre Nachricht und entschuldigen Sie den Ärger. Ihren Zugang schicke ich Ihnen gleich neu, die Rechnung lege ich bei. Bei Fragen bin ich gern da.",
+        du: "Liebe Anna, danke für deine Nachricht und sorry für den Ärger. Deinen Zugang schicke ich dir gleich neu, die Rechnung lege ich bei. Melde dich gern bei Fragen.",
         locker: "Hi Anna! Sorry für das Chaos. Zugang schick ich dir gleich neu, die Rechnung kommt mit. Schreib einfach, wenn noch was fehlt.",
       },
       system: "Tags «Login» und «Rechnung fehlt» setzen, Ticket als dringend markieren, Entwurf zur Freigabe ablegen.",

@@ -257,8 +257,8 @@ test('service pages: structure (problem, what I do, steps, example, 3 to 5 FAQ, 
   // Iva 29.10.2026: the anonymous launch reference also on the ActiveCampaign pages.
   for (const t of [de, en]) assert.ok(by(t, 'activecampaign').includes(`<h3>${t.refs.case2.title}</h3>`), `${t.lang} activecampaign example`);
   // Iva 29.10.2026: «Kurz erklärt» right after «Das Problem» on the spam pages, wording from Iva.
-  // Stage 7b: section heads carry data-enter="lines".
-  const explain = (h) => tag(h, /<h2 id="svc-problem" data-enter="lines">[\s\S]*?(<aside class="svc-explain"[\s\S]*?<\/aside>)\n<\/div>\n<\/section>/);
+  // Stage 7b / v8 Phase 2: section heads carry data-enter="lines", problem + does share Band 1 (svc-row).
+  const explain = (h) => tag(h, /<h2 id="svc-problem"[^>]*data-enter="lines">[\s\S]*?(<aside class="svc-explain"[\s\S]*?<\/aside>)\n<\/div>\n<\/div>/);
   const deBox = explain(by(de, 'spam'));
   assert.ok(deBox, 'DE box right after the problem');
   assert.ok(deBox.includes('>Kurz erklärt</h3>'));
@@ -266,9 +266,9 @@ test('service pages: structure (problem, what I do, steps, example, 3 to 5 FAQ, 
   const enBox = explain(by(en, 'spam'));
   assert.ok(enBox && enBox.includes('>In short</h3>') && /Since 2024 Gmail and Yahoo/.test(enBox) && /since 2025 Microsoft/.test(enBox));
   for (const k of ['activecampaign', 'ki', 'website']) assert.ok(!by(de, k).includes('<aside class="svc-explain"'), k);
-  // Stage 6h / Stage P: /launch-technik/ has its «Gut zu wissen» box (launch day, the dated February note).
-  assert.match(by(de, 'launch'), /<h3 id="svc-explain">Gut zu wissen<\/h3>\n<ul class="svc-facts__list" role="list"><li><strong>Enthalten:<\/strong>[\s\S]*?<strong>Launch-Tag:<\/strong> Ich bin in einem vorher vereinbarten Zeitfenster telefonisch und per Chat erreichbar\.[\s\S]*?<p class="svc-facts__note">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\./);
-  assert.match(by(en, 'launch'), /<h3 id="svc-explain">Good to know<\/h3>[\s\S]*?Launch setup: project start from 22 February 2027\./);
+  // Stage 6h / v8 Phase 2: /launch-technik/ has its «Gut zu wissen» cards with unified launch-day wording (availability stays once above the form).
+  assert.match(by(de, 'launch'), /<h3 id="svc-explain">Gut zu wissen<\/h3>\n<ul class="svc-facts__list" role="list"><li class="svc-fact"><strong>Enthalten:<\/strong>[\s\S]*?<strong>Launch-Tag:<\/strong> <span>Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar\. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher\./);
+  assert.match(by(en, 'launch'), /<h3 id="svc-explain">Good to know<\/h3>[\s\S]*?<strong>Launch day:<\/strong> <span>On request, I am available on launch day in an agreed time window\. I bill this window separately by effort, and you know the price beforehand\./);
   // ActiveCampaign page names the three countries once.
   const ac = by(de, 'activecampaign').replace(/<[^>]+>/g, ' ');
   assert.equal((ac.match(/Österreich, Deutschland und der Schweiz/g) || []).length, 1);
