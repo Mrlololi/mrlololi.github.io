@@ -11,6 +11,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const locale = root.lang === 'de' ? 'de-AT' : 'en-GB';
 
 initHeader();
+initDock();
 initFloatCta();
 initFlowNodes();
 initHeroLine();
@@ -181,6 +182,25 @@ function initHeader() {
   addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
+}
+
+/* ---------- Docking: consistent across every page (home, services, tools, legal); no GSAP needed ---------- */
+function initDock() {
+  const secs = [...document.querySelectorAll('main > .edge, .site-footer.edge')];
+  if (!secs.length || reduceMotion.matches) return;
+  let ticking = false;
+  const update = () => {
+    const vh = innerHeight || 1;
+    for (const sec of secs) {
+      const top = sec.getBoundingClientRect().top;
+      const d = top <= 0 ? 0 : top >= vh ? 1 : top / vh;
+      sec.style.setProperty('--dock', d.toFixed(3));
+    }
+    ticking = false;
+  };
+  update();
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 }
 
 function initFloatCta() {

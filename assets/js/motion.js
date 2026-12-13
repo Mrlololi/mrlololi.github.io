@@ -25,7 +25,6 @@ export function initMotion(gsap, ScrollTrigger, loadScript) {
   mm.add({ wide: WIDE, narrow: '(max-width: 799.98px)', reduce: '(prefers-reduced-motion: reduce)' }, (c) => {
     const { wide, reduce } = c.conditions;
     if (reduce) return undefined;
-    dock(gsap, wide);
     const undo = entrances(gsap, wide, wide ? getSplit : null);
     if (wide) parallax(gsap);
     return undo;
@@ -44,17 +43,7 @@ export function initMotion(gsap, ScrollTrigger, loadScript) {
   return api;
 }
 
-/* ---------- Docking: each pastel section lays its rounded top over the one before ---------- */
-// The radius (48 px, 24 px on phones, from CSS) goes to 0 as the section reaches the top. On wide
-// screens the section before drifts up a little. Sections that hold a pin are left still: a
-// transform on an ancestor would break the pinned element's fixed position. The thin tool band does
-// not drift either: it would carry «Ich arbeite mit» out of its peach band (Iva 29.10.2026).
-function dock(gsap) {
-  for (const sec of document.querySelectorAll('main > .edge, .site-footer.edge')) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
-    tl.fromTo(sec, { '--dock': 1 }, { '--dock': 0, ease: 'none' }, 0);
-  }
-}
+/* ---------- Docking moved to main.js initDock() so all pages share identical corner docking ---------- */
 
 /* ---------- Entrances: once, as soon as any part is on screen; never hidden again ---------- */
 // Stage 6d: back as before Stage 6 (3a1bd91). [data-enter="lines"]: headings by lines on wide screens

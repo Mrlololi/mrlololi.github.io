@@ -53,10 +53,13 @@
   --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
   --space-9: 6rem; --space-10: 8rem;
 
-  --max: 72rem;
+  --max: clamp(72rem, 80vw, 84rem);
+  --content: 52rem;
   --gutter: clamp(1rem, 4vw, 3rem);
   --measure: 38rem;
   --section: clamp(2.75rem, 4.5vw, 4rem);
+  --dock-r: 48px;
+  --section-end: calc(var(--section) + var(--dock-r) - 1rem);
 
   --radius-card: 20px;
   --radius-big: 28px;
