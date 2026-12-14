@@ -17,15 +17,15 @@ export default {
     description: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Technik hinter Online-Kursen: ActiveCampaign, Zapier, Zahlungen. Aus Graz. Iva Tsatskrialashvili (er/ihm).',
   },
   legalMeta: {
-    title: 'Impressum - Iva Tsatskrialashvili',
+    title: 'Impressum | mrlololi',
     description: 'Impressum und Offenlegung gemäß § 25 Mediengesetz von Iva Tsatskrialashvili, Techniker für Marketing-Automation in Graz.',
   },
   privacyMeta: {
-    title: 'Datenschutzerklärung - Iva Tsatskrialashvili',
+    title: 'Datenschutzerklärung | mrlololi',
     description: 'Datenschutzerklärung der Website von Iva Tsatskrialashvili: keine Cookies, keine Analyse, Hosting bei GitHub Pages.',
   },
   notFoundMeta: {
-    title: 'Seite nicht gefunden - Iva Tsatskrialashvili',
+    title: 'Seite nicht gefunden | mrlololi',
     description: 'Diese Seite gibt es nicht.',
   },
 

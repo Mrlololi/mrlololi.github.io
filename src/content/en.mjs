@@ -16,15 +16,15 @@ export default {
     description: 'I test your launch before your customers do. The tech behind online courses: ActiveCampaign, Zapier, payments. From Graz. Iva Tsatskrialashvili (he/him).',
   },
   legalMeta: {
-    title: 'Legal notice - Iva Tsatskrialashvili',
+    title: 'Legal notice | mrlololi',
     description: 'Legal notice (Impressum) and disclosure under the Austrian Media Act for Iva Tsatskrialashvili, advertising agency in Graz.',
   },
   privacyMeta: {
-    title: 'Privacy policy - Iva Tsatskrialashvili',
+    title: 'Privacy policy | mrlololi',
     description: 'Privacy policy of the website of Iva Tsatskrialashvili: no cookies, no analytics, hosted on GitHub Pages.',
   },
   notFoundMeta: {
-    title: 'Page not found - Iva Tsatskrialashvili',
+    title: 'Page not found | mrlololi',
     description: "This page doesn't exist.",
   },
 
