@@ -841,7 +841,7 @@ export default {
     },
     contact: { fallback: 'Nothing opens? Write to {email}', copy: 'Copy text', copied: 'Text copied', manual: 'Your text to copy' },
     ki: {
-      top: 'Left the customer email, right the draft. Your team checks and approves.',
+      top: 'On the left, the customer email; on the right, the draft. Your team checks and approves.',
       steps: ['Read', 'Spot', 'Draft'],
       stepsLabel: 'Steps of the demo',
       mail: 'Customer email',
