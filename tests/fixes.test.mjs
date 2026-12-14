@@ -29,7 +29,7 @@ test('JSON-LD: business with @id, city/country (no street/postal/phone), logo, s
   assert.equal(biz.telephone, undefined);
   assert.match(biz.logo, /^https:\/\/mrlololi\.com\/assets\/brand\/.+\.(png|svg)$/);
   assert.deepEqual(biz.sameAs, [config.linkedin, config.malt]);
-  assert.deepEqual(biz.areaServed, ['AT', 'DE', 'CH', 'IT']);
+  assert.deepEqual(biz.areaServed, ['AT', 'DE', 'CH']); // Iva 14.12.2026: DACH only
   assert.equal(site['@id'], 'https://mrlololi.com/#website');
   assert.equal(site.url, 'https://mrlololi.com/');
   assert.equal(site.publisher['@id'], biz['@id']);

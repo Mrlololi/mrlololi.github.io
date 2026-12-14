@@ -65,7 +65,8 @@ test('3. showcase: the KI card first, «Spielwiese und Lernprojekte» with GeoAP
 test('4. Launch-Generalprobe card: badge, own button, report link only with a URL (availability sits once above the contact form)', () => {
   const c = deHome.slice(deHome.indexOf('id="pkg-check"'), deHome.indexOf('id="pkg-launch"'));
   assert.match(c, /<span class="label label--lav item__badge">Vor dem nächsten Launch<\/span>/);
-  assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Launch-Generalprobe anfragen<\/a>/);
+  // Iva 14.12.2026: «Anfragen» like the other two cards, the package name for screen readers.
+  assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Anfragen<span class="sr-only">: Launch-Generalprobe<\/span><\/a>/);
   // R1 / v8 Phase 3: no 20-minute line; availability once above contact form (not duplicated on Check card).
   assert.ok(!c.includes('item__call') && !c.includes('20-Minuten-Gespräch') && !c.includes('item__when'));
   assert.match(deHome, /<p class="contact__when">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\.(?: Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.)?<\/p>/);
@@ -73,7 +74,7 @@ test('4. Launch-Generalprobe card: badge, own button, report link only with a UR
   assert.match(c, /<a class="item__more item__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
   const noReport = pages({ ...config, check_report_url: '' }, { live: {} }).find((x) => x.file === 'index.html').html;
   assert.ok(!/item__report/.test(noReport.slice(noReport.indexOf('id="pkg-check"'), noReport.indexOf('id="pkg-launch"'))), 'no report link while the URL is empty');
-  assert.match(enHome, /Before your next launch[\s\S]*?Request a launch rehearsal[\s\S]*?Launch rehearsal: request now, dates in January 2027\./);
+  assert.match(enHome, /Before your next launch[\s\S]*?class="btn btn--sm btn--primary item__cta" href="\/en\/\?paket=check#contact">[^<]+<span class="sr-only">: [^<]+<\/span>[\s\S]*?Launch rehearsal: request now, dates in January 2027\./); // 14.12: the card asks like the others
   assert.equal(note(config, 'availability', 'de', new Date('2027-02-01T12:00:00Z')), '', 'gone after 31.01.2027');
   const withReport = pages({ ...config, check_report_url: 'https://example.com/bericht.pdf' }, { live: {} }).find((x) => x.file === 'index.html').html;
   assert.match(withReport, /<a class="item__more item__report" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);

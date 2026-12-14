@@ -107,7 +107,7 @@ test('home pages carry ProfessionalService JSON-LD without streetAddress/postalC
     const graph = JSON.parse(m[1])['@graph'];
     const data = graph.find((n) => n['@type'] === 'ProfessionalService');
     assert.equal(data.priceRange, '€€');
-    assert.deepEqual(data.areaServed, ['AT', 'DE', 'CH', 'IT']);
+    assert.deepEqual(data.areaServed, ['AT', 'DE', 'CH']); // Iva 14.12.2026: DACH only
     assert.equal(data.address.addressLocality, 'Graz');
     assert.equal(data.address.addressCountry, 'AT');
     assert.equal(data.address.streetAddress, undefined);

@@ -25,7 +25,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
   assert.match(c, /<input type="hidden" name="consent" value="true">/);
   assert.ok(!c.includes('type="checkbox"'), 'no consent box');
   // v8 Phase 3 (Sichtprüfung 14): one honest line under the submit button matching Datenschutz.
-  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon\. Ihre Anfrage wird über Make \(EU-Region, Celonis Inc\., USA, EU-US DPF\) per E-Mail an Gmail übermittelt, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
+  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon\. Ihre Anfrage kommt über Make \(EU-Region\) und Gmail per E-Mail bei mir an, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
   assert.ok(!/gesendet oder gespeichert/.test(c), 'the old note is gone (the run-log demo keeps its own «Nur eine Vorschau»)');
   assert.match(c, /data-sending="Wird gesendet…"/);
 });
@@ -33,7 +33,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
 test('form (EN): the same fields and lines in English, privacy link to /en/privacy/', () => {
   const c = contact('en/index.html');
   assert.match(c, /data-lang="en"/);
-  for (const s of ['Your name', 'Your email address', 'What is going wrong? One sentence is enough.', 'More details (optional)', 'Send request', 'You get two or three time slots via Zoom or phone. Your enquiry is sent via Make (EU region, Celonis Inc., USA, EU-US DPF) by email to Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
+  for (const s of ['Your name', 'Your email address', 'What is going wrong? One sentence is enough.', 'More details (optional)', 'Send request', 'You get two or three time slots via Zoom or phone. Your enquiry reaches me by email via Make (EU region) and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
   assert.match(c, /<a class="contact__privacy" href="\/en\/privacy\/#form">privacy policy<\/a>/);
   assert.ok(!/sent or stored/.test(c));
 });

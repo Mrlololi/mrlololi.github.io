@@ -42,7 +42,9 @@ test('references: Claudia and Alexandra are symmetric with scrolling previews, t
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     const refs = html.slice(html.indexOf('id="references"'), html.indexOf('id="about"'));
     assert.equal((refs.match(/class="ref card [^"]*ref--scroll"/g) || []).length, 2, `${label}: both Claudia and Alexandra scroll`);
-    assert.equal((refs.match(/class="ref__marquee"/g) || []).length, 2, `${label}: both Claudia and Alexandra have tool marquees`);
+    // Iva 14.12.2026: static wrapping tags, no marquee.
+    assert.equal((refs.match(/class="ref__marquee"/g) || []).length, 0, `${label}: no tool marquee`);
+    assert.equal((refs.match(/<ul class="ref__tools" role="list">/g) || []).length, 2, `${label}: both cases have their static tags`);
     assert.ok(refs.includes('case-claudia-long-640.jpg'), `${label}: Claudia long scrolling screenshot`);
     assert.ok(refs.includes('case-alexandrafry-long-640.jpg'), `${label}: Alexandra long scrolling screenshot`);
     assert.ok(refs.includes('alexandra-photo-56.jpg'), `${label}: Alexandra portrait in reference card`);
