@@ -410,8 +410,8 @@ export default {
       acQuote: { lang: 'de', text: 'Außerdem hat er Automatisierungen gebaut, die uns im Alltag Arbeit abnehmen und Personalaufwand sparen.', translation: 'He also built automations that take work off our hands day to day and save staff time.', source: 'Claudia Witticke, online sewing courses, claudiawitticke.com' },
       changesTitle: 'What changed',
       changes: [
-        'New website: moved from the old site builder to own code. 112 pages built, 58 checkouts switched to the new domain.',
-        '62 pages checked, 84 measures, about 45 of them carried out right away. Since then every page shows a buy button in the first screen on a phone.',
+        'New website: moved from the old site builder to custom code. 112 pages built, 58 checkouts switched to the new domain.',
+        '62 pages checked, 84 action items, about 45 of them carried out right away. Since then every page shows a buy button in the first screen on a phone.',
         'Images reduced from 135 MB to 3 MB, the pages load faster.',
         'Now running automatically: course access after payment, voucher codes, delivery addresses, book orders, campaigns on a schedule.',
         'Errors found before customers noticed them: in the sign-up form for the live course and in the voucher automation.',
