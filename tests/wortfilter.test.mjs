@@ -28,7 +28,7 @@ test('built site: no hit outside the baseline, and the baseline only shrinks', (
 test('the four texts of 17.11 (DE and EN): new wording in, old wording out', () => {
   const all = JSON.stringify([de, en]);
   for (const x of ['Mit einem geprüften Entwurf brauchen Sie pro Standardantwort 30 % der bisherigen Zeit.', 'Pannen fangen wir möglichst vorher ab:', 'Viele Kursplattformen lassen sich', 'Dieser Fehler kostet bei einem Launch Anmeldungen, Umsatz oder Nerven.',
-    'with a reviewed draft you need 30% of the previous time per standard reply.', 'We catch problems beforehand wherever possible:', 'Many course platforms connect', 'At a launch, this failure costs sign-ups, revenue or nerves.']) assert.ok(all.includes(x), x);
+    'with a reviewed draft you need 30% of the previous time per standard reply.', 'We catch problems beforehand wherever possible:', 'Many course platforms connect', 'At a launch, this failure costs sign-ups, revenue and a lot of stress.']) assert.ok(all.includes(x), x);
   for (const x of ['spart 70', 'saves 70', 'Die meisten Pannen', 'Die meisten Kursplattformen', 'sehe ich bei Launches oft', 'We catch most problems', 'Most course platforms', 'I often see this failure']) assert.ok(!all.includes(x), x);
 });
 
