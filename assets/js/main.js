@@ -214,16 +214,40 @@ function initDock() {
   addEventListener('resize', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 }
 
+// Iva 14.12.2026: hidden while another «Erstgespräch»/«Anfragen» button or the form is in view, and never over a
+// button, link or field (checked at the points it would cover, on scroll and resize).
 function initFloatCta() {
   const cta = document.querySelector('[data-float-cta]');
-  const hides = [...document.querySelectorAll('.hero__ctas, .ctastrip, #contact, .site-footer')];
-  if (!cta || !hides.length || !('IntersectionObserver' in window)) return;
+  if (!cta || !('IntersectionObserver' in window)) return;
+  const ask = (a) => a !== cta && /#contact|#svc-form|[?&]paket=/.test(a.getAttribute('href') || '');
+  const hides = [...document.querySelectorAll('.hero__ctas, .ctastrip, .wf16, #contact, .site-footer'), ...[...document.querySelectorAll('a.btn')].filter(ask)];
   const seen = new Set([hides[0]]);
-  const io = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
-    const show = seen.size === 0;
+  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]';
+  let free = false;
+  let box = null;
+  const covers = () => {
+    if (!box) { cta.style.visibility = 'hidden'; cta.hidden = false; const r = cta.getBoundingClientRect(); box = { w: r.width, h: r.height, right: innerWidth - r.right, bottom: innerHeight - r.bottom }; cta.hidden = true; cta.style.visibility = ''; }
+    const x0 = innerWidth - box.right - box.w; const y0 = innerHeight - box.bottom - box.h;
+    for (const fx of [0.05, 0.5, 0.95]) for (const fy of [0.1, 0.5, 0.9]) {
+      const under = document.elementsFromPoint(x0 + fx * box.w, y0 + fy * box.h).find((el) => el !== cta && !cta.contains(el));
+      if (under?.closest(CONTROL)) return true;
+    }
+    return false;
+  };
+  let ticking = false;
+  const apply = () => {
+    ticking = false;
+    const show = free && !covers();
     cta.hidden = !show;
     cta.classList.toggle('is-visible', show);
+  };
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+    free = seen.size === 0;
+    apply();
   }, { threshold: 0.05 });
   hides.forEach((el) => io.observe(el));
+  const later = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('resize', () => { box = null; later(); }, { passive: true });
 }
