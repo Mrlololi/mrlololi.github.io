@@ -20,3 +20,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://mrlololi.com/sitemap.xml
+Sitemap: https://mrlololi.com/Webprojekte/sitemap.xml
