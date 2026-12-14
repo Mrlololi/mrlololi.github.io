@@ -672,7 +672,7 @@ export default {
       slow: 'Slow motion. In reality this takes only seconds after the payment.',
       short: ['Sign-up', 'Automation', 'In'],
       aboutLabel: 'What you can rely on',
-      aboutRow: ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'My own login, never your password', 'German and English'],
+      aboutRow: ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'My own login instead of your password', 'German and English'],
     },
     // Stage 6c (29.10.2026): every looping demo has one pause button; its name says which demo.
     c: {
