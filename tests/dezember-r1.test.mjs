@@ -83,7 +83,7 @@ test('5. Musterbericht: fixed-price block without hours or 45 €, «nur zwei Be
   const m = by['musterbericht/technik-check/index.html'].replace(/\u00a0/g, ' ');
   const head = m.slice(m.indexOf('<main'), m.indexOf('</section>'));
   assert.ok(head.includes('und kann auch nur zwei Befunde haben.'));
-  assert.ok(m.includes('Ein bis zwei kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt. Außer den ein bis zwei kleinen Punkten ändere ich nichts ohne Ihre Zustimmung.'));
+  assert.ok(m.includes('Ein bis zwei kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.'));
   assert.ok(m.includes('Quick-Fix für 290 € fix') && m.includes('Festpreis-Angebot nach Erstgespräch'));
   assert.ok(!/45\s?€|rund 7 Stunden|1\.190/.test(m), 'no 45 €, no 7-hour estimate, no 1.190 €');
   const winter = 'Für Generalproben bis 31. Januar 2027 gilt die Anrechnung bis 15. März 2027.';

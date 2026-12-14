@@ -51,7 +51,7 @@ test('3. Launch-Generalprobe card & access line: buyer sentence, password senten
   const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
   assert.ok(c.includes('Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.'));
   assert.ok(h.includes('<p class="access-line__lead">Ich bitte Sie nie um Ihr Passwort.</p>\n<p class="access-line__sub small">Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.</p>'));
-  assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('Ein bis zwei kleine Punkte behebe ich direkt. Außer den ein bis zwei kleinen Punkten ändere ich nichts ohne Ihre Zustimmung.') && c.includes('Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'));
+  assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.') && c.includes('Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'));
   assert.ok(h.includes('Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet'));
   for (const [f, x] of Object.entries(by)) assert.ok(!/Lesezugriff|read access/.test(x), f);
 });
