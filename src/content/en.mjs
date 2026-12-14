@@ -971,7 +971,7 @@ export default {
         description: 'Launch emails landing in spam? I set up SPF, DKIM and DMARC correctly and test delivery. Quick fix, €290 fixed.',
         promise: 'I set up SPF, DKIM and DMARC correctly and test delivery.',
         packages: ['quick'],
-        problem: ['Launch emails land in spam.', 'At a launch, this failure costs sign-ups, revenue or nerves.'],
+        problem: ['Launch emails land in spam.', 'At a launch, this failure costs sign-ups, revenue and a lot of stress.'],
         // Iva 29.10.2026 (German original in de.mjs).
         explain: { title: 'In short', text: 'SPF sets which servers may send email on behalf of your domain. DKIM signs every email, so the recipient can see it was not changed on the way. DMARC tells the recipient what to do with emails that fail the check, and sends you reports. Since 2024 Gmail and Yahoo require all three records from senders of large volumes of email, and since 2025 Microsoft does too for Outlook and Hotmail.' },
         does: ['Set up SPF, DKIM and DMARC correctly', 'Test delivery with several test addresses'],
@@ -1062,7 +1062,7 @@ export default {
         description: 'One-page website with Leadpages, Wix, WordPress or custom HTML: responsive, with booking, domain and legal texts linked. Fixed price after a short call.',
         promise: 'A clear one-page presence, built responsively, with booking, legal pages and your domain ready to go live.',
         packages: ['website'],
-        problem: ['You need a website.', 'Design, booking, legal pages and the domain cost time and nerves before the page is even online.'],
+        problem: ['You need a website.', 'Design, booking, legal pages and the domain cost time and stress before the page is even online.'],
         does: ['Leadpages, Wix, WordPress or custom HTML, responsive', 'Booking via Calendly', 'Cookie notice and SEO basics', 'Legal notice and privacy pages set up and linked (texts from you)', 'Domain and publishing', 'A handover call and three rounds of revisions'],
         steps: [
           ['First call, 20 minutes, free.', 'You tell me what your website should show. I tell you honestly whether I can help.'],
