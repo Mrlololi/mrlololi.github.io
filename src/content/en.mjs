@@ -719,8 +719,8 @@ export default {
       chapterLabel: 'Play video from {time}: {name}',
       scenes: [
         'Picture: a sign-up form for the autumn course, Anna enters her name and email and clicks “Sign up now”.',
-        'Picture: many dots fly from the form to ActiveCampaign, a few get stuck at a block, Logik looks worried.',
-        'Picture: the dots line up in a queue, the counter rises to “300 of 300”, Lösung holds the wrench.',
+        'Picture: many dots fly from the form to ActiveCampaign, a few get stuck at a block, Logic looks worried.',
+        'Picture: the dots line up in a queue, the counter rises to “300 of 300”, Loop holds the wrench.',
         'Picture: SPF, DKIM and DMARC get ticked one by one, the email moves from spam to the inbox.',
         'Picture: “Instalment 2 failed”, then reminder, pause and unlock, the padlock on the course opens again.',
         'Picture: the door to the course lights up, “Course open”, a phone beside it, Live smiles.',
