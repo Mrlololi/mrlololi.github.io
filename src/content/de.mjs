@@ -615,8 +615,8 @@ export default {
         // R4 (December release): the one required sentence; the rest folds into «Mehr Details (freiwillig)».
         text: 'Was hakt? Ein Satz reicht.',
         more: 'Mehr Details (freiwillig)',
-        // R4 / v8 Phase 3+4: single honest line under submit matching Datenschutz (Make EU-Region, Celonis Inc. USA DPF, Gmail).
-        info: 'Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon. Ihre Anfrage kommt über Make (EU-Region) und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der {link}.',
+        // R4 / v8 Phase 3+4: single honest line under submit matching Datenschutz (Make, Gmail; Iva 14.12: without «EU-Region»).
+        info: 'Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der {link}.',
         consentLink: 'Datenschutzerklärung',
         honeypot: 'Bitte leer lassen',
         submit: 'Anfrage senden',
