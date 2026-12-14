@@ -90,7 +90,7 @@ test('«Über mich» row: what clients can rely on; the access item in the FAQ w
   for (const x of de.s6.e.aboutRow) assert.ok(deHome.includes(`<li class="trust">${x}</li>`), x);
   assert.ok(!/aboutrow[\s\S]{0,400}marquee/.test(deHome.slice(deHome.indexOf('class="aboutrow'), deHome.indexOf('class="aboutrow') + 900)));
   assert.ok(de.s6.e.aboutRow.includes('Eigener Zugang statt Ihres Passworts'));
-  assert.ok(en.s6.e.aboutRow.includes('Own access instead of your password'));
+  assert.ok(en.s6.e.aboutRow.includes('My own login, never your password'));
   assert.ok(!/nie Ihr Passwort/.test(deHome) && !/never your password/.test(byFile['en/index.html']));
   assert.equal(en.s6.e.aboutRow.length, 5);
   assert.equal(de.s6.e.aboutRow.length, 5);

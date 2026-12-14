@@ -672,7 +672,7 @@ export default {
       slow: 'Slow motion. In reality this takes only seconds after the payment.',
       short: ['Sign-up', 'Automation', 'In'],
       aboutLabel: 'What you can rely on',
-      aboutRow: ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'Own access instead of your password', 'German and English'],
+      aboutRow: ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'My own login, never your password', 'German and English'],
     },
     // Stage 6c (29.10.2026): every looping demo has one pause button; its name says which demo.
     c: {
@@ -794,7 +794,7 @@ export default {
         lead: 'I never ask for your password.',
         sub: 'Where a tool has no separate access, we work together via screen sharing.',
         label: 'How I work in your accounts',
-        steps: ['Own access', 'Test mode', 'Docs', 'Handover'],
+        steps: ['My own login', 'Test mode', 'Docs', 'Handover'],
       },
       cards: {
         quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
