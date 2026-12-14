@@ -1014,7 +1014,7 @@ export default {
         ],
         example: 'case2',
         faq: [
-          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Apart from the one or two small items, I change nothing without your approval. If you book a launch setup within 30 days, the €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
+          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Apart from the one or two small items, I change nothing without your approval. If you book a launch setup within 30 days, the fixed €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
           ['How does ongoing support work?', 'For existing clients I offer ongoing care and adjustments on request. You always know the price beforehand.'],
           ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
