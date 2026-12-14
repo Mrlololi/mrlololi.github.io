@@ -18,6 +18,17 @@ initHeroLine();
 initMarquee();
 initTabs();
 initMotionToggle();
+initSwipeFocus();
+
+// Phone swipe rows (.pcs, .refs__list, .projs--try): a link reached by keyboard scrolls its card into the row.
+function initSwipeFocus() {
+  document.addEventListener('focusin', (e) => {
+    const row = e.target.closest?.('.pcs, .refs__list, .projs--try');
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const item = [...row.children].find((c) => c.contains(e.target));
+    item?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+}
 const home = Boolean(document.querySelector('.hero'));
 // Stage 7b: entrances on every page (kit/enter.js). On wide home pages the headings with
 // data-enter="lines" keep the SplitText line reveal of motion.js; if GSAP does not come, enter.js
