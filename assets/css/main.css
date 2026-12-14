@@ -833,7 +833,7 @@ html:not(.js) .brief__preview { display: none; }
 .vid__lines { display: grid; gap: var(--space-1); padding: var(--space-2) 0 0; max-width: var(--measure); color: var(--ink-soft); }
 /* Stage 6g: a phone held upright shows the 9:16 frame; turned, the 16:9 frame fits the screen height. */
 @media (orientation: portrait) and (max-width: 767px) {
-  .vid__frame { aspect-ratio: 9 / 16; max-width: 22rem; justify-self: center; }
+  .vid__frame { aspect-ratio: 9 / 16; max-width: 15.5rem; justify-self: center; }
 }
 @media (orientation: landscape) and (max-height: 600px) {
   .vid__frame { width: min(100%, calc((100svh - var(--header-h) - 24px) * 16 / 9)); }
@@ -1733,3 +1733,99 @@ html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: w
 .svc-box { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
 .svc-box__body { display: grid; gap: var(--space-3); min-width: 0; }
 .cf-more .brief__preview { margin-top: var(--space-3); }
+
+/* ---------- v8 Phase 6: Phone pass (360 & 390 px) - compact rhythm, <= 15 screens on home, no card > 1 screen ---------- */
+@media (max-width: 767.98px) {
+  :root { --section: 1.75rem; }
+  .section__head { gap: var(--space-2); margin-bottom: var(--space-3); }
+  .tools { padding-block: var(--space-3) calc(var(--space-3) + var(--dock-r)); }
+
+  /* Hero: compact diagram (zero mascot overlap) and compact stacked quotes (zero axe scrollable-region warning) */
+  .hero { padding-block: var(--space-4) var(--section-end); overflow-x: clip; }
+  .hero__grid { gap: var(--space-4); }
+  .hero__text { gap: var(--space-3); }
+  .hero__flow { max-width: 20rem; padding: var(--space-6) var(--space-3) var(--space-2); }
+  .js .hf__lines { min-height: 2.2em; margin-top: var(--space-1); }
+  .hero__quotes { margin-top: var(--space-3); gap: var(--space-2); }
+  .hero__quotes .hero__quote { padding: var(--space-2) var(--space-3); gap: var(--space-1); }
+  .hero__quotes .quote blockquote p { font-size: var(--step-0); line-height: 1.32; }
+  .quote--claudia figcaption picture, .quote--claudia .quote__photo, .quote__photo { width: 2.5rem; height: 2.5rem; }
+
+  /* Problem cards: swipeable horizontal strip on phones (all 3 cards share 1 row height, mascots >= 56 px clear of text) */
+  #problems { overflow-x: clip; }
+  .pcs { display: flex; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-3); margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-2); scroll-padding-inline: var(--gutter); }
+  .pc { flex: 0 0 88%; scroll-snap-align: start; }
+  .pc__problem, .pc__fix { padding: var(--space-3) var(--space-4); gap: var(--space-2); }
+  .fixdemo { padding: var(--space-3) var(--space-4); }
+  .fixdemo__art { height: 12.25rem; gap: var(--space-2); }
+
+  /* Video + teaser */
+  .vid { gap: var(--space-2); }
+  .rl-teaser { margin-top: var(--space-2); padding: var(--space-3) var(--space-4); }
+  .vid__cta { margin-top: var(--space-3); }
+
+  /* Pricing: compact cards + trust row */
+  .tariff { gap: var(--space-3); }
+  .wf16 { padding: var(--space-3); gap: var(--space-2); }
+  .pkgs-wrap { gap: var(--space-2); }
+  .pkgs { gap: var(--space-2); }
+  .item { padding: var(--space-3); gap: var(--space-2); }
+  .pkgs .item .viz { margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; padding: var(--space-2) var(--space-3); min-height: 3.75rem; }
+  .item__bullets { gap: var(--space-1); }
+  .item__actions { padding-top: var(--space-1); gap: var(--space-1) var(--space-3); }
+  .tariff__trust { gap: var(--space-2); }
+  .access-line, .promise { padding: var(--space-3); gap: var(--space-2); }
+  .promise::before { width: 2rem; height: 2rem; }
+  .days { padding-top: 1.35rem; }
+
+  /* Process & CTA strip */
+  .steps { gap: var(--space-2); }
+  .step__card { padding: var(--space-3); gap: var(--space-1); }
+  .ctastrip { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); gap: var(--space-2); }
+
+  /* References: swipeable horizontal strip on phones, each card <= 1 screen */
+  .refs__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-3); margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-2); scroll-padding-inline: var(--gutter); }
+  .ref { flex: 0 0 88%; scroll-snap-align: start; padding: var(--space-3) var(--space-4); gap: var(--space-2); }
+  .ref--scroll .browser__view { max-height: 8rem; }
+  .ref .quote { padding: var(--space-3); }
+  .refs__more { margin-top: var(--space-2); }
+
+  /* About */
+  .about__grid { gap: var(--space-3); }
+  .about__photo { width: min(100%, 11rem); margin: 0 auto; }
+  .about__frame { padding: var(--space-2); gap: var(--space-2); }
+  .about__text { gap: var(--space-2); }
+
+  /* Projects / Zum Ausprobieren: swipeable horizontal strip on phones */
+  #projects { overflow-x: clip; }
+  .projects__head { margin-bottom: var(--space-2); }
+  .projs.projs--try { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-3); margin: var(--space-2) calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) var(--space-2); scroll-padding-inline: var(--gutter); }
+  .proj--try { flex: 0 0 84%; scroll-snap-align: start; }
+  .proj__link--try { gap: var(--space-2); padding: var(--space-3); }
+  .proj__link--try .browser__view { aspect-ratio: 16 / 8; }
+  .projects__all--below { margin-top: var(--space-2); }
+
+  /* FAQ: compact 44 px summary rows */
+  .faq__wrap { gap: var(--space-3); }
+  .faq__head { gap: var(--space-2); }
+  .faq__list { gap: var(--space-2); }
+  .faq__item { padding-inline: var(--space-3); }
+  .faq__item summary { min-height: var(--target); padding-block: var(--space-2); }
+
+  /* Contact & Footer */
+  .contact__grid { padding: var(--space-3); gap: var(--space-3); }
+  .contact__main { gap: var(--space-2); }
+  .contact__form, .contact__fields { gap: var(--space-2); }
+  .field textarea { min-height: 4rem; }
+  .cf-more { margin-top: var(--space-2); }
+  .contact__card, .contact__after { padding: var(--space-3); gap: var(--space-2); }
+  .site-footer.bg-ink { padding-block: var(--space-4); }
+  .site-footer__in { gap: var(--space-3); }
+
+  /* Subpages (service pages, legal, 404) */
+  .svc-band { gap: var(--space-4); }
+  .svc-row { gap: var(--space-3); }
+  .svc-row--split { padding-top: var(--space-4); }
+  .svc-sec__body { gap: var(--space-3); }
+  .svc-box, .svc-card, .svc-case, .svc-pkg, .svc-step, .svc-form, .sub-summary { padding: var(--space-4); }
+}
