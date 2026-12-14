@@ -121,7 +121,7 @@ test('8. clients: case2 named Claudia Witticke (no «seit April», no «laufend�
   }
   assert.ok(by['index.html'].includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));
   assert.ok(by['en/index.html'].includes("<h3>Launch tech for Claudia Witticke&#39;s online sewing courses</h3>") || by['en/index.html'].includes("<h3>Launch tech for Claudia Witticke's online sewing courses</h3>"));
-  assert.ok(by['index.html'].includes('<p class="ref__honest">Zusammenarbeit 2026.</p>') && by['en/index.html'].includes('<p class="ref__honest">Work in 2026.</p>'));
+  assert.ok(by['index.html'].includes('<p class="ref__honest">Zusammenarbeit 2026.</p>') && by['en/index.html'].includes('<p class="ref__honest">Collaboration in 2026.</p>'));
   assert.ok(by['index.html'].includes('zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke.'));
   assert.ok(by['en/index.html'].includes('first for online shops, in 2026 also for the online course creator Claudia Witticke.'));
   assert.ok(by['index.html'].includes('<h3>Website für eine Executive-Coachin in Bern</h3>\n<a class="ext ref__site" href='));

@@ -403,7 +403,7 @@ export default {
       text: 'ActiveCampaign and Zapier flows for sign-up, launch, onboarding and payment reminders, landing pages in Leadpages, payments with Stripe, invoices with Quaderno, course access in GoHighLevel, live sessions with Zoom, customer service in GrooveHQ.',
       tools: ['ActiveCampaign', 'Zapier', 'Leadpages', 'Stripe', 'Quaderno', 'Zoom', 'GrooveHQ'],
       shotAlt: 'Home page of claudiawitticke.com, first screen',
-      honest: 'Work in 2026.',
+      honest: 'Collaboration in 2026.',
       photoAlt: 'Claudia Witticke',
       quote: { lang: 'de', text: 'Er hat verstanden, wie mein Business funktioniert, wen wir ansprechen und worauf es in unserer Kommunikation ankommt. […] Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.', translation: 'He understood how my business works, who we address and what matters in our communication. […] Iva revised and optimised our landing pages. As a result, the conversion rate rose by 70 to 80 per cent.', source: 'Claudia Witticke, online sewing courses, claudiawitticke.com' },
       heroQuote: { lang: 'de', text: 'Iva ist ein angenehmer und lösungsorientierter Partner. Wer technisches Know-how mit Mitdenken verbinden möchte, ist bei ihm gut aufgehoben.', translation: 'Iva is a pleasant and solution-oriented partner. Anyone who wants technical know-how combined with thinking along is in good hands with him.', source: 'Claudia Witticke, online sewing courses' },
@@ -732,7 +732,7 @@ export default {
       refs: {
         tools: ['ActiveCampaign', 'Zapier', 'Leadpages', 'Quaderno', 'Zoom'],
         video: 'See the flow in four steps',
-        honest: 'Work in 2026.',
+        honest: 'Collaboration in 2026.',
       },
       projects: { also: 'Also:', and: 'and' },
       copyMail: 'Copy address',
