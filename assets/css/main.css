@@ -927,7 +927,7 @@ html:not(.js) .brief__preview { display: none; }
 .ref > p { font-size: var(--step--1); line-height: 1.5; }
 .ref .browser { box-shadow: none; }
 .ref .browser img { width: 100%; height: auto; }
-.ref--scroll .browser__view { aspect-ratio: 16 / 7.5; max-height: 13.5rem; overflow: hidden; }
+.ref--scroll .browser__view { width: 100%; aspect-ratio: 16 / 7.5; max-height: 13.5rem; overflow: hidden; } /* width: the max-height must not shrink the width through the ratio */
 .ref--scroll .browser__view img { width: 100%; height: auto; }
 .quote { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-radius: 16px; background: #fff; border-left: 4px solid var(--pist-ink); }
 .ref .quote { padding: var(--space-3) var(--space-4); }
