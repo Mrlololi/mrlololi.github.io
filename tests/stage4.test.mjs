@@ -43,13 +43,13 @@ test('mailto: subject and body encoded, line breaks as CRLF', () => {
 
 test('brief builder: the sentence and the e-mail follow the choices', () => {
   const c = de.s4.contact;
-  const m = briefMail(c, { what: 'einen Onlinekurs', via: 'Leadpages', issue: 'Zahlungen', start: 'in 4 Wochen' });
+  const m = briefMail(c, { what: 'einen Online-Kurs', via: 'Leadpages', issue: 'Zahlungen', start: 'in 4 Wochen' });
   // Stage 6b: lower case after «Hallo Iva,»; an open platform gets its own sentence.
-  assert.ok(m.body.startsWith('Hallo Iva,\n\nich verkaufe einen Onlinekurs über Leadpages.'), m.body);
+  assert.ok(m.body.startsWith('Hallo Iva,\n\nich verkaufe einen Online-Kurs über Leadpages.'), m.body);
   assert.ok(briefMail(c, { what: 'einen Workshop', via: 'noch offen', issue: 'Zahlungen', start: 'sofort' }).body.includes('ich verkaufe einen Workshop. Die Plattform ist noch offen.'));
   assert.ok(!briefMail(c, { what: 'x', via: 'noch offen', issue: 'y', start: 'z' }).body.includes('über noch offen'));
   assert.equal(m.subject, 'Anfrage über mrlololi.com');
-  assert.equal(m.body, 'Hallo Iva,\n\nich verkaufe einen Onlinekurs über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.\n\nViele Grüße');
+  assert.equal(m.body, 'Hallo Iva,\n\nich verkaufe einen Online-Kurs über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.\n\nViele Grüße');
   const e = briefMail(en.s4.contact, { what: 'a membership', via: 'Wix', issue: 'sign-ups', start: 'right away' });
   assert.match(e.body, /^Hello Iva,\n\nI sell a membership via Wix\. The problem is sign-ups\. Start: right away\.\n\nBest regards$/);
 });

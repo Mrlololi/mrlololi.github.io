@@ -588,7 +588,7 @@ export default {
       viaOpen: 'noch offen',
       lower: true,
       fields: {
-        what: ['Was', ['einen Onlinekurs', 'ein Coaching-Programm', 'eine Mitgliedschaft', 'einen Workshop', 'digitale Produkte', 'Ich frage für eine Kundin an (Agentur, OBM)']],
+        what: ['Was', ['einen Online-Kurs', 'ein Coaching-Programm', 'eine Mitgliedschaft', 'einen Workshop', 'digitale Produkte', 'Ich frage für eine Kundin an (Agentur, OBM)']],
         via: ['Über', ['Leadpages', 'WordPress', 'Wix', 'Digistore24', 'CopeCart', 'ablefy', 'Kajabi', 'Memberspot', 'Skool', 'eine eigene Website', 'ein anderes Tool', 'noch offen']],
         issue: ['Es hakt bei', ['Zahlungen', 'Anmeldungen', 'E-Mails im Spam', 'Automationen', 'Ratenzahlungen', 'der Website', 'dem Kurszugang nach dem Kauf', 'weiß ich noch nicht']],
         start: ['Start', ['in 4 Wochen', 'in 2 Wochen', 'sofort', 'in 2 bis 3 Monaten', 'noch offen']],

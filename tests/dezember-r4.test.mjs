@@ -15,7 +15,7 @@ const form = (f) => { const h = by[f]; return h.slice(h.indexOf('<form class="co
 const js = readFileSync(new URL('../assets/js/contact.js', import.meta.url), 'utf8');
 const frame = (t) => ({ ...t.s4.contact, subject: 's' });
 const sentence = (t, choices) => briefMail(frame(t), choices).body.split('\n\n')[1];
-const base = { what: 'einen Onlinekurs', via: 'Leadpages', issue: 'Zahlungen', start: 'in 4 Wochen' };
+const base = { what: 'einen Online-Kurs', via: 'Leadpages', issue: 'Zahlungen', start: 'in 4 Wochen' };
 
 test('required are only name, e-mail and «Was hakt? Ein Satz reicht.»; everything else folds into «Mehr Details (freiwillig)»', () => {
   for (const f of ['index.html', 'launch-technik/index.html']) {
@@ -31,11 +31,11 @@ test('required are only name, e-mail and «Was hakt? Ein Satz reicht.»; everyth
 });
 
 test('the new options, each with its own sentence (DE and EN)', () => {
-  assert.equal(sentence(de, { ...base, issue: 'dem Kurszugang nach dem Kauf' }), 'ich verkaufe einen Onlinekurs über Leadpages. Es hakt beim Kurszugang nach dem Kauf. Start: in 4 Wochen.');
-  assert.equal(sentence(de, { ...base, issue: 'weiß ich noch nicht' }), 'ich verkaufe einen Onlinekurs über Leadpages. Wo es hakt, weiß ich noch nicht. Start: in 4 Wochen.');
+  assert.equal(sentence(de, { ...base, issue: 'dem Kurszugang nach dem Kauf' }), 'ich verkaufe einen Online-Kurs über Leadpages. Es hakt beim Kurszugang nach dem Kauf. Start: in 4 Wochen.');
+  assert.equal(sentence(de, { ...base, issue: 'weiß ich noch nicht' }), 'ich verkaufe einen Online-Kurs über Leadpages. Wo es hakt, weiß ich noch nicht. Start: in 4 Wochen.');
   assert.equal(sentence(de, { ...base, what: 'Ich frage für eine Kundin an (Agentur, OBM)' }), 'ich frage für eine Kundin an (Agentur, OBM). Sie verkauft über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.');
   assert.equal(sentence(de, { ...base, what: 'Ich frage für eine Kundin an (Agentur, OBM)', via: 'noch offen' }), 'ich frage für eine Kundin an (Agentur, OBM). Die Plattform ist noch offen. Es hakt bei Zahlungen. Start: in 4 Wochen.');
-  assert.equal(sentence(de, base), 'ich verkaufe einen Onlinekurs über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.', 'the old sentence is unchanged');
+  assert.equal(sentence(de, base), 'ich verkaufe einen Online-Kurs über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.', 'the old sentence is unchanged');
   const e = { what: 'an online course', via: 'Leadpages', issue: 'payments', start: 'in 4 weeks' };
   assert.equal(sentence(en, { ...e, issue: 'not sure yet' }), 'I sell an online course via Leadpages. I am not sure yet where the problem is. Start: in 4 weeks.');
   assert.equal(sentence(en, { ...e, issue: 'the course access after purchase' }), 'I sell an online course via Leadpages. The course access after purchase is not working. Start: in 4 weeks.');
