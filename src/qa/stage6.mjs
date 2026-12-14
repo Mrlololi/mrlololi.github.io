@@ -363,7 +363,7 @@ export async function checkStage6(browser, base) {
     const refAlign = await page.evaluate(() => {
       const cards = [...document.querySelectorAll('.refs__list > .ref--scroll')];
       const tops = (sel) => cards.map((c) => Math.round(c.querySelector(sel).getBoundingClientRect().top));
-      return { h3: tops('h3'), marquee: tops('.ref__marquee'), browser: tops('.browser'), quote: tops('.quote'), honest: tops('.ref__honest') };
+      return { h3: tops('h3'), tags: tops('.ref__tools'), browser: tops('.browser'), quote: tops('.quote'), honest: tops('.ref__honest') };
     });
     const aligned = Object.values(refAlign).every(([a, b]) => Math.abs(a - b) <= 2);
     check('references subgrid @1440: Claudia and Alexandra rows (title, tags, browser, quote, footer) align horizontally', aligned, JSON.stringify(refAlign));
