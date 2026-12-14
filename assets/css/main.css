@@ -303,7 +303,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 .hf__check path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Problems: problem first, then the «Lösung» panel (consolidated v8 Phase 5) ---------- */
-.pcs { display: grid; gap: var(--space-5); max-width: 36rem; }
+.pcs { display: grid; gap: var(--space-5); max-width: 36rem; margin-inline: auto; } /* centred below 1100 px (14.12.2026) */
 @media (min-width: 1100px) {
   .pcs { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pc { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
