@@ -62,14 +62,16 @@ test('dates come from the content, not from the build day', () => {
   assert.equal((sitemap(config).match(/<lastmod>2026-10-21<\/lastmod>/g) || []).length, 0, 'Impressum and legal notice moved to 29.10 (Legal 29.10.2026)');
   assert.equal((sitemap(config).match(/<lastmod>2026-10-28<\/lastmod>/g) || []).length, 0, 'the website pages moved to R1 (availability line above the form)');
   // 18.11.2026 (Wortfilter, four texts): home, ki and spam moved; /qualitaet/ is new.
-  assert.equal((sitemap(config).match(/<lastmod>2026-10-29<\/lastmod>/g) || []).length, 2, 'Impressum and legal notice (Legal); ActiveCampaign moved to 24.11 (report link)');
+  assert.equal((sitemap(config).match(/<lastmod>2026-10-29<\/lastmod>/g) || []).length, 0, 'Impressum and legal notice (Legal); ActiveCampaign moved to 24.11 (report link)');
   assert.equal((sitemap(config).match(/<lastmod>2026-11-05<\/lastmod>/g) || []).length, 0, 'privacy and launch moved to R1 (December release)');
   assert.equal((sitemap(config).match(/<lastmod>2026-11-18<\/lastmod>/g) || []).length, 0, 'ki and spam moved to R1, /qualitaet/ to R2');
   // 24.11.2026 (Musterbericht): home and ActiveCampaign (DE and EN share the date), Ein Kauf (report link), the report.
   assert.equal((sitemap(config).match(/<lastmod>2026-11-24<\/lastmod>/g) || []).length, 0, 'moved to R1, Ein Kauf to R2');
   // R1-R7 + Referenz Claudia (27.11.2026): home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/ moved to 2026-11-27.
-  assert.equal((sitemap(config).match(/<lastmod>2026-11-25<\/lastmod>/g) || []).length, 7, 'privacy, spam, ki (DE/EN), Musterbericht');
-  assert.equal((sitemap(config).match(/<lastmod>2026-11-27<\/lastmod>/g) || []).length, 10, 'home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/');
+  assert.equal((sitemap(config).match(/<lastmod>2026-11-25<\/lastmod>/g) || []).length, 0, 'privacy, spam, ki (DE/EN), Musterbericht');
+  assert.equal((sitemap(config).match(/<lastmod>2026-11-27<\/lastmod>/g) || []).length, 0, 'home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/');
+  // v8 (14.12.2026): every page changed against main (design and texts), so all 19 URLs carry the v8 date.
+  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 19, 'v8: all pages');
 });
 
 test('external links open in a new tab and say so', () => {
