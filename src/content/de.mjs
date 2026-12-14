@@ -1025,7 +1025,8 @@ export default {
         h1Accent: 'ActiveCampaign *einrichten* und betreuen',
         description: 'ActiveCampaign einrichten und betreuen: Launch-Generalprobe für 490 € fix, danach Begleitung für Bestandskund:innen auf Anfrage. Aus Graz, remote.',
         promise: 'Ich prüfe Ihr ActiveCampaign-Konto, richte Abläufe ein und begleite Sie auf Wunsch danach, remote für Kund:innen in Österreich, Deutschland und der Schweiz.',
-        summaryNote: 'Start mit einem Tag Analyse im Testmodus, stabile Automationen und laufende Begleitung auf Anfrage.',
+        // Iva 14.12: back to the text of main (no «stabile Automationen»).
+        summaryNote: 'Ein Tag Analyse im Testmodus: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen.',
         packages: ['check', 'support'],
         problem: ['Anmeldungen verschwinden zwischen Formular und CRM.', 'Und niemand weiß genau, wo das Problem liegt.', 'Jeder dieser Fehler fällt erst auf, wenn eine Kundin schreibt.'],
         does: ['Ein Tag Analyse im Testmodus: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen', 'Abläufe, die jede Anmeldung prüfen und bei Fehlern automatisch neu senden, auch wenn viele gleichzeitig kommen', 'Pflege Ihrer Automationen, kleine Anpassungen und Fehlerbehebung nach dem Projekt auf Anfrage'],

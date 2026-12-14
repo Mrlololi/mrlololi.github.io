@@ -1001,7 +1001,8 @@ export default {
         h1Accent: 'ActiveCampaign *setup* and support',
         description: 'ActiveCampaign setup and support: launch rehearsal for €490 fixed, then ongoing support for existing clients on request. From Graz, remotely.',
         promise: 'I check your ActiveCampaign account, set up flows and support you afterwards on request, remotely for clients in Austria, Germany and Switzerland.',
-        summaryNote: 'Starts with one day of analysis in test mode, reliable automations and ongoing support on request.',
+        // Iva 14.12: back to the text of main (no «reliable automations»).
+        summaryNote: 'One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents.',
         packages: ['check', 'support'],
         problem: ['Sign-ups get lost between the form and the CRM.', 'And nobody knows exactly where the problem is.', 'Each of these failures only shows up when a customer writes to you.'],
         does: ['One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Care for your automations, small adjustments and troubleshooting after the project on request'],
