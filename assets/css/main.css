@@ -246,6 +246,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 /* ---------- Legal pages and 404 ---------- */
 .doc { width: min(100% - 2 * var(--gutter), var(--content)); margin-inline: auto; padding-block: var(--space-8) calc(var(--section) + var(--dock-r)); display: grid; gap: var(--space-6); }
 .doc h1 { font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.015em; }
+@media (max-width: 359.98px) { .doc h1 { font-size: var(--step-2); } } /* one long German word fits 320 px */
 .doc h2 { font-size: var(--step-1); line-height: 1.3; letter-spacing: 0; margin-bottom: var(--space-2); }
 .doc section { display: grid; gap: var(--space-2); }
 .doc address { font-style: normal; }
