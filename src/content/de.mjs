@@ -1294,7 +1294,7 @@ export default {
     glanceTitle: 'Ergebnis auf einen Blick',
     // [area, risk, line]; aligned with the findings table scale («hoch» / «mittel» / «niedrig»).
     glance: [
-      ['Anmeldung & Double-Opt-in', 'mittel', 'Formular funktioniert, aber nach dem Absenden fehlt eine Danke-Seite.'],
+      ['Anmeldung & Double-Opt-In', 'mittel', 'Formular funktioniert, aber nach dem Absenden fehlt eine Danke-Seite.'],
       ['E-Mail-Zustellung', 'hoch', 'Bestätigungsmail landet bei GMX im Spam, SPF ist doppelt eingetragen.'],
       ['Webinar & Erinnerungen', 'mittel', 'Die Erinnerung „1 Stunde vorher“ kommt erst zum Start (Zeitzone).'],
       ['Checkout & Zahlung', 'hoch', 'Fehlgeschlagene 2. Rate löst keine Erinnerung aus.'],
@@ -1311,7 +1311,7 @@ export default {
     cols: ['Nr.', 'Bereich', 'Befund', 'Risiko', 'Aufwand', 'Wer behebt'],
     // [nr, area, finding, how it was checked, risk, effort, who]; risk «hoch», «mittel» or «niedrig».
     findings: [
-      [1, 'Zustellung', 'Die Bestätigungsmail (Double-Opt-in) landet bei GMX im Spam-Ordner, bei Gmail im Posteingang.', 'Geprüft: Anmeldung mit 3 Testadressen (Gmail, GMX, Outlook)', 'hoch', '1 h', 'ich'],
+      [1, 'Zustellung', 'Die Bestätigungsmail (Double-Opt-In) landet bei GMX im Spam-Ordner, bei Gmail im Posteingang.', 'Geprüft: Anmeldung mit 3 Testadressen (Gmail, GMX, Outlook)', 'hoch', '1 h', 'ich'],
       [2, 'Zustellung', 'Für die Domain gibt es zwei SPF-Einträge (alter Hoster und ActiveCampaign). Dadurch gilt SPF als ungültig. Ein DMARC-Eintrag fehlt.', 'Geprüft: DNS-Abfrage (TXT, _dmarc)', 'hoch', '30 min', 'ich, mit Ihrem Domain-Zugang'],
       [3, 'Kurszugang', 'Steht im Namen ein Umlaut („Jürgen“), bricht der Zapier-Schritt „Mitglied anlegen“ ab. Die Käuferin bekommt keinen Zugang.', 'Geprüft: Testkauf im Stripe-Testmodus mit 2 Namen', 'hoch', '1 h', 'ich'],
       [4, 'Zahlung', 'Bei Ratenzahlung (3 Raten) löst eine fehlgeschlagene 2. Rate keine Erinnerung und keinen Hinweis an Sie aus.', 'Geprüft: Testkarte „Zahlung abgelehnt“ im Stripe-Testmodus', 'hoch', '1,5 h', 'ich'],
