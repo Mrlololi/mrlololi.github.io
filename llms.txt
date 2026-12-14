@@ -1,0 +1,39 @@
+# mrlololi
+
+> Iva Tsatskrialashvili (er/ihm), online als mrlololi, ist selbstständiger Techniker für Marketing-Automation in Graz. Er richtet für Anbieterinnen und Anbieter von Online-Kursen im DACH-Raum die Technik hinter dem Launch ein und testet sie, bevor die Kundschaft kommt.
+
+## Kurzprofil
+- Inhaber: Iva Tsatskrialashvili (er/ihm), Graz, Österreich
+- Arbeitsweise: remote im DACH-Raum (Österreich, Deutschland, Schweiz) und Italien; in Graz auch persönlich
+- E-Mail: hello@mrlololi.com
+- Website (Deutsch): https://mrlololi.com/
+- Website (Englisch): https://mrlololi.com/en/
+
+## Leistungen und Preise
+- [Quick-Fix (290 € fix)](https://mrlololi.com/#services): Ein konkretes Technik-Problem (z. B. E-Mail-Zustellbarkeit mit SPF/DKIM/DMARC, eine Automation oder ein Fehler im Ablauf) sauber gelöst und getestet.
+- [Launch-Generalprobe (490 € fix)](https://mrlololi.com/#services): Kompletter Testkauf- und Technik-Check vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet (auf Empfehlung einer Kundin 60 Tage). Beispiel: [Beispiel-Protokoll ansehen](https://mrlololi.com/musterbericht/technik-check/).
+- [Launch-Setup (Festpreis nach Erstgespräch)](https://mrlololi.com/launch-technik/): Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
+- [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](https://mrlololi.com/e-mails-landen-im-spam/): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
+- [ActiveCampaign einrichten und betreuen](https://mrlololi.com/activecampaign-einrichten/): Automationen, Listen, Tags und Übergaben für Online-Kurse.
+- [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](https://mrlololi.com/ki-antwortentwuerfe/): Automatische Antwortentwürfe für wiederkehrende Kundinnen-Fragen, Ihr Team prüft und sendet jede Mail selbst.
+- [Website als One-Pager (Festpreis nach kurzem Gespräch)](https://mrlololi.com/website-one-pager/): One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML, inklusive SEO-Grundlagen, Cookie-Hinweis, Rechtsseiten-Einbindung und Übergabe.
+
+## Tools
+- Aktiv im Einsatz: ActiveCampaign, Zapier, Make, Leadpages, Stripe, Quaderno, WordPress, Wix, Google Apps Script, Zoom, GrooveHQ, GoHighLevel, Calendly.
+- Lassen sich anbinden: Kajabi, Memberspot, Digistore24, CopeCart, ablefy.
+
+## Referenzen
+- Claudia Witticke (Online-Nähkurse, https://claudiawitticke.com/): Launch-Technik (Zusammenarbeit 2026) mit ActiveCampaign, Zapier, Leadpages, Stripe, Quaderno, GoHighLevel, Zoom und GrooveHQ.
+- Executive-Coachin in Bern (https://alexandrafry.ch): One-Pager mit Leadpages, Video im Startbereich, Kundenstimmen-Slider, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten, Domain und Übergabe-Gespräch.
+
+## Beispiele und Werkzeuge
+- [Beispiel-Protokoll einer Launch-Generalprobe (fiktives Beispiel)](https://mrlololi.com/musterbericht/technik-check/) - auch als [PDF](https://mrlololi.com/musterbericht/technik-check.pdf)
+- [Ein Kauf: Was, wenn ein Teil fehlt? (interaktives Beispiel)](https://mrlololi.com/werkzeuge/ein-kauf/)
+- [Prüfprotokoll dieser Website](https://mrlololi.com/qualitaet/)
+
+## Rechtliches und Profile
+- [Impressum](https://mrlololi.com/impressum/)
+- [Datenschutz](https://mrlololi.com/datenschutz/)
+- [LinkedIn](https://www.linkedin.com/in/tsatskrialashvili-iva)
+- [Malt](https://www.malt.de/profile/ivatsatskrialashvili)
+- [GitHub](https://github.com/Mrlololi)

@@ -8,7 +8,7 @@ import config from '../src/config.json' with { type: 'json' };
 import de from '../src/content/de.mjs';
 import en from '../src/content/en.mjs';
 import { pages } from '../src/build.mjs';
-import { sitemap, robots } from '../src/templates/seo.mjs';
+import { sitemap, robots, llmsTxt } from '../src/templates/seo.mjs';
 import { payload } from '../src/tools/indexnow.mjs';
 
 const built = pages(config, { articles: [] });
@@ -51,7 +51,7 @@ test('2. one Person node: same @id on both sites, gender, pronouns, alternateNam
   assert.equal(pde.pronouns, 'er/ihm'); assert.equal(pde.jobTitle, 'Techniker für Marketing-Automation'); assert.equal(pde.description, ID_DE);
   assert.equal(pen.pronouns, 'he/him'); assert.equal(pen.jobTitle, 'Marketing Automation Technician'); assert.equal(pen.description, en.identity);
   assert.deepEqual({ ...pwp }, { ...pde }, 'the Webprojekte node equals the German one');
-  for (const h of Object.values(by)) assert.ok(!/"@type":"(FAQPage|AggregateRating|Review)"/.test(h));
+  for (const h of Object.values(by)) assert.ok(!/"@type":"(AggregateRating|Review)"/.test(h));
 });
 
 test('3. identity line in every footer, home title with the full name, Impressum owner line', () => {
@@ -94,8 +94,17 @@ test('6. IndexNow: key in config, key file at both roots, a server-to-server pay
   assert.deepEqual(payload(['https://mrlololi.com/']), { host: 'mrlololi.com', key: k, keyLocation: `https://mrlololi.com/${k}.txt`, urlList: ['https://mrlololi.com/'] });
   assert.throws(() => payload(['https://example.com/']));
   const r = robots(config);
-  for (const bot of ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot']) assert.ok(!r.includes(bot), bot);
+  assert.ok(r.includes('Disallow: /_icons/'), 'robots.txt disallows /_icons/');
+  for (const bot of ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']) {
+    assert.ok(r.includes(`User-agent: ${bot}\nAllow: /`), bot);
+  }
   assert.match(r, /User-agent: \*\nAllow: \//);
+  const llms = llmsTxt(config);
+  assert.ok(llms.includes('290 € fix') && llms.includes('490 € fix') && llms.includes('Festpreis nach Erstgespräch'));
+  assert.ok(llms.includes('/musterbericht/technik-check/') && llms.includes('/#services'));
+  for (const forbidden of ['Brevo', 'MailerLite', 'Help Scout', 'IONOS', 'Strato', '12 Prüfpunkte', 'tel:', '+43']) {
+    assert.ok(!llms.includes(forbidden), `llms.txt must not contain ${forbidden}`);
+  }
 });
 
 test('7. internal links: home footer links all five service pages; home body links launch and spam (Stage P)', () => {

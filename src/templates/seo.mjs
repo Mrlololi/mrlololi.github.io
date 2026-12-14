@@ -39,7 +39,8 @@ export function person(config, lang = 'de') {
   };
 }
 
-// One business; the street is the Impressum address. Identical on every page (German, the x-default).
+// One business; city + country only in JSON-LD (SAB-friendly; full street stays on /impressum/).
+// No telephone field (not published on the site). Identical on every page (German, the x-default).
 export function business(config) {
   return {
     '@type': 'ProfessionalService',
@@ -53,9 +54,22 @@ export function business(config) {
     logo: absUrl(config, '/assets/brand/apple-touch-icon.png'),
     sameAs: [config.linkedin, config.malt],
     areaServed: ['AT', 'DE', 'CH', 'IT'],
-    address: { '@type': 'PostalAddress', streetAddress: 'Herbersteinstraße 4/4181', addressLocality: 'Graz', postalCode: '8020', addressCountry: 'AT' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Graz', addressCountry: 'AT' },
     founder: { '@id': absUrl(config, '/#iva') },
     priceRange: '€€',
+  };
+}
+
+// Phase 8: FAQPage JSON-LD strictly from the visible FAQ questions & answers on the page.
+export function faqLd(pairs, lang = 'de') {
+  return {
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: pairs.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   };
 }
 
@@ -87,11 +101,58 @@ export function cname(config) {
   return host.endsWith('.github.io') ? null : `${host}\n`;
 }
 
-// The repo root is the published folder, so the source files are kept out of search.
+// The repo root is the published folder, so the source files and internal QA sheet (/_icons/) are kept out of search.
 // Stage 5: the Webprojekte sitemap is named only once it answered 200 at build time.
-const PRIVATE = ['/src/', '/tests/', '/README.md', '/package.json', '/package-lock.json'];
+// Phase 8: explicit Allow rules for AI search crawlers.
+const PRIVATE = ['/_icons/', '/src/', '/tests/', '/README.md', '/package.json', '/package-lock.json'];
+const AI_BOTS = ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'];
 export const robots = (config, { webprojekteSitemap = false } = {}) =>
-  `User-agent: *\nAllow: /\n${PRIVATE.map((p) => `Disallow: ${p}\n`).join('')}\nSitemap: ${absUrl(config, '/sitemap.xml')}\n${webprojekteSitemap ? `Sitemap: ${config.webprojekte_sitemap}\n` : ''}`;
+  `User-agent: *\nAllow: /\n${PRIVATE.map((p) => `Disallow: ${p}\n`).join('')}\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${absUrl(config, '/sitemap.xml')}\n${webprojekteSitemap ? `Sitemap: ${config.webprojekte_sitemap}\n` : ''}`;
+
+// Phase 8: llms.txt at site root with verified 2027 facts and prices (only tools Iva uses, no phone).
+export function llmsTxt(config) {
+  const u = (p) => absUrl(config, p);
+  return `# mrlololi
+
+> ${de.identity}
+
+## Kurzprofil
+- Inhaber: Iva Tsatskrialashvili (er/ihm), Graz, Österreich
+- Arbeitsweise: remote im DACH-Raum (Österreich, Deutschland, Schweiz) und Italien; in Graz auch persönlich
+- E-Mail: ${config.contact_email}
+- Website (Deutsch): ${u('/')}
+- Website (Englisch): ${u('/en/')}
+
+## Leistungen und Preise
+- [Quick-Fix (290 € fix)](${u('/#services')}): Ein konkretes Technik-Problem (z. B. E-Mail-Zustellbarkeit mit SPF/DKIM/DMARC, eine Automation oder ein Fehler im Ablauf) sauber gelöst und getestet.
+- [Launch-Generalprobe (490 € fix)](${u('/#services')}): Kompletter Testkauf- und Technik-Check vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet (auf Empfehlung einer Kundin 60 Tage). Beispiel: [Beispiel-Protokoll ansehen](${u('/musterbericht/technik-check/')}).
+- [Launch-Setup (Festpreis nach Erstgespräch)](${u('/launch-technik/')}): Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
+- [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](${u('/e-mails-landen-im-spam/')}): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
+- [ActiveCampaign einrichten und betreuen](${u('/activecampaign-einrichten/')}): Automationen, Listen, Tags und Übergaben für Online-Kurse.
+- [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Automatische Antwortentwürfe für wiederkehrende Kundinnen-Fragen, Ihr Team prüft und sendet jede Mail selbst.
+- [Website als One-Pager (Festpreis nach kurzem Gespräch)](${u('/website-one-pager/')}): One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML, inklusive SEO-Grundlagen, Cookie-Hinweis, Rechtsseiten-Einbindung und Übergabe.
+
+## Tools
+- Aktiv im Einsatz: ActiveCampaign, Zapier, Make, Leadpages, Stripe, Quaderno, WordPress, Wix, Google Apps Script, Zoom, GrooveHQ, GoHighLevel, Calendly.
+- Lassen sich anbinden: Kajabi, Memberspot, Digistore24, CopeCart, ablefy.
+
+## Referenzen
+- Claudia Witticke (Online-Nähkurse, ${config.case2_url}): Launch-Technik (Zusammenarbeit 2026) mit ActiveCampaign, Zapier, Leadpages, Stripe, Quaderno, GoHighLevel, Zoom und GrooveHQ.
+- Executive-Coachin in Bern (${config.case1_url}): One-Pager mit Leadpages, Video im Startbereich, Kundenstimmen-Slider, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten, Domain und Übergabe-Gespräch.
+
+## Beispiele und Werkzeuge
+- [Beispiel-Protokoll einer Launch-Generalprobe (fiktives Beispiel)](${u('/musterbericht/technik-check/')}) - auch als [PDF](${u('/musterbericht/technik-check.pdf')})
+- [Ein Kauf: Was, wenn ein Teil fehlt? (interaktives Beispiel)](${u('/werkzeuge/ein-kauf/')})
+- [Prüfprotokoll dieser Website](${u('/qualitaet/')})
+
+## Rechtliches und Profile
+- [Impressum](${u('/impressum/')})
+- [Datenschutz](${u('/datenschutz/')})
+- [LinkedIn](${config.linkedin})
+- [Malt](${config.malt})
+- [GitHub](${config.github})
+`;
+}
 
 // Minimal web app manifest (name, icons, theme colour).
 export const manifest = () => `${JSON.stringify({

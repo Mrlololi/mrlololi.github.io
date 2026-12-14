@@ -50,7 +50,7 @@ test('DE only, indexable, in the sitemap with its own date, title and descriptio
   assert.ok(!/hreflang=/.test(html.slice(0, html.indexOf('</head>'))), 'no alternates');
   assert.match(sitemap(config), new RegExp(`<loc>https://mrlololi.com/musterbericht/technik-check/</loc>\\s*<lastmod>${config.page_dates.musterbericht}</lastmod>`));
   assert.ok(html.includes('<title>Beispiel-Protokoll: Launch-Generalprobe | mrlololi</title>'));
-  // The description is the brief's Entwurf, word for word (171 characters; the report to Iva names the length).
+  assert.ok(M.title.length <= 60 && M.description.length <= 155, `${M.title.length} / ${M.description.length}`);
   assert.ok(html.includes(`<meta name="description" content="${M.description}">`));
   assert.ok(html.includes('content="https://mrlololi.com/assets/og/de-musterbericht.png"'));
   statSync(new URL('assets/og/de-musterbericht.png', root));

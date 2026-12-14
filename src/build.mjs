@@ -9,7 +9,7 @@ import en from './content/en.mjs';
 import { layout } from './templates/layout.mjs';
 import { home } from './templates/home.mjs';
 import { impressum, privacy, notFound, thanksPage } from './templates/legal.mjs';
-import { robots, sitemap, cname, manifest } from './templates/seo.mjs';
+import { robots, sitemap, cname, manifest, faqLd, llmsTxt } from './templates/seo.mjs';
 import { videoLd } from './templates/video.mjs';
 import { servicePage, serviceLd, serviceTitle } from './templates/service.mjs';
 import { ratgeberIndex, ratgeberArticle, blogPostingLd } from './templates/ratgeber.mjs';
@@ -18,7 +18,7 @@ import { qualitaetPage, qualitaetCss, loadProtokoll } from './templates/qualitae
 import { einKaufPage, einKaufLd, einKaufCss } from './templates/werkzeug-ein-kauf.mjs';
 import { musterberichtPage, musterberichtLd, musterberichtCss } from './templates/musterbericht.mjs';
 
-export { sitemap, cname };
+export { sitemap, cname, llmsTxt };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fileFor = (p) => (p.endsWith('/') ? `${p.slice(1)}index.html` : p.slice(1));
@@ -33,9 +33,10 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
   const qualitaet = Boolean(protokoll);
   for (const [t, other] of [[de, en], [en, de]]) {
     const ctx = { t, other, config: cfg, ratgeber, qualitaet };
+    const homeFaq = t.s4.faq.cats.groups.flatMap(([, ids]) => ids.map((i) => [t.faq.items[i].q, t.faq.items[i].a]));
     out.push({
       file: fileFor(t.paths.home),
-      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, ld: t.s6.video ? [videoLd(t, cfg)] : [] }, main: home(t, cfg) }),
+      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, ld: [...(t.s6.video ? [videoLd(t, cfg)] : []), faqLd(homeFaq, t.lang)] }, main: home(t, cfg) }),
     });
     out.push({
       file: fileFor(t.paths.legal),
@@ -148,13 +149,14 @@ export async function build({ outDir = root, probe = true, quiet = false } = {})
   // service page are inlined, so the old JSON files go.
   await rm(path.join(outDir, 'assets/data'), { recursive: true, force: true });
   await writeFile(path.join(outDir, 'robots.txt'), robots(config, { webprojekteSitemap: live.webprojekteSitemap }), 'utf8');
+  await writeFile(path.join(outDir, 'llms.txt'), llmsTxt(config), 'utf8');
   await writeFile(path.join(outDir, 'sitemap.xml'), sitemap(config, ratgeber ? articles : []), 'utf8');
   await writeFile(path.join(outDir, 'site.webmanifest'), manifest(), 'utf8');
   // Stage 7b-S: the IndexNow key file at the site root (src/tools/indexnow.mjs uses it after a publish).
   if (config.indexnow_key) await writeFile(path.join(outDir, `${config.indexnow_key}.txt`), config.indexnow_key, 'utf8');
   // Browsers ask for /favicon.ico at the root no matter what the page links.
   await copyFile(path.join(root, 'assets/brand/favicon.ico'), path.join(outDir, 'favicon.ico'));
-  log('page: robots.txt, sitemap.xml, site.webmanifest, favicon.ico');
+  log('page: robots.txt, llms.txt, sitemap.xml, site.webmanifest, favicon.ico');
   const domain = cname(config);
   if (domain) {
     await writeFile(path.join(outDir, 'CNAME'), domain, 'utf8');

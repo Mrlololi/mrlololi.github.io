@@ -100,20 +100,25 @@ test('404 is noindex and links home', () => {
   assert.match(byFile['404.html'], /href="\/"/);
 });
 
-test('home pages carry ProfessionalService JSON-LD with the Impressum address (Fixes 21.10.2026)', () => {
+test('home pages carry ProfessionalService JSON-LD without streetAddress/postalCode/telephone (Phase 8 SAB)', () => {
   for (const file of ['index.html', 'en/index.html']) {
     const m = byFile[file].match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(m, 'JSON-LD missing');
-    const data = JSON.parse(m[1])['@graph'].find((n) => n['@type'] === 'ProfessionalService');
+    const graph = JSON.parse(m[1])['@graph'];
+    const data = graph.find((n) => n['@type'] === 'ProfessionalService');
     assert.equal(data.priceRange, '€€');
     assert.deepEqual(data.areaServed, ['AT', 'DE', 'CH', 'IT']);
-    assert.equal(data.address.postalCode, '8020');
     assert.equal(data.address.addressLocality, 'Graz');
-    assert.equal(data.address.streetAddress, 'Herbersteinstraße 4/4181');
+    assert.equal(data.address.addressCountry, 'AT');
+    assert.equal(data.address.streetAddress, undefined);
+    assert.equal(data.address.postalCode, undefined);
+    assert.equal(data.telephone, undefined);
     // Stage 5: the founder is a reference to the full Person node.
     assert.deepEqual(data.founder, { '@id': 'https://mrlololi.com/#iva' });
-    const iva = JSON.parse(m[1])['@graph'].find((n) => n['@id'] === 'https://mrlololi.com/#iva');
+    const iva = graph.find((n) => n['@id'] === 'https://mrlololi.com/#iva');
     assert.deepEqual(iva.sameAs.slice(0, 2), [config.linkedin, config.malt]);
+    const faq = graph.find((n) => n['@type'] === 'FAQPage');
+    assert.ok(faq && faq.mainEntity.length === 12, `${file}: FAQPage with 12 visible home questions`);
   }
 });
 

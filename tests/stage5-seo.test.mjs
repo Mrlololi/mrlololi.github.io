@@ -164,7 +164,8 @@ test('service pages: Service JSON-LD with provider, area and EUR offer; Breadcru
     assert.equal(crumbs.itemListElement[0].item, SITE + s.t.paths.home);
     assert.equal(crumbs.itemListElement[1].item, `${SITE}${s.t.paths.home}#services`);
     assert.equal(crumbs.itemListElement[2].item, SITE + s.path);
-    assert.ok(!byFile[s.file].includes('FAQPage'), 'no new FAQPage markup');
+    const faq = graph.find((n) => n['@type'] === 'FAQPage');
+    assert.ok(faq && faq.mainEntity.length === s.faq.length, `${s.path}: FAQPage matches visible FAQ`);
     assert.ok(!/AggregateRating|"Review"/.test(byFile[s.file]), 'no rating or review markup');
   }
 });

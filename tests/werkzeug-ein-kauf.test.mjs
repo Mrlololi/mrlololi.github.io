@@ -53,10 +53,11 @@ test('exit: one priced exit from the package data (490 € fix), paket=check and
   assert.equal((main.match(/€/g) || []).length, 1, 'one price in the page body (the JSON-LD priceRange «€€» aside)');
 });
 
-test('head: title, description 120-160, WebApplication and BreadcrumbList; the home links the page under the run-log', () => {
-  // R3 (December release): title and description from the brief, word for word (172 characters, named in the report).
-  assert.match(html, /<title>Testkauf vor dem Launch: Was passiert, wenn ein Schritt fehlt\? \| mrlololi<\/title>/);
-  assert.ok(html.includes('<meta name="description" content="Sechs Schritte eines Online-Kurs-Kaufs: Bestellung, Zahlung, Rechnung, Markierung, Zugang, Willkommens-Mail. Schalten Sie einen aus und sehen Sie, was Ihre Käuferin erlebt.">'));
+test('head: title (<= 60), description (120-155), WebApplication and BreadcrumbList; the home links the page under the run-log', () => {
+  // Phase 8: shortened title and description within SERP limits.
+  assert.ok(de.einKauf.title.length <= 60 && de.einKauf.description.length >= 120 && de.einKauf.description.length <= 155, `${de.einKauf.title.length} / ${de.einKauf.description.length}`);
+  assert.match(html, /<title>Testkauf vor dem Launch: Wenn ein Teil fehlt \| mrlololi<\/title>/);
+  assert.ok(html.includes(`<meta name="description" content="${de.einKauf.description}">`));
   assert.equal((html.match(new RegExp(de.einKauf.label.replace(/[.]/g, '\\.'), 'g')) || []).length, 2, 'label on top and at the end');
   assert.match(html, /"@type":"WebApplication","name":"Ein Kauf: Was, wenn ein Teil fehlt\?","url":"https:\/\/mrlololi.com\/werkzeuge\/ein-kauf\/","applicationCategory":"BusinessApplication"/);
   assert.match(html, /"isAccessibleForFree":true,"inLanguage":"de","author":\{"@id":"https:\/\/mrlololi.com\/#iva"\}/);

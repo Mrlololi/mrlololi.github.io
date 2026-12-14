@@ -1,4 +1,5 @@
 import { esc, accent, headline, absUrl, extLink, quoted, note } from './util.mjs';
+import { faqLd } from './seo.mjs';
 import { shotFrame, claudiaQuote } from './references.mjs';
 import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
@@ -30,6 +31,7 @@ export function serviceLd(t, config, s) {
   const pk = packagesOf(t);
   const offers = s.packages.map((id) => offer(t, pk[id], url));
   const L = t.services.ui;
+  const faqPairs = s.faq.map(([q, a]) => [q, a.replace(/\{creditWinter\}/g, note(config, 'credit_winter', t.lang) ? ` ${note(config, 'credit_winter', t.lang)}` : '')]);
   return [
     {
       '@type': 'Service',
@@ -53,6 +55,7 @@ export function serviceLd(t, config, s) {
         { '@type': 'ListItem', position: 3, name: s.short, item: url },
       ],
     },
+    ...(faqPairs.length ? [faqLd(faqPairs, t.lang)] : []),
   ];
 }
 

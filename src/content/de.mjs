@@ -1215,9 +1215,9 @@ export default {
   // Werkzeug «Ein Kauf» (docs/PROMPT_Werkzeug_Ein_Kauf_2026-11-13.md): the page texts; the six steps live in
   // src/content/kerne/launch.de.mjs. Path: config.werkzeug_ein_kauf_path. All texts are Entwurf.
   einKauf: {
-    // R3 (December release): title and meta; the H1 stays.
-    title: 'Testkauf vor dem Launch: Was passiert, wenn ein Schritt fehlt? | mrlololi',
-    description: 'Sechs Schritte eines Online-Kurs-Kaufs: Bestellung, Zahlung, Rechnung, Markierung, Zugang, Willkommens-Mail. Schalten Sie einen aus und sehen Sie, was Ihre Käuferin erlebt.',
+    // Phase 8: shortened title (<= 60 chars) and meta description (<= 155 chars); the H1 stays.
+    title: 'Testkauf vor dem Launch: Wenn ein Teil fehlt | mrlololi',
+    description: 'Sechs Schritte eines Online-Kurs-Kaufs: Bestellung bis Willkommens-Mail. Schalten Sie einen aus und sehen Sie, was Ihre Käuferin erlebt.',
     crumbs: ['Start', 'Werkzeuge', 'Ein Kauf'],
     h1: 'Ein Kauf: Was, wenn ein Teil fehlt?',
     h1Accent: 'Ein Kauf: Was, wenn ein *Teil fehlt?*',
@@ -1272,7 +1272,7 @@ export default {
     path: '/musterbericht/technik-check/',
     pdf: '/musterbericht/technik-check.pdf',
     title: 'Beispiel-Protokoll: Launch-Generalprobe | mrlololi',
-    description: 'Beispiel-Protokoll einer Launch-Generalprobe: ein vollständiger Beispielbericht für eine erfundene Online-Kurs-Schule, mit Befunden, Risiko, Aufwand und den drei Punkten vor dem Launch.',
+    description: 'Beispiel-Protokoll einer Launch-Generalprobe für eine erfundene Online-Kurs-Schule: Befunde nach Risiko, Aufwand und die drei Punkte vor dem Launch.',
     pdfLink: 'Als PDF ansehen',
     linkText: 'Beispiel-Protokoll ansehen',
     head: {

@@ -15,15 +15,18 @@ const deHome = html('index.html');
 const enHome = html('en/index.html');
 const root = (f) => new URL(`../${f}`, import.meta.url);
 
-test('JSON-LD: business with @id, street, logo, sameAs, IT; a WebSite node; no inLanguage on the business', () => {
+test('JSON-LD: business with @id, city/country (no street/postal/phone), logo, sameAs, IT; a WebSite node; no inLanguage on the business', () => {
   const data = JSON.parse(deHome.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const biz = data['@graph'].find((n) => n['@type'] === 'ProfessionalService');
   const site = data['@graph'].find((n) => n['@type'] === 'WebSite');
   assert.equal(data['@context'], 'https://schema.org');
   assert.equal(biz['@id'], 'https://mrlololi.com/#business');
   assert.equal(biz.inLanguage, undefined);
-  assert.equal(biz.address.streetAddress, 'Herbersteinstraße 4/4181');
-  assert.equal(biz.address.postalCode, '8020');
+  assert.equal(biz.address.streetAddress, undefined);
+  assert.equal(biz.address.postalCode, undefined);
+  assert.equal(biz.address.addressLocality, 'Graz');
+  assert.equal(biz.address.addressCountry, 'AT');
+  assert.equal(biz.telephone, undefined);
   assert.match(biz.logo, /^https:\/\/mrlololi\.com\/assets\/brand\/.+\.(png|svg)$/);
   assert.deepEqual(biz.sameAs, [config.linkedin, config.malt]);
   assert.deepEqual(biz.areaServed, ['AT', 'DE', 'CH', 'IT']);
