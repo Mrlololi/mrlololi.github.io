@@ -125,7 +125,7 @@ export function llmsTxt(config) {
 
 ## Leistungen und Preise
 - [Quick-Fix (290 € fix)](${u('/#services')}): Ein konkretes Technik-Problem (z. B. E-Mail-Zustellbarkeit mit SPF/DKIM/DMARC, eine Automation oder ein Fehler im Ablauf) sauber gelöst und getestet.
-- [Launch-Generalprobe (490 € fix)](${u('/#services')}): Kompletter Testkauf- und Technik-Check vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet (auf Empfehlung einer Kundin 60 Tage). Beispiel: [Beispiel-Protokoll ansehen](${u('/musterbericht/technik-check/')}).
+- [Launch-Generalprobe (490 € fix)](${u('/#services')}): Kompletter Testkauf und Technik-Prüfung vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet (auf Empfehlung einer Kundin 60 Tage). Beispiel: [Beispiel-Protokoll ansehen](${u('/musterbericht/technik-check/')}).
 - [Launch-Setup (Festpreis nach Erstgespräch)](${u('/launch-technik/')}): Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
 - [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](${u('/e-mails-landen-im-spam/')}): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
 - [ActiveCampaign einrichten und betreuen](${u('/activecampaign-einrichten/')}): Automationen, Listen, Tags und Übergaben für Online-Kurse.
