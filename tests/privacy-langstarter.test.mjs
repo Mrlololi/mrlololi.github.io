@@ -9,7 +9,7 @@ const all = pages(config);
 const html = (f) => all.find((p) => p.file === f).html;
 
 // Second version (Iva, 28.10): first person, like the rest of the page.
-const DE = 'Die Funktion «Anhören» in Language Starter (mrlololi.com/Webprojekte/language-starter) nutzt die Sprachausgabe Ihres Browsers bzw. Geräts. Bei manchen Stimmen, zum Beispiel den „Google“-Stimmen in Google Chrome, wird der vorzulesende Satz zur Umwandlung in Sprache an den Sprachdienst des Browserherstellers übertragen. Ich selbst übermittle dabei keine Daten. Die App setzt keine Cookies, verwendet kein Tracking und speichert den Lernfortschritt nur lokal in Ihrem Browser (localStorage).';
+const DE = 'Die Funktion «Anhören» in Language Starter (mrlololi.com/Webprojekte/language-starter) nutzt die Sprachausgabe Ihres Browsers bzw. Geräts. Bei manchen Stimmen, zum Beispiel den «Google»-Stimmen in Google Chrome, wird der vorzulesende Satz zur Umwandlung in Sprache an den Sprachdienst des Browserherstellers übertragen. Ich selbst übermittle dabei keine Daten. Die App setzt keine Cookies, verwendet kein Tracking und speichert den Lernfortschritt nur lokal in Ihrem Browser (localStorage).';
 
 test('datenschutz: the Language Starter section, word for word, before «Ihre Rechte»', () => {
   const h = html('datenschutz/index.html');
@@ -39,7 +39,7 @@ test('privacy date and sitemap lastmod: 5.11.2026 for the privacy pages and home
   assert.match(html('en/privacy/index.html'), /Last updated: 25 November 2026/);
   const xml = sitemap(config);
   assert.match(xml, /<loc>https:\/\/mrlololi\.com\/datenschutz\/<\/loc>\s*(<[^>]+>\s*)*?<lastmod>2026-11-25<\/lastmod>/);
-  assert.equal(config.page_dates.home, '2026-11-27'); // Referenz Claudia (27.11.2026)
+  assert.equal(config.page_dates.home, '2026-12-14'); // v8 14.12.2026; // v8 (14.12.2026)
   for (const loc of ['datenschutz/', 'en/privacy/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-11-25</lastmod>`), loc || '/');
   assert.equal((xml.match(/<lastmod>2026-11-05<\/lastmod>/g) || []).length, 0, 'privacy and launch moved to R1');
   assert.equal((xml.match(/<lastmod>2026-10-28<\/lastmod>/g) || []).length, 0, 'the two website pages moved to R1');

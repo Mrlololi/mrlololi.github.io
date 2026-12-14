@@ -68,10 +68,10 @@ test('dates come from the content, not from the build day', () => {
   // 24.11.2026 (Musterbericht): home and ActiveCampaign (DE and EN share the date), Ein Kauf (report link), the report.
   assert.equal((sitemap(config).match(/<lastmod>2026-11-24<\/lastmod>/g) || []).length, 0, 'moved to R1, Ein Kauf to R2');
   // R1-R7 + Referenz Claudia (27.11.2026): home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/ moved to 2026-11-27.
-  assert.equal((sitemap(config).match(/<lastmod>2026-11-25<\/lastmod>/g) || []).length, 0, 'privacy, spam, ki (DE/EN), Musterbericht');
+  assert.equal((sitemap(config).match(/<lastmod>2026-11-25<\/lastmod>/g) || []).length, 2, 'privacy DE/EN (v8 changed only quote marks and the title there, so the «Stand» date stays)');
   assert.equal((sitemap(config).match(/<lastmod>2026-11-27<\/lastmod>/g) || []).length, 0, 'home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/');
-  // v8 (14.12.2026): every page changed against main (design and texts), so all 19 URLs carry the v8 date.
-  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 19, 'v8: all pages');
+  // v8 (14.12.2026): every page except the privacy policy changed against main (design and texts).
+  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 17, 'v8: all pages except privacy');
 });
 
 test('external links open in a new tab and say so', () => {

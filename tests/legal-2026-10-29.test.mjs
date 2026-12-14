@@ -51,9 +51,9 @@ test('price line under the prices unchanged', () => {
 });
 
 test('legal date 29.10.2026 and sitemap lastmod for Impressum and legal notice', () => {
-  assert.equal(config.page_dates.legal, '2026-10-29');
+  assert.equal(config.page_dates.legal, '2026-12-14'); // v8 14.12.2026;
   const xml = sitemap(config);
-  for (const loc of ['impressum/', 'en/legal-notice/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-10-29</lastmod>`), loc);
+  for (const loc of ['impressum/', 'en/legal-notice/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-12-14</lastmod>`), loc);
 });
 
 const article = (extra) => parseArticle(`---
