@@ -108,8 +108,8 @@ export const KI_EXAMPLES = {
         { text: "wie ich die neue Karte eintrage", type: "anliegen", reason: "Das Anliegen: Sie will die neue Karte selbst hinterlegen.", action: "Der Entwurf kündigt den Link zum Aktualisieren der Karte an." },
       ],
       drafts: {
-        sie: "Liebe Petra, keine Sorge, das lässt sich schnell lösen. Den Link zum Hinterlegen Ihrer neuen Karte schicken wir Ihnen gleich. Sobald die Karte eingetragen ist, wird die Rate erneut eingezogen. Wir prüfen gleich, dass Ihr Zugang bis dahin aktiv bleibt.",
-        du: "Liebe Petra, keine Sorge, das lässt sich schnell lösen. Den Link zum Hinterlegen deiner neuen Karte schicken wir dir gleich. Sobald die Karte eingetragen ist, wird die Rate erneut eingezogen. Wir prüfen gleich, dass dein Zugang bis dahin aktiv bleibt.",
+        sie: "Liebe Petra, keine Sorge, das lässt sich schnell lösen. Den Link zum Hinterlegen Ihrer neuen Karte schicken wir Ihnen gleich. Sobald die Karte eingetragen ist, wird die Rate erneut eingezogen. Wir sorgen dafür, dass Ihr Zugang bis dahin aktiv bleibt.",
+        du: "Liebe Petra, keine Sorge, das lässt sich schnell lösen. Den Link zum Hinterlegen deiner neuen Karte schicken wir dir gleich. Sobald die Karte eingetragen ist, wird die Rate erneut eingezogen. Wir sorgen dafür, dass dein Zugang bis dahin aktiv bleibt.",
         locker: "Hi Petra! Keine Panik, das kriegen wir hin. Den Link für die neue Karte schicken wir dir gleich, und wir schauen, dass dein Zugang bis Freitag läuft.",
       },
       system: "Tag «Zahlung fehlgeschlagen» setzen, Ticket als dringend markieren, Link zum Aktualisieren der Karte in den Entwurf einfügen.",
@@ -524,8 +524,8 @@ export const KI_EXAMPLES = {
         { text: "how to add the new card", type: "anliegen", reason: "The request: she wants to add the new card herself.", action: "The draft promises the link to update the card." },
       ],
       drafts: {
-        sie: "Dear Petra, no need to worry, this can be fixed quickly. We will send you the link to add your new card shortly. Once the card is added, the instalment will be charged again. We will check that your access stays active in the meantime.",
-        du: "Hi Petra, no need to worry, this is easy to fix. We'll send you the link to add your new card shortly. Once it's added, the instalment will be charged again. We'll check that your access stays active in the meantime.",
+        sie: "Dear Petra, no need to worry, this can be fixed quickly. We will send you the link to add your new card shortly. Once the card is added, the instalment will be charged again. We'll make sure your access stays active in the meantime.",
+        du: "Hi Petra, no need to worry, this is easy to fix. We'll send you the link to add your new card shortly. Once it's added, the instalment will be charged again. We'll make sure your access stays active in the meantime.",
         locker: "Hey Petra! Don't panic, we've got this. We'll send you the link for the new card right away, and we'll see that your access runs until Friday.",
       },
       system: "Tag 'Payment failed', mark the ticket urgent, add the card update link to the draft.",
