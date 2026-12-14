@@ -997,7 +997,7 @@ export default {
         problem: ['Launch-Mails landen im Spam.', 'Dieser Fehler kostet bei einem Launch Anmeldungen, Umsatz oder Nerven.'],
         // Iva 29.10.2026, wörtlich.
         explain: { title: 'Kurz erklärt', text: 'SPF legt fest, welche Server im Namen Ihrer Domain senden dürfen. DKIM signiert jede Mail, damit der Empfänger sieht, dass sie unterwegs nicht verändert wurde. DMARC sagt dem Empfänger, was mit Mails passieren soll, die die Prüfung nicht bestehen, und schickt Ihnen Berichte. Seit 2024 verlangen Gmail und Yahoo von Absendern mit vielen Mails alle drei Einträge, seit 2025 auch Microsoft für Outlook und Hotmail.' },
-        does: ['SPF, DKIM und DMARC richtig einrichten', 'Die Zustellung bei Gmail, GMX und Outlook testen'],
+        does: ['SPF, DKIM und DMARC richtig einrichten', 'Die Zustellung mit mehreren Testadressen testen'],
         steps: [
           ['Erstgespräch, 20 Minuten, kostenlos.', 'Sie erzählen, welche Mails im Spam landen. Ich sage ehrlich, ob ich helfen kann.'],
           ['Quick-Fix.', 'Kleine Dinge löse ich direkt, zum festen Preis.'],

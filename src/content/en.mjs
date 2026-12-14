@@ -974,7 +974,7 @@ export default {
         problem: ['Launch emails land in spam.', 'At a launch, this failure costs sign-ups, revenue or nerves.'],
         // Iva 29.10.2026 (German original in de.mjs).
         explain: { title: 'In short', text: 'SPF sets which servers may send email on behalf of your domain. DKIM signs every email, so the recipient can see it was not changed on the way. DMARC tells the recipient what to do with emails that fail the check, and sends you reports. Since 2024 Gmail and Yahoo require all three records from senders of large volumes of email, and since 2025 Microsoft does too for Outlook and Hotmail.' },
-        does: ['Set up SPF, DKIM and DMARC correctly', 'Test delivery at Gmail, GMX and Outlook'],
+        does: ['Set up SPF, DKIM and DMARC correctly', 'Test delivery with several test addresses'],
         steps: [
           ['First call, 20 minutes, free.', 'You tell me which emails land in spam. I tell you honestly whether I can help.'],
           ['Quick fix.', 'Small things I fix right away, at a fixed price.'],
