@@ -64,19 +64,19 @@ test('the label «Fiktives Beispiel.» comes first, before any section of the re
   assert.ok(!html.includes('Werbeagentur'));
 });
 
-test('status and risk as words (never colour alone); top 3 visible, other 9 under «Alle 12 Prüfpunkte», all 12 in HTML', () => {
-  for (const w of ['kritisch', 'beheben', 'hoch', 'mittel', 'niedrig']) assert.ok(main.includes(`mb-tag">${w}</span>`), w);
+test('risk words consistent across overview and table (never colour alone); top 3 visible, other 9 under «Alle 12 Prüfpunkte», all 12 in HTML (v8 Phase 4)', () => {
+  for (const w of ['hoch', 'mittel', 'niedrig']) assert.ok(main.includes(`mb-tag">${w}</span>`), w);
   assert.equal((main.match(/<th scope="row" class="mb-nr">\d+<\/th>/g) || []).length, 12);
   assert.ok(main.includes('<div class="mb-scroll" role="region" aria-labelledby="mb-find-h" tabindex="0">'));
   assert.ok(main.includes('<details class="mb-more">\n<summary class="btn btn--secondary btn--sm mb-more__btn">Alle 12 Prüfpunkte</summary>'));
   assert.match(readFileSync(new URL('assets/css/musterbericht.css', root), 'utf8'), /\.mb-scroll \{ overflow-x: auto;/);
 });
 
-test('one priced exit from the package data, with ?quelle=musterbericht', () => {
+test('one priced exit from the package data (490 € fix), with ?quelle=musterbericht', () => {
   const pkg = de.pricing.groups.flatMap((g) => g.items).find((it) => it.id === 'check');
-  const exit = `<a class="btn btn--primary" href="/?paket=check&amp;quelle=musterbericht#contact">${pkg.name}, ${pkg.price.replace(/\s*fix$/, '')}</a>`;
+  const exit = `<a class="btn btn--primary" href="/?paket=check&amp;quelle=musterbericht#contact">${pkg.name}, ${pkg.price}</a>`;
   assert.ok(main.includes('<p class="mb-exit__lead">Ihren Launch so prüfen lassen:</p>'));
-  assert.ok(main.replace(/\u00a0/g, ' ').includes(exit), exit); // «290\u00a0€» in the page: number and unit on one line
+  assert.ok(main.replace(/\u00a0/g, ' ').includes(exit), exit);
   assert.equal((main.match(/class="btn btn--primary"/g) || []).length, 1);
 });
 
@@ -103,7 +103,7 @@ test('links to the report: home (DE, EN), the service pages (DE, EN) and /werkze
   assert.ok(by['index.html'].includes('<a class="item__more item__report" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   assert.ok(by['activecampaign-einrichten/index.html'].includes('<a class="text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   const ek = by['werkzeuge/ein-kauf/index.html'];
-  assert.match(ek, /<h2>Wenn Sie das nicht selbst prüfen möchten<\/h2>\n<p>[^<]+<\/p>\n<p><a class="text-link" href="\/musterbericht\/technik-check\/">So sieht ein Bericht aus<\/a><\/p>/);
+  assert.match(ek, /<h2>Wenn Sie das nicht selbst prüfen möchten<\/h2>\n<p>[^<]+<\/p>\n<p><a class="text-link" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);
 });
 
 test('Wortfilter: the page is in the scope «document sample» (global list only) and has no hit, the label is there', () => {

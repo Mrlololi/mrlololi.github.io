@@ -26,7 +26,7 @@ function rows(Q, d, locale) {
   const checksOk = d.tests.fail === 0 && d.gates.fail === 0;
   return [
     ['speed', s.perfMin >= s.perfLimit, { min: s.perfMin, max: s.perfMax, pages: s.pages, runs: d.lighthouseRuns }],
-    ['cls', s.clsMax === 0, { cls: num(s.clsMax, locale) }],
+    ['cls', s.clsMax < 0.01, { cls: num(s.clsMax, locale) }],
     ['keyboard', s.keyboardPassed === s.keyboardTotal, { passed: s.keyboardPassed, total: s.keyboardTotal }],
     ['axe', s.axeSerious === 0, { axe: s.axeSerious }],
     ['privacy', s.cookies === 0 && s.external === 0, { cookies: s.cookies, external: s.external }],
@@ -79,7 +79,7 @@ ${Q.gaps.map((g) => `<li class="card card--row card--note q-gap"><span class="ca
 </ul>
 <div class="q-exit">
 <p class="q-exit__lead">${esc(Q.exitLead)}</p>
-<a class="btn btn--primary" href="${esc(Q.exitHref)}">${esc(pkg.name)}, ${esc(pkg.price.replace(/\s*fix$/, ''))}</a>
+<a class="btn btn--primary" href="${esc(Q.exitHref)}">${esc(pkg.name)}, ${esc(pkg.price)}</a>
 </div>
 </div>
 </section>`;

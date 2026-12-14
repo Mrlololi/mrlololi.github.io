@@ -30,23 +30,23 @@ test('the page: DE, one config value for the path, the six permanent anchors, si
   assert.ok(!Object.keys(by).some((f) => f.startsWith('en/') && f.includes('werkzeug')), 'no English page');
 });
 
-test('every panel: the label line, the buyer sentence as title, the invented mail with its label and the KI link', () => {
+test('every panel: the label line, the buyer sentence as title, the invented mail with its label; single KI link in side card (v8 Phase 4)', () => {
   for (const k of kauf) {
     const s = html.split(`<section class="ek-panel" id="${k.id}"`)[1].split('</section>')[0];
     // R3 (December release): the short tag per panel; the full label once on top and once at the end.
     assert.ok(s.includes('<p class="ek-panel__label"><span class="label label--lav">Beispiel</span></p>') && !s.includes(de.einKauf.label), k.id);
     assert.ok(s.includes(`«${k.kaeuferinSatz}»`), k.id);
     assert.ok(s.includes('<figcaption class="label label--peach">erfundene Nachricht</figcaption>'), k.id);
-    assert.ok(s.includes('href="/Webprojekte/ki-kundenservice/">So sortiert eine KI solche Mails vor</a>'), k.id);
     assert.ok(!s.includes(de.einKauf.rows.notfall), `${k.id}: «Was Sie in dem Moment tun» hidden until notfallId is set`);
     assert.deepEqual(k.flags, ['beispiel']);
     for (const w of ['Stripe', 'Quaderno', 'ActiveCampaign', 'Digistore', 'CopeCart', 'ablefy']) assert.ok(!s.includes(w), `${k.id}: ${w}`);
   }
+  assert.equal((html.match(/href="\/Webprojekte\/ki-kundenservice\/">So sortiert eine KI solche Mails vor<\/a>/g) || []).length, 1, 'KI link rendered once below panels');
 });
 
-test('exit: one priced exit from the package data, paket=check and quelle=ein-kauf; no price literal in the template', () => {
+test('exit: one priced exit from the package data (490 € fix), paket=check and quelle=ein-kauf; no price literal in the template', () => {
   const pkg = de.pricing.groups.flatMap((g) => g.items).find((i) => i.id === 'check');
-  assert.ok(html.includes(`<a class="btn btn--primary" href="/?paket=check&amp;quelle=ein-kauf#contact">${pkg.name}, ${pkg.price.replace(/\s*fix$/, '')}</a>`));
+  assert.ok(html.includes(`<a class="btn btn--primary" href="/?paket=check&amp;quelle=ein-kauf#contact">${pkg.name}, ${pkg.price}</a>`));
   const tpl = readFileSync(new URL('src/templates/werkzeug-ein-kauf.mjs', root), 'utf8');
   assert.ok(!/\d+\s?€|290/.test(tpl));
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));

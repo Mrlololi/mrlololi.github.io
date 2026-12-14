@@ -72,7 +72,7 @@ test('4. Musterbericht: booking block on top, the quiet talk link under the pric
 test('5. /qualitaet/: the claim under the H1, the Launch-Generalprobe exit; linked from the footer only', () => {
   const q = by['qualitaet/index.html'];
   assert.ok(q.includes('<h1 id="q-h">Prüfprotokoll dieser Website</h1>\n<p class="q-claim">So arbeite ich auch in Ihren Konten: erst prüfen, dann veröffentlichen.</p>'));
-  assert.ok(q.includes('<p class="q-exit__lead">Ihren Launch vor dem Start prüfen lassen:</p>\n<a class="btn btn--primary" href="/?paket=check&amp;quelle=qualitaet#contact">Launch-Generalprobe, 490 €</a>'));
+  assert.ok(q.includes('<p class="q-exit__lead">Ihren Launch vor dem Start prüfen lassen:</p>\n<a class="btn btn--primary" href="/?paket=check&amp;quelle=qualitaet#contact">Launch-Generalprobe, 490 € fix</a>'));
   for (const [f, h] of Object.entries(by)) {
     // The website pages keep their «So teste ich diese Website» link (svc-testlink, Stage 7b-S); no other body link.
     if (f === 'qualitaet/index.html' || /svc-testlink/.test(h)) continue;

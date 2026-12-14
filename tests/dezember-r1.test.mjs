@@ -82,7 +82,7 @@ test('4. B2B line under the prices (DE, EN); 6. Quick-Fix 2027 wording and 290 �
 test('5. Musterbericht: fixed-price block without hours or 45 €, «nur zwei Befunde» at the top, winter crediting', () => {
   const m = by['musterbericht/technik-check/index.html'].replace(/\u00a0/g, ' ');
   const head = m.slice(m.indexOf('<main'), m.indexOf('</section>'));
-  assert.ok(head.includes('Ein echter Bericht kann auch nur zwei Befunde haben.'));
+  assert.ok(head.includes('und kann auch nur zwei Befunde haben.'));
   assert.ok(m.includes('1-2 kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt.'));
   assert.ok(m.includes('Quick-Fix für 290 € fix') && m.includes('Festpreis-Angebot nach Erstgespräch'));
   assert.ok(!/45\s?€|rund 7 Stunden|1\.190/.test(m), 'no 45 €, no 7-hour estimate, no 1.190 €');

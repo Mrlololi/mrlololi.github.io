@@ -36,7 +36,6 @@ ${k.notfallId ? `<dt>${esc(R.notfall)}</dt><dd data-notfall="${esc(k.notfallId)}
 <figure class="ek-mail card card--note">
 <figcaption class="label label--peach">${esc(E.mailLabel)}</figcaption>
 <blockquote><p>${esc(k.supportMail)}</p></blockquote>
-<p class="ek-mail__link"><a class="text-link" href="${E.mailHref}">${esc(E.mailLink)}</a></p>
 </figure>
 </section>`;
 }
@@ -60,8 +59,8 @@ ${crumbs}
 <h1 id="ek-h">${headline(E.h1Accent || E.h1)}</h1>
 <p class="lead">${esc(E.lead)}</p>
 </div>
-<aside class="sub-summary card" aria-label="${esc(E.toolTitle)}">
-<p class="sub-summary__k">${esc(E.toolTitle)}</p>
+<aside class="sub-summary card" aria-label="${esc(E.summaryTitle)}">
+<p class="sub-summary__k">${esc(E.summaryTitle)}</p>
 <p class="ek-label">${esc(E.label)}</p>
 <p><a class="text-link" href="#ek-tool-h">${esc(E.summaryLink)}</a></p>
 </aside>
@@ -87,6 +86,7 @@ ${mascotScene('kauf', [[0, 'think']], 'ek-logik', 'kauf')}
 </section>
 ${kauf.map((k) => panel(E, k)).join('\n')}
 </div>
+<p class="ek-mail__link"><a class="text-link" href="${E.mailHref}">${esc(E.mailLink)}</a></p>
 </div>
 <p class="ek-actions"><button class="btn btn--secondary btn--sm ek-reset" type="button">${esc(E.reset)}</button></p>
 </div>
@@ -102,7 +102,7 @@ ${ps.map((p) => `<p>${esc(p)}</p>`).join('\n')}${report && config.check_report_u
 <p class="ek-label ek-label--end">${esc(E.label)}</p>
 <div class="ek-exit">
 <p class="ek-exit__lead">${esc(E.exitLead)}</p>
-<a class="btn btn--primary" href="${esc(E.exitHref)}">${esc(pkg.name)}, ${esc(pkg.price.replace(/\s*fix$/, ''))}</a>${E.talk ? `
+<a class="btn btn--primary" href="${esc(E.exitHref)}">${esc(pkg.name)}, ${esc(pkg.price)}</a>${E.talk ? `
 <p class="ek-talk"><a class="text-link" href="${esc(E.talkHref)}">${esc(E.talk)}</a></p>` : ''}
 </div>
 </div>

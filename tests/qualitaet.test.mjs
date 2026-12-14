@@ -20,7 +20,7 @@ const fixture = {
   measured: '2026-12-01', commit: 'abc1234', dirty: false,
   tools: { lighthouse: 'L', playwright: 'P', chromium: 'C', axe: 'A', node: 'N' },
   lighthouseRuns: 3, tests: { total: 280, pass: 279, fail: 1 }, gates: { total: 400, pass: 400, fail: 0 },
-  summary: { pages: 21, perfLimit: 95, perfMin: 91, perfMax: 100, clsMax: 0.0012, keyboardPassed: 61, keyboardTotal: 63, axeSerious: 2, cookies: 0, external: 1, budget: 'x', budgetOk: true },
+  summary: { pages: 21, perfLimit: 95, perfMin: 91, perfMax: 100, clsMax: 0.02, keyboardPassed: 61, keyboardTotal: 63, axeSerious: 2, cookies: 0, external: 1, budget: 'x', budgetOk: true },
   form_live: null, pages: [],
 };
 const html = (protokoll) => Object.fromEntries(pages(config, { articles: [], protokoll }).map((p) => [p.file, p.html]));
@@ -42,7 +42,7 @@ test('the page renders only from the file: no file, no page and no footer link; 
   assert.ok(!none[file(P)], 'no page without data');
   assert.ok(!Object.values(none).some((h) => h.includes(`href="${P}"`)), 'no link without data');
   const f = html(fixture)[file(P)];
-  for (const x of ['Leistung 91 bis 100 von 100 auf 21 Seiten', 'Median aus 3 Läufen', 'Verschiebung (CLS) 0,0012', '61 von 63 Tastatur-Prüfungen ohne Befund', '2 schwere oder kritische Befunde', '0 Cookies, 1 fremde Anfragen', 'noch nicht gemessen', '280 Tests und 400 Prüfschritte, davon 1 mit Befund', 'Commit <code>abc1234</code>', '01.12.2026']) assert.ok(f.includes(x), x);
+  for (const x of ['Leistung 91 bis 100 von 100 auf 21 Seiten', 'Median aus 3 Läufen', 'Verschiebung (CLS) 0,02', '61 von 63 Tastatur-Prüfungen ohne Befund', '2 schwere oder kritische Befunde', '0 Cookies, 1 fremde Anfragen', 'noch nicht gemessen', '280 Tests und 400 Prüfschritte, davon 1 mit Befund', 'Commit <code>abc1234</code>', '01.12.2026']) assert.ok(f.includes(x), x);
   // Every row of the fixture is open: «nicht erfüllt», no check icon; nothing is hidden.
   const main = f.slice(f.indexOf('<main'), f.indexOf('</main>'));
   assert.equal((main.match(/q-row--open/g) || []).length, 7);
@@ -70,10 +70,10 @@ test('the built page: indexable, DE only, sitemap entry without alternates, exit
   assert.match(h, new RegExp(`<link rel="canonical" href="${config.site_url}${P}">`));
   assert.ok(!/rel="alternate" hreflang/.test(h));
   assert.match(h, /<h1 id="q-h">Prüfprotokoll dieser Website<\/h1>/);
-  // R2 (December release): the exit is the Technik-Check, the price without «fix».
+  // v8 Phase 4: consistent «490 € fix» across every priced exit.
   const pkg = de.pricing.groups.flatMap((g) => g.items).find((i) => i.id === 'check');
   assert.ok(h.includes('<p class="q-exit__lead">Ihren Launch vor dem Start prüfen lassen:</p>'));
-  assert.ok(h.replace(/\u00a0/g, ' ').includes(`<a class="btn btn--primary" href="/?paket=check&amp;quelle=qualitaet#contact">${pkg.name}, ${pkg.price.replace(/\s*fix$/, '')}</a>`));
+  assert.ok(h.replace(/\u00a0/g, ' ').includes(`<a class="btn btn--primary" href="/?paket=check&amp;quelle=qualitaet#contact">${pkg.name}, ${pkg.price}</a>`));
   assert.ok(!/class="[^"]*\bmscene\b|data-demo|class="rl/.test(h.slice(h.indexOf('<main'), h.indexOf('</main>'))), 'no mascot scene, no demo in the body');
   const xml = sitemap(config, [], { qualitaet: true });
   assert.match(xml, new RegExp(`<loc>${config.site_url}${P}</loc>\\s*<lastmod>${config.page_dates.qualitaet}</lastmod>\\s*</url>`));

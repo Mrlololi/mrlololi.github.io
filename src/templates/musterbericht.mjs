@@ -129,7 +129,7 @@ ${M.price.map((p, i) => `<p>${esc(i === M.price.length - 1 && note(config, 'cred
 <p class="mb-sig">${esc(M.sigLead)} <a href="mailto:${esc(email)}"><strong>${esc(email)}</strong></a> · mrlololi.com<span>${esc(M.sigLine)}</span></p>
 <div class="mb-exit">
 <p class="mb-exit__lead">${esc(M.exitLead)}</p>
-<a class="btn btn--primary" href="${esc(M.exitHref)}">${esc(pkg.name)}, ${esc(pkg.price.replace(/\s*fix$/, ''))}</a>
+<a class="btn btn--primary" href="${esc(M.exitHref)}">${esc(pkg.name)}, ${esc(pkg.price)}</a>
 <p class="mb-talk"><a class="text-link" href="${esc(M.talkHref)}">${esc(M.talk)}</a></p>
 </div>
 </div>
