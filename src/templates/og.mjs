@@ -13,7 +13,7 @@ export function ogHtml(t) {
     )
     .join('');
   return `<!doctype html>
-<html lang="${t.lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/main.css">
+<html lang="${t.lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/kit.css"><link rel="stylesheet" href="/assets/css/main.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(135deg, #F4C9D3, #DCD3F0); }
   .og { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 72px; display: grid; grid-template-columns: 1fr 470px; gap: 56px; align-items: center; }
@@ -42,7 +42,7 @@ export function ogHtml(t) {
 // No mascots (the service pages have none).
 export function ogPageHtml(t, title, price) {
   return `<!doctype html>
-<html lang="${t.lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/main.css">
+<html lang="${t.lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/kit.css"><link rel="stylesheet" href="/assets/css/main.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(135deg, #F4C9D3, #DCD3F0); }
   .og { box-sizing: border-box; width: 1200px; height: 630px; padding: 72px 80px; display: grid; grid-template-rows: auto 1fr auto; }
