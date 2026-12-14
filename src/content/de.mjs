@@ -1250,7 +1250,7 @@ export default {
     // Static explanation (about 250 words): [heading, paragraphs].
     text: [
       ['Warum ein Testkauf vor dem Launch?', [
-        'Ein Kauf in einem Online-Kurs läuft durch sechs Stationen: Bestellformular, Zahlung, Rechnung, Markierung in Ihrem E-Mail-Programm, Zugang zum Kurs und Willkommens-Mail. Jede Station hängt an der vorherigen. Fällt eine aus, sieht Ihre Käuferin etwas anderes als Sie: Sie sehen eine eingegangene Zahlung, sie sieht einen Kurs, der nicht aufgeht.',
+        'Der Kauf eines Online-Kurses läuft durch sechs Stationen: Bestellformular, Zahlung, Rechnung, Markierung in Ihrem E-Mail-Programm, Zugang zum Kurs und Willkommens-Mail. Jede Station hängt an der vorherigen. Fällt eine aus, sieht Ihre Käuferin etwas anderes als Sie: Sie sehen eine eingegangene Zahlung, sie sieht einen Kurs, der nicht aufgeht.',
         'Einige dieser Brüche fallen erst auf, wenn eine Kundin schreibt. Manche gar nicht, weil sie still aufgibt. Ein Testkauf vor dem Start geht alle sechs Stationen einmal so durch, wie es Ihre Käuferin tun wird: mit einer echten Adresse, im Testmodus der Zahlung und bis in den Kurs hinein. Erst wenn der Testkontakt im Kurs ist und die Willkommens-Mail im Posteingang liegt, ist der Ablauf durch.',
       ]],
       ['So nutzen Sie diese Seite', [
