@@ -206,7 +206,7 @@ export default {
             "id": "support",
             "name": "Ongoing support for existing clients",
             "price": "On request",
-            "summary": "Ongoing support for existing clients on request: care for your automations, small adjustments and troubleshooting."
+            "summary": "Ongoing support for existing clients on request: maintenance of your automations, small adjustments and troubleshooting."
           }
         ]
       }
@@ -1010,12 +1010,12 @@ export default {
           ['First call, 20 minutes, free.', 'You tell me what is not working in ActiveCampaign. I tell you honestly whether I can help.'],
           ['Launch rehearsal or quote.', 'You get a clear review with the most important next steps.'],
           ['Build.', 'I work in your accounts, document every step and test with test contacts.'],
-          ['Support.', 'After the project I support you on request with care and adjustments.'],
+          ['Support.', 'After the project I support you on request with maintenance and adjustments.'],
         ],
         example: 'case2',
         faq: [
           ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Apart from the one or two small items, I change nothing without your approval. If you book a launch setup within 30 days, the fixed €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
-          ['How does ongoing support work?', 'For existing clients I offer ongoing care and adjustments on request. You always know the price beforehand.'],
+          ['How does ongoing support work?', 'For existing clients I offer ongoing maintenance and adjustments on request. You always know the price beforehand.'],
           ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How do you handle data?', 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
@@ -1045,7 +1045,7 @@ export default {
         faq: [
           ['Does the AI send replies on its own?', 'No. The system creates drafts only; your team reviews and sends every email itself.'],
           ['What about data protection?', 'We settle data protection before the start, with an AI provider that processes data in the EU where possible.'],
-          ['What does ongoing care cost?', 'I offer ongoing care and adjustments for existing clients on request. You pay API costs directly.'],
+          ['What does ongoing maintenance cost?', 'I offer ongoing maintenance and adjustments for existing clients on request. You pay API costs directly.'],
           ['Do you also do customer support?', 'No. I build the tech that takes load off your support, for example draft replies for recurring questions.'],
         ],
         related: ['activecampaign', 'launch'],
