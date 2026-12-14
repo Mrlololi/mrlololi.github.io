@@ -56,9 +56,8 @@ function card(t, it, email, config) {
   const badge = isCheck ? `<span class="label label--lav item__badge">${esc(s.recommended)}</span>` : '';
   const reportLink = isCheck && config.check_report_url ? `<a class="item__more item__report" href="${esc(config.check_report_url)}">${esc(s.checkReport)}</a>` : '';
   const sideLink = moreLink(t, it.id, 'item__more') || reportLink;
-  const cta = isCheck
-    ? `<a class="btn btn--sm btn--primary item__cta" href="${ask(t, email, it)}">${esc(s.checkAsk)}</a>`
-    : `<a class="btn btn--sm btn--primary item__cta" href="${ask(t, email, it)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>`;
+  // Iva 14.12.2026: all three cards ask with «Anfragen» on one line; the check card's sample report sits beside it.
+  const cta = `<a class="btn btn--sm btn--primary item__cta" href="${ask(t, email, it)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>`;
   return `<li class="item item--${it.id} card card--lift" id="pkg-${it.id}">
 ${VIZ[it.id](t)}
 <div class="item__head">${badge}<h3 class="item__name">${esc(it.name)}</h3>
