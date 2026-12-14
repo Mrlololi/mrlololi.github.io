@@ -1069,7 +1069,7 @@ export default {
         example: 'ki',
         faq: [
           ['Versendet die KI Antworten selbst?', 'Nein. Das System legt ausschließlich Entwürfe an, Ihr Team prüft und sendet jede Mail selbst.'],
-          ['Wie steht es um den Datenschutz?', 'Den Datenschutz klären wir vor dem Start, mit einem KI-Anbieter, der Daten in der EU verarbeitet, wo möglich.'],
+          ['Wie steht es um den Datenschutz?', 'Den Datenschutz klären wir vor dem Start, möglichst mit einem KI-Anbieter, der Daten in der EU verarbeitet.'],
           ['Was kostet die laufende Pflege?', 'Laufende Pflege und Anpassungen biete ich für Bestandskund:innen auf Anfrage an. API-Kosten zahlen Sie direkt.'],
           ['Übernehmen Sie auch den Kundensupport?', 'Nein. Ich baue die Technik, die Ihren Support entlastet, zum Beispiel Antwortentwürfe für wiederkehrende Fragen.'],
         ],
