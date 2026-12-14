@@ -1613,7 +1613,7 @@ html[data-motion="paused"] .ref__marquee-track, html:not(.js) .ref__marquee-trac
 html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) {
   .ref__marquee-track { width: auto; }
-  .ref__tools { flex-wrap: wrap; }
+  .ref__marquee .ref__tools { flex-wrap: wrap; }
 }
 
 /* 6. Below tariffs (v8 Phase 3, Sichtprüfung 6-7): full-width trust row (access + 30-day promise side by side) + plain small print */
