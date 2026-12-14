@@ -9,15 +9,39 @@ Disallow: /package-lock.json
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /_icons/
+Disallow: /src/
+Disallow: /tests/
+Disallow: /README.md
+Disallow: /package.json
+Disallow: /package-lock.json
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /_icons/
+Disallow: /src/
+Disallow: /tests/
+Disallow: /README.md
+Disallow: /package.json
+Disallow: /package-lock.json
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /_icons/
+Disallow: /src/
+Disallow: /tests/
+Disallow: /README.md
+Disallow: /package.json
+Disallow: /package-lock.json
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /_icons/
+Disallow: /src/
+Disallow: /tests/
+Disallow: /README.md
+Disallow: /package.json
+Disallow: /package-lock.json
 
 Sitemap: https://mrlololi.com/sitemap.xml
 Sitemap: https://mrlololi.com/Webprojekte/sitemap.xml

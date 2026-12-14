@@ -107,7 +107,7 @@ export function cname(config) {
 const PRIVATE = ['/_icons/', '/src/', '/tests/', '/README.md', '/package.json', '/package-lock.json'];
 const AI_BOTS = ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'];
 export const robots = (config, { webprojekteSitemap = false } = {}) =>
-  `User-agent: *\nAllow: /\n${PRIVATE.map((p) => `Disallow: ${p}\n`).join('')}\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${absUrl(config, '/sitemap.xml')}\n${webprojekteSitemap ? `Sitemap: ${config.webprojekte_sitemap}\n` : ''}`;
+  `User-agent: *\nAllow: /\n${PRIVATE.map((p) => `Disallow: ${p}\n`).join('')}\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n${PRIVATE.map((p) => `Disallow: ${p}\n`).join('')}`).join('\n')}\nSitemap: ${absUrl(config, '/sitemap.xml')}\n${webprojekteSitemap ? `Sitemap: ${config.webprojekte_sitemap}\n` : ''}`;
 
 // Phase 8: llms.txt at site root with verified 2027 facts and prices (only tools Iva uses, no phone).
 export function llmsTxt(config) {
