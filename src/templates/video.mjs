@@ -101,7 +101,8 @@ export function videoLd(t, config) {
   const v = t.s6.video;
   return {
     '@type': 'VideoObject',
-    '@id': absUrl(config, '/#video-anmeldung'),
+    // One @id per language, pointing at the video section of that home page (DE and EN names differ; check 14.12).
+    '@id': absUrl(config, `${t.paths.home}#video`),
     name: v.name,
     description: v.description,
     thumbnailUrl: [absUrl(config, `${FILES.wide.poster}.jpg`), absUrl(config, `${FILES.tall.poster}.jpg`)],
