@@ -62,7 +62,8 @@ const scrollShot = (name, domain, alt) => `<div class="browser"><div class="brow
 </div>`;
 const toolMarquee = (items) => {
   const lis = items.map((x) => `<li>${esc(x)}</li>`).join('');
-  return `<div class="ref__marquee"><div class="ref__marquee-track"><ul class="ref__tools" role="list">${lis}</ul><ul class="ref__tools ref__tools--copy" role="list" aria-hidden="true">${lis}</ul></div></div>`;
+  // Iva 14.12.2026: static tags that wrap (the marquee cut words at both edges).
+  return `<ul class="ref__tools" role="list">${lis}</ul>`;
 };
 
 export function references(t, config) {

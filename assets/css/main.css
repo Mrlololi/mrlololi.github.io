@@ -1601,23 +1601,7 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 
 /* 5. Reference tool marquee (Claudia & Alexandra subgrid layout consolidated above) */
 .ref__head { min-height: 2.25rem; }
-.ref__marquee { width: 100%; overflow: hidden; contain: inline-size; }
-.ref__marquee-track { display: flex; width: max-content; }
-.ref__marquee .ref__tools { flex-wrap: nowrap; padding-inline-end: var(--space-2); }
-.ref__tools li { white-space: nowrap; }
-.ref__tools--copy { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not([data-motion="paused"]) .ref__marquee { -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 8%, var(--ink) 92%, transparent); mask-image: linear-gradient(90deg, transparent, var(--ink) 8%, var(--ink) 92%, transparent); }
-  html.js:not([data-motion="paused"]) .ref__tools--copy { display: flex; }
-  html.js:not([data-motion="paused"]) .ref__marquee-track { animation: marquee var(--ref-marquee-s, 50s) linear infinite; }
-  html.js:not([data-motion="paused"]) .ref__marquee:is(:hover, :focus-within) .ref__marquee-track { animation-play-state: paused; }
-}
-html[data-motion="paused"] .ref__marquee-track, html:not(.js) .ref__marquee-track { width: auto; }
-html[data-motion="paused"] .ref__tools, html:not(.js) .ref__tools { flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) {
-  .ref__marquee-track { width: auto; }
-  .ref__marquee .ref__tools { flex-wrap: wrap; }
-}
+.ref__tools { flex-wrap: wrap; } /* Iva 14.12.2026: static tags, no marquee */
 
 /* 6. Below tariffs (v8 Phase 3, Sichtprüfung 6-7): full-width trust row (access + 30-day promise side by side) + plain small print */
 .tariff__trust { display: grid; gap: var(--space-4); width: 100%; }
