@@ -222,17 +222,16 @@ function initFloatCta() {
   const ask = (a) => a !== cta && /#contact|#svc-form|[?&]paket=/.test(a.getAttribute('href') || '');
   const hides = [...document.querySelectorAll('.hero__ctas, .ctastrip, .wf16, #contact, .site-footer'), ...[...document.querySelectorAll('a.btn')].filter(ask)];
   const seen = new Set([hides[0]]);
-  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]';
+  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"])';
   let free = false;
   let box = null;
   const covers = () => {
-    if (!box) { cta.style.visibility = 'hidden'; cta.hidden = false; const r = cta.getBoundingClientRect(); box = { w: r.width, h: r.height, right: innerWidth - r.right, bottom: innerHeight - r.bottom }; cta.hidden = true; cta.style.visibility = ''; }
-    const x0 = innerWidth - box.right - box.w; const y0 = innerHeight - box.bottom - box.h;
-    for (const fx of [0.05, 0.5, 0.95]) for (const fy of [0.1, 0.5, 0.9]) {
-      const under = document.elementsFromPoint(x0 + fx * box.w, y0 + fy * box.h).find((el) => el !== cta && !cta.contains(el));
-      if (under?.closest(CONTROL)) return true;
-    }
-    return false;
+    // Its resting place from CSS (the hidden state is shifted by a transform), with 8 px to spare.
+    if (!box) { const was = cta.hidden; cta.style.visibility = 'hidden'; cta.hidden = false; const cs = getComputedStyle(cta); box = { w: cta.offsetWidth + 16, h: cta.offsetHeight + 16, right: parseFloat(cs.right) - 8, bottom: parseFloat(cs.bottom) - 8 }; cta.hidden = was; cta.style.visibility = ''; }
+    // Asked fresh each time: some sections add their buttons later.
+    const controls = [...document.querySelectorAll(CONTROL)].filter((el) => el !== cta && !cta.contains(el));
+    const x1 = innerWidth - box.right; const x0 = x1 - box.w; const y1 = innerHeight - box.bottom; const y0 = y1 - box.h;
+    return controls.some((el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.left < x1 && q.right > x0 && q.top < y1 && q.bottom > y0; });
   };
   let ticking = false;
   const apply = () => {
@@ -240,12 +239,16 @@ function initFloatCta() {
     const show = free && !covers();
     cta.hidden = !show;
     cta.classList.toggle('is-visible', show);
+    // Content that slides in later (entrances) is caught too: while it shows, look again shortly.
+    clearTimeout(recheck);
+    if (show) recheck = setTimeout(later, 300);
   };
+  let recheck = 0;
   const io = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
     free = seen.size === 0;
     apply();
-  }, { threshold: 0.05 });
+  }, { threshold: 0 });
   hides.forEach((el) => io.observe(el));
   const later = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
   addEventListener('scroll', later, { passive: true });
