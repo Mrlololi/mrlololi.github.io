@@ -945,7 +945,7 @@ export default {
         moreLabel: 'Mehr zur Launch-Technik',
         h1: 'Launch-Technik für Online-Kurse',
         h1Accent: 'Launch-Technik für *Online-Kurse*',
-        description: 'Launch-Technik für Online-Kurse: Landingpages, Checkout, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Festpreis nach Erstgespräch.',
+        description: 'Launch-Technik für Online-Kurse: Landingpages, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Festpreis nach Erstgespräch.',
         promise: 'Ich verbinde Formulare, ActiveCampaign, Zapier, Checkout und Mitgliederbereich und teste alles, damit zum Verkaufsstart keine Anmeldung verloren geht.',
         packages: ['launch'],
         does: [
