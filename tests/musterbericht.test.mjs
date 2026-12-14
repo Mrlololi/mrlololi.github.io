@@ -59,7 +59,7 @@ test('DE only, indexable, in the sitemap with its own date, title and descriptio
 test('the label «Fiktives Beispiel.» comes first, before any section of the report; the header line without «Werbeagentur»', () => {
   const head = main.slice(0, main.indexOf('</section>'));
   assert.ok(head.includes('<p class="mb-fake card card--note"><strong>Fiktives Beispiel.</strong> Die Schule, alle Daten und Befunde sind erfunden.'));
-  assert.ok(head.includes('<span>Iva Tsatskrialashvili · Techniker für Marketing-Automation · Graz</span>'));
+  assert.ok(head.includes('<li class="mb-chip">Iva Tsatskrialashvili · Techniker für Marketing-Automation · Graz</li>'));
   assert.ok(main.includes('<span>Iva Tsatskrialashvili · Techniker für Marketing-Automation · Herbersteinstraße 4/4181 · 8020 Graz</span>'));
   assert.ok(!html.includes('Werbeagentur'));
 });
@@ -100,8 +100,8 @@ test('JSON-LD: a CreativeWork by the Person, about the Launch-Generalprobe, the 
 test('links to the report: home (DE, EN), the service pages (DE, EN) and /werkzeuge/ein-kauf/; no other page', () => {
   const linking = Object.entries(by).filter(([f, h]) => f !== 'musterbericht/technik-check/index.html' && h.includes('href="/musterbericht/technik-check/"')).map(([f]) => f).sort();
   assert.deepEqual(linking, ['activecampaign-einrichten/index.html', 'e-mails-landen-im-spam/index.html', 'en/activecampaign-setup/index.html', 'en/ai-reply-drafts/index.html', 'en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/index.html', 'en/one-page-website/index.html', 'index.html', 'ki-antwortentwuerfe/index.html', 'launch-technik/index.html', 'website-one-pager/index.html', 'werkzeuge/ein-kauf/index.html']);
-  assert.ok(by['index.html'].includes('<a class="item__report text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
-  assert.ok(by['activecampaign-einrichten/index.html'].includes('<a class="text-link" href="/musterbericht/technik-check/">So sieht ein Bericht aus</a>'));
+  assert.ok(by['index.html'].includes('<a class="item__more item__report" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
+  assert.ok(by['activecampaign-einrichten/index.html'].includes('<a class="text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   const ek = by['werkzeuge/ein-kauf/index.html'];
   assert.match(ek, /<h2>Wenn Sie das nicht selbst prüfen möchten<\/h2>\n<p>[^<]+<\/p>\n<p><a class="text-link" href="\/musterbericht\/technik-check\/">So sieht ein Bericht aus<\/a><\/p>/);
 });

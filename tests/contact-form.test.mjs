@@ -22,10 +22,10 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
   assert.match(c, /<label for="cf-email">Ihre E-Mail-Adresse<\/label><input id="cf-email" name="email" type="email" autocomplete="email"[^>]* required aria-describedby="cf-email-err">/);
   // R4 (December release): the one required sentence; the consent box became an information line (lit. b).
   assert.match(c, /<label for="cf-text">Was hakt\? Ein Satz reicht\.<\/label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"><\/textarea>/);
-  assert.match(c, /<p class="contact__info small">Ihre Angaben verwende ich nur, um Ihre Anfrage zu beantworten\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>\n<input type="hidden" name="consent" value="true">/);
+  assert.match(c, /<input type="hidden" name="consent" value="true">/);
   assert.ok(!c.includes('type="checkbox"'), 'no consent box');
-  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__next">In meiner Antwort bekommen Sie zwei, drei Terminvorschläge, per Zoom oder Telefon\.<\/p>\n<p class="contact__showcase small">Diese Anfrage läuft über eine Automation, wie ich sie für Sie baue\.<\/p>/);
-  assert.match(c, /Ihre Angaben gehen nur an mich, über eine Automation in der EU\. Keine Cookies, kein Tracking\./);
+  // v8 Phase 3 (Sichtprüfung 14): one honest line under the submit button matching Datenschutz.
+  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon\. Ihre Anfrage wird über Make \(EU-Region, Celonis Inc\., USA, EU-US DPF\) per E-Mail an Gmail übermittelt, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
   assert.ok(!/gesendet oder gespeichert/.test(c), 'the old note is gone (the run-log demo keeps its own «Nur eine Vorschau»)');
   assert.match(c, /data-sending="Wird gesendet…"/);
 });
@@ -33,7 +33,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
 test('form (EN): the same fields and lines in English, privacy link to /en/privacy/', () => {
   const c = contact('en/index.html');
   assert.match(c, /data-lang="en"/);
-  for (const s of ['Your name', 'Your email address', 'What is going wrong? One sentence is enough.', 'More details (optional)', 'I use your details only to answer your request.', 'Send request', 'This request runs through an automation like the ones I build for you.', 'Your details go only to me, through an automation in the EU. No cookies, no tracking.']) assert.ok(c.includes(s), s);
+  for (const s of ['Your name', 'Your email address', 'What is going wrong? One sentence is enough.', 'More details (optional)', 'Send request', 'You get two or three time slots via Zoom or phone. Your enquiry is sent via Make (EU region, Celonis Inc., USA, EU-US DPF) by email to Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
   assert.match(c, /<a class="contact__privacy" href="\/en\/privacy\/#form">privacy policy<\/a>/);
   assert.ok(!/sent or stored/.test(c));
 });
@@ -77,15 +77,14 @@ test('Datenschutz: section «Kontaktformular» / «Contact form» before «Termi
   }
 });
 
-test('prices: main cards chain with WF-16, 30-day box centred (max 820 px), no «Weitere Leistungen» disclosure (Stage P)', () => {
+test('prices: main cards chain with WF-16, access + 30-day promise side by side in .tariff__trust, no «Weitere Leistungen» disclosure (v8 Phase 3)', () => {
   const h = byFile['index.html'];
   assert.match(h, /<div class="pkgs-wrap demo" data-demo="prices">\n<ul class="pkgs"/);
-  // Stage 6g: no pause buttons on the pictures (the global toggle and a tap on the picture).
-  assert.match(h, /<div class="promise-row">\n<div class="promise">[\s\S]*?<\/div>\n<\/div>/);
+  assert.match(h, /<div class="tariff__trust">\n<div class="access-line card"[\s\S]*?<div class="promise">[\s\S]*?<\/div>\n<\/div>/);
   const body = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
   assert.ok(!body.includes('more__fold') && !body.includes('Weitere Leistungen'), 'Stage P: Weitere Leistungen removed from home');
-  assert.match(h, /<p class="tariff__ongoing">Begleitung für Bestandskund:innen auf Anfrage\.<\/p>/);
-  assert.match(css, /\.promise-row \.promise \{ width: 100%; max-width: 51\.25rem;/);
+  assert.match(h, /<p class="tariff__ongoing small">Begleitung für Bestandskund:innen auf Anfrage\./);
+  assert.match(css, /\.tariff__trust \{ display: grid;/);
   const p = readFileSync(new URL('../assets/js/prices.js', import.meta.url), 'utf8');
   assert.match(p, /initWf16/);
   assert.ok(!/ambient: true/.test(p), 'Stage 6f: one conductor, no exception');

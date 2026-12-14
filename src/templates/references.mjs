@@ -92,7 +92,6 @@ ${clientQuote(t, 'alexandra-photo', r.case1.quote)}
     `<li class="qcard qcard--blue">${quote(t, r.case3.quote, { logo: 'ditoma' })}</li>`,
     `<li class="qcard qcard--pist"><span class="label label--peach">${esc(L.earlier)}</span>${quote(t, r.quote4)}</li>`,
   ];
-  if (t.lang === 'en') qcards.reverse();
   return `<section class="section refs bg-pist edge" id="references" aria-labelledby="refs-title">
 <div class="wrap">
 <div class="section__head">
@@ -103,7 +102,7 @@ ${clientQuote(t, 'alexandra-photo', r.case1.quote)}
 ${cards.join('\n')}
 </ul>
 <details class="refs__more">
-<summary class="refs__more-sum">${esc(t.s6.refs.moreProjects)}</summary>
+<summary class="btn btn--secondary btn--sm refs__more-sum">${esc(t.s6.refs.moreProjects)}</summary>
 <div class="refs__more-body">
 <div class="ref card ref--shop"><span class="label label--blue">${esc(L.shop)}</span>
 <h3>${esc(r.case3.title)}</h3>

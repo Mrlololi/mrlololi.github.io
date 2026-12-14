@@ -62,30 +62,30 @@ test('3. showcase: the KI card first, «Spielwiese und Lernprojekte» with GeoAP
   assert.ok(!de.s6.projects.items.some((x) => x.key === 'kittycats'), 'Stage 7a: KittyCats gone from the sources');
 });
 
-test('4. Launch-Generalprobe card: badge, own button, dated availability, report link only with a URL', () => {
+test('4. Launch-Generalprobe card: badge, own button, report link only with a URL (availability sits once above the contact form)', () => {
   const c = deHome.slice(deHome.indexOf('id="pkg-check"'), deHome.indexOf('id="pkg-launch"'));
   assert.match(c, /<span class="label label--lav item__badge">Vor dem nächsten Launch<\/span>/);
   assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Launch-Generalprobe anfragen<\/a>/);
-  // R1 (December release): no 20-minute line; the one availability value (tests/dezember-r1.test.mjs).
-  assert.ok(!c.includes('item__call') && !c.includes('20-Minuten-Gespräch'));
-  assert.match(c, /<p class="item__when">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\.(?: Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.)?<\/p>/);
-  // Musterbericht 24.11.2026 / Stage P: the URL is set, so the link is there; with an empty URL it is not.
-  assert.match(c, /<a class="item__report text-link" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
+  // R1 / v8 Phase 3: no 20-minute line; availability once above contact form (not duplicated on Check card).
+  assert.ok(!c.includes('item__call') && !c.includes('20-Minuten-Gespräch') && !c.includes('item__when'));
+  assert.match(deHome, /<p class="contact__when">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\.(?: Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.)?<\/p>/);
+  // Musterbericht / v8 Phase 3: report link sits cleanly beside CTA; with an empty URL it is not rendered.
+  assert.match(c, /<a class="item__more item__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
   const noReport = pages({ ...config, check_report_url: '' }, { live: {} }).find((x) => x.file === 'index.html').html;
   assert.ok(!/item__report/.test(noReport.slice(noReport.indexOf('id="pkg-check"'), noReport.indexOf('id="pkg-launch"'))), 'no report link while the URL is empty');
   assert.match(enHome, /Before your next launch[\s\S]*?Request a launch rehearsal[\s\S]*?Launch rehearsal: request now, dates in January 2027\./);
   assert.equal(note(config, 'availability', 'de', new Date('2027-02-01T12:00:00Z')), '', 'gone after 31.01.2027');
   const withReport = pages({ ...config, check_report_url: 'https://example.com/bericht.pdf' }, { live: {} }).find((x) => x.file === 'index.html').html;
-  assert.match(withReport, /<a class="item__report text-link" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);
+  assert.match(withReport, /<a class="item__more item__report" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);
 });
 
-test('4. launch day: the FAQ answer (DE/EN, no hourly rate) and «Gut zu wissen» on /launch-technik/', () => {
+test('4. launch day: unified FAQ answer (DE/EN, no hourly rate, no «Cart Close») and «Gut zu wissen» on /launch-technik/', () => {
   const a = de.faq.items.find((x) => x.q === 'Sind Sie am Launch-Tag erreichbar?').a;
-  assert.equal(a, 'Ja, telefonisch und per Chat in einem Zeitfenster, das wir vorher festlegen: zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Cart Close. Dieses Fenster rechne ich gesondert ab (nach Aufwand, den Preis kennen Sie vorher). Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen. Ich begleite höchstens einen Launch pro Woche, damit ich wirklich da bin.');
-  assert.ok(deHome.includes('Notfallkarte mit fertigen Antworten'));
-  assert.match(en.faq.items.find((x) => x.q === 'Are you available on launch day?').a, /cart close[\s\S]*you know the price beforehand[\s\S]*at most one launch per week/);
-  // R1 (December release): the February sentence is gone; «Gut zu wissen» shows the one availability value.
-  assert.match(byFile['launch-technik/index.html'], /Gut zu wissen[\s\S]*?Launch-Setup: Projektstart ab 22\. Februar 2027\./);
+  assert.equal(a, 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen.');
+  assert.ok(deHome.includes('Notfallkarte mit fertigen Antworten') && !deHome.includes('Cart Close'));
+  assert.match(en.faq.items.find((x) => x.q === 'Are you available on launch day?').a, /On request, I am available on launch day in an agreed time window[\s\S]*you know the price beforehand/);
+  // v8 Phase 2/3: availability sits once above the contact form on /launch-technik/.
+  assert.match(byFile['launch-technik/index.html'], /svc-form[\s\S]*?Launch-Setup: Projektstart ab 22\. Februar 2027\./);
   assert.ok(!JSON.stringify(config.notes).includes('Im Februar 2027 plane ich keine Launches ein'));
 });
 
@@ -102,10 +102,10 @@ test('5. contact form: «Wie sind Sie auf mich aufmerksam geworden?», hidden qu
   assert.ok(!/document\.cookie|localStorage|sessionStorage/.test(js));
 });
 
-test('6. one positioning line: hero, Technik-Check card, meta and OG description', () => {
+test('6. one positioning line: hero, meta and OG description (Launch-Generalprobe card uses distinct copy in v8 Phase 3)', () => {
   const line = 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.';
   assert.ok(de.hero.lead.startsWith(line));
-  assert.equal(de.s6.pricing.cards.check.line, line);
+  assert.equal(de.s6.pricing.cards.check.line, 'Ein Tag Analyse im Testmodus: ich gehe Ihren Launch vor dem Start durch.');
   assert.match(deHome, new RegExp(`<meta name="description" content="${line.replace(/\./g, '\\.')}`));
   assert.match(deHome, new RegExp(`<meta property="og:description" content="${line.replace(/\./g, '\\.')}`));
   assert.ok(en.hero.lead.startsWith('I test your launch before your customers do.'));

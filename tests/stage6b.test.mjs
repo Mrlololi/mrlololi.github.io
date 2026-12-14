@@ -60,7 +60,7 @@ test('video: flat posters from the film, a quiet CTA line under the block', () =
   const tools = readFileSync(root('src/tools/stage6-images.mjs'), 'utf8');
   assert.match(tools, /video-poster-16x9\.png/);
   assert.ok(!/a_cover\.png/.test(tools), 'no 3D cover poster');
-  assert.match(byFile['index.html'], /<p class="vid__cta"><span>Fragen zu Ihrem Ablauf\? 20 Minuten, kostenlos\.<\/span> <a class="btn btn--secondary btn--sm" href="#contact">Erstgespräch anfragen<\/a><\/p>/);
+  assert.match(byFile['index.html'], /<p class="vid__cta"><span>Fragen zu Ihrem Ablauf\?<\/span> <a class="btn btn--secondary btn--sm" href="#contact">Erstgespräch anfragen<\/a><\/p>/);
 });
 
 test('404: the text and links first, then the picture with «Repariert. Hier geht es weiter:» (Stage 6f)', () => {

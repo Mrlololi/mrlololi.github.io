@@ -12,7 +12,7 @@ const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file
 const home = by['index.html'];
 
 test('1. home: one teaser card (tool and report) instead of the run-log; no Language Starter, no GeoAPP; KI demo stays', () => {
-  assert.ok(home.includes('<div class="rl-teaser card">\n<p><a class="text-link" href="/werkzeuge/ein-kauf/">Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren</a></p>\n<p><a class="text-link" href="/musterbericht/technik-check/">So sieht ein Technik-Bericht aus</a></p>\n</div>'));
+  assert.ok(home.includes('<div class="rl-teaser card">\n<p><a class="text-link" href="/werkzeuge/ein-kauf/">Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren</a></p>\n<p><a class="text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a></p>\n</div>'));
   for (const h of [home, by['en/index.html']]) {
     assert.ok(!h.includes('<li class="rl__step') && !h.includes('class="vtabs'));
     const p = h.slice(h.indexOf('id="projects"'), h.indexOf('id="faq"'));

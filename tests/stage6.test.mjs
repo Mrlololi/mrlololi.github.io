@@ -29,16 +29,16 @@ test('home: no KI demo, no finder, no slider, no run log; block order as in the 
   const order = ['hero-title', 'tools-title', 'id="problems"', 'id="video"', 'id="services"', 'id="process"', 'id="references"', 'id="about"', 'id="projects"', 'id="faq"', 'id="contact"'];
   const at = order.map((k) => deHome.indexOf(k));
   assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `order ${at}`);
-  assert.ok(enHome.indexOf('id="path"') > enHome.indexOf('id="problems"') && enHome.indexOf('id="path"') < enHome.indexOf('id="services"'));
+  assert.ok(enHome.indexOf('id="video"') > enHome.indexOf('id="problems"') && enHome.indexOf('id="video"') < enHome.indexOf('id="services"'), 'v8 Phase 2 EN parity: 50 s video on EN home');
 });
 
-test('hero: eyebrow, H1, one primary button, prices as a text link, micro line, one trust line, static tools', () => {
+test('hero: eyebrow, H1, one primary button, prices and report links side by side, micro line, one trust line, static tools', () => {
   const hero = deHome.slice(deHome.indexOf('<section class="hero'), deHome.indexOf('</section>'));
   assert.match(hero, /<p class="hero__eyebrow">Für Online-Kursanbieter:innen im DACH-Raum<\/p>/);
   assert.equal((hero.match(/class="btn /g) || []).length, 1, 'one button');
   assert.match(hero, /<a class="text-link" href="#pricing">Preise ansehen<\/a>/);
-  // Stage 6b: the micro line right under the button, then the prices link; no «seit 2026» in the hero.
-  assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">20 Minuten · Antwort in 2 Werktagen<\/p>\n<a class="text-link" href="#pricing">Preise ansehen<\/a>/);
+  // v8 Phase 3 (Sichtprüfung 12): micro line right under the button, then Preise + Beispiel-Protokoll side by side.
+  assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">20 Minuten · Antwort innerhalb von zwei Werktagen<\/p>\n<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen<\/a> <a class="text-link hero__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);
   for (const h of [deHome, enHome]) assert.ok(!/seit 2026|since 2026/.test(h.slice(h.indexOf('<section class="hero'), h.indexOf('</section>'))), 'no «seit 2026» in the hero');
   assert.match(hero, /keine Anmeldung verloren geht\. Feste Preise, ohne laufende Uhr\./);
   assert.match(hero, /Hallo, ich bin Iva/);
@@ -55,10 +55,10 @@ test('nav: Leistungen, Zum Ausprobieren, Über mich, Kontakt (EN alike, R7)', ()
 
 // Stage 6g: one <video> with both files in data attributes (video.js picks one by orientation);
 // no native controls before the first play (one set of controls at a time).
-test('video: only on the DE home and /launch-technik/, preload none, one element, no src yet', () => {
+test('video: on DE & EN home and launch pages (v8 Phase 2 EN parity), preload none, one element, no src yet', () => {
   const withVideo = all.filter((p) => p.html.includes('data-video')).map((p) => p.file).sort();
-  assert.deepEqual(withVideo, ['index.html', 'launch-technik/index.html']);
-  for (const f of withVideo) {
+  assert.deepEqual(withVideo, ['en/course-launch-tech/index.html', 'en/index.html', 'index.html', 'launch-technik/index.html']);
+  for (const f of ['index.html', 'launch-technik/index.html']) {
     const h = byFile[f];
     const vids = h.match(/<video\b[^>]*>/g);
     assert.equal(vids.length, 1, f);
@@ -89,7 +89,7 @@ test('video: only on the DE home and /launch-technik/, preload none, one element
   for (const f of ['anmeldung-16x9.webp', 'anmeldung-9x16.webp']) assert.ok(readFileSync(new URL(`../assets/video/${f}`, import.meta.url)).length <= 150 * 1024, f);
 });
 
-test('VideoObject on the DE home and /launch-technik/: every required field', () => {
+test('VideoObject on DE and EN home and launch pages: every required field', () => {
   for (const f of ['index.html', 'launch-technik/index.html']) {
     const v = ldOf(byFile[f])['@graph'].find((n) => n['@type'] === 'VideoObject');
     assert.ok(v, f);
@@ -101,7 +101,7 @@ test('VideoObject on the DE home and /launch-technik/: every required field', ()
     assert.equal(v.contentUrl, 'https://mrlololi.com/assets/video/anmeldung-16x9.mp4');
     assert.ok(v.thumbnailUrl.every((u) => u.startsWith('https://mrlololi.com/assets/video/')));
   }
-  assert.ok(!ldOf(enHome)['@graph'].some((n) => n['@type'] === 'VideoObject'));
+  assert.ok(ldOf(enHome)['@graph'].some((n) => n['@type'] === 'VideoObject'), 'v8 Phase 2: EN home has VideoObject');
 });
 
 test('problem cards: solved HTML, card 3 never says «fehlgeschlagen» there, links to the package cards', () => {
@@ -136,11 +136,11 @@ test('prices: WF-16 sentence builder, three main cards with at most four bullets
     assert.match(c, /class="btn btn--sm btn--primary item__cta" href="\/\?paket=[a-z]+#contact"/);
   }
   assert.match(cards[1], /Vor dem nächsten Launch/); // Stage 6h
-  assert.ok(!/item__more/.test(cards[1]), 'Launch-Generalprobe without «Mehr …»');
-  assert.match(s, /<p class="notdo-line">Was ich nicht mache: Werbetexte, Werbeanzeigen und laufenden Kundensupport\./);
+  assert.ok(!/Mehr zu/.test(cards[1]), 'Launch-Generalprobe without «Mehr zu …» (shows Beispiel-Protokoll link)');
+  assert.match(s, /Was ich nicht mache: Werbetexte, Werbeanzeigen und laufenden Kundensupport\./);
   assert.match(s, /30-Tage-Zusage: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nach Übergabe/);
   assert.ok(!s.includes('id="pkg-website"') && !s.includes('id="pkg-ki"') && !s.includes('id="pkg-support"'), 'no One-Pager/KI/Betreuung rows on home');
-  assert.match(s, /<p class="tariff__ongoing">Begleitung für Bestandskund:innen auf Anfrage\.<\/p>/);
+  assert.match(s, /<p class="tariff__ongoing small">Begleitung für Bestandskund:innen auf Anfrage\./);
   assert.match(s, /<div class="promise">[\s\S]*?30-Tage-Zusage/);
   assert.match(s, /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG/);
   assert.ok(!/Garantie/.test(text(s)));
@@ -149,12 +149,12 @@ test('prices: WF-16 sentence builder, three main cards with at most four bullets
 test('process right under the prices, then the CTA strip; references with their quotes and the note', () => {
   assert.ok(deHome.indexOf('id="process"') - deHome.indexOf('id="services"') > 0);
   const process = deHome.slice(deHome.indexOf('id="process"'), deHome.indexOf('id="references"'));
-  assert.match(process, /<div class="ctastrip">\n<p class="ctastrip__text">Nicht sicher, was passt\? 20 Minuten, kostenlos\. Ich sage ehrlich, ob ich helfen kann\.<\/p>/);
+  assert.match(process, /<div class="ctastrip">\n<p class="ctastrip__text">Nicht sicher, was passt\? Lassen Sie uns kurz sprechen\.<\/p>/);
   const refs = deHome.slice(deHome.indexOf('id="references"'), deHome.indexOf('id="projects"'));
   const cards = refs.match(/<li class="ref card ref--(\w+)(?:\s[^"]*)?">/g).map((c) => c.match(/ref--(\w+)/)[1]);
   assert.deepEqual(cards, ['course', 'site']);
-  // UX-04: Claudia & Alexandra on top; Ditoma (with official logo) and CMX under «Weitere Projekte».
-  assert.match(refs, /<details class="refs__more">[\s\S]*<summary class="refs__more-sum">Weitere Projekte<\/summary>[\s\S]*ref--shop[\s\S]*<li class="qcard qcard--blue">[\s\S]*ditoma-logo-110\.png[\s\S]*Ditoma GmbH[\s\S]*<li class="qcard qcard--pist"><span class="label label--peach">Frühere Tätigkeit<\/span>[\s\S]*CMX Solutions/);
+  // UX-04 / v8 Phase 3 (Sichtprüfung 11): Claudia & Alexandra on top; Ditoma and CMX under centred secondary button «Weitere Projekte».
+  assert.match(refs, /<details class="refs__more">[\s\S]*<summary class="btn btn--secondary btn--sm refs__more-sum">Weitere Projekte<\/summary>[\s\S]*ref--shop[\s\S]*<li class="qcard qcard--blue">[\s\S]*ditoma-logo-110\.png[\s\S]*Ditoma GmbH[\s\S]*<li class="qcard qcard--pist"><span class="label label--peach">Frühere Tätigkeit<\/span>[\s\S]*CMX Solutions/);
   assert.ok(!refs.includes('Daher kenne ich Support-Teams'), 'removed out-of-place support-teams line');
   assert.match(refs, /Zitate aus schriftlichen Referenzen, Original auf Anfrage\./);
   assert.ok(!/class="ctastrip"/.test(refs), 'Stage 6f: the second CTA band is gone');

@@ -78,6 +78,7 @@ ${switches}
 ${runlog(t, { variant: 'kauf', ids: KAUF_IDS, kauf: { ...E, titles: kauf.map((k) => k.titel) } })}
 </div>
 <div class="ek-side">
+<div class="ek-side__card card">
 ${mascotScene('kauf', [[0, 'think']], 'ek-logik', 'kauf')}
 <div class="ek-panels">
 <section class="ek-panel ek-panel--intact" aria-labelledby="ek-intact-h">
@@ -85,6 +86,7 @@ ${mascotScene('kauf', [[0, 'think']], 'ek-logik', 'kauf')}
 <p>${esc(E.intactText)}</p>
 </section>
 ${kauf.map((k) => panel(E, k)).join('\n')}
+</div>
 </div>
 <p class="ek-actions"><button class="btn btn--secondary btn--sm ek-reset" type="button">${esc(E.reset)}</button></p>
 </div>

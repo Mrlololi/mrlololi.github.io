@@ -44,11 +44,10 @@ export function hero(t, config) {
 <div class="hero__ctas">
 <a class="btn btn--primary" href="#contact">${esc(h.primary)}</a>
 <p class="hero__micro small">${esc(h.micro)}</p>
-<a class="text-link" href="#pricing">${esc(h.secondary)}</a>
+<p class="hero__links"><a class="text-link" href="#pricing">${esc(h.secondary)}</a>${h.report && config?.check_report_url ? ` <a class="text-link hero__report" href="${esc(config.check_report_url)}">${esc(h.report)}</a>` : ''}</p>
 </div>
 <p class="hero__proof">${esc(h.trust)}</p>
-${heroTrio()}${h.report && config?.check_report_url ? `
-<p class="hero__report"><a class="text-link" href="${esc(config.check_report_url)}">${esc(h.report)}</a></p>` : ''}
+${heroTrio()}
 </div>
 <div class="hero__visual">
 <figure class="hero__flow demo" data-demo="hero" aria-label="${esc(h.flow.label)}">

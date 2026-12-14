@@ -53,8 +53,8 @@ export function musterberichtPage(t, config) {
 <div class="wrap mb-wrap sub-hero__grid">
 <div class="sub-hero__main">
 ${crumbs}
-<p class="mb-meta"><strong>${esc(M.head.title)}</strong>${M.head.lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
 <h1 id="mb-h">${headline(M.h1Accent || M.h1)}</h1>
+<ul class="mb-chips" role="list">${M.head.lines.map((l) => `<li class="mb-chip">${esc(l)}</li>`).join('')}</ul>
 <p class="mb-fake card card--note"><strong>${esc(M.fake[0])}</strong> ${esc(M.fake[1])}</p>
 </div>
 <aside class="sub-summary card mb-summary" aria-label="${esc(M.head.title)}">

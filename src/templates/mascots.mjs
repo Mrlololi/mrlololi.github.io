@@ -16,7 +16,8 @@ const HERO = [
 export function heroMascots(t, node) {
   return HERO.filter((h) => node == null || h.node === node).map(({ i, node, emo }) => {
     const m = MASCOTS[i];
-    return `<span class="mascot-spot mascot-spot--${m.key}" data-node="${node}" data-scene="hero">${mascotSvg(i, emo, `class="mascot" data-base="${emo}" aria-hidden="true" focusable="false"`)}<button class="mascot-btn" type="button" aria-label="${esc(fill(t.brand.mascotJump, { name: m.name }))}"></button></span>`;
+    const name = t.brand.mascotNames?.[i] || m.name;
+    return `<span class="mascot-spot mascot-spot--${m.key}" data-node="${node}" data-scene="hero">${mascotSvg(i, emo, `class="mascot" data-base="${emo}" aria-hidden="true" focusable="false"`)}<button class="mascot-btn" type="button" aria-label="${esc(fill(t.brand.mascotJump, { name }))}"></button></span>`;
   }).join('');
 }
 

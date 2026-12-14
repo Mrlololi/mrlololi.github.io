@@ -67,8 +67,8 @@ test('problems: directly the three problem cards under H2 (wires and .cable arch
 
 // R3 (December release): the embedded run-log became one teaser card (the tool page and the sample report);
 // runlog.js stays for /werkzeuge/ein-kauf/.
-test('run-log: home shows the teaser card instead of the embedded run-log (R3)', () => {
-  for (const [h, tool, report] of [[deHome, 'Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren', 'So sieht ein Technik-Bericht aus'], [byFile['en/index.html'], 'What happens when a step is missing? Try it yourself (in German)', 'Sample report (in German)']]) {
+test('run-log: home shows the teaser card instead of the embedded run-log (R3 / v8 unified report label)', () => {
+  for (const [h, tool, report] of [[deHome, 'Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren', 'Beispiel-Protokoll ansehen'], [byFile['en/index.html'], 'What happens when a step is missing? Try it yourself (in German)', 'See a sample report (in German)']]) {
     assert.ok(!h.includes('class="vtabs') && !h.includes('<li class="rl__step'), 'no tabs, no run-log');
     assert.ok(h.includes(`<div class="rl-teaser card">\n<p><a class="text-link" href="/werkzeuge/ein-kauf/">${tool}</a></p>\n<p><a class="text-link" href="/musterbericht/technik-check/">${report}</a></p>\n</div>`));
     assert.ok(!/runlog\.(css|js)/.test(h), 'runlog.js is not linked in the page');

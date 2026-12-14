@@ -68,9 +68,9 @@ export default {
     primary: 'Request a free call',
     floatCta: 'Request a free call',
     secondary: 'See pricing',
-    micro: '20 minutes · reply within 2 working days',
+    micro: '20 minutes · reply within two working days',
     trust: 'From Graz, working remotely · Online marketing since 2023 · Registered business in Austria',
-    report: 'Sample report (in German)',
+    report: 'See a sample report (in German)',
     ribbon: 'Sign-up received · Email confirmed · Tag added · Payment received · Access granted · Welcome email arrived ·',
     flow: {"label":"Flow: form, ActiveCampaign, payment, course open","nodes":["Form","ActiveCampaign","Payment","Course open"],"lines":["The sign-up comes in and is checked.","Contact and tag are set, the welcome email is sent.","Payment or instalment is recognised, the invoice goes out.","Access is granted, with no manual work."],"chip":"Hi, I'm Iva"},
   },
@@ -458,12 +458,12 @@ export default {
     h2: 'Frequently asked *questions*',
     items: [
       { q: 'Do I need to know about tech?', a: 'No. You tell me what should happen, I take care of the rest and explain everything in plain words.' },
-      { q: 'Do you work remotely?', a: 'Yes. I work remotely across Europe. In Graz I am happy to meet in person.' },
-      { q: 'How soon can you start?', a: 'I schedule a quick fix within one week of your go-ahead. Projects by arrangement, because I take on only a few at a time.' },
+      { q: 'Do you work remotely?', a: 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.' },
+      { q: 'How soon can you start?', a: 'I schedule a quick fix within one week of your go-ahead. Projects by arrangement.' },
       { q: 'Do I need specific tools?', a: 'No. I work with what you already have and only suggest a switch when it pays off.' },
       { q: 'How do you handle data?', a: 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.' },
       { q: 'Do you also do customer support?', a: 'No. I build the tech that takes load off your support, for example draft replies for recurring questions.' },
-      { q: 'Are you available on launch day?', a: 'Yes, by phone and chat in a time window we agree beforehand: for example two hours from the start of sales and the last two hours before cart close. I bill this window separately (by effort, you know the price beforehand). Outside it I reply by 3 pm the next day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers. I support at most one launch per week, so that I am really there.' },
+      { q: 'Are you available on launch day?', a: 'On request, I am available on launch day in an agreed time window, for example two hours from the start of sales and the last two hours before sales close. I bill this window separately by effort, and you know the price beforehand. Outside it I reply by 3 pm the next day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers.' },
       { q: "What if my problem doesn't fit a package?", a: "Send me a short note on what isn't working. You get the price before I start." },
       // Stage 6f (4.11.2026): two new questions.
       { q: 'I use a different tool. Does that work?', a: 'Many course platforms connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. In the launch rehearsal I look at your tool first and tell you honestly whether I can help.' },
@@ -605,7 +605,7 @@ export default {
         email: 'Your email address',
         text: 'What is going wrong? One sentence is enough.',
         more: 'More details (optional)',
-        info: 'I use your details only to answer your request. More in the {link}.',
+        info: 'You get two or three time slots via Zoom or phone. Your enquiry is sent via Make (EU region, Celonis Inc., USA, EU-US DPF) by email to Gmail, without cookies or tracking. More in the {link}.',
         consentLink: 'privacy policy',
         honeypot: 'Please leave empty',
         submit: 'Send request',
@@ -633,14 +633,14 @@ export default {
         failed: "Sorry, that didn't work. Write to me directly at {email}",
       },
       bubble: "Tell me what's not working.",
-      reply: 'Reply within 2 working days',
+      reply: 'Reply within two working days',
       time: 'Local time in Graz: {time}',
       thanks: "Thank you! Once your email arrives, I'll reply within two working days.",
       fallback: 'Nothing opened? Write to {email}',
       copy: 'Copy',
       copied: 'Copied',
       photoAlt: 'Iva Tsatskrialashvili',
-      after: { title: 'What happens next', steps: ['I read your request myself.', 'You get two or three time slots.', 'In the call we clear everything up, and you learn the price before we start.'] },
+      after: { title: 'What happens next', steps: ['I read your request myself.', 'I send you two or three time slots.', 'In the call we clear everything up, and you learn the price before we start.'] },
     },
     projects: {
       hub: { centre: 'Your launch', parts: ['Checkout', 'Email tool', 'Course platform', 'Payment provider'] },
@@ -655,7 +655,7 @@ export default {
       checkAsk: 'Request a launch rehearsal',
       // Stage P (02.12.2026).
       checkCredit: 'Fully credited towards a launch setup within 30 days, 60 days if a client referred you.',
-      checkReport: 'See a sample report',
+      checkReport: 'See a sample report (in German)',
     },
   },
 
@@ -687,9 +687,9 @@ export default {
       tabsLabel: 'View',
       tabs: ['Overview', 'Step by step'],
       describe: 'Try the flow yourself',
-      // R3 (December release): the teaser card (the tool and the report are German).
+      // R3 / v8 Phase 3: unified sample report link label.
       toolLink: 'What happens when a step is missing? Try it yourself (in German)',
-      reportLink: 'Sample report (in German)',
+      reportLink: 'See a sample report (in German)',
       title: 'One purchase, step by step',
       nameLabel: 'First name',
       name: 'Anna',
@@ -715,7 +715,7 @@ export default {
       before: { signup: '45/47', spam: 'Spam', rate: 'Instalment 2 failed' },
       cta: 'Request a free call',
       simplified: 'Simplified example',
-      ctaLine: 'Questions about your flow? 20 minutes, free.',
+      ctaLine: 'Questions about your flow?',
       chapterLabel: 'Play video from {time}: {name}',
       scenes: [
         'Picture: a sign-up form for the autumn course, Anna enters her name and email and clicks "Sign up now".',
@@ -792,13 +792,14 @@ export default {
       moreHint: 'One-pager, AI, Support',
       access: {
         lead: 'I never ask for your password.',
+        sub: 'Where a tool has no separate access, we work together via screen sharing.',
         label: 'How I work in your accounts',
         steps: ['Own access', 'Test mode', 'Docs', 'Handover'],
       },
       cards: {
         quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
-        check: { line: 'I test your launch before your customers do.', note: 'I never ask for your password. Where a tool has no separate access, we work together via screen sharing.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'I fix 1-2 small items right away.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup within 30 days, 60 days if a client referred you.'] },
-        launch: { line: 'Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented. After the free 20-minute call you get a fixed-price quote.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
+        check: { line: 'One day of analysis in test mode: I go through your launch before it opens.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'I fix 1-2 small items right away.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup (details below).'] },
+        launch: { line: 'Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
       },
       promise: '30-day promise: if a flow I built does not work as agreed within the first 30 days after handover, I fix it free of charge. On top of statutory warranty rights.',
       ongoing: 'Ongoing support for existing clients on request.',
@@ -811,7 +812,7 @@ export default {
         support: 'Ongoing support for existing clients on request.',
       },
     },
-    cta: { text: "Not sure what fits? 20 minutes, free. I'll tell you honestly whether I can help.", button: 'Request a free call' },
+    cta: { text: "Not sure what fits? Let's talk briefly.", button: 'Request a free call' },
     refs: {
       labels: { course: 'Online courses', site: 'Website', shop: 'E-commerce', earlier: 'Earlier work' },
       earlier: 'Customer support in German at CMX Solutions',
@@ -828,8 +829,8 @@ export default {
       all: 'More projects', // R3
       tryItems: [
         { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off one step and see what your buyer experiences.', alt: 'Preview: Ein Kauf with step Zugang switched off' },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Preview: Sample launch rehearsal report with fictional example notice' },
-        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Preview: AI in customer service inbox and reply draft' },
+        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Preview: Sample launch rehearsal report with fictional example notice' },
+        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Preview: AI in customer service inbox and reply draft' },
       ],
       // Shortened from the «What it shows» lines on mrlololi.com/Webprojekte/.
       items: [
@@ -866,7 +867,8 @@ export default {
 
   brand: {
     tagline: 'Logic, Loop, Live.',
-    // Accessible name of a mascot button in the hero ({name}: Logik, Lösung, Live).
+    mascotNames: ['Logic', 'Loop', 'Live'],
+    // Accessible name of a mascot button in the hero ({name}: Logic, Loop, Live).
     mascotJump: '{name} jumps',
     pokeOne: '{name} waves',
     pokeMany: '{names} wave',
@@ -1013,7 +1015,7 @@ export default {
         faq: [
           ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix 1-2 small items right away. If you book a launch setup within 30 days, the €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
           ['How does ongoing support work?', 'For existing clients I offer ongoing care and adjustments on request. You always know the price beforehand.'],
-          ['Do you work remotely?', 'Yes. I work remotely across the DACH region (Austria, Germany and Switzerland). In Graz I am happy to meet in person.'],
+          ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How do you handle data?', 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
         ],

@@ -65,9 +65,10 @@ test('vendor: SplitText is self-hosted next to GSAP and ScrollTrigger', () => {
 });
 
 test('docking: every edge section has a scrubbable radius (48 px, 24 px on phones)', () => {
-  assert.match(css, /\.edge \{[^}]*border-radius: calc\(var\(--dock, 1\) \* var\(--dock-r\)\) calc\(var\(--dock, 1\) \* var\(--dock-r\)\) 0 0;/);
-  assert.match(css, /--dock-r: 48px;/);
-  assert.match(css, /@media \(max-width: 767\.98px\) \{\s*:root \{ --dock-r: 24px; \}/);
+  const allCss = readFileSync(file('assets/css/components.css'), 'utf8') + '\n' + css;
+  assert.match(allCss, /\.edge \{[^}]*border-radius: calc\(var\(--dock, 1\) \* var\(--dock-r\)\) calc\(var\(--dock, 1\) \* var\(--dock-r\)\) 0 0;/);
+  assert.match(allCss, /--dock-r: 48px;/);
+  assert.match(allCss, /@media \(max-width: 767\.98px\) \{\s*:root \{[^}]*--dock-r: 24px;/);
 });
 
 test('every external link opens in a new tab and says so', () => {

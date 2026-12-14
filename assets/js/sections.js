@@ -37,16 +37,7 @@ function once(el, share, fn) {
 function processSteps() {
   const wrap = document.querySelector('.steps-wrap');
   if (!wrap) return;
-  const steps = [...wrap.querySelectorAll('.step')];
-  let ts = [];
-  const clr = () => { ts.forEach(clearTimeout); ts = []; steps.forEach((s) => s.classList.remove('is-active')); };
-  const on = (k) => steps.forEach((s, i) => s.classList.toggle('is-active', i === k));
-  steps.forEach((s, i) => s.addEventListener('pointerenter', () => on(i)));
-  wrap.addEventListener('pointerleave', () => on(-1));
-  demo(wrap, {
-    tap: '.steps', duration: 3200, rest: 2500, reset: clr, finish: clr,
-    play: () => { [50, 850, 1700, 2550].forEach((ms, i) => ts.push(setTimeout(() => on(i), ms))); ts.push(setTimeout(clr, 3200)); return 3200; },
-  });
+  demo(wrap, { tap: '.steps', duration: 3200, rest: 2500 });
 }
 
 /* ---------- Über mich: the timeline line draws in 2 s; each dot comes on as it passes ---------- */

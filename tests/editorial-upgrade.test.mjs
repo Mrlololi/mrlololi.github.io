@@ -55,10 +55,10 @@ test('references: Claudia and Alexandra are symmetric with scrolling previews, t
   assert.ok(!/\.site-header\.is-hidden/.test(css), 'header never hides on scroll');
 });
 
-test('Zum Ausprobieren KI card uses 400x250 16:10 full-UI preview; pricing small-print centered in .tariff__foot; floating CTA present', () => {
+test('Zum Ausprobieren KI card uses 400x250 16:10 full-UI preview; pricing small-print in plain .tariff__foot; floating CTA present (v8 Phase 3)', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     assert.match(html, /project-ki-400\.jpg"[^>]*width="400" height="250"/, `${label}: KI preview 400x250`);
-    assert.match(html, /<div class="tariff__foot">[\s\S]*class="notdo-line"[\s\S]*class="small tariff__tax"[\s\S]*class="tariff__b2b"/, `${label}: centered tariff__foot`);
+    assert.match(html, /<div class="tariff__foot">[\s\S]*class="small tariff__credit"[\s\S]*class="tariff__ongoing small"[\s\S]*class="small tariff__tax"[\s\S]*class="small tariff__b2b"/, `${label}: plain tariff__foot`);
     assert.match(html, /<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>/, `${label}: floating sticky CTA`);
   }
 });

@@ -188,9 +188,10 @@ test('prices on the service pages match pricing.groups and never introduce unkno
     const h = byFile[s.file];
     const home = byFile[fileOf(s.t.paths.home)];
     const pk = items(s.t);
+    const homePrices = [...home.matchAll(/<p class="item__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     for (const id of s.packages) {
       const price = pk[id].price;
-      if (HOME_CARDS.has(id)) assert.ok(home.includes(`<p class="item__price">${price}</p>`), `home shows ${price}`);
+      if (HOME_CARDS.has(id)) assert.ok(homePrices.includes(price), `home shows ${price}`);
       assert.ok(h.includes(`<span class="svc-price__value">${price}</span>`), `${s.path} shows ${price}`);
     }
     // No other euro amount than the ones on the home page.

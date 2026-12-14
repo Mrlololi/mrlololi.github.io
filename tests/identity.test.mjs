@@ -117,7 +117,7 @@ test('hero: Logik at Formular, Lösung at ActiveCampaign, Live at Kurs offen, as
   // Like the node buttons: without JS there is no button that could do nothing.
   assert.match(css, /html:not\(\.js\) \.mascot-btn \{ display: none; \}/);
   assert.deepEqual(btns, [['logik', '1', 'Logik springt'], ['loesung', '2', 'Lösung springt'], ['live', '4', 'Live springt']]);
-  assert.match(en, /aria-label="Lösung jumps"/);
+  assert.match(en, /aria-label="Loop jumps"/); // v8 Phase 3: English mascot names in EN aria-labels
   for (const part of ['shadow', 'rig', 'legs', 'body', 'belly', 'eyes', 'mouth', 'accessory', 'arms']) assert.ok(de.includes(`data-part="${part}"`), part);
   // Logik wears the glasses, Lösung holds the wrench, Live has the peach star.
   assert.match(de, /data-mascot="0"[\s\S]*?<g class="m-glasses"/);

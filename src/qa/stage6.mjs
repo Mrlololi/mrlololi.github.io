@@ -532,7 +532,8 @@ export async function checkStage6(browser, base) {
     await page.focus('#cf-name');
     const order = [];
     for (let i = 0; i < 6; i += 1) { await page.keyboard.press('Tab'); order.push(await page.evaluate(() => document.activeElement.id || document.activeElement.className)); }
-    check('contact form: keyboard order name, e-mail, «Was hakt?», «Mehr Details», privacy link, send; never the honeypot (R4)', order.slice(0, 5).join() === 'cf-email,cf-text,cf-more__sum,contact__privacy,btn btn--primary contact__send' && !order.includes('cf-website'), order.join(' > '));
+    // v8 Phase 3 (Sichtprüfung 14): single honest privacy/info line sits right below submit, so keyboard order is send then privacy link.
+    check('contact form: keyboard order name, e-mail, «Was hakt?», «Mehr Details», send, privacy link; never the honeypot (v8)', order.slice(0, 5).join() === 'cf-email,cf-text,cf-more__sum,btn btn--primary contact__send,contact__privacy' && !order.includes('cf-website'), order.join(' > '));
     await page.focus('#cf-name');
     await page.keyboard.type('Kim Tastatur');
     await page.keyboard.press('Tab');

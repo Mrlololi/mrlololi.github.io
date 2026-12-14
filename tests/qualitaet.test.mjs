@@ -80,16 +80,17 @@ test('the built page: indexable, DE only, sitemap entry without alternates, exit
   assert.ok(!en.qualitaet && !Object.keys(html(data)).some((f) => f.startsWith('en/') && f.includes('qual')), 'no EN page');
 });
 
-test('footer link «Prüfprotokoll» on every German page, EN pages unchanged; one-pager link', () => {
+test('footer link «Prüfprotokoll» on every German page; one-pager test link on DE and EN (v8 Phase 2 EN parity)', () => {
   const withData = html(data);
   const without = html(null);
   for (const [f, h] of Object.entries(withData)) {
     const isEn = /<html lang="en"/.test(h);
-    if (isEn) assert.equal(h, without[f], `${f} unchanged`);
-    else assert.ok(h.includes(`<li><a href="${P}">Prüfprotokoll</a></li>`), f);
+    if (isEn) {
+      if (f === 'en/one-page-website/index.html') assert.ok(h.includes(`<a class="text-link" href="${P}">How I test this website (in German)</a>`), f);
+      else assert.equal(h, without[f], `${f} unchanged`);
+    } else assert.ok(h.includes(`<li><a href="${P}">Prüfprotokoll</a></li>`), f);
   }
   assert.ok(withData['website-one-pager/index.html'].includes(`<a class="text-link" href="${P}">So prüfe ich diese Website</a>`));
-  assert.ok(!withData['en/one-page-website/index.html'].includes(P));
 });
 
 test('Wortfilter: the page carries none of its words', () => {

@@ -39,21 +39,20 @@ test('1. ActiveCampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no s
   }
 });
 
-test('2. home hero: «Preise ansehen» stays, one text link under the trust line (DE; EN marked as German)', () => {
+test('2. home hero: «Preise ansehen» and «Beispiel-Protokoll ansehen» sit side by side under the CTA (v8 Phase 3, Sichtprüfung 12)', () => {
   const h = by['index.html'];
   assert.ok(h.includes('<p class="hero__proof">'));
-  assert.ok(h.includes(`<p class="hero__report"><a class="text-link" href="${R}">So sieht ein Technik-Bericht aus (Beispiel)</a></p>`));
-  assert.ok(h.indexOf('<p class="hero__report">') > h.indexOf('<p class="hero__proof">'));
-  assert.ok(h.includes('href="#pricing">Preise ansehen</a>') || h.includes('href="#pricing">'), 'prices link stays');
-  assert.ok(by['en/index.html'].includes(`<p class="hero__report"><a class="text-link" href="${R}">Sample report (in German)</a></p>`));
+  assert.ok(h.includes(`<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen</a> <a class="text-link hero__report" href="${R}">Beispiel-Protokoll ansehen</a></p>`));
+  assert.ok(by['en/index.html'].includes(`<p class="hero__links"><a class="text-link" href="#pricing">See pricing</a> <a class="text-link hero__report" href="${R}">See a sample report (in German)</a></p>`));
 });
 
-test('3. Launch-Generalprobe card: buyer sentence and password sentence, no «Lesezugriff»; 490 € fix, talk, 1-2 fixes and crediting', () => {
+test('3. Launch-Generalprobe card & access line: buyer sentence, password sentence once in access-line, no «Lesezugriff»; 490 € fix, talk, 1-2 fixes and crediting', () => {
   const h = by['index.html'];
   const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
   assert.ok(c.includes('Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.'));
-  assert.ok(c.includes('<p class="item__note small">Ich bitte Sie nie um Ihr Passwort. Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.</p>'));
-  assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('1-2 kleine Punkte behebe ich direkt.') && c.includes('Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet'));
+  assert.ok(h.includes('<p class="access-line__lead">Ich bitte Sie nie um Ihr Passwort.</p>\n<p class="access-line__sub small">Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.</p>'));
+  assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('1-2 kleine Punkte behebe ich direkt.') && c.includes('Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'));
+  assert.ok(h.includes('Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet'));
   for (const [f, x] of Object.entries(by)) assert.ok(!/Lesezugriff|read access/.test(x), f);
 });
 

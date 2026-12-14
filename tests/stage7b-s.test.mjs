@@ -83,7 +83,7 @@ test('5. referral crediting under Launch-Generalprobe (home and /activecampaign-
   for (const f of ['index.html', 'activecampaign-einrichten/index.html']) assert.ok(by[f].includes(ref) && !by[f].includes('Auf Empfehlung einer Kundin: Der Technik-Check'), f);
   assert.ok(by['en/index.html'].includes('Fully credited towards a launch setup within 30 days, 60 days if a client referred you.'));
   assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
-  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Begleitung für Bestandskund:innen biete ich auf Anfrage an.')));
+  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
 });
 
 test('6. IndexNow: key in config, key file at both roots, a server-to-server payload; robots.txt blocks no AI or search bot', () => {

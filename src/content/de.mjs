@@ -71,10 +71,10 @@ export default {
     primary: 'Kostenloses Erstgespräch anfragen',
     floatCta: 'Kostenloses Erstgespräch',
     secondary: 'Preise ansehen',
-    micro: '20 Minuten · Antwort in 2 Werktagen',
+    micro: '20 Minuten · Antwort innerhalb von zwei Werktagen',
     trust: 'Aus Graz, remote im DACH-Raum · Online-Marketing seit 2023 · Gewerbe in Österreich',
-    // R2: under the trust line.
-    report: 'So sieht ein Technik-Bericht aus (Beispiel)',
+    // R2 / v8 Phase 3: next to «Preise ansehen» under the primary CTA.
+    report: 'Beispiel-Protokoll ansehen',
     ribbon: 'Anmeldung eingegangen · E-Mail bestätigt · Tag gesetzt · Zahlung erhalten · Zugang frei · Willkommens-Mail angekommen ·',
     flow: {"label":"Ablauf: Formular, ActiveCampaign, Zahlung, Kurs offen","nodes":["Formular","ActiveCampaign","Zahlung","Kurs offen"],"lines":["Die Anmeldung kommt herein und wird geprüft.","Kontakt und Tag werden gesetzt, die Willkommens-Mail wird verschickt.","Zahlung oder Rate wird erkannt, die Rechnung geht raus.","Der Zugang wird freigeschaltet, ohne Handarbeit."],"chip":"Hallo, ich bin Iva"},
   },
@@ -464,12 +464,12 @@ export default {
     items: [
       { q: 'Muss ich mich mit Technik auskennen?', a: 'Nein. Sie sagen mir, was passieren soll, ich kümmere mich um den Rest und erkläre alles in einfachen Worten.' },
       { q: 'Arbeiten Sie auch remote?', a: 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.' },
-      { q: 'Wie schnell können Sie starten?', a: 'Einen Quick-Fix plane ich innerhalb einer Woche nach Ihrer Zusage ein. Projekte nach Absprache, weil ich bewusst nur wenige gleichzeitig annehme.' },
+      { q: 'Wie schnell können Sie starten?', a: 'Einen Quick-Fix plane ich innerhalb einer Woche nach Ihrer Zusage ein. Projekte nach Absprache.' },
       { q: 'Brauche ich bestimmte Tools?', a: 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.' },
       { q: 'Wie gehen Sie mit Daten um?', a: 'Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.' },
       { q: 'Übernehmen Sie auch den Kundensupport?', a: 'Nein. Ich baue die Technik, die Ihren Support entlastet, zum Beispiel Antwortentwürfe für wiederkehrende Fragen.' },
-      // Stage 6h / Stage P (02.12.2026): the launch-day window without hourly rate.
-      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Ja, telefonisch und per Chat in einem Zeitfenster, das wir vorher festlegen: zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Cart Close. Dieses Fenster rechne ich gesondert ab (nach Aufwand, den Preis kennen Sie vorher). Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen. Ich begleite höchstens einen Launch pro Woche, damit ich wirklich da bin.' },
+      // Stage 6h / Stage P / v8 Phase 3: unified launch-day wording, «Verkaufsende» instead of «Cart Close».
+      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen.' },
       { q: 'Was, wenn mein Problem in kein Paket passt?', a: 'Schreiben Sie mir kurz, was nicht funktioniert. Sie erfahren den Preis, bevor ich anfange.' },
       // Stage 6f (4.11.2026): two new questions.
       { q: 'Ich nutze ein anderes Tool. Geht das?', a: 'Viele Kursplattformen lassen sich über ActiveCampaign, Zapier oder Make anbinden, z. B. Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. In der Launch-Generalprobe schaue ich mir Ihr Tool zuerst an und sage Ihnen ehrlich, ob ich helfen kann.' },
@@ -615,8 +615,8 @@ export default {
         // R4 (December release): the one required sentence; the rest folds into «Mehr Details (freiwillig)».
         text: 'Was hakt? Ein Satz reicht.',
         more: 'Mehr Details (freiwillig)',
-        // R4: an information line instead of the consent box (legal basis Art. 6 Abs. 1 lit. b DSGVO).
-        info: 'Ihre Angaben verwende ich nur, um Ihre Anfrage zu beantworten. Mehr in der {link}.',
+        // R4 / v8 Phase 3+4: single honest line under submit matching Datenschutz (Make EU-Region, Celonis Inc. USA DPF, Gmail).
+        info: 'Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon. Ihre Anfrage wird über Make (EU-Region, Celonis Inc., USA, EU-US DPF) per E-Mail an Gmail übermittelt, ohne Cookies und Tracking. Mehr in der {link}.',
         consentLink: 'Datenschutzerklärung',
         honeypot: 'Bitte leer lassen',
         submit: 'Anfrage senden',
@@ -647,7 +647,7 @@ export default {
         failed: 'Das hat leider nicht geklappt. Schreiben Sie mir direkt an {email}',
       },
       bubble: 'Erzählen Sie mir, was hakt.',
-      reply: 'Antwort innerhalb von 2 Werktagen',
+      reply: 'Antwort innerhalb von zwei Werktagen',
       time: 'Ortszeit Graz: {time}',
       thanks: 'Danke! Sobald Ihre Mail da ist, melde ich mich innerhalb von zwei Werktagen.',
       fallback: 'Öffnet sich nichts? Schreiben Sie an {email}',
@@ -655,7 +655,7 @@ export default {
       copied: 'Kopiert',
       photoAlt: 'Iva Tsatskrialashvili',
       // Stage 6f / Design v7 Stage 4 (UX-07): the right column under the card.
-      after: { title: 'So geht es weiter', steps: ['Ich lese Ihre Anfrage selbst.', 'Sie bekommen zwei, drei Terminvorschläge.', 'Im Gespräch klären wir alles, den Preis erfahren Sie vor dem Start.'] },
+      after: { title: 'So geht es weiter', steps: ['Ich lese Ihre Anfrage selbst.', 'Ich schlage Ihnen zwei, drei Termine vor.', 'Im Gespräch klären wir alles, den Preis erfahren Sie vor dem Start.'] },
     },
     projects: {
       hub: { centre: 'Ihr Launch', parts: ['Checkout', 'E-Mail-Tool', 'Kursplattform', 'Zahlungsanbieter'] },
@@ -717,8 +717,8 @@ export default {
       again: 'Nochmal abspielen',
       // Werkzeug «Ein Kauf»: one text link under the run-log section (Entwurf).
       toolLink: 'Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren',
-      // R3 (December release): the teaser card instead of the embedded run-log.
-      reportLink: 'So sieht ein Technik-Bericht aus',
+      // R3 / v8 Phase 3: unified sample report link label.
+      reportLink: 'Beispiel-Protokoll ansehen',
     },
     // Stage 6c (29.10.2026): every looping demo has one pause button; its name says which demo.
     c: {
@@ -735,7 +735,7 @@ export default {
       cta: 'Erstgespräch anfragen',
       // Stage 6h: under pictures whose counters look like a measurement.
       simplified: 'Vereinfachtes Beispiel',
-      ctaLine: 'Fragen zu Ihrem Ablauf? 20 Minuten, kostenlos.',
+      ctaLine: 'Fragen zu Ihrem Ablauf?',
       chapterLabel: 'Video ab {time} abspielen: {name}',
       // One sentence per scene: what the picture shows (the video has no sound, WCAG 1.2.1).
       scenes: [
@@ -808,13 +808,14 @@ export default {
       moreHint: 'Website, KI, Betreuung',
       access: {
         lead: 'Ich bitte Sie nie um Ihr Passwort.',
+        sub: 'Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.',
         label: 'So arbeite ich in Ihren Konten',
         steps: ['Eigener Zugang', 'Testmodus', 'Doku', 'Übergabe'],
       },
       cards: {
         quick: { line: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
-        check: { line: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.', note: 'Ich bitte Sie nie um Ihr Passwort. Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', '1-2 kleine Punkte behebe ich direkt.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.'] },
-        launch: { line: 'Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert. Nach dem kostenlosen 20-Minuten-Gespräch bekommen Sie ein Festpreis-Angebot.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
+        check: { line: 'Ein Tag Analyse im Testmodus: ich gehe Ihren Launch vor dem Start durch.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', '1-2 kleine Punkte behebe ich direkt.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'] },
+        launch: { line: 'Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
       },
       promise: '30-Tage-Zusage: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nach Übergabe nicht wie vereinbart, behebe ich das ohne Berechnung. Zusätzlich zur gesetzlichen Gewährleistung.',
       ongoing: 'Begleitung für Bestandskund:innen auf Anfrage.',
@@ -828,7 +829,7 @@ export default {
         support: 'Begleitung für Bestandskund:innen auf Anfrage.',
       },
     },
-    cta: { text: 'Nicht sicher, was passt? 20 Minuten, kostenlos. Ich sage ehrlich, ob ich helfen kann.', button: 'Kostenloses Erstgespräch anfragen' },
+    cta: { text: 'Nicht sicher, was passt? Lassen Sie uns kurz sprechen.', button: 'Kostenloses Erstgespräch anfragen' },
     refs: {
       labels: { course: 'Online-Kurse', site: 'Website', shop: 'E-Commerce', earlier: 'Frühere Tätigkeit' },
       earlier: 'Kundensupport auf Deutsch bei CMX Solutions',
@@ -845,8 +846,8 @@ export default {
       all: 'Weitere Projekte', // R3: Language Starter and GeoAPP are reached from there
       tryItems: [
         { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Käuferin erlebt.', alt: 'Vorschau: Ein Kauf mit ausgeschaltetem Schritt Zugang und Hinweis fehlt' },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Vorschau: Beispiel-Protokoll Launch-Generalprobe mit Hinweis Fiktives Beispiel und Übersicht' },
-        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Vorschau: KI im Kundenservice mit Postfach, Kundenmail und Antwortentwurf' },
+        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Vorschau: Beispiel-Protokoll Launch-Generalprobe mit Hinweis Fiktives Beispiel und Übersicht' },
+        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Vorschau: KI im Kundenservice mit Postfach, Kundenmail und Antwortentwurf' },
       ],
       // Shortened from the «Was es zeigt» lines on mrlololi.com/Webprojekte/.
       items: [

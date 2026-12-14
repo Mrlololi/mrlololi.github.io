@@ -17,9 +17,11 @@ export function processSteps(t) {
     .map(
       (s, i) => `<li class="step">
 <span class="step__n" aria-hidden="true">${i + 1}</span>
+<div class="step__card card">
 ${stepIcon(i)}
 <h3 class="step__title">${esc(s.title)}</h3>
 <p>${esc(s.text)}</p>
+</div>
 </li>`
     )
     .join('\n');
@@ -105,16 +107,18 @@ ${ids
 </div>`
     )
     .join('\n');
-  return `<section class="section faq bg-lav edge" id="faq" aria-labelledby="faq-title">
-<div class="wrap faq__grid faqbox">
-<div class="faq__side">
+  return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
+<div class="wrap faq__wrap">
+<div class="faq__head">
+<div class="faq__head-main">
 <div class="faq__byline">
 <picture><source type="image/avif" srcset="/assets/img/avatar-44.avif 1x, /assets/img/avatar-88.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-44.webp 1x, /assets/img/avatar-88.webp 2x"><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture>
 <p class="faq__byline-text">${esc(s.byline)}</p>
 </div>
 <h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
 <p class="faq__intro">${esc(s.intro)}</p>
-<a class="faq__more" href="#contact">${esc(s.missing)}</a>
+</div>
+<a class="faq__more text-link" href="#contact">${esc(s.missing)}</a>
 </div>
 <div class="faq__list">
 ${groups}
@@ -187,16 +191,13 @@ ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="fals
 <div class="field field--wide"><label for="cf-gefunden">${esc(f.gefunden)}</label><select class="field__select" id="cf-gefunden" name="gefunden"><option value="">${esc(f.gefundenPick)}</option>${f.gefundenOptions.map((o) => `<option${/^(Brief per Post|Letter by post)$/.test(o) ? ' data-letter' : ''}>${esc(o)}</option>`).join('')}</select></div>
 </div>${preview ? `\n${preview}` : ''}
 </details>
-<p class="contact__info small">${fill(esc(f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
 <input type="hidden" name="consent" value="true">
 <div class="contact__fields contact__fields--hp">
 <div class="hp" aria-hidden="true"><label for="cf-website">${esc(f.honeypot)}</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 </div>
 <div class="contact__submit">
 <button class="btn btn--primary contact__send" type="submit">${esc(f.submit)}</button>
-<p class="contact__next">${esc(f.next)}</p>
-<p class="contact__showcase small">${esc(f.showcase)}</p>
-<p class="brief__note small">${esc(c.note)}</p>
+<p class="contact__info small">${fill(esc(f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
 </div>
 <div class="contact__alt">
 <p class="contact__failed" role="alert" tabindex="-1" hidden>${fill(esc(f.failed), { email: `<a href="${esc(subjectOnly)}">${esc(email)}</a>` })}</p>
