@@ -605,7 +605,7 @@ export default {
         email: 'Your email address',
         text: 'What is going wrong? One sentence is enough.',
         more: 'More details (optional)',
-        info: 'You get two or three time slots via Zoom or phone. Your enquiry is sent via Make (EU region, Celonis Inc., USA, EU-US DPF) by email to Gmail, without cookies or tracking. More in the {link}.',
+        info: 'You get two or three time slots via Zoom or phone. Your enquiry reaches me by email via Make (EU region) and Gmail, without cookies or tracking. More in the {link}.',
         consentLink: 'privacy policy',
         honeypot: 'Please leave empty',
         submit: 'Send request',
