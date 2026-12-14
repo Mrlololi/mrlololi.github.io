@@ -469,7 +469,7 @@ export default {
       { q: 'Wie gehen Sie mit Daten um?', a: 'Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.' },
       { q: 'Übernehmen Sie auch den Kundensupport?', a: 'Nein. Ich baue die Technik, die Ihren Support entlastet, zum Beispiel Antwortentwürfe für wiederkehrende Fragen.' },
       // Stage 6h / Stage P / v8 Phase 3: unified launch-day wording, «Verkaufsende» instead of «Cart Close».
-      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen.' },
+      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Tag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen.' },
       { q: 'Was, wenn mein Problem in kein Paket passt?', a: 'Schreiben Sie mir kurz, was nicht funktioniert. Sie erfahren den Preis, bevor ich anfange.' },
       // Stage 6f (4.11.2026): two new questions.
       { q: 'Ich nutze ein anderes Tool. Geht das?', a: 'Viele Kursplattformen lassen sich über ActiveCampaign, Zapier oder Make anbinden, z. B. Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. In der Launch-Generalprobe schaue ich mir Ihr Tool zuerst an und sage Ihnen ehrlich, ob ich helfen kann.' },
@@ -965,7 +965,7 @@ export default {
             ['Nicht enthalten', 'Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Tools.'],
             ['Zeitplan', 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
             ['Zahlung', '50 % bei Auftrag, 50 % nach dem Livegang. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen.'],
-            ['Launch-Tag', 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Ich begleite höchstens einen Launch pro Woche.'],
+            ['Launch-Tag', 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Tag. Ich begleite höchstens einen Launch pro Woche.'],
           ],
         },
         steps: [

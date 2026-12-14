@@ -34,7 +34,7 @@ test('1. Wortfilter: frequency words on every page, inflected forms listed; the 
 test('2. contradictions: launch day reachability (no hourly rate), 45-minute review talk, no 20-minute line, referral in crediting note (v8)', () => {
   const l = by['launch-technik/index.html'];
   assert.ok(!l.includes('Begleitung am Launch-Tag'));
-  assert.ok(l.includes('<strong>Launch-Tag:</strong> <span>Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb antworte ich bis 15 Uhr am nächsten Tag. Ich begleite höchstens einen Launch pro Woche.</span>'));
+  assert.ok(l.includes('<strong>Launch-Tag:</strong> <span>Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Tag. Ich begleite höchstens einen Launch pro Woche.</span>'));
   const c = card(by['index.html'], 'check', 'launch');
   assert.ok(c.includes('45-Minuten-Auswertungsgespräch') && !c.includes('Gespräch von 45 Minuten'));
   assert.ok(!c.includes('20-Minuten-Gespräch'), 'no 20-minute line on Launch-Generalprobe card');
