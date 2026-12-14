@@ -1284,7 +1284,7 @@ export default {
     h1: 'Beispiel-Protokoll: Launch-Generalprobe',
     h1Accent: 'Beispiel-Protokoll: *Launch-Generalprobe*',
     moreBtn: 'Alle 12 Prüfpunkte',
-    moreRegion: 'Weitere 9 Befunde',
+    moreRegion: '9 weitere Befunde',
     fake: ['Fiktives Beispiel.', 'Die Schule, alle Daten und Befunde sind erfunden. Solche Stolpersteine findet eine Launch-Generalprobe. Ein echter Bericht ist genauso aufgebaut und kann auch nur zwei Befunde haben.'],
     cards: [
       ['Der Launch', 'Online-Kurs „Licht verstehen“, Webinar am Dienstag, danach 5 Tage Verkaufsphase. Einmalzahlung oder 3 Raten.'],
@@ -1316,7 +1316,7 @@ export default {
       [3, 'Kurszugang', 'Steht im Namen ein Umlaut („Jürgen“), bricht der Zapier-Schritt „Mitglied anlegen“ ab. Die Käuferin bekommt keinen Zugang.', 'Geprüft: Testkauf im Stripe-Testmodus mit 2 Namen', 'hoch', '1 h', 'ich'],
       [4, 'Zahlung', 'Bei Ratenzahlung (3 Raten) löst eine fehlgeschlagene 2. Rate keine Erinnerung und keinen Hinweis an Sie aus.', 'Geprüft: Testkarte „Zahlung abgelehnt“ im Stripe-Testmodus', 'hoch', '1,5 h', 'ich'],
       [5, 'Anmeldung', 'Nach dem Absenden des Formulars erscheint nur „Erfolg“ im Formular. Keine Danke-Seite, kein Hinweis „Bitte Postfach prüfen“.', 'Geprüft: Anmeldung am Handy und am Rechner', 'mittel', '30 min', 'ich'],
-      [6, 'Webinar', 'Die Erinnerung „in 1 Stunde geht es los“ ist auf UTC statt Wiener Zeit eingestellt und kommt erst zum Webinarbeginn.', 'Geprüft: Testkontakt durch die Automation geschickt', 'mittel', '15 min', 'ich'],
+      [6, 'Webinar', 'Die Erinnerung „1 Stunde vorher“ ist auf UTC statt Wiener Zeit eingestellt und kommt erst zum Webinarbeginn.', 'Geprüft: Testkontakt durch die Automation geschickt', 'mittel', '15 min', 'ich'],
       [7, 'Onboarding', 'Die Willkommensmail verlinkt noch auf den Test-Kursbereich. Die Seite lädt nicht.', 'Geprüft: Alle Links in 6 Launch-Mails geklickt', 'mittel', '15 min', 'ich'],
       [8, 'Zustellung', 'Der Abmeldelink in den Launch-Mails führt auf eine Fehlerseite.', 'Geprüft: Link in 3 Mails geklickt', 'mittel', '15 min', 'ich'],
       [9, 'Checkout', 'Auf kleinen iPhones verdeckt der Cookie-Banner den Button „Jetzt kaufen“, bis man ihn schließt.', 'Geprüft: Bestellseite auf iPhone SE und Android', 'mittel', '30 min', 'Ihr Webdesign oder ich'],
