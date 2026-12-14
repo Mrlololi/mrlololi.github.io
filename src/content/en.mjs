@@ -504,7 +504,7 @@ export default {
       locked: 'Locked',
       unlocked: 'Unlocked',
       module: 'Module 1: Welcome',
-      progress: '0 % done',
+      progress: '0% done',
       log: 'Log',
     },
     ki: {
