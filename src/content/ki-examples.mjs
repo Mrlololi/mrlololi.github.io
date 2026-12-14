@@ -444,7 +444,7 @@ export const KI_EXAMPLES = {
         du: "Hi Anna, thanks for your message and sorry for the hassle. I'll resend your access right away and send the invoice along with it. Just get in touch if you have questions.",
         locker: "Hey Anna! Sorry about the mix-up. I'll resend your access right away, invoice coming too. Just shout if anything's missing.",
       },
-      system: "Add the tags 'Login' and 'Invoice missing', mark the ticket urgent, file the draft for approval.",
+      system: "Add the tags “Login” and “Invoice missing”, mark the ticket urgent, file the draft for approval.",
     },
     {
       id: "spam",
