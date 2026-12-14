@@ -814,7 +814,7 @@ export default {
       },
       cards: {
         quick: { line: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
-        check: { line: 'Ein Tag Analyse im Testmodus: ich gehe Ihren Launch vor dem Start durch.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', '1-2 kleine Punkte behebe ich direkt.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'] },
+        check: { line: 'Ein Tag Analyse im Testmodus: ich gehe Ihren Launch vor dem Start durch.', bullets: ['Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.', 'Ein bis zwei kleine Punkte behebe ich direkt. Außer den ein bis zwei kleinen Punkten ändere ich nichts ohne Ihre Zustimmung.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'] },
         launch: { line: 'Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
       },
       promise: '30-Tage-Zusage: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nach Übergabe nicht wie vereinbart, behebe ich das ohne Berechnung. Zusätzlich zur gesetzlichen Gewährleistung.',
@@ -1038,7 +1038,7 @@ export default {
         ],
         example: 'case2',
         faq: [
-          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. 1-2 kleine Punkte behebe ich direkt. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen wird der Betrag voll angerechnet, auf Empfehlung einer Kundin 60 Tage.{creditWinter}'],
+          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Außer den ein bis zwei kleinen Punkten ändere ich nichts ohne Ihre Zustimmung. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen wird der Betrag voll angerechnet, auf Empfehlung einer Kundin 60 Tage.{creditWinter}'],
           ['Wie funktioniert die Begleitung nach dem Projekt?', 'Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an. Sie erfahren den Preis immer vorab.'],
           ['Arbeiten Sie auch remote?', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
@@ -1289,7 +1289,7 @@ export default {
     cards: [
       ['Der Launch', 'Online-Kurs „Licht verstehen“, Webinar am Dienstag, danach 5 Tage Verkaufsphase. Einmalzahlung oder 3 Raten.'],
       ['Die Technik', 'Landingpage (Leadpages), E-Mails (ActiveCampaign), Verbindungen (Zapier), Zahlung (Stripe), Rechnungen (Quaderno), Mitgliederbereich.'],
-      ['So habe ich geprüft', 'Wie eine Käuferin: 3 Testadressen, Testkäufe im Stripe-Testmodus, Handy und Rechner, alle Links in 6 Launch-Mails. Bei der Prüfung bleibt Ihr Live-System unangetastet; 1-2 kleine Punkte behebe ich nach Rücksprache direkt.'],
+      ['So habe ich geprüft', 'Wie eine Käuferin: 3 Testadressen, Testkäufe im Stripe-Testmodus, Handy und Rechner, alle Links in 6 Launch-Mails. Ein bis zwei kleine Punkte behebe ich direkt. Außer den ein bis zwei kleinen Punkten ändere ich nichts ohne Ihre Zustimmung.'],
     ],
     glanceTitle: 'Ergebnis auf einen Blick',
     // [area, risk, line]; aligned with the findings table scale («hoch» / «mittel» / «niedrig»).
@@ -1333,7 +1333,7 @@ export default {
     ],
     priceTitle: 'Was das kosten würde',
     price: [
-      '1-2 kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt.',
+      'Ein bis zwei kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt. Außer den ein bis zwei kleinen Punkten ändere ich nichts ohne Ihre Zustimmung.',
       'Für einzelne abgeschlossene Punkte danach gilt der Quick-Fix für 290 € fix. Für größere Umbauten oder den kompletten Aufbau Ihrer Launch-Technik bekommen Sie ein Festpreis-Angebot nach Erstgespräch.',
       'Die Launch-Generalprobe kostet 490 € fix und wird bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.',
     ],

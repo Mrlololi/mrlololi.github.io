@@ -798,7 +798,7 @@ export default {
       },
       cards: {
         quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
-        check: { line: 'One day of analysis in test mode: I go through your launch before it opens.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'I fix 1-2 small items right away.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup (details below).'] },
+        check: { line: 'One day of analysis in test mode: I go through your launch before it opens.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'I fix one or two small items right away. Apart from the one or two small items, I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup (details below).'] },
         launch: { line: 'Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
       },
       promise: '30-day promise: if a flow I built does not work as agreed within the first 30 days after handover, I fix it free of charge. On top of statutory warranty rights.',
@@ -1014,7 +1014,7 @@ export default {
         ],
         example: 'case2',
         faq: [
-          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix 1-2 small items right away. If you book a launch setup within 30 days, the €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
+          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Apart from the one or two small items, I change nothing without your approval. If you book a launch setup within 30 days, the €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
           ['How does ongoing support work?', 'For existing clients I offer ongoing care and adjustments on request. You always know the price beforehand.'],
           ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
