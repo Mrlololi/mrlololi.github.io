@@ -77,7 +77,7 @@ test('nothing she did not select: forbidden words absent on every page that show
   // The 70-80 % only inside her quote, never as Iva's own claim.
   for (const [f, h] of Object.entries(by)) {
     const t = text(h).split(S[5]).join('');
-    assert.ok(!/70 bis 80|70 to 80|\b70\s?[-–]\s?80\s?%/.test(t.replace(/As a result, the conversion rate rose by 70 to 80 percent\./g, '')), f);
+    assert.ok(!/70 bis 80|70 to 80|\b70\s?[-–]\s?80\s?%/.test(t.replace(/As a result, the conversion rate rose by 70 to 80 per cent\./g, '')), f);
   }
 });
 
