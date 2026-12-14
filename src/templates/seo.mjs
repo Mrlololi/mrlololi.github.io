@@ -118,7 +118,7 @@ export function llmsTxt(config) {
 
 ## Kurzprofil
 - Inhaber: Iva Tsatskrialashvili (er/ihm), Graz, Österreich
-- Arbeitsweise: remote im DACH-Raum (Österreich, Deutschland, Schweiz) und Italien; in Graz auch persönlich
+- Arbeitsweise: remote im DACH-Raum (Österreich, Deutschland, Schweiz); in Graz auch persönlich
 - E-Mail: ${config.contact_email}
 - Website (Deutsch): ${u('/')}
 - Website (Englisch): ${u('/en/')}
