@@ -613,7 +613,7 @@ export default {
         showcase: 'This request runs through an automation like the ones I build for you.',
         paket: 'I am interested in',
         paketOpen: 'Not sure yet',
-        termin: 'When suits you best? (optional)',
+        termin: 'What time suits you best? (optional)',
         terminPlaceholder: 'e.g. mornings, Tue or Thu',
         terminLine: 'Best time',
         gefunden: 'How did you hear about me? (optional)',
