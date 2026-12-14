@@ -168,7 +168,7 @@ export default {
             "id": "check",
             "name": "Launch rehearsal",
             "price": "€490 fixed",
-            "summary": "One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents.",
+            "summary": "One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.",
             "details": "You get a list with priorities, effort and prices and a 45-minute review call. Fully credited towards a launch setup within 30 days, 60 days if a client referred you."
           }
         ]
@@ -1002,10 +1002,10 @@ export default {
         description: 'ActiveCampaign setup and support: launch rehearsal for €490 fixed, then ongoing support for existing clients on request. From Graz, remotely.',
         promise: 'I check your ActiveCampaign account, set up flows and support you afterwards on request, remotely for clients in Austria, Germany and Switzerland.',
         // Iva 14.12: back to the text of main (no «reliable automations»).
-        summaryNote: 'One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents.',
+        summaryNote: 'One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.',
         packages: ['check', 'support'],
         problem: ['Sign-ups get lost between the form and the CRM.', 'And nobody knows exactly where the problem is.', 'Each of these failures only shows up when a customer writes to you.'],
-        does: ['One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consents', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Care for your automations, small adjustments and troubleshooting after the project on request'],
+        does: ['One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Care for your automations, small adjustments and troubleshooting after the project on request'],
         steps: [
           ['First call, 20 minutes, free.', 'You tell me what is not working in ActiveCampaign. I tell you honestly whether I can help.'],
           ['Launch rehearsal or quote.', 'You get a clear review with the most important next steps.'],
