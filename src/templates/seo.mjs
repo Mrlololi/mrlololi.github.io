@@ -53,7 +53,7 @@ export function business(config) {
     image: absUrl(config, '/og-image-de.png'),
     logo: absUrl(config, '/assets/brand/apple-touch-icon.png'),
     sameAs: [config.linkedin, config.malt],
-    areaServed: ['AT', 'DE', 'CH', 'IT'],
+    areaServed: ['AT', 'DE', 'CH'], // Iva 14.12.2026: DACH only
     address: { '@type': 'PostalAddress', addressLocality: 'Graz', addressCountry: 'AT' },
     founder: { '@id': absUrl(config, '/#iva') },
     priceRange: '€€',
