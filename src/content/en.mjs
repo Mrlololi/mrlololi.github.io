@@ -560,7 +560,7 @@ export default {
       stories: [
         'School with a focus on German, then an IT degree in Tbilisi.',
         'Sales for German-speaking markets, later deputy team lead; then customer support in German at CMX Solutions.',
-        'Trainings and youth exchanges: teams, workshops, organisation.',
+        'Training courses and youth exchanges: teams, workshops, organisation.',
         'Marketing & Sales degree at FH CAMPUS 02, my own business.',
       ],
       toolsLabel: 'Tools',
