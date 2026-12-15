@@ -67,3 +67,27 @@ test('2. anchors: the first line of the section sits just below the header (DE, 
     }
   });
 });
+
+test('10. phone menu: a card of four tiles (icon and word centred), EN and «Bewegung pausieren» below, rows >= 48 px, no sideways scroll (320, 390, 768; 150 % font)', { timeout: 90000 }, async () => {
+  for (const args of [[], ['--blink-settings=defaultFontSize=24']]) await browse(async (open) => {
+    for (const [url, width] of [['/', 320], ['/', 390], ['/en/', 390], ['/launch-technik/', 768]]) {
+      const page = await open(url, width);
+      await page.touchscreen.tap(...await middle(page, '.site-nav__toggle'));
+      await page.waitForTimeout(350);
+      const r = await page.evaluate(() => {
+        const box = (e) => e.getBoundingClientRect();
+        const list = box(document.querySelector('.site-nav__list'));
+        const tiles = [...document.querySelectorAll('.site-nav__tile a')];
+        return {
+          tiles: tiles.length, icons: document.querySelectorAll('.site-nav__tile .i[aria-hidden="true"]').length,
+          off: Math.max(...tiles.map((a) => Math.abs((box(a).left + box(a).right - box(a.querySelector('.i')).left - box(a.querySelector('.i')).right) / 2))),
+          low: Math.min(...[...document.querySelectorAll('.site-nav__list a, .site-nav__list button')].map((e) => box(e).height)),
+          cut: tiles.filter((a) => a.scrollWidth > a.clientWidth + 1).length,
+          inside: list.left >= 0 && list.right <= innerWidth && list.bottom <= innerHeight, over: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      assert.ok(r.tiles === 4 && r.icons === 4 && r.off <= 1 && r.low >= 48 && r.cut === 0 && r.inside && r.over <= 0, `${url} @${width} ${args}: ${JSON.stringify(r)}`);
+      await page.context().close();
+    }
+  }, { args });
+});

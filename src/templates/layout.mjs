@@ -3,7 +3,7 @@ import { esc, absUrl, join } from './util.mjs';
 import { alternatesFor, jsonLd } from './seo.mjs';
 import { lockup, wordmark, iconTight, taglineHtml, WHITE } from './brand.mjs';
 import { footerMascots } from './mascots.mjs';
-import { iconSymbols } from '../../assets/js/kit/icons.mjs';
+import { icon, iconSymbols } from '../../assets/js/kit/icons.mjs';
 
 // Sources of truth: assets/css/components.css (tokens and shared components, Stage 6), kit.css (card
 // kinds and icons, Stage 7b) and main.css, inlined in this order; comments and safe whitespace stripped.
@@ -120,13 +120,17 @@ const motionToggle = (t, cls = '') => `<button class="motion-toggle btn btn--sec
 // main.js loads, so the very first tap opens at the top (never jumps to #footer-nav). Focus stays
 // inside the open menu (Tab/Shift+Tab), Escape closes it, and the header stays visible while open.
 // v8.1: while open, .site-nav::before covers the page below the header; a tap there lands on the nav
-// itself and only closes the menu (nothing under it is clicked, focused or opened).
-const navScript = '<script>(()=>{const h=document.querySelector("[data-header]"),n=h&&h.querySelector(".site-nav"),b=n&&n.querySelector(".site-nav__toggle"),l=n&&n.querySelector(".site-nav__list");if(!b||!l)return;const s=o=>{n.classList.toggle("is-open",o);b.setAttribute("aria-expanded",String(o));if(o)h.classList.remove("is-hidden");};n.dataset.navInit="1";b.addEventListener("click",()=>s(b.getAttribute("aria-expanded")!=="true"));n.addEventListener("click",e=>{if(e.target===n)s(false);});l.addEventListener("click",e=>{if(e.target.closest("a"))s(false);});document.addEventListener("click",e=>{if(n.classList.contains("is-open")&&!h.contains(e.target))s(false);});document.addEventListener("keydown",e=>{if(!n.classList.contains("is-open"))return;if(e.key==="Escape"){s(false);b.focus();return;}if(e.key==="Tab"){const f=[b,...l.querySelectorAll("a,button")].filter(x=>!x.hidden&&x.offsetParent!==null);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i<0||i>=f.length-1)){e.preventDefault();f[0].focus();}}});matchMedia("(min-width: 800px)").addEventListener("change",e=>{if(e.matches)s(false);});})();</script>';
+// itself and only closes the menu (nothing under it is clicked, focused or opened); so does a tap on a free spot of the header.
+const navScript = '<script>(()=>{const h=document.querySelector("[data-header]"),n=h&&h.querySelector(".site-nav"),b=n&&n.querySelector(".site-nav__toggle"),l=n&&n.querySelector(".site-nav__list");if(!b||!l)return;const s=o=>{n.classList.toggle("is-open",o);b.setAttribute("aria-expanded",String(o));if(o)h.classList.remove("is-hidden");};n.dataset.navInit="1";b.addEventListener("click",()=>s(b.getAttribute("aria-expanded")!=="true"));h.addEventListener("click",e=>{if(!e.target.closest("a,button")&&!l.contains(e.target))s(false);});l.addEventListener("click",e=>{if(e.target.closest("a"))s(false);});document.addEventListener("click",e=>{if(n.classList.contains("is-open")&&!h.contains(e.target))s(false);});document.addEventListener("keydown",e=>{if(!n.classList.contains("is-open"))return;if(e.key==="Escape"){s(false);b.focus();return;}if(e.key==="Tab"){const f=[b,...l.querySelectorAll("a,button")].filter(x=>!x.hidden&&x.offsetParent!==null);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i<0||i>=f.length-1)){e.preventDefault();f[0].focus();}}});matchMedia("(min-width: 800px)").addEventListener("change",e=>{if(e.matches)s(false);});})();</script>';
+
+// v8.1 point 10 (Iva 15.12.2026, variant B): below 800 px the menu is a card under the header with one tile
+// per link, in the order of t.nav; from 800 px on the icons are not shown.
+const NAV_ICONS = ['sliders', 'tap', 'person', 'mail'];
 
 // Stage 4: variant «light» (warm white bar with blur) or «halo» (pink bar, white ring around each ball).
 function header({ t, page, isHome, variant }) {
   const base = isHome ? '' : t.paths.home;
-  const items = t.nav.map((n) => `<li><a href="${base}${n.href}">${esc(n.label)}</a></li>`).join('\n');
+  const items = t.nav.map((n, i) => `<li class="site-nav__tile"><a href="${base}${n.href}">${icon(NAV_ICONS[i])}${esc(n.label)}</a></li>`).join('\n');
   const altPath = page.altPath;
   return `<header class="site-header" data-header data-variant="${variant}">
 <div class="site-header__in">

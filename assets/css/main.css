@@ -192,29 +192,59 @@ html:not(.js) .site-nav__toggle { display: none; }
 /* With JS (class set in <head> before first paint) the phone menu starts collapsed and its toggle is
    wired synchronously right after </header>, so the very first tap opens at the top (never jumps to
    the footer). Without JS the links simply wrap. */
+/* v8.1 point 10 (Iva 15.12.2026): a card under the header, two columns of tiles (icon and word centred), then the
+   other language and «Bewegung pausieren». */
+.site-nav__tile .i { display: none; }
 @media (max-width: 799.98px) {
   .js .site-nav__list {
     display: none;
-    position: absolute; inset-inline: 0; top: 100%;
-    flex-direction: column; align-items: stretch; gap: 0;
-    padding: var(--space-2) var(--gutter) var(--space-5);
-    background: var(--sec-pink); border-bottom: 1px solid var(--line);
+    position: absolute; inset-inline: var(--space-3); top: calc(100% + var(--space-2));
+    max-height: calc(100vh - 100% - var(--space-5)); max-height: calc(100dvh - 100% - var(--space-5)); overflow-y: auto; overscroll-behavior: contain;
+    flex-wrap: wrap; align-items: stretch; gap: 0.625rem; padding: var(--space-3);
+    border-radius: var(--radius-big); box-shadow: var(--shadow-raised);
   }
-  .js .site-nav.is-open .site-nav__list { display: flex; }
-  /* v8.1: an invisible cover over the page while the menu is open: a tap outside only closes the menu.
-     Absolute, because the blur of the header is the containing block of anything fixed inside it. */
-  .js .site-nav.is-open::before { content: ""; position: absolute; inset: 0 0 auto; height: 100vh; z-index: -1; }
-  .js .site-nav__list li { border-top: 1px solid var(--line); }
-  .js .site-nav__list a { width: 100%; min-height: 3rem; color: var(--ink); }
-  .js .site-nav__lang a { border: 0; border-radius: 0; background: none; padding-inline: 0; min-height: 3rem; }
-  .js .site-nav__motion .motion-toggle--head {
-    width: 100%; min-height: 3rem; justify-content: center;
-    border: 0; border-radius: 0; background: none; padding: 0;
-    font-size: var(--step-0); color: var(--ink);
+  .js .site-nav.is-open .site-nav__list { display: flex; animation: nav-in 0.25s var(--ease-soft); }
+  /* v8.1: the page dims behind the open menu; a tap there only closes the menu. Absolute, because the blur of
+     the header is the containing block of anything fixed inside it. */
+  .js .site-nav.is-open::before { content: ""; position: absolute; inset: 100% 0 auto; height: 100vh; z-index: -1; background: color-mix(in srgb, var(--ink) 28%, transparent); }
+  .js .site-nav__list a { width: 100%; color: var(--ink); }
+  .js .site-nav__tile { --c: var(--pink); --t: var(--pink-tint); flex: 1 1 min(100%, max(50% - 0.3125rem, (6.5rem - 50%) * 999)); }
+  .js .site-nav__tile:nth-child(2) { --c: var(--blue); --t: var(--blue-tint); }
+  .js .site-nav__tile:nth-child(3) { --c: var(--lav); --t: var(--lav-tint); }
+  .js .site-nav__tile:nth-child(4) { --c: var(--pist); --t: var(--pist-tint); }
+  .js .site-nav__tile a {
+    flex-direction: column; justify-content: center; gap: var(--space-3); height: 100%; min-height: 7.25rem; padding: var(--space-3) var(--space-1);
+    border: 1px solid var(--c); border-radius: var(--radius-card); background: var(--t);
+    font-family: var(--font-display); font-size: 1.0625rem; font-weight: 750; line-height: 1.2; letter-spacing: -0.01em; text-align: center;
+    overflow-wrap: anywhere; hyphens: auto;
+  }
+  .js .site-nav__tile a:active { background: var(--c); }
+  .js .site-nav__tile .i { display: block; box-sizing: content-box; padding: 0.75rem; border-radius: var(--radius-pill); background: var(--c); }
+  .js .site-nav__lang { flex: 0 0 4rem; }
+  .js .site-nav__lang a { min-width: 0; }
+  .js .site-nav__motion { flex: 1 1 8rem; }
+  .js .site-nav__lang a, .js .site-nav__motion .motion-toggle--head {
+    justify-content: center; width: 100%; height: 100%; min-height: 3rem; padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--card);
+    font-size: var(--step-0); font-weight: 700; color: var(--ink); white-space: normal;
   }
   .js .site-nav__motion .motion-toggle__text {
     position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
   }
+  /* Large system font: the button gives way before the logo does. */
+  .site-header__in { gap: min(var(--space-5), 4vw); }
+  .wordmark { flex: none; }
+  .wordmark .logo { max-width: 44vw; }
+  .site-nav__toggle { font-size: min(var(--step-0), 5vw); }
+  /* The button: two lines that turn into a cross while the menu is open. */
+  .site-nav__toggle { position: relative; min-height: 3rem; padding-inline: 1em 2.4em; }
+  .site-nav__toggle::before, .site-nav__toggle::after {
+    content: ""; position: absolute; right: 0.95em; top: calc(50% - 1px); width: 0.95em; height: 2px; border-radius: var(--radius-pill); background: currentColor;
+    transform: translateY(-3px); transition: transform 0.25s var(--ease-soft);
+  }
+  .site-nav__toggle::after { transform: translateY(3px); }
+  .site-nav__toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+  .site-nav__toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
   .js .site-header__in { flex-wrap: nowrap; }
   html:not(.js) .site-header__in { padding-block: var(--space-2); }
   html:not(.js) .site-header { position: static; }
@@ -222,6 +252,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 @media (min-width: 800px) {
   .site-nav__toggle { display: none !important; }
 }
+@keyframes nav-in { from { transform: translateY(-0.75rem); } to { transform: none; } }
 
 /* ---------- Sections and cards ---------- */
 .section { padding-block: var(--section) var(--section-end); }
@@ -1462,7 +1493,17 @@ html[data-motion="paused"] .ref--scroll .browser__view { overflow-y: auto; }
 .nf__text { display: grid; gap: var(--space-4); justify-items: stretch; text-align: left; }
 .nf__pic { display: grid; gap: var(--space-2); justify-items: center; }
 /* Accessibility leftovers: an opaque phone menu ONLY on phones (< 800 px). */
-@media (max-width: 799.98px) { .js .site-nav__list, .site-header[data-variant="light"] .site-nav__list { background: #FDF9F6; } }
+@media (max-width: 799.98px) {
+  .js .site-nav__list, .site-header[data-variant="light"] .site-nav__list { background: #FDF9F6; }
+  /* v8.1 (Iva 15.12.2026): the soft clouds of the page on the menu card too, over the opaque ground. */
+  .js .site-header[data-variant="light"] .site-nav__list {
+    background-image:
+      radial-gradient(ellipse 70% 60% at 0% 0%, color-mix(in srgb, var(--pink) 85%, transparent), transparent 72%),
+      radial-gradient(ellipse 70% 60% at 100% 0%, color-mix(in srgb, var(--blue) 80%, transparent), transparent 72%),
+      radial-gradient(ellipse 75% 60% at 0% 100%, color-mix(in srgb, var(--lav) 90%, transparent), transparent 72%),
+      radial-gradient(ellipse 75% 60% at 100% 100%, color-mix(in srgb, var(--pist) 80%, transparent), transparent 72%);
+  }
+}
 
 /* Stage 6f fixes: the round pause buttons keep 44 x 44 px wherever they sit; the current run-log
    step is marked without a thicker border (no 2 px height change); the tilted quotes never widen
