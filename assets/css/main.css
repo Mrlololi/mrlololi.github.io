@@ -201,6 +201,9 @@ html:not(.js) .site-nav__toggle { display: none; }
     background: var(--sec-pink); border-bottom: 1px solid var(--line);
   }
   .js .site-nav.is-open .site-nav__list { display: flex; }
+  /* v8.1: an invisible cover over the page while the menu is open: a tap outside only closes the menu.
+     Absolute, because the blur of the header is the containing block of anything fixed inside it. */
+  .js .site-nav.is-open::before { content: ""; position: absolute; inset: 0 0 auto; height: 100vh; z-index: -1; }
   .js .site-nav__list li { border-top: 1px solid var(--line); }
   .js .site-nav__list a { width: 100%; min-height: 3rem; color: var(--ink); }
   .js .site-nav__lang a { border: 0; border-radius: 0; background: none; padding-inline: 0; min-height: 3rem; }
