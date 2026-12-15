@@ -108,7 +108,7 @@ test('4. next step: CTA text, preferred time, «So kommt Ihre Anfrage bei mir an
   assert.ok(!/class="brief__meta"|<span>An:<\/span>/.test(deHome), 'no mail headers');
   assert.match(deHome, /<h3 class="contact__after-title">So geht es weiter<\/h3>/);
   for (const s of de.s4.contact.after.steps) assert.ok(deHome.includes(s), s);
-  assert.match(css, /section\[id\], h2\[id\], \.contact__form input/);
+  assert.match(css, /\.section\[id\] \{ scroll-margin-top: calc\(-1 \* var\(--section\)\)/);
   assert.match(deHome, /<div class="contact__errsum" role="alert" tabindex="-1" hidden>/);
 });
 

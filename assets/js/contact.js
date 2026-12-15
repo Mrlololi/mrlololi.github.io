@@ -44,7 +44,8 @@ function preselect(section) {
   if (more) more.open = true;
   sel.dispatchEvent(new Event('change'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  section.querySelector('.contact__fields').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  // v8.1: to the heading, just below the header (the form starts right under it).
+  (section.querySelector('#svc-form') || section).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   section.querySelector('#cf-name').focus({ preventScroll: true });
 }
 

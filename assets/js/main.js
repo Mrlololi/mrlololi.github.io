@@ -193,6 +193,15 @@ function initHeader() {
   addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
+  // v8.1: the real lower edge of the header for the anchors (--head-b); CSS has the usual values, a large
+  // system font can make the header taller.
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      root.style.removeProperty('--head-b');
+      const b = header.querySelector('.site-header__in').getBoundingClientRect().bottom - Math.max(0, header.getBoundingClientRect().top);
+      if (Math.abs(b + 24 - parseFloat(getComputedStyle(root).scrollPaddingTop)) > 12) root.style.setProperty('--head-b', `${Math.round(b)}px`);
+    }).observe(header);
+  }
 }
 
 /* ---------- Docking: consistent across every page (home, services, tools, legal); no GSAP needed ---------- */

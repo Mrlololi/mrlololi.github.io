@@ -45,3 +45,25 @@ test('1. phone menu: a tap outside only closes it; the field or link under it is
     }
   });
 });
+
+test('2. anchors: the first line of the section sits just below the header (DE, EN, ?paket=), the header is one row from 800 px on', { timeout: 120000 }, async () => {
+  await browse(async (open) => {
+    for (const [url, width] of [['/#services', 390], ['/#projects', 1536], ['/en/#about', 1536], ['/?paket=check#contact', 390], ['/en/?paket=launch#contact', 1536], ['/datenschutz/#email', 390], ['/launch-technik/?paket=launch#svc-form', 390]]) {
+      const page = await open(url, width, { height: 864 });
+      await page.waitForTimeout(2200);
+      const m = await page.evaluate((id) => {
+        const el = document.getElementById(id);
+        const top = el.getBoundingClientRect().top + (el.matches('.section') ? parseFloat(getComputedStyle(el).paddingTop) : 0);
+        return Math.round(top - document.querySelector('.site-header__in').getBoundingClientRect().bottom);
+      }, url.split('#')[1]);
+      assert.ok(m >= 12 && m <= 40, `${url} @${width}: first line ${m} px below the header (12 to 40)`);
+      await page.context().close();
+    }
+    for (const url of ['/', '/en/']) for (const width of [800, 820, 994, 1100, 1170]) {
+      const page = await open(url, width);
+      const h = await page.evaluate(() => Math.round(document.querySelector('.site-header__in').getBoundingClientRect().height));
+      assert.ok(h <= 68, `${url} @${width}: header pill ${h} px high (one row)`);
+      await page.context().close();
+    }
+  });
+});

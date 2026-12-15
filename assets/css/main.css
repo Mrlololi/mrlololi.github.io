@@ -79,7 +79,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-5));
+  scroll-padding-top: calc(var(--head-b) + var(--space-5));
   background: var(--sec-pink);
 }
 /* A full-height column: on short pages the dark footer still ends at the bottom of the window. */
@@ -511,6 +511,9 @@ html:not(.js) .mascot-btn { display: none; }
 .path__btn { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.6rem; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; text-align: left; text-decoration: underline dotted var(--field); text-underline-offset: 0.25em; }
 .path__btn[aria-expanded="true"] { text-decoration-style: solid; }
 .path.has-buttons .path__story[hidden] { display: none; }
+/* v8.1: with JS the stories are closed from the first paint on (they closed only when their module came, and the
+   page under them jumped up by 160 px, past the anchor). */
+.js .path:not(.has-buttons) .path__story { display: none; }
 .path::after { transform: scaleY(var(--draw, 1)); }
 .path__stop::before { transition: background-color 0.3s ease, transform 0.3s ease; }
 .path.is-drawing .path__stop:not(.is-on)::before { background: #fff; transform: scale(0.8); }
@@ -855,7 +858,7 @@ html:not(.js) .brief__preview { display: none; }
 /* Prices: three equal-height subgrid cards (<= 640 px), side-by-side trust row, plain small print. */
 .tariff { display: grid; gap: var(--space-5); }
 .pkgs { display: grid; gap: var(--space-4); }
-.item { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--card); border-bottom: 4px solid var(--line); scroll-margin-top: calc(var(--header-h) + var(--space-5)); }
+.item { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--card); border-bottom: 4px solid var(--line); }
 @media (min-width: 900px) {
   .pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
   .pkgs > .item { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-3); }
@@ -1346,7 +1349,9 @@ html:not(.js) .calc__fields { display: none; }
 .contact__steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); align-items: start; }
 .contact__step-n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
 .svc-form { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-big); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); }
-section[id], h2[id], .contact__form input, .contact__form select, .contact__form textarea { scroll-margin-top: calc(var(--header-h) + var(--space-5)); }
+/* v8.1: the page's scroll-padding already keeps anchors clear of the header (a margin on top of it doubled the gap).
+   A section scrolls under the header by its own top padding, so its first line sits just below the header. */
+.section[id] { scroll-margin-top: calc(-1 * var(--section)); }
 
 /* Stage 6f (4.11.2026): the video frame with two tabs, «Video | Schritt für Schritt». Without JS both
    panels show one under the other and the tab row goes. */
@@ -1582,6 +1587,19 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .tools__list li:nth-child(3):hover, .tools__list li:nth-child(4):hover, .tools__list li:nth-child(5):hover { color: var(--lav-ink); }
   .tools__list li:nth-child(6):hover, .tools__list li:nth-child(9):hover { color: var(--pist-ink); }
   .tools__list li:nth-child(8):hover { color: var(--ink); }
+}
+
+/* v8.1: one row in the pill from 800 px on (DE wrapped at 800-995 and 1100-1171 px and covered the first line of the page). */
+@media (min-width: 800px) {
+  :root { --head-b: calc(var(--header-h) + var(--space-3)); }
+  .site-header__in { gap: var(--space-4); }
+  .wordmark .logo { height: 2rem; }
+  .site-nav__list { gap: var(--space-1) var(--space-3); font-size: var(--step--1); }
+}
+@media (min-width: 80rem) {
+  .site-header__in { gap: var(--space-5); }
+  .wordmark .logo { height: 2.6rem; }
+  .site-nav__list { gap: var(--space-1) var(--space-5); font-size: inherit; }
 }
 
 /* 3. Always-pill floating desktop header (Variant B: pill from y=0, never hides, no backdrop-filter swap, shadow strengthens on scroll) */

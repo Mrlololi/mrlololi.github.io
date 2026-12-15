@@ -68,6 +68,8 @@
   --shadow-soft: 0 1px 2px rgb(43 42 51 / 0.06);
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
   --header-h: 4rem;
+  /* v8.1: the lower edge of the header in the window (main.js writes the measured value when it differs). */
+  --head-b: var(--header-h);
   /* Stage 6: controls and cards */
   --target: 2.75rem;
   --radius-pill: 999px;
