@@ -30,6 +30,7 @@ test('the path is permanent; check_report_url points to it and answers 200 local
     assert.ok((await r.text()).includes('<h1 id="mb-h"><span class="nowrap">Beispiel-Protokoll:</span> <em class="accent">Launch-Generalprobe</em></h1>'), 'the built file is the report');
     const pdf = await fetch(`${server.url}${M.pdf}`);
     assert.equal(pdf.status, 200);
+    assert.equal(pdf.headers.get('content-type'), 'application/pdf');
   } finally {
     await server.close();
   }
