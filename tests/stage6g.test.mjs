@@ -26,7 +26,7 @@ test('1a. photos (Iva 5.11): badge and contact from the Hallstatt lake portrait,
   assert.ok(!deHome.includes('about__second'), 'no second photo in «Über mich»');
   // Design v7 Stage 4 (UX-07): ONE photo of Iva in Kontakt (round avatar in .contact__card, no duplicate .contact__iva).
   const cSec = deHome.slice(deHome.indexOf('id="contact"'));
-  assert.equal((cSec.match(/<img\b/g) || []).length, 1, 'one photo of Iva in Kontakt');
+  assert.equal((cSec.match(/<img\b(?! class="rand)/g) || []).length, 1, 'one photo of Iva in Kontakt');
   assert.ok(!cSec.includes('contact__iva'), 'no duplicate second photo in .contact__after');
 });
 

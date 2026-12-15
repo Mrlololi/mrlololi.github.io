@@ -1,6 +1,7 @@
 // v8.1 (docs/PROMPT_ClaudeCode_v8-1_2026-12-14.md): the remaining bugs after v8, one block per point.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -137,7 +138,7 @@ test('5. Ein Kauf on phones: the switches and the run-log keep one height for ev
 
 test('7. layout: photo card as tall as the text, FAQ columns level, «Gut zu wissen» 16 px, shorter blocks on phones', { timeout: 90000 }, async () => {
   await browse(async (open) => {
-    for (const url of ['/', '/en/']) for (const width of [1024, 1280, 1536, 1920]) {
+    for (const url of ['/', '/en/']) for (const width of [1024, 1280, 1440, 1536, 1920]) {
       const page = await open(url, width);
       const m = await page.evaluate(() => {
         const r = (q) => document.querySelector(q).getBoundingClientRect();
@@ -152,6 +153,39 @@ test('7. layout: photo card as tall as the text, FAQ columns level, «Gut zu wis
       const h = await page.evaluate((q) => document.querySelector(q).offsetHeight / 844, sel);
       assert.ok(h <= max, `${url} ${sel}: ${h.toFixed(2)} screens`);
       if (url === '/launch-technik/') assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.svc-fact span')).fontSize), '16px');
+      await page.context().close();
+    }
+  });
+});
+
+test('9. margin objects: none below 1440 px (not fetched), >= 32 px from text and cards, never at the window edge on 2560, <= 60 KB', { timeout: 120000 }, async () => {
+  const files = [...new Set([...readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<img class="rand[^>]*src="([^"]+)"[^>]*>/g)].map((m) => m[1]))];
+  assert.equal(files.length, 9);
+  assert.ok(files.reduce((n, f) => n + statSync(path.join(root, f)).size, 0) <= 60 * 1024);
+  await browse(async (open) => {
+    for (const url of ['/', '/en/']) for (const width of [1439, 1440, 1600, 1720, 1920, 2560]) {
+      const page = await open(url, width);
+      const r = await page.evaluate(() => [...document.querySelectorAll('.rand')].map((o) => {
+        const a = o.getBoundingClientRect();
+        if (!a.width) return { hidden: true, loaded: o.complete && o.naturalWidth > 0 };
+        let min = 1e9;
+        for (const e of o.closest('section').querySelectorAll('*')) {
+          if (e === o || e.closest('.sr-only')) continue;
+          const c = getComputedStyle(e);
+          const paints = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || /^(img|video|svg)$/i.test(e.tagName) || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+          const q = e.getBoundingClientRect();
+          if (!paints || !q.width || !q.height) continue;
+          min = Math.min(min, Math.hypot(Math.max(q.left - a.right, a.left - q.right, 0), Math.max(q.top - a.bottom, a.top - q.bottom, 0)));
+        }
+        return { src: o.getAttribute('src'), gap: min, edge: Math.min(a.left, document.documentElement.clientWidth - a.right), alt: o.alt, aria: o.getAttribute('aria-hidden'), lazy: o.loading };
+      }));
+      assert.equal(r.length, 9, url);
+      if (width < 1440) assert.ok(r.every((x) => x.hidden && !x.loaded), `${url} @${width}`);
+      else for (const x of r) {
+        assert.ok(x.gap >= 32 && x.edge >= 0, `${url} @${width} ${x.src}: ${x.gap} px from the content, ${x.edge} px from the edge`);
+        assert.ok(x.alt === '' && x.aria === 'true' && x.lazy === 'lazy', x.src);
+        if (width === 2560) assert.ok(x.edge > 250, `${x.src} at the window edge`);
+      }
       await page.context().close();
     }
   });

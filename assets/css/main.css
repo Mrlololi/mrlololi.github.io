@@ -271,6 +271,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 .site-footer__who { flex-basis: 100%; max-width: var(--measure); margin: 0; }
 @media (min-width: 80rem) {
   .site-footer__in { flex-direction: row; justify-content: space-between; align-items: center; }
+  .site-footer__who { max-width: min(var(--measure), 100% - 36.5rem); } /* v8.1: copyright and the motion button fit on its line at 1280 to 1470 px too */
   /* Qualität 17.11.2026: one row while it fits; with 200 % text (and the German «Prüfprotokoll» link) whole links wrap. */
   .site-footer__links { white-space: nowrap; }
 }
@@ -1001,7 +1002,7 @@ html:not(.js) .brief__preview { display: none; }
 .projects__head h2 { font-size: var(--step-2); }
 .projects__line { color: var(--ink-soft); margin-top: var(--space-1); }
 .projs { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 560px) { .projs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .projs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .projs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .proj__link { display: grid; gap: var(--space-2); height: 100%; padding: var(--space-3); color: var(--ink); text-decoration: none; }
 .proj__link img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); }
@@ -1020,7 +1021,7 @@ html:not(.js) .brief__preview { display: none; }
 .faq__intro { color: var(--ink-soft); }
 .faq__more { font-weight: 700; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .faq__list { display: grid; gap: var(--space-5); align-items: start; }
-@media (min-width: 1100px) { .faq__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .faq__list .faq__item summary { min-height: 4.6rem; align-items: center; } } /* v8.1: 4 + 4 + 4 questions, room for two lines: the columns end together */
+@media (min-width: 1100px) { .faq__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .faq__list .faq__item { padding-inline: var(--space-4); } .faq__list .faq__item summary { min-height: 4.6rem; gap: var(--space-2); align-items: center; } } /* v8.1: 4 + 4 + 4 questions, room for two lines: the columns end together */
 .faq__group { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
 .faq__group-title { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--lav-ink); padding-inline-start: var(--space-2); }
 .faq__items { display: grid; gap: var(--space-2); }
@@ -1108,7 +1109,7 @@ html:not(.js) .kisteps, html:not(.js) .kidemo__controls, html:not(.js) .kidemo__
 .calc__grid { display: grid; gap: var(--space-5); }
 @media (min-width: 860px) { .calc__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 .calc__fields { display: grid; gap: var(--space-4); }
-@media (min-width: 560px) { .calc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .calc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .calc__field { display: grid; gap: var(--space-2); align-content: end; }
 .calc__field label { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
 .calc__field input { width: 100%; min-height: 3rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--field); border-radius: var(--radius-field); background: #fff; font-family: var(--font-display); font-weight: 650; font-size: var(--step-1); font-variant-numeric: tabular-nums lining-nums; }
@@ -1901,6 +1902,39 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .svc-case .quote blockquote p { font-size: var(--step-0); line-height: 1.4; }
   .claudia-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
   .claudia-shots .browser__bar i { display: none; }
+}
+
+/* ---------- v8.1 point 9: wide screens (from 1440 px): stronger soft clouds, drawn objects in the free margin ----------
+   Clouds and drawings from check/v8-breit-fixes (without its hero backdrop). The objects hang on the content frame, not on
+   the window: --rand-gap away from the widest block, as large as the margin allows. Below 1440 px nothing changes. */
+.rand { display: none; }
+@media (min-width: 1440px) {
+  .bg-hero {
+    background-image:
+      radial-gradient(ellipse 42% 58% at 10% 20%, color-mix(in srgb, var(--peach) 76%, transparent), transparent 72%),
+      radial-gradient(ellipse 44% 60% at 88% 22%, color-mix(in srgb, var(--blue) 76%, transparent), transparent 72%),
+      radial-gradient(ellipse 46% 56% at 52% 84%, color-mix(in srgb, var(--pist) 72%, transparent), transparent 72%),
+      var(--sec-hero);
+  }
+  .bg-pink, .bg-peach {
+    background-image:
+      radial-gradient(ellipse 44% 58% at 10% 24%, color-mix(in srgb, var(--lav) 72%, transparent), transparent 72%),
+      radial-gradient(ellipse 42% 56% at 90% 28%, color-mix(in srgb, var(--card) 68%, transparent), transparent 72%),
+      radial-gradient(ellipse 46% 54% at 50% 82%, color-mix(in srgb, var(--blue) 66%, transparent), transparent 72%);
+  }
+  .bg-blue, .bg-pist, .bg-lav {
+    background-image:
+      radial-gradient(ellipse 42% 56% at 12% 24%, color-mix(in srgb, var(--pink) 68%, transparent), transparent 72%),
+      radial-gradient(ellipse 44% 58% at 88% 26%, color-mix(in srgb, var(--card) 66%, transparent), transparent 72%),
+      radial-gradient(ellipse 46% 56% at 50% 84%, color-mix(in srgb, var(--lav) 68%, transparent), transparent 72%);
+  }
+  .rand {
+    --rand-gap: clamp(2.5rem, 2.6vw, 4rem);
+    display: block; position: absolute; transform: translateY(-50%); pointer-events: none; overflow-anchor: none;
+    width: clamp(0px, (100% - var(--max)) / 2 - var(--rand-gap) - 0.5rem, 9.5rem); height: auto;
+  }
+  .rand--l { right: calc(50% + var(--max) / 2 + var(--rand-gap)); }
+  .rand--r { left: calc(50% + var(--max) / 2 + var(--rand-gap)); }
 }
 
 /* ---------- v8.1 point 3: large system font on a phone ----------

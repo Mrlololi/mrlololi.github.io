@@ -231,7 +231,7 @@ function initFloatCta() {
   const ask = (a) => a !== cta && /#contact|#svc-form|[?&]paket=/.test(a.getAttribute('href') || '');
   const hides = [...document.querySelectorAll('.hero__ctas, .ctastrip, .wf16, #contact, .site-footer'), ...[...document.querySelectorAll('a.btn')].filter(ask)];
   const seen = new Set([hides[0]]);
-  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"])';
+  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"]), .rand';
   let free = false;
   let box = null;
   const covers = () => {
