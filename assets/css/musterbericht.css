@@ -90,7 +90,10 @@
   .mb-table th, .mb-table td { padding: var(--space-2) var(--space-3); }
   .mb-sec h2 { margin-top: 0; }
   .mb-wrap { gap: var(--space-3); }
-  .mb-table tr, .mb-plan tr, .mb-card, .mb-top3, .mb-price { break-inside: avoid; }
+  .mb-table tr, .mb-table th, .mb-table td, .mb-plan tr, .mb-card, .mb-top3, .mb-price { break-inside: avoid; }
+  /* v8.1 point 6: the heading row repeats on every new page and never stands alone at the foot of one. */
+  .mb-table thead { display: table-header-group; break-inside: avoid; break-after: avoid; }
+  .mb-sec h2, .mb-note { break-after: avoid; }
   .card { box-shadow: none; }
   .mb-sig a { color: inherit; }
   .mb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
