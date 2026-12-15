@@ -148,7 +148,7 @@ ${items}
 </header>${navScript}`;
 }
 
-// Home pages: the dark lockup with the live tagline (EB Garamond italic, initials in the
+// Every page (v8.1 point 4, before that the home pages only): the dark lockup with the live tagline (EB Garamond italic, initials in the
 // pastels of the three balls) and the three mascots waving next to it.
 function footerBrand(t) {
   return `<div class="site-footer__brand">
@@ -178,7 +178,7 @@ function footer({ t, page, ratgeber, qualitaet }) {
   const sections = t.nav.map((n) => `<li><a href="${base}${n.href}">${esc(n.label)}</a></li>`).join('\n');
   return `<footer class="site-footer bg-ink edge">
 <div class="site-footer__in">
-${page.key === 'home' ? footerBrand(t) : `<div class="site-footer__trio">${footerMascots()}</div>`}${footerServices(t, ratgeber)}
+${footerBrand(t)}${footerServices(t, ratgeber)}
 <p class="site-footer__who">${esc(t.identity)}</p>
 <p class="site-footer__copy">${esc(t.footer.copyright)}</p>
 <p class="site-footer__motion">${motionToggle(t)}</p>

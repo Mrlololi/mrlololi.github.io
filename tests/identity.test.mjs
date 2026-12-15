@@ -68,7 +68,7 @@ test('logo files are outlines: no <text>, no font reference; the word is one col
   assert.match(readFileSync(file('assets/brand/logo-dark-de.svg'), 'utf8'), /<rect [^>]*fill="#2B2A33"\/>/);
 });
 
-test('header lockup (outlined SVG) on every page, footer dark lockup only on the home pages', () => {
+test('header lockup (outlined SVG) and footer dark lockup on every page', () => {
   for (const { file: f, html: h } of all) {
     const a = h.match(/<a class="wordmark" href="\/(en\/)?">([\s\S]*?)<\/a>/);
     assert.ok(a, f);
@@ -84,13 +84,13 @@ test('header lockup (outlined SVG) on every page, footer dark lockup only on the
     assert.match(h, /<span class="footer-mascots" data-say="footer" aria-hidden="true">(<svg [^>]*class="mascot mascot--on-dark"[^>]*data-emo="wave"|<svg viewBox="-8 -8 120 124" data-mascot="0" data-emo="wave")/);
   }
   // Stage 6f: the thank-you pages show Live, like the success panel.
-  // Stage 7a: every other page has no footer lockup but the footer three in a slim row; mascots in the
+  // v8.1 point 4: every other page has the footer of the home page; mascots in the
   // body only on 404, thanks and the two legal pages (Logik next to the heading).
   const legal = ['impressum/index.html', 'datenschutz/index.html', 'en/legal-notice/index.html', 'en/privacy/index.html'];
   for (const { file: f, html: h } of others.filter((p) => !['404.html', 'danke/index.html', 'en/thanks/index.html'].includes(p.file))) {
     const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-    assert.ok(!h.includes('<div class="site-footer__brand">'), `${f}: no footer lockup`);
-    assert.match(h, /<div class="site-footer__trio"><span class="footer-mascots" data-say="footer" aria-hidden="true">/, `${f}: footer three`);
+    assert.match(h, /<div class="site-footer__brand">\n<div class="brand-lockup"><svg /, `${f}: footer lockup`);
+    assert.match(h, /<\/p><\/div>\n<span class="footer-mascots" data-say="footer" aria-hidden="true">/, `${f}: footer three`);
     if (legal.includes(f)) assert.match(main, /<div class="doc__head">\n<h1>[^<]+<\/h1>\n<span class="mscene mscene--legal" data-scene="legal" data-say="(legal|privacy)" aria-hidden="true"><svg [^>]*data-mascot="0" data-emo="think"/, `${f}: Logik`);
     // Werkzeug «Ein Kauf»: its brief puts Logik next to the panel (one «Prüfblick» on a switch) and Live in the run-log.
     else if (f === 'werkzeuge/ein-kauf/index.html') assert.match(main, /<span class="mscene mscene--kauf ek-logik" data-scene="kauf" aria-hidden="true"><svg [^>]*data-mascot="0" data-emo="think"/, `${f}: Logik`);

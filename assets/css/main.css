@@ -463,8 +463,6 @@ html:not(.js) .hf__btn { display: none; }
 .footer-mascots .mascot { display: block; width: 3.25rem; height: auto; overflow: visible; }
 .mascot--on-dark .o { stroke: var(--on-ink); }
 .mascot--on-dark .m-shadow { fill: #fff; opacity: 0.14; }
-/* Stage 7a: the three in a slim row in the footer of every other page (same size as on home). */
-.site-footer__trio { flex-basis: 100%; display: flex; align-items: flex-end; min-height: 3.6rem; margin-bottom: var(--space-2); }
 /* Impressum and Datenschutz: a small thinking Logik next to the heading, its box reserved (56 px). */
 /* Stage 7b fix: a long single word (Datenschutzerklärung) and Logik do not fit side by side at 360 px:
    the row wraps and Logik moves under the heading, to the right (no sideways scroll). */

@@ -221,7 +221,7 @@ test('service pages: no mascots in the page body', () => {
     const h = byFile[s.file];
     const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
     assert.ok(!/class="[^"]*\b(mascot|mscene|footer-mascots|trio)/.test(main), `${s.path}: mascot markup`);
-    assert.match(h, /<div class="site-footer__trio"><span class="footer-mascots" data-say="footer"/, `${s.path}: footer three`);
+    assert.match(h, /<div class="site-footer__brand">[\s\S]*?<span class="footer-mascots" data-say="footer"/, `${s.path}: footer three`);
     assert.ok(!h.includes('mascot-art.js') && !h.includes('/mascots.js'), `${s.path}: mascot module`);
   }
 });
@@ -407,9 +407,9 @@ test('every page: exactly one H1, heading levels never skip, every img has alt',
 test('«Leistungen» in the header of subpages goes to /#services', () => {
   for (const s of SERVICES) {
     const header = tag(byFile[s.file], /(<header[\s\S]*?<\/header>)/);
-    assert.ok(header.includes(`<a href="${s.t.paths.home}#services">${s.t.nav[0].label}</a>`), s.path);
+    assert.ok(header.replace(/<svg class="i [\s\S]*?<\/svg>/g, "").includes(`<a href="${s.t.paths.home}#services">${s.t.nav[0].label}</a>`), s.path);
   }
-  assert.ok(byFile['impressum/index.html'].includes('<a href="/#services">Leistungen</a>'));
+  assert.match(byFile["impressum/index.html"], /<a href="\/#services">(<svg class="i [\s\S]*?<\/svg>)?Leistungen<\/a>/);
 });
 
 /* ---------- Rules ---------- */

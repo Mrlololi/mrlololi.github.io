@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import config from '../src/config.json' with { type: 'json' };
+import { pages } from '../src/build.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // Runs fn(open) with a local server and a browser; open(url, width, options) gives a page.
@@ -102,4 +105,15 @@ test('3. large system font (150 % and 200 %) at 390 px: no page scrolls sideways
       await page.context().close();
     }
   }, { args: [`--blink-settings=defaultFontSize=${px}`] });
+});
+
+test('4. the same footer on every page of a language (only the links to the page itself differ)', () => {
+  const all = pages(config, { live: {} }).filter((p) => p.html.includes('<footer'));
+  const footer = (h) => h.slice(h.indexOf('<footer'), h.indexOf('</footer>')).replace(/href="[^"]*"/g, 'href').replace(/-mc?\d+|id="[^"]*"|url\(#[^)]*\)/g, '');
+  for (const lang of ['de', 'en']) {
+    const own = all.filter((p) => p.html.includes(`<html lang="${lang}">`));
+    assert.ok(own.length > 8, lang);
+    const first = footer(own[0].html);
+    for (const p of own) assert.equal(footer(p.html), first, `${p.file}: footer differs from ${own[0].file}`);
+  }
 });
