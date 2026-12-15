@@ -60,9 +60,9 @@ export function about(t) {
 <div class="about__frame card">
 <div class="about__mask">
 <picture>
-<source type="image/avif" srcset="/assets/img/about-340.avif 340w, /assets/img/about-680.avif 680w" sizes="(min-width: 800px) 21rem, 80vw">
-<source type="image/webp" srcset="/assets/img/about-340.webp 340w, /assets/img/about-680.webp 680w" sizes="(min-width: 800px) 21rem, 80vw">
-<img src="/assets/img/about-340.jpg" srcset="/assets/img/about-340.jpg 340w, /assets/img/about-680.jpg 680w" sizes="(min-width: 800px) 21rem, 80vw" width="340" height="425" loading="lazy" decoding="async" alt="${esc(t.about.photoAlt)}">
+<source type="image/avif" srcset="/assets/img/about-340.avif 340w, /assets/img/about-680.avif 680w" sizes="(min-width: 960px) 24rem, (min-width: 800px) 21rem, 11rem">
+<source type="image/webp" srcset="/assets/img/about-340.webp 340w, /assets/img/about-680.webp 680w" sizes="(min-width: 960px) 24rem, (min-width: 800px) 21rem, 11rem">
+<img src="/assets/img/about-340.jpg" srcset="/assets/img/about-340.jpg 340w, /assets/img/about-680.jpg 680w" sizes="(min-width: 960px) 24rem, (min-width: 800px) 21rem, 11rem" width="340" height="425" loading="lazy" decoding="async" alt="${esc(t.about.photoAlt)}">
 </picture>
 </div>
 <ul class="about__plates" role="list">${plates}</ul>

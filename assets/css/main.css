@@ -360,6 +360,16 @@ html:not(.js) .site-nav__toggle { display: none; }
   .about__grid { grid-template-columns: min(21rem, 38%) minmax(0, 1fr); gap: min(var(--space-9), 6vw); }
   .about__photo { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
 }
+/* v8.1 point 7: the photo card is as tall as the text next to it; the path uses the whole column. */
+@media (min-width: 960px) {
+  .about__grid { grid-template-columns: min(24rem, 38%) minmax(0, 1fr); align-items: stretch; }
+  .about__photo { position: relative; top: auto; width: 100%; margin-block: 0; }
+  .about__frame { height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
+  .about__mask picture { position: absolute; inset: 0; }
+  .about__photo img { height: 100%; aspect-ratio: auto; }
+  .about__text { max-width: none; align-content: space-between; }
+  .about__text > p { max-width: var(--measure); }
+}
 
 /* Path: four stops on a line; with motion the coloured line draws once in view. */
 .path {
@@ -1010,7 +1020,7 @@ html:not(.js) .brief__preview { display: none; }
 .faq__intro { color: var(--ink-soft); }
 .faq__more { font-weight: 700; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .faq__list { display: grid; gap: var(--space-5); align-items: start; }
-@media (min-width: 1100px) { .faq__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .faq__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .faq__list .faq__item summary { min-height: 4.6rem; align-items: center; } } /* v8.1: 4 + 4 + 4 questions, room for two lines: the columns end together */
 .faq__group { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
 .faq__group-title { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--lav-ink); padding-inline-start: var(--space-2); }
 .faq__items { display: grid; gap: var(--space-2); }
@@ -1814,15 +1824,25 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   /* Pricing: compact cards + trust row */
   .tariff { gap: var(--space-3); }
   .wf16 { padding: var(--space-3); gap: var(--space-2); }
+  .wf16__out { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 0 var(--space-3); }
+  .wf16__out .btn { grid-area: 1 / 2 / 3 / 3; }
   .pkgs-wrap { gap: var(--space-2); }
   .pkgs { gap: var(--space-2); }
   .item { padding: var(--space-3); gap: var(--space-2); }
   .pkgs .item .viz { margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; padding: var(--space-2) var(--space-3); min-height: 3.75rem; }
+  .pkgs .item__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-3); }
+  .pkgs .item__price { text-align: right; }
+  .viz--quick .mini-co__title { grid-area: 1 / 1; align-self: center; }
+  .viz--quick .mini-co__pay { grid-area: 1 / 1; justify-self: end; }
   .item__bullets { gap: var(--space-1); }
   .item__actions { padding-top: var(--space-1); gap: var(--space-1) var(--space-3); }
   .tariff__trust { gap: var(--space-2); }
   .access-line, .promise { padding: var(--space-3); gap: var(--space-2); }
+  .tariff__trust .promise { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
   .promise::before { width: 2rem; height: 2rem; }
+  .promise p { font-size: var(--step-0); line-height: 1.4; }
+  .tariff__trust .days { grid-column: 1 / -1; }
+  .access-line__steps { gap: var(--space-1) var(--space-3); }
   .days { padding-top: 1.35rem; }
 
   /* Process & CTA strip */
@@ -1875,6 +1895,12 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .svc-row--split { padding-top: var(--space-4); }
   .svc-sec__body { gap: var(--space-3); }
   .svc-box, .svc-card, .svc-case, .svc-pkg, .svc-step, .svc-form, .sub-summary { padding: var(--space-4); }
+  .svc-fact { padding: var(--space-3) var(--space-4); }
+  .svc-fact span { font-size: 1rem; }
+  .svc-case, .svc-case__cols { gap: var(--space-3); }
+  .svc-case .quote blockquote p { font-size: var(--step-0); line-height: 1.4; }
+  .claudia-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
+  .claudia-shots .browser__bar i { display: none; }
 }
 
 /* ---------- v8.1 point 3: large system font on a phone ----------

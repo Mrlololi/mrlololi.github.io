@@ -571,7 +571,7 @@ export default {
       also: 'Also asked:',
       missing: 'Question not here? → Write to me',
       related: [[3, 7], [2, 6], [6, 1], [8, 11], [3, 9], [7, 0], [10, 2], [2, 0], [3, 11], [4, 5], [6, 4], [8, 0]],
-      cats: { label: 'Questions by topic', all: 'All', groups: [['Access and security', [4, 9, 10]], ['Process and pricing', [1, 2, 5, 6, 7]], ['Tech', [0, 3, 8, 11]]] },
+      cats: { label: 'Questions by topic', all: 'All', groups: [['Access and security', [4, 9, 10, 6]], ['Process and pricing', [1, 2, 5, 7]], ['Tech', [0, 3, 8, 11]]] },
     },
     contact: {
       builderLabel: 'Short brief',

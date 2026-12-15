@@ -134,3 +134,25 @@ test('5. Ein Kauf on phones: the switches and the run-log keep one height for ev
     }
   });
 });
+
+test('7. layout: photo card as tall as the text, FAQ columns level, «Gut zu wissen» 16 px, shorter blocks on phones', { timeout: 90000 }, async () => {
+  await browse(async (open) => {
+    for (const url of ['/', '/en/']) for (const width of [1024, 1280, 1536, 1920]) {
+      const page = await open(url, width);
+      const m = await page.evaluate(() => {
+        const r = (q) => document.querySelector(q).getBoundingClientRect();
+        return { photo: r('.about__photo').height, img: r('.about__mask img').height, text: r('.about__text').height, faq: [...document.querySelectorAll('.faq__group')].map((g) => Math.round(g.getBoundingClientRect().height)) };
+      });
+      assert.ok(Math.abs(m.photo - m.text) <= 12 && m.img > m.text * 0.75, `${url} @${width}: photo ${m.photo} (image ${m.img}), text ${m.text}`);
+      if (width >= 1280) assert.equal(new Set(m.faq).size, 1, `${url} @${width}: FAQ columns ${m.faq}`);
+      await page.context().close();
+    }
+    for (const [url, sel, max] of [['/', '.tariff', 2.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
+      const page = await open(url, 390);
+      const h = await page.evaluate((q) => document.querySelector(q).offsetHeight / 844, sel);
+      assert.ok(h <= max, `${url} ${sel}: ${h.toFixed(2)} screens`);
+      if (url === '/launch-technik/') assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.svc-fact span')).fontSize), '16px');
+      await page.context().close();
+    }
+  });
+});

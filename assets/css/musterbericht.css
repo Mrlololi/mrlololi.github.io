@@ -65,6 +65,17 @@
 .mb-exit { display: grid; justify-items: start; gap: var(--space-3); margin-top: var(--space-5); }
 .mb-exit__lead { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
 
+/* v8.1 point 7: a tighter plan on phones. */
+@media (max-width: 767.98px) {
+  .mb-box, .mb-price { padding: var(--space-4); }
+  .mb-sec--plan .mb-wrap { gap: var(--space-3); }
+  .mb-plan { border-top: 0; }
+  .mb-plan tr { gap: 0; padding-block: var(--space-2); }
+  .mb-plan tr:last-child { border-bottom: 0; }
+  .mb-plan td, .mb-price p, .mb-box p { font-size: 1rem; line-height: 1.5; }
+  .mb-exit { margin-top: var(--space-3); }
+}
+
 @media (min-width: 768px) {
   .mb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mb-glance__row { grid-template-columns: 16rem 6.5rem minmax(0, 1fr); }
