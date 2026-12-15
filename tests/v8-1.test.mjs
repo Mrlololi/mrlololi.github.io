@@ -117,3 +117,20 @@ test('4. the same footer on every page of a language (only the links to the page
     for (const p of own) assert.equal(footer(p.html), first, `${p.file}: footer differs from ${own[0].file}`);
   }
 });
+
+test('5. Ein Kauf on phones: the switches and the run-log keep one height for every switch', { timeout: 60000 }, async () => {
+  await browse(async (open) => {
+    for (const width of [360, 390, 430]) {
+      const page = await open('/werkzeuge/ein-kauf/', width);
+      const heights = await page.evaluate(async () => {
+        const out = [];
+        const h = () => Math.round(document.querySelector('.ek-log').getBoundingClientRect().height);
+        out.push(h());
+        for (const b of document.querySelectorAll('.ek-switch')) { b.click(); await new Promise((r) => setTimeout(r, 60)); out.push(h()); }
+        return out;
+      });
+      assert.equal(new Set(heights).size, 1, `@${width}: ${heights.join(', ')}`);
+      await page.context().close();
+    }
+  });
+});

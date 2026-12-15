@@ -6,6 +6,8 @@
 // Without this file the page shows the intact run-log and all six panels in order.
 import { react, jump } from './kit/mascot-react.js';
 
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'paused';
+
 const root = document.querySelector('.rl--kauf');
 const tool = root?.closest('.ek-tool');
 if (tool) init();
@@ -24,8 +26,10 @@ function init() {
   const total = ids.length;
   let off = null;
 
+  const stage = root.querySelector('.rl__stage');
   const set = (id, { moved = true } = {}) => {
     off = id;
+    const from = moved ? stage.offsetHeight : 0;
     const i = id ? ids.indexOf(id) : -1;
     const missing = id ? (switches[i].dataset.missing || '').split(' ').filter(Boolean) : [];
     switches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.step === id)));
@@ -53,6 +57,9 @@ function init() {
     root.classList.toggle('is-intact', !id);
     summary.textContent = id ? summary.dataset.off : summary.dataset.intact;
     panels.forEach((p, key) => p.classList.toggle('is-active', id ? key === id : p.classList.contains('ek-panel--intact')));
+    // v8.1: the picture card folds in and out smoothly (only when the run turns from intact to broken or back).
+    const to = stage.offsetHeight;
+    if (moved && from !== to && !calm()) stage.animate([{ height: `${from}px`, overflow: 'clip' }, { height: `${to}px`, overflow: 'clip' }], { duration: 350, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
     if (moved) history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
   };
 

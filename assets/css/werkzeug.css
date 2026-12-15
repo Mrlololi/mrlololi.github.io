@@ -29,8 +29,13 @@
 .rl--kauf .rl__stage { overflow-x: clip; }
 
 /* The run-log in its break states. */
-.rl--kauf .rl__fehlt, .rl--kauf .rl__kommt, .rl--kauf .rl__log .i[data-icon="cross"] { display: none; }
-.rl--kauf .rl__log.is-off .rl__fehlt, .rl--kauf .rl__log.is-missing .rl__kommt { display: inline; margin-left: auto; font-weight: 700; }
+.rl--kauf .rl__log .i[data-icon="cross"] { display: none; }
+/* v8.1 point 5: the tick, «fehlt» and «kommt nicht an» share one cell that always keeps its width, so every line has the
+   same height in every state (before, the hidden tick slid into a row of its own and the list grew by up to 186 px). */
+.rl--kauf .rl__log > span:first-of-type { grid-area: 1 / 2; }
+.rl--kauf .rl__fehlt, .rl--kauf .rl__kommt, .rl--kauf .rl__log::after { grid-area: 1 / 3; justify-self: end; }
+.rl--kauf .rl__fehlt, .rl--kauf .rl__kommt { visibility: hidden; font-weight: 700; }
+.rl--kauf .rl__log.is-off .rl__fehlt, .rl--kauf .rl__log.is-missing .rl__kommt { visibility: visible; }
 .rl--kauf .rl__log.is-off .rl__fehlt { color: var(--error); }
 .rl--kauf .rl__log.is-missing .rl__kommt { color: var(--ink-soft); }
 .rl--kauf .rl__log.is-off .i[data-icon="cross"] { display: inline-block; color: var(--error); }
@@ -95,9 +100,11 @@
   .ek-wrap { gap: var(--space-3); }
   .ek-log { gap: var(--space-2); }
   .js .ek-switches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
-  .ek-switch { padding: 0.35rem 0.5rem; gap: 0.35rem; font-size: 0.875rem; }
-  .rl--kauf .rl__stage { padding: var(--space-3); gap: var(--space-2); }
+  .ek-switch { min-height: 3rem; padding: 0.35rem 0.5rem; gap: 0.35rem; font-size: 0.875rem; }
+  .rl--kauf { padding: var(--space-2); gap: var(--space-2); }
+  .rl--kauf .rl__stage { padding: var(--space-2) var(--space-3) 0; gap: var(--space-1); }
   .rl--kauf .rl__protocol { padding: var(--space-3); }
+  .rl--kauf .rl__log { column-gap: 0.35rem; }
   .rl--kauf .rl__logs { gap: 0.35rem; }
   .rl--kauf .rl__log { font-size: 0.875rem; }
 }
