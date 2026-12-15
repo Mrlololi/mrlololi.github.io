@@ -101,3 +101,7 @@
   .rl--kauf .rl__logs { gap: 0.35rem; }
   .rl--kauf .rl__log { font-size: 0.875rem; }
 }
+/* v8.1 point 3: large system font on a phone (see the end of main.css). */
+@media (max-width: 19em) {
+  .js .ek-switches { grid-template-columns: minmax(0, 1fr); }
+}

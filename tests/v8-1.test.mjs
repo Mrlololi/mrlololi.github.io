@@ -91,3 +91,15 @@ test('10. phone menu: a card of four tiles (icon and word centred), EN and «Bew
     }
   }, { args });
 });
+
+test('3. large system font (150 % and 200 %) at 390 px: no page scrolls sideways', { timeout: 240000 }, async () => {
+  const urls = ['/', '/en/', '/launch-technik/', '/activecampaign-einrichten/', '/en/activecampaign-setup/', '/e-mails-landen-im-spam/', '/ki-antwortentwuerfe/', '/website-one-pager/', '/werkzeuge/ein-kauf/', '/musterbericht/technik-check/', '/qualitaet/', '/impressum/', '/datenschutz/', '/en/privacy/', '/danke/', '/404.html'];
+  for (const px of [24, 32]) await browse(async (open) => {
+    for (const url of urls) {
+      const page = await open(url, 390);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(over <= 0, `${url} with a ${px} px system font: ${over} px sideways`);
+      await page.context().close();
+    }
+  }, { args: [`--blink-settings=defaultFontSize=${px}`] });
+});
