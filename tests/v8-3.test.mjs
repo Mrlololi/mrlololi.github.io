@@ -53,7 +53,7 @@ test('5) 6) in the browser: a click on a picture, a card, the steps or a small f
       const page = await br.newPage({ viewport: { width, height: 864 } });
       await page.goto(srv.url + url, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
-      for (const sel of url === '/' ? ['.h9__photo', '.entry__cases', '.voice', '.steps', '.aboutrow__chips', '.acc'] : ['.kidemo__grid']) {
+      for (const sel of url === '/' ? ['.h9__photo', '.entry__cases', '.voice', '.steps', '.rely', '.acc'] : ['.kidemo__grid']) {
         const el = page.locator(sel).first();
         await el.scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);

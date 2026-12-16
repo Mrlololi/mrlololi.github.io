@@ -28,17 +28,20 @@ test('references: quotes typographic, in German with a translation on the Englis
   assert.equal(count(en, /<p class="quote__translation">Translation:/g), 2);
 });
 
-test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: unchanged, no second photo), two chips, no timeline (v9)', () => {
+test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: no second photo; phones get a closer crop), four plain labels, no timeline (v9)', () => {
   assert.match(de, /<source type="image\/avif" srcset="\/assets\/img\/about-340\.avif 340w, \/assets\/img\/about-680\.avif 680w"/);
   assert.match(de, /<img src="\/assets\/img\/about-340\.jpg"[^>]*width="340" height="425"[^>]*loading="lazy"[^>]*alt="Iva Tsatskrialashvili/);
   assert.ok(!de.includes('/portrait-'), 'the CV photo is gone');
   assert.ok(!/about__second|class="path"/.test(de));
-  assert.equal(count(de, /<li class="trust">/g), 2);
+  assert.match(de, /<source media="\(max-width: 799\.98px\)" type="image\/avif" srcset="\/assets\/img\/about-m-400\.avif 400w, \/assets\/img\/about-m-640\.avif 640w"/);
+  assert.equal((de.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].match(/<li><svg class="i i--24"/g) || []).length, 4);
+  assert.equal(count(de, /Graz · Österreich/g), 1);
+  assert.ok(!/DE &amp; EN|class="trust"/.test(de));
 });
 
-test('faq: six questions on home, the passwords first (v9)', () => {
-  for (const h of [de, en]) assert.equal(count(h, /<details class="faq__item" id="faq-\d+">/g), 6);
-  assert.match(de, /<div class="faq9">\n<details class="faq__item" id="faq-5">\n<summary>Brauchen Sie meine Passwörter\?<\/summary>/);
+test('faq: six questions on home, the passwords first and open (v9)', () => {
+  for (const h of [de, en]) assert.equal(count(h, /<details class="faq__item" id="faq-\d+"( open)?>/g), 6);
+  assert.match(de, /<div class="faqs faq9">\n<div class="faqs__card">\n<details class="faq__item" id="faq-5" open>\n<summary>Brauchen Sie meine Passwörter\?<\/summary>/);
 });
 
 test('contact: mailto with prefilled subject, LinkedIn and Malt', () => {

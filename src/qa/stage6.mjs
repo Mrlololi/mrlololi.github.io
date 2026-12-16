@@ -386,7 +386,7 @@ export async function checkStage6(browser, base) {
     check('quotes @1440: two cards side by side and level; no card or tile on home has an empty stretch over 64 px', refAlign.n === 2 && refAlign.top <= 2 && refAlign.apart >= 12 && Math.max(...refAlign.slack) <= 64, JSON.stringify(refAlign));
     await page.close();
   }
-  // v9: two tiles lead to /werkzeuge/ein-kauf/ (where the run-log lives, tested in
+  // v9: three tiles lead to /werkzeuge/ein-kauf/ (where the run-log lives, tested in
   // tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.
   for (const w of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
@@ -400,7 +400,7 @@ export async function checkStage6(browser, base) {
       const box = t.getBoundingClientRect();
       return { links: [...t.querySelectorAll('a')].map((a) => a.getAttribute('href')), visible: box.height > 0 && getComputedStyle(t).visibility === 'visible', inside: box.right <= innerWidth + 1, tabs: !!document.querySelector('.vtabs, .rl') };
     });
-    check(`tiles @${w}: the tool and the sample report, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/', JSON.stringify(r));
+    check(`tiles @${w}: the tool, the sample report and the KI demo, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/,https://mrlololi.com/Webprojekte/ki-kundenservice/', JSON.stringify(r));
     check(`tiles @${w}: runlog.js is not loaded on home`, files.length === 0, files.join(' '));
     await page.close();
   }
@@ -417,7 +417,7 @@ export async function checkStage6(browser, base) {
     check('run-log (tool page), reduced motion: nothing plays, one step off, a switch moves it', r.running === 0 && r.pressed === 1 && after === 'zahlung', JSON.stringify({ ...r, after }));
     await ctx.close();
   }
-  // FAQ (v9): six questions, all collapsed, no mascot speech.
+  // FAQ (v9): six questions, only the first open (Iva 16.12.2026), no mascot speech.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
@@ -428,8 +428,8 @@ export async function checkStage6(browser, base) {
       mascots: document.querySelectorAll('#faq .mascot, #faq .faq__chat').length,
     }));
     await page.locator('#faq summary').nth(3).click();
-    const opened = await page.evaluate(() => document.querySelector('#faq .faq__item[open] .faq__a p')?.textContent || '');
-    check('FAQ (v9): six questions, collapsed, opens natively, no mascot speech', faqInit.items === 6 && faqInit.open === 0 && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
+    const opened = await page.evaluate(() => document.querySelectorAll('#faq .faq__item')[3].querySelector('.faq__a p').checkVisibility() && document.querySelectorAll('#faq .faq__item[open] .faq__a p')[1]?.textContent || '');
+    check('FAQ (v9): six questions, the first open, the others open natively, no mascot speech', faqInit.items === 6 && faqInit.open === 1 && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
     const listFits = await page.evaluate(() => { const l = document.querySelector('.faq9'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
     check('FAQ: every question visible (no inner scroll box)', listFits, String(listFits));
     await page.close();

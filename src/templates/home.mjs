@@ -5,6 +5,7 @@ import { esc, accent, headline, when, note } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
+import { preview } from './previews.mjs';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
 // Small figures (Iva 16.12.2026): a few hand-placed details from our own icons, never a pattern, no clicks, static.
@@ -57,11 +58,12 @@ ${heroPhoto(h.photoAlt)}
 }
 
 // One offer: name, price, one sentence, «Anfragen» (opens the form with the package chosen) and one small link.
-function offer(t, config, it, { line, sub = '', link }) {
+function offer(t, config, it, { line, sub = '', credit = '', link }) {
   return `<div class="offer" id="pkg-${it.id}">
 <h4 class="offer__name">${esc(it.name)}</h4>
 <p class="offer__price">${esc(it.price)}${sub ? ` <span class="offer__sub">${sub}</span>` : ''}</p>
-<p class="offer__line">${esc(line)}</p>
+<p class="offer__line">${esc(line)}</p>${credit ? `
+<p class="offer__credit">${esc(credit)}</p>` : ''}
 <div class="offer__actions">
 <a class="btn btn--sm btn--primary" href="${esc(`${t.paths.home}?paket=${it.id}#contact`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
 ${link[0] ? `<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[1])}</a>\n` : ''}</div>
@@ -89,14 +91,16 @@ ${offer(t, config, it.quick, { line: v.fix.line, sub: when(config, it.quick, t.l
 <article class="entry entry--launch card">
 ${head(v.launch.title, 'entry-launch', [2, 'joy'])}
 <div class="entry__offers">
-${offer(t, config, it.check, { line: t.s6.pricing.cards.check.line, link: [config.check_report_url, t.s4.starter.checkReport] })}
+${offer(t, config, it.check, { line: t.s6.pricing.cards.check.line, credit: t.s4.starter.creditShort, link: [config.check_report_url, t.s4.starter.checkReport] })}
 ${offer(t, config, it.launch, { line: it.launch.priceSub, link: page('launch') })}
 </div>
-<p class="entry__credit small">${esc(credit)}</p>
 </article>
 </div>
 <p class="entries__else">${esc(t.s6.cta.text)} <a class="text-link" href="#contact">${esc(v.talk)}</a></p>
-<p class="small entries__tax">${esc(t.pricing.smallPrint)} ${esc(t.s6.pricing.b2b)}</p>
+<div class="fine entries__fine">
+<p>${esc(credit)}</p>
+<p>${esc(t.pricing.smallPrint)}</p>
+</div>
 </div>
 </section>`;
 }
@@ -105,10 +109,10 @@ function proof(t) {
   const v = t.v9.proof;
   const r = t.refs;
   const path = (key) => t.services.pages.find((x) => x.key === key).path;
-  const card = (cls, logo, quote, extra, href) => `<li class="voice card ${cls}">
+  const card = (cls, logo, quote, fig, extra, href) => `<li class="voice card ${cls}">
 ${logo}
-${quote}${extra ? `
-<p class="voice__result">${accents(['form'])}<span>${esc(extra)}</span></p>` : accents(['blocks'], 'voice__corner')}
+${quote}
+<p class="voice__result">${accents([fig])}<span>${esc(extra)}</span></p>
 <a class="text-link voice__more" href="${href}">${esc(v.more)}<span class="sr-only">: ${esc(cls === 'voice--claudia' ? 'Claudia Witticke' : 'Alexandra Fry')}</span></a>
 </li>`;
   return `<section class="section refs bg-pist edge" id="references" aria-labelledby="refs-title">
@@ -117,30 +121,35 @@ ${quote}${extra ? `
 <h2 id="refs-title" data-enter="lines">${accent(v.h2)}</h2>
 </div>
 <ul class="voices" role="list" data-enter="stagger">
-${card('voice--claudia', caseLogo('claudia-logo', 135, 48, r.case2.logoAlt), clientQuote(t, 'claudia-photo', r.case2.heroQuote), r.case2.changes[4], path('launch'))}
-${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), clientQuote(t, 'alexandra-photo', r.case1.heroQuote), '', path('website'))}
+${card('voice--claudia', caseLogo('claudia-logo', 135, 48, r.case2.logoAlt), clientQuote(t, 'claudia-photo', r.case2.heroQuote), 'form', r.case2.changes[4], path('launch'))}
+${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), clientQuote(t, 'alexandra-photo', r.case1.heroQuote), 'blocks', r.case1.result, path('website'))}
 </ul>
 </div>
 </section>`;
 }
 
+// «Worauf Sie sich verlassen können»: a calm 2 x 2 grid, no buttons.
+const RELY_ICONS = ['tag', 'person', 'offer', 'speech'];
 function about(t) {
   const v = t.v9.about;
-  const sizes = '(min-width: 800px) 21rem, 60vw';
+  const sizes = '21rem';
+  const { aboutLabel: label, aboutRow: row } = t.s6.e;
   return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
 <div class="wrap a9">
 <div class="a9__photo" data-enter><picture>
-<source type="image/avif" srcset="${set('about', [340, 680], 'avif')}" sizes="${sizes}">
-<source type="image/webp" srcset="${set('about', [340, 680], 'webp')}" sizes="${sizes}">
+${['avif', 'webp'].map((x) => `<source media="(max-width: 799.98px)" type="image/${x}" srcset="${set('about-m', [400, 640], x)}" sizes="calc(100vw - 2rem)">
+<source type="image/${x}" srcset="${set('about', [340, 680], x)}" sizes="${sizes}">`).join('\n')}
+<source media="(max-width: 799.98px)" srcset="${set('about-m', [400, 640], 'jpg')}" sizes="calc(100vw - 2rem)">
 <img src="/assets/img/about-340.jpg" srcset="${set('about', [340, 680], 'jpg')}" sizes="${sizes}" width="340" height="425" loading="lazy" decoding="async" alt="${esc(v.photoAlt)}">
-</picture></div>
+</picture><p class="a9__place">${esc(v.place)}</p></div>
 <div class="a9__text">
 <div class="a9__head">
 <h2 id="about-title" data-enter="lines">${accent(v.h2)}</h2>
 ${accents(['receipt', 'tag'])}
 </div>
 <p>${esc(v.text)}</p>
-<ul class="aboutrow__chips" role="list">${v.chips.map((x) => `<li class="trust">${esc(x)}</li>`).join('')}</ul>
+<h3 class="rely__title">${esc(label)}</h3>
+<ul class="rely" role="list">${row.map((x, i) => `<li>${icon(RELY_ICONS[i], { size: 24 })}<span>${esc(x)}</span></li>`).join('')}</ul>
 </div>
 </div>
 </section>`;
@@ -170,11 +179,11 @@ ${icon(STEP_ICONS[i], { size: 40, inline: true }).replace('class="i ', 'class="s
 </section>`;
 }
 
-function tryIt(t) {
+function tryIt(t, config) {
   const p = t.s6.projects;
-  const tile = (it) => `<li><a class="tile card" href="${esc(it.href)}">
-<picture><source type="image/avif" srcset="/assets/img/${it.img}-400.avif"><source type="image/webp" srcset="/assets/img/${it.img}-400.webp"><img src="/assets/img/${it.img}-400.jpg" width="${it.w}" height="${it.h}" loading="lazy" decoding="async" alt=""></picture>
-<span class="tile__text"><span class="tile__name">${esc(it.name)}</span><span class="tile__line">${esc(it.text)}</span></span>
+  const tile = (it) => `<li><a class="tile card" href="${esc(it.external ? `${config.projects_url}${it.path}` : it.href)}"${it.external ? ' target="_blank" rel="noopener"' : ''}>
+${preview(it)}
+<span class="tile__text"><span class="tile__name">${esc(it.name)}</span><span class="tile__line">${esc(it.text)}</span>${it.external ? `<span class="sr-only"> ${esc(t.ui.newTab)}</span>` : ''}</span>
 </a></li>`;
   return `<section class="section projects bg-lav edge" id="projects" aria-labelledby="projects-title">
 <div class="wrap">
@@ -183,7 +192,7 @@ function tryIt(t) {
 ${accents(['tap', 'sliders'])}
 </div>
 <ul class="tiles" role="list" data-enter="stagger">
-${p.tryItems.filter((x) => !x.external).map(tile).join('\n')}
+${p.tryItems.map(tile).join('\n')}
 </ul>
 </div>
 </section>`;
@@ -192,17 +201,27 @@ ${p.tryItems.filter((x) => !x.external).map(tile).join('\n')}
 // The six questions of the home page (indexes into t.faq.items); the others are on the service pages.
 export const HOME_FAQ = [4, 2, 0, 8, 6, 7];
 function faq(t) {
+  // One soft card (two on wide screens), the first question open, at the end the way to ask.
+  const item = (i, n) => `<details class="faq__item" id="faq-${i + 1}"${n === 0 ? ' open' : ''}>
+<summary>${esc(t.faq.items[i].q)}</summary>
+<div class="faq__a"><p>${esc(t.faq.items[i].a)}</p></div>
+</details>`;
+  const [q, link] = t.s4.faq.ask;
+  const pic = (x) => `srcset="/assets/img/avatar-44.${x} 1x, /assets/img/avatar-88.${x} 2x"`;
+  const items = HOME_FAQ.map(item);
   return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
 <div class="wrap faq__wrap">
 <div class="faq__head">
 <h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
-<p class="faq9__ask">${accents(['mail'])}<a class="faq__more text-link" href="#contact">${esc(t.s4.faq.missing)}</a></p>
 </div>
-<div class="faq9">
-${HOME_FAQ.map((i) => `<details class="faq__item" id="faq-${i + 1}">
-<summary>${esc(t.faq.items[i].q)}</summary>
-<div class="faq__a"><p>${esc(t.faq.items[i].a)}</p></div>
-</details>`).join('\n')}
+<div class="faqs faq9">
+<div class="faqs__card">
+${items.slice(0, 3).join('\n')}
+</div>
+<div class="faqs__card">
+${items.slice(3).join('\n')}
+<a class="faq9__ask" href="#contact"><picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture><span>${esc(q)} <span class="text-link">${esc(link)}</span></span></a>
+</div>
 </div>
 </div>
 </section>`;
@@ -215,7 +234,7 @@ export function home(t, config) {
     proof(t),
     about(t),
     steps(t),
-    tryIt(t),
+    tryIt(t, config),
     faq(t),
     contact(t, config).replace(/<h2 class="contact__title"[\s\S]*?<\/h2>/, (h2) => `<div class="contact9__head">${h2}\n${accents(['mail-star'])}</div>`),
     `<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>${esc(t.hero.floatCta || t.hero.primary)}</a>`,

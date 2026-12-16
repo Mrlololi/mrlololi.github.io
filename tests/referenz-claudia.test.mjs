@@ -57,7 +57,7 @@ test('Claudia once on home (v9), the /launch-technik/ case (list, long quote, tw
   assert.equal(c.changes.length, 6);
   assert.ok(by['launch-technik/index.html'].includes('claudia-overlock-640.jpg') && by['launch-technik/index.html'].includes('claudia-advent-640.jpg'));
   const a = by['activecampaign-einrichten/index.html'];
-  assert.ok(a.includes('<article class="svc-card svc-card--claudia">') && text(a).includes(S[6]));
+  assert.ok(a.includes('<article class="svc-case svc-case--short card">') && text(a).includes(S[6]));
   assert.ok(text(h).includes('2026 auch für die Online-Kursanbieterin Claudia Witticke.'));
   for (const f of ['en/index.html', 'en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.ok(by[f].includes('<p class="quote__translation">Translation:'), f);
 });
@@ -67,7 +67,7 @@ test('nothing she did not select: forbidden words absent on every page that show
     const t = text(by[f]);
     for (const w of ['seit April', 'since April', 'Laufende Zusammenarbeit', 'Ongoing work', 'Ecamm', 'So' + 'mba', 'wartet nicht auf Anweisungen', S[3]]) assert.ok(!t.includes(w), `${f}: ${w}`);
     // «laufend» and «Mitgliederbereich» occur in the general package texts; inside her blocks never.
-    const blocks = [...by[f].matchAll(/<(li|article) class="[^"]*(?:ref--claudia|svc-case--claudia|svc-card--claudia)[\s\S]*?<\/\1>|<figure class="quote quote--claudia[\s\S]*?<\/figure>/g)].map((m) => text(m[0])).join(' ');
+    const blocks = [...by[f].matchAll(/<(li|article) class="[^"]*(?:ref--claudia|svc-case--claudia|svc-case--short)[\s\S]*?<\/\1>|<figure class="quote quote--claudia[\s\S]*?<\/figure>/g)].map((m) => text(m[0])).join(' ');
     assert.ok(blocks.length > 100, `${f}: her blocks found`);
     for (const w of ['laufend', 'Laufend', 'Mitgliederbereich', 'members area', 'seit', 'heute', 'zwei Fehler', 'Gutscheinkauf']) assert.ok(!blocks.includes(w), `${f}: «${w}» in her block`);
   }

@@ -38,9 +38,11 @@ test('references on home: no long cards, no support-teams line; the header never
   assert.ok(!/\.site-header\.is-hidden/.test(css), 'header never hides on scroll');
 });
 
-test('floating CTA present on both homes; the small print under the offers in one paragraph (v9)', () => {
+test('floating CTA present on both homes; one quiet footnote under the offers (v9)', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     assert.match(html, /<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>/, `${label}: floating sticky CTA`);
-    assert.equal((html.match(/class="small entries__tax"/g) || []).length, 1, label);
+    const fine = html.match(/<div class="fine entries__fine">[\s\S]*?<\/div>/g) || [];
+    assert.ok(fine.length === 1 && !/<strong|<b>/.test(fine[0]), label);
+    assert.ok(!/Reverse Charge|reverse charge|Was ich nicht mache|Begleitung für Bestandskund/.test(html.slice(html.indexOf('id="services"'), html.indexOf('id="contact"'))), `${label}: only on the service pages and in the Impressum`);
   }
 });

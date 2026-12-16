@@ -219,7 +219,9 @@ export default {
     cta: "Anfragen",
     subjectPrefix: "Anfrage: ",
     hourly: "Begleitung für Bestandskund:innen auf Anfrage.",
-    smallPrint: 'Alle Preise sind Endpreise. Als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG weise ich keine Umsatzsteuer aus. Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über (Reverse Charge).',
+    // Iva 16.12.2026: tax and B2B in one line; the reverse charge only on the service pages and in the Impressum.
+    smallPrint: 'Alle Preise sind Endpreise. Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG, keine Umsatzsteuer. Für Unternehmen und Selbstständige.',
+    reverse: 'Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über (Reverse Charge).',
   },
 
   ki: {
@@ -390,7 +392,7 @@ export default {
       h2: 'Kurz über *mich*',
       photoAlt: 'Iva Tsatskrialashvili sitzt auf einem Geländer in Hallstatt',
       text: 'Ich bin Iva Tsatskrialashvili (er/ihm) und lebe in Graz. Ich habe Informationstechnologie studiert und studiere jetzt berufsbegleitend Marketing & Sales. Seit 2023 arbeite ich für Kund:innen in Deutschland, der Schweiz und Österreich, zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke. Mein Gewerbe ist in Österreich angemeldet: ordentliche Rechnungen, ein fester Ansprechpartner.',
-      chips: ['Festpreise', 'Deutsch und Englisch'],
+      place: 'Graz · Österreich',
     },
     steps: [
       { title: 'Kostenloses Erstgespräch, 30 Minuten.', text: 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.' },
@@ -418,6 +420,9 @@ export default {
       // Iva 18.11.2026: the title without the domain; the site link stands on its own line under it.
       title: 'Website für eine Executive-Coachin in Bern',
       text: 'One-Pager mit Leadpages für eine Executive-Coachin in Bern: Startbereich mit Video (von 15 auf 3 MB verkleinert), Kundenstimmen-Slider mit Fotos, interaktive Szenen wie Wendekarten und eine Mikrofon-Szene, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten mit AGB, Domain und Übergabe-Gespräch.',
+      // Iva 16.12.2026: one result line under the name, like Claudia's; `also` holds the other facts of the text above.
+      result: 'One-Pager mit Leadpages: Video von 15 auf 3 MB verkleinert, Terminbuchung über Calendly, SEO-Grundeinstellungen, Rechtsseiten und Übergabe-Gespräch.',
+      also: 'Außerdem: Kundenstimmen-Slider mit Fotos, interaktive Szenen wie Wendekarten und eine Mikrofon-Szene, Cookie-Hinweis, AGB und Domain.',
       tools: ['Leadpages', 'Calendly', 'Animationen', 'Domain & DNS', 'SEO', 'Cookie-Hinweis', 'Recht'],
       honest: 'Abgeschlossenes Projekt.',
       quote: {
@@ -606,6 +611,7 @@ export default {
       byline: 'Antworten von Iva',
       also: 'Auch gefragt:',
       missing: 'Frage nicht dabei? → Schreiben Sie mir',
+      ask: ['Frage nicht dabei?', 'Schreiben Sie mir.'],
       related: [[3, 7], [2, 6], [6, 1], [8, 11], [3, 9], [7, 0], [10, 2], [2, 0], [3, 11], [4, 5], [6, 4], [8, 0]],
       // Design v7 Stage 4 (CHOICE 9 A + C): 12 questions in three themes, all collapsed to one line each.
       cats: { label: 'Fragen nach Thema', all: 'Alle', groups: [['Zugang und Sicherheit', [4, 9, 10, 6]], ['Ablauf und Preis', [1, 2, 5, 7]], ['Technik', [0, 3, 8, 11]]] },
@@ -705,6 +711,7 @@ export default {
       checkAsk: 'Launch-Generalprobe anfragen',
       // R1 / Stage P: the referral line merged into the crediting bullet (РЕШЕНИЕ 02.12.2026).
       checkCredit: 'Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.',
+      creditShort: 'Bei Auftrag eines Launch-Setups voll angerechnet.',
       checkReport: 'Beispiel-Protokoll ansehen',
     },
   },
@@ -871,9 +878,9 @@ export default {
       play: 'Spielwiese und Lernprojekte',
       all: 'Weitere Projekte', // R3: Language Starter and GeoAPP are reached from there
       tryItems: [
-        { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Käuferin erlebt.', alt: 'Vorschau: Ein Kauf mit ausgeschaltetem Schritt Zugang und Hinweis fehlt' },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Vorschau: Beispiel-Protokoll Launch-Generalprobe mit Hinweis Fiktives Beispiel und Übersicht' },
-        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Vorschau: KI im Kundenservice mit Postfach, Kundenmail und Antwortentwurf' },
+        { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Käuferin erlebt.', alt: 'Zeichnung: sechs Schritte eines Kaufs, der Schritt Zugang ist ausgeschaltet, darunter «Zugang fehlt»', draw: { tag: 'Beispiel', missing: 'Zugang fehlt', steps: ['Bestellung', 'Zahlung', 'Rechnung', 'Tag', 'Zugang', 'Mail'] } },
+        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Zeichnung: Protokoll mit drei Befunden, Priorität hoch, mittel und niedrig, gekennzeichnet als fiktives Beispiel', draw: { tag: 'Fiktives Beispiel', risk: ['hoch', 'mittel', 'niedrig'], found: ['Bestätigung im Spam', 'Danke-Seite fehlt', 'Antwortvorlage fehlt'] } },
+        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Zeichnung: Eine Kundenmail wird zum Antwortentwurf, vor dem Senden steht die Freigabe durch einen Menschen', draw: { tag: 'Beispiel', mail: 'Kundenmail', draft: 'Entwurf', question: 'Wo ist mein Zugang?', approve: 'Freigabe durch einen Menschen' } },
       ],
       // Shortened from the «Was es zeigt» lines on mrlololi.com/Webprojekte/.
       items: [
@@ -943,7 +950,7 @@ export default {
       steps: 'So läuft es ab',
       // R2 / Stage P / v8 Phase 2: the door to the Launch-Generalprobe before «So läuft es ab», by page (s.door).
       door: {
-        check: ['Noch nicht sicher, was fehlt?', 'In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.{creditWinter}'],
+        check: ['Noch nicht sicher, was fehlt?', 'In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Bei Auftrag eines Launch-Setups voll angerechnet.'],
         checkAsk: 'Launch-Generalprobe anfragen',
         quick: 'Ein klares Problem? Quick-Fix, 290 € fix.',
         several: 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.',
@@ -1001,6 +1008,7 @@ export default {
           ['Übergabe.', 'Eine schriftliche Anleitung, auf Wunsch ein kurzes Video, damit Ihr Team alles selbst pflegen kann.'],
         ],
         example: 'case2',
+        faqGroups: [[1, [0, 2, 4]], [0, [5, 3]], [2, [1]]],
         faq: [
           ['Was kostet ein Launch-Setup?', 'Ab 2.000 €. Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
@@ -1064,6 +1072,7 @@ export default {
           ['Betreuung.', 'Nach dem Projekt begleite ich Sie auf Anfrage bei Pflege und Anpassungen.'],
         ],
         example: 'case2',
+        faqGroups: [[1, [0, 1, 3]], [2, [2, 4]], [0, [5]]],
         faq: [
           ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.{creditWinter}'],
           ['Wie funktioniert die Begleitung nach dem Projekt?', 'Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an. Sie erfahren den Preis immer vorab.'],
@@ -1187,7 +1196,7 @@ export default {
       ['Kammerzugehörigkeit', 'Wirtschaftskammer Steiermark'],
       ['Anwendbare Rechtsvorschriften', 'Gewerbeordnung, abrufbar unter www.ris.bka.gv.at'],
       ['UID-Nummer', '{uid}'],
-      ['Umsatzsteuer', 'Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG'],
+      ['Umsatzsteuer', 'Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG. Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über (Reverse Charge).'],
     ],
     disclosureTitle: 'Offenlegung gemäß § 25 Mediengesetz',
     disclosure: [

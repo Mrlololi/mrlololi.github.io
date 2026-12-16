@@ -15,10 +15,12 @@ const text = (h) => h.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, '
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
-test('short: at most 1000 words (DE) and 1150 (EN), closed answers and form labels included', () => {
+test('short: at most 1020 words (DE) and 1175 (EN), closed answers and form labels included', () => {
+  // 1000 -> 1020 (EN 1150 -> 1175) with Iva's polish round of 16.12.2026: the third tile (12 words), the result line of Alexandra (19), two more
+  // labels with their heading (12); the shorter tax line gave some back.
   for (const [f] of HOMES) {
     const n = text(main(by[f])).split(' ').filter((x) => /[\p{L}\d]/u.test(x)).length;
-    assert.ok(n <= (f === 'index.html' ? 1000 : 1150), `${f}: ${n} words`);
+    assert.ok(n <= (f === 'index.html' ? 1020 : 1175), `${f}: ${n} words`);
   }
 });
 
@@ -59,6 +61,24 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
   assert.ok(!/background-repeat|repeat-y|cursor: pointer|:hover[^{]*(rim|acc)/.test(css));
   assert.match(css, /\.rim \{ display: none; \}/);
   assert.ok(!readdirSync(new URL('../assets/img/', import.meta.url)).includes('edges'));
+});
+
+test('v9 polish (Iva 16.12.2026): Alexandra has a result line, packages share one structure, case cards one order', () => {
+  for (const [f, t] of HOMES) {
+    const alex = by[f].match(/<li class="voice card voice--alex">[\s\S]*?<\/li>/)[0];
+    assert.ok(text(alex).includes(t.refs.case1.result) && alex.includes('class="text-link voice__more"'), f);
+  }
+  for (const [f, label] of [['launch-technik/index.html', 'Ihr Launch steht bevor'], ['activecampaign-einrichten/index.html', 'Vor dem nächsten Launch'], ['e-mails-landen-im-spam/index.html', 'Etwas funktioniert nicht'], ['en/course-launch-tech/index.html', 'Your launch is coming up']]) {
+    const c = by[f].match(/<li class="svc-pkg">[\s\S]*?<\/div>\n<\/li>/)[0];
+    const order = ['svc-pkg__label', 'svc-pkg__name', 'svc-pkg__price', 'svc-pkg__line', 'class="svc-list"', 'svc-pkg__actions'].map((x) => c.indexOf(x));
+    assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), `${f}: ${order}`);
+    assert.ok(c.includes(`>${label}</p>`) && (c.match(/class="label/g) || []).length === 1 && !/#i-check|viz/.test(c), f);
+  }
+  for (const [f, shot] of [['launch-technik/index.html', true], ['website-one-pager/index.html', true], ['activecampaign-einrichten/index.html', false]]) {
+    const c = by[f].match(/<article class="svc-case [\s\S]*?<\/article>/)[0];
+    const order = ['class="label', 'class="ref__logo"', '<h3>', 'ref__site', ...(shot ? ['svc-case__shots'] : []), '<blockquote', 'ref__tools', 'ref__honest'].map((x) => c.indexOf(x));
+    assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), `${f}: ${order}`);
+  }
 });
 
 test('moved, not lost: the questions that left home are on a service page in both languages', () => {

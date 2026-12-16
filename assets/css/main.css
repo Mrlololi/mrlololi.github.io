@@ -610,10 +610,14 @@ html:not(.js) .brief__preview { display: none; }
 .svc-row__head { display: grid; gap: var(--space-3); }
 .svc-sec__body { display: grid; gap: var(--space-5); min-width: 0; }
 .svc-text { font-size: var(--step-0); line-height: 1.55; color: var(--ink-soft); max-width: var(--measure); }
-.svc-list { padding-inline-start: 1.2rem; display: grid; gap: var(--space-2); line-height: 1.5; }
-.svc-pkgs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-.svc-pkg { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-top: 4px solid var(--pist-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
-.svc-pkg .btn { margin-top: auto; }
+.svc-list { list-style: disc; padding-inline-start: 1.2rem; display: grid; gap: var(--space-2); line-height: 1.5; }
+.svc-pkgs { display: grid; align-items: start; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.svc-pkg { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.svc-pkg__line, .svc-pkg__credit { color: var(--ink-soft); max-width: var(--measure); }
+.svc-pkg__credit { font-size: var(--step--1); }
+.svc-pkg__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-1); }
+/* The fine print under the prices: one quiet footnote. */
+.fine { display: grid; gap: var(--space-1); max-width: var(--content); font-size: 0.8438rem; line-height: 1.5; color: var(--ink-soft); }
 .svc-pkg__name { font-size: var(--step-1); }
 .svc-steps { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
 .svc-step { display: grid; gap: var(--space-2) var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
@@ -622,15 +626,28 @@ html:not(.js) .brief__preview { display: none; }
 .svc-step__n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-pill); background: var(--ink); color: var(--card); font-weight: 700; }
 .svc-step h3 { font-size: var(--step-1); }
 .svc-step p { color: var(--ink-soft); }
-.svc-card, .svc-case, .svc-spam-wrap { display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
-.svc-card h3, .svc-case h3 { font-size: var(--step-1); }
-.svc-case__head, .svc-case__changes, .svc-case__proof, .svc-case__info { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
-.svc-case__cols { display: grid; gap: var(--space-5); }
+.svc-case, .svc-spam-wrap { display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.svc-case h3 { font-size: var(--step-1); }
+.svc-case__head, .svc-case__proof, .svc-case__info { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.svc-case__shots { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.svc-case--claudia .svc-case__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svc-case .quote { padding: 0 0 0 var(--space-4); border-radius: 0; background: none; }
+.svc-case__result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.svc-case h4 { font-size: var(--step-0); }
+
 .svc-case .browser img { width: 100%; height: auto; }
 .svc-figure { padding: var(--space-4); background: var(--sec-paper); border: var(--surface-line); border-radius: var(--radius-card); justify-self: start; }
 .svc-spam { width: 100%; max-width: 26rem; height: auto; font-family: var(--font-body); }
 .svc-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
-.svc-faq { display: grid; gap: var(--space-3); }
+.svc-faq { display: grid; gap: var(--space-6); }
+.svc-faq__group { display: grid; gap: var(--space-3); }
+.svc-faq__title { font-size: var(--step-1); }
+/* Questions in one soft card, thin lines between them (home and service pages). */
+.faqs__card { background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--space-2) var(--space-5); }
+.faqs__card .faq__item, .faqs__card .faq__item:is([open], :hover) { padding-inline: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.faqs__card .faq__item + .faq__item:is(*, [open], :hover) { border-top: 1px solid var(--line); }
+.faqs__card .faq__item summary { min-height: 3.5rem; align-items: center; }
+.faqs__card .faq__item > p { padding-bottom: var(--space-4); max-width: var(--measure); color: var(--ink-soft); }
 .svc-rels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .svc-rel { display: flex; align-items: center; min-height: 3.5rem; height: 100%; padding: var(--space-4) var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); font-weight: 700; color: var(--ink); text-decoration: none; }
 .svc-rel::after { content: "\2192"; margin-inline-start: auto; padding-inline-start: var(--space-3); color: var(--lav-ink); }
@@ -645,8 +662,12 @@ html:not(.js) .brief__preview { display: none; }
 @media (min-width: 768px) {
   .svc-steps, .svc-facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .svc-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .svc-case--claudia .svc-case__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
-  .svc-case--alex { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+  .svc-case { column-gap: var(--space-6); }
+  .svc-case--claudia, .svc-case--alex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-case--claudia .svc-case__head, .svc-case--alex :is(.svc-case__head, .svc-case__info) { grid-column: 1 / -1; }
+  .svc-case--claudia { grid-template-rows: auto auto 1fr; }
+  .svc-case--claudia .svc-case__info { grid-area: 2 / 2 / span 2; }
+
 }
 @media (min-width: 960px) {
   .svc-row:not(.svc-row--full) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-7); }
@@ -909,7 +930,6 @@ html:not(.js) .brief__preview { display: none; }
 .svc-door { padding: var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--card); border: var(--surface-line); box-shadow: var(--shadow-soft); width: 100%; }
 .svc-door p + p { margin-top: var(--space-2); }
 .svc-door__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
-.svc-door--link { background: transparent; border: 0; box-shadow: none; padding: 0; }
 .q-claim { margin-top: var(--space-2); font-weight: 700; }
 /* R3 (December release): the Ein Kauf teaser card on home. */
 /* R3 (Iva 25.11.2026): the former problem headline as the subline under the buyer's words. */
@@ -922,9 +942,6 @@ html:not(.js) .brief__preview { display: none; }
 .quote--claudia figcaption picture { flex: none; width: 56px; height: 56px; display: block; }
 .quote--claudia .quote__photo, .quote__photo { width: 56px; height: 56px; aspect-ratio: 1 / 1; border-radius: var(--radius-pill); object-fit: cover; flex: none; display: block; }
 .hero__quote { margin-top: var(--space-4); max-width: 34rem; }
-.claudia-shots { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
-.claudia-shots img { width: 100%; height: auto; }
-@media (min-width: 800px) { .claudia-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .rl-teaser { display: grid; gap: var(--space-2); max-width: var(--content); margin: var(--space-5) auto 0; padding: var(--space-4); }
 .item__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); align-self: end; margin-top: auto; padding-top: var(--space-2); }
 .item__more { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--step--1); font-weight: 700; }
@@ -1823,13 +1840,14 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .svc-row { gap: var(--space-3); }
   .svc-row--split { padding-top: var(--space-4); }
   .svc-sec__body { gap: var(--space-3); }
-  .svc-box, .svc-card, .svc-case, .svc-pkg, .svc-step, .svc-form, .sub-summary { padding: var(--space-4); }
+  .svc-box, .svc-case, .svc-pkg, .svc-step, .svc-form, .sub-summary { padding: var(--space-4); }
   .svc-fact { padding: var(--space-3) var(--space-4); }
   .svc-fact span { font-size: 1rem; }
-  .svc-case, .svc-case__cols { gap: var(--space-3); }
+  .svc-case { gap: var(--space-3); }
   .svc-case .quote blockquote p { font-size: var(--step-0); line-height: 1.4; }
-  .claudia-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
-  .claudia-shots .browser__bar i { display: none; }
+  .svc-case--claudia .browser__bar { justify-content: center; padding-inline: 0; }
+  .svc-case--claudia .browser__bar i { display: none; }
+  .svc-case--claudia .browser__bar span { margin: 0; padding-inline: var(--space-1); font-size: 0.75rem; }
 }
 
 /* ---------- v8.1 point 9: wide screens (from 1440 px): stronger soft clouds, drawn objects in the free margin ----------

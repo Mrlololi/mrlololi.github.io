@@ -70,8 +70,9 @@ test('3. the availability line names no month that is already over', () => {
 });
 
 test('4. B2B line under the prices (DE, EN); 6. Quick-Fix 2027 wording and 290 € fix, no 4-hour scope', () => {
-  assert.match(by['index.html'], /<p class="small entries__tax">[^<]*Meine Leistungen richten sich an Unternehmen und Selbstständige\.<\/p>/);
-  assert.match(by['en/index.html'], /<p class="small entries__tax">[^<]*My services are for businesses and the self-employed\.<\/p>/);
+  // Iva 16.12.2026 (v9 polish): tax and B2B in one quiet line of the footnote.
+  assert.ok(by['index.html'].includes('<p>Alle Preise sind Endpreise. Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG, keine Umsatzsteuer. Für Unternehmen und Selbstständige.</p>'));
+  assert.match(by['en/index.html'], /<p>All prices are total prices\.[^<]*For businesses and the self-employed\.<\/p>/);
   const q = card(by['index.html'], 'quick', 'check');
   assert.ok(q.includes('<p class="offer__line">Ein klar umrissener Fehler: behoben, getestet und dokumentiert.</p>'));
   assert.ok(/290[\u00a0 ]€ fix/.test(q), 'Stage P price 290 € fix');

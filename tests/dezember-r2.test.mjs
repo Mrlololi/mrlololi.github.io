@@ -15,7 +15,8 @@ const before = (h, a, b) => h.indexOf(a) >= 0 && h.indexOf(a) < h.indexOf(b);
 test('1. /launch-technik/: the check door before «So läuft es ab», report and local request', () => {
   const h = by['launch-technik/index.html'];
   const d = door(h);
-  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.'));
+  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Bei Auftrag eines Launch-Setups voll angerechnet.</p>'));
+  assert.equal(h.split('Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.').length - 1, 1, 'the full rule once, in the fine print');
   assert.ok(d.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
   assert.ok(d.includes('<a class="text-link" href="/launch-technik/?paket=check#svc-form">Launch-Generalprobe anfragen</a>'));
   assert.ok(before(h, '<div class="svc-door', '>So läuft es ab</h2>'));
@@ -24,18 +25,19 @@ test('1. /launch-technik/: the check door before «So läuft es ab», report and
 test('1. ActiveCampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no self-sell); KI and website: one link', () => {
   const ac = door(by['activecampaign-einrichten/index.html']);
   assert.ok(before(ac, 'Ein klares Problem? Quick-Fix, 290 € fix.', 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.'));
-  assert.ok(ac.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
+  const pkg = (f) => by[f].slice(by[f].indexOf('<ul class="svc-pkgs"'), by[f].indexOf('<div class="fine svc-fine">'));
+  assert.equal(pkg('activecampaign-einrichten/index.html').split(`href="${R}"`).length - 1, 1, 'the report once, in the package card (v9 polish)');
   const sp = door(by['e-mails-landen-im-spam/index.html']);
   assert.ok(!sp.includes('Quick-Fix, 290 € fix.'), 'spam page does not cross-sell Quick-Fix to itself');
   assert.ok(sp.includes('Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.'));
   assert.ok(sp.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
   for (const f of ['website-one-pager/index.html', 'ki-antwortentwuerfe/index.html']) {
-    const d = door(by[f]);
+    const d = pkg(f);
     assert.ok(d.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`), f);
-    assert.equal((d.match(/<a /g) || []).length, 1, `${f}: one text link only`);
+    assert.equal((d.match(/class="text-link"/g) || []).length, 1, `${f}: one text link only`);
   }
   for (const f of ['en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/activecampaign-setup/index.html', 'en/ai-reply-drafts/index.html', 'en/one-page-website/index.html']) {
-    assert.ok(door(by[f]).includes(`<a class="text-link" href="${R}">See a sample report (in German)</a>`), f);
+    assert.ok(pkg(f).includes(`<a class="text-link" href="${R}">See a sample report (in German)</a>`), f);
   }
 });
 

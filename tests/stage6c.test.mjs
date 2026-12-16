@@ -79,9 +79,10 @@ test('old run-log behind «Ablauf selbst ausprobieren» (Stage 6e): kept in src/
   assert.ok(readFileSync(new URL('../src/_alt/stage6e/runlog.js', import.meta.url), 'utf8').includes('export function open'));
 });
 
-test('«Kurz über mich» chips: fixed prices and the two languages, nothing about passwords (v8.3, v9)', () => {
-  assert.deepEqual([...deHome.matchAll(/<li class="trust">([^<]+)<\/li>/g)].map((m) => m[1]), ['Festpreise', 'Deutsch und Englisch']);
-  assert.deepEqual([...byFile['en/index.html'].matchAll(/<li class="trust">([^<]+)<\/li>/g)].map((m) => m[1]), ['Fixed prices', 'German and English']);
+test('«Worauf Sie sich verlassen können»: the four labels as a plain grid, nothing about passwords (v8.3, v9)', () => {
+  const rely = (h) => [...h.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(rely(deHome), ['Festpreise', 'Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch und Englisch']);
+  assert.deepEqual(rely(byFile['en/index.html']), ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'German and English']);
   assert.ok(!/nie Ihr Passwort/.test(deHome) && !/never your password/.test(byFile['en/index.html']));
 });
 

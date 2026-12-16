@@ -26,7 +26,7 @@ test('2. reference Claudia Witticke (approved 25.11.2026): her quote on home lin
   assert.ok(card.includes('href="/launch-technik/"') && !/Ablauf im Video ansehen|href="#video"/.test(card));
   assert.ok(by['launch-technik/index.html'].includes('svc-case--claudia'));
   assert.ok(by['launch-technik/index.html'].includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));
-  assert.ok(by['activecampaign-einrichten/index.html'].includes('svc-card--claudia'));
+  assert.ok(by['activecampaign-einrichten/index.html'].includes('<article class="svc-case svc-case--short card">'));
   assert.ok(home.includes('2026 auch für die Online-Kursanbieterin Claudia Witticke.'), 'the About line stays');
 });
 

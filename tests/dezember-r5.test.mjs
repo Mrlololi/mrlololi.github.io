@@ -8,14 +8,17 @@ import { scan } from '../src/qa/wortfilter.mjs';
 
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 
-test('R5 in v9: «Zum Ausprobieren» on home DE/EN, two small tiles in order, each one link, EN marks German targets', () => {
+test('R5 in v9: «Zum Ausprobieren» on home DE/EN, three tiles in order with drawn previews, each one link, EN marks German targets', () => {
   for (const [f, title, kauf, report] of [['index.html', 'Zum <em class="accent">Ausprobieren</em>', 'Ein Kauf: Was, wenn ein Teil fehlt?', 'Beispiel-Protokoll: Launch-Generalprobe'], ['en/index.html', 'Try it <em class="accent">yourself</em>', '(in German)', '(in German)']]) {
     const p = by[f].slice(by[f].indexOf('id="projects"'), by[f].indexOf('id="faq"'));
     assert.ok(p.includes(title), f);
     const tiles = p.match(/<li><a class="tile card"[\s\S]*?<\/a><\/li>/g) || [];
-    assert.equal(tiles.length, 2, f);
-    assert.ok(tiles[0].includes('href="/werkzeuge/ein-kauf/"') && tiles[0].includes('preview-ein-kauf-400.jpg') && tiles[0].includes(kauf), f);
-    assert.ok(tiles[1].includes('href="/musterbericht/technik-check/"') && tiles[1].includes('preview-musterbericht-400.jpg') && tiles[1].includes(report), f);
+    assert.equal(tiles.length, 3, f); // the third (KI) with Iva's three drawn previews, 16.12.2026
+    assert.ok(tiles[0].includes('href="/werkzeuge/ein-kauf/"') && tiles[0].includes(kauf), f);
+    assert.ok(tiles[1].includes('href="/musterbericht/technik-check/"') && tiles[1].includes(report), f);
+    assert.ok(tiles[2].includes(`href="${config.projects_url}ki-kundenservice/" target="_blank" rel="noopener"`), f);
+    // Drawn, in one frame, described, no screenshot, «Beispiel» on each.
+    for (const t of tiles) assert.ok(/<svg class="pv" viewBox="0 0 320 200" role="img" aria-label="[^"]{40,}"/.test(t) && !t.includes('<img') && />(Fiktives )?Beispiel<|>(Fictional e|E)xample</.test(t), f);
     for (const t of tiles) assert.equal((t.match(/<a /g) || []).length, 1, 'one link, nothing nested');
   }
 });

@@ -46,8 +46,11 @@ test('Offenlegung gemäß § 25 MedienG: owner unchanged, business and editorial
   assert.match(en, /<dt>Basic editorial line<\/dt>\n<dd>Information about the services of mrlololi and articles on email marketing, online course tech and marketing automation\.<\/dd>/);
 });
 
-test('price line under the prices unchanged', () => {
-  assert.match(html('index.html'), /Als Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG weise ich keine Umsatzsteuer aus\. Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über \(Reverse Charge\)\./);
+test('tax line: short on home, the reverse charge in the fine print of the service pages and in the Impressum (Iva 16.12.2026)', () => {
+  const RC = /Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über \(Reverse Charge\)\./;
+  assert.match(html('index.html'), /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG, keine Umsatzsteuer\./);
+  assert.doesNotMatch(html('index.html'), RC);
+  for (const f of ['impressum', 'launch-technik', 'activecampaign-einrichten', 'e-mails-landen-im-spam', 'ki-antwortentwuerfe', 'website-one-pager']) assert.match(html(`${f}/index.html`), RC, f);
 });
 
 test('legal date 29.10.2026 and sitemap lastmod for Impressum and legal notice', () => {

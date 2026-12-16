@@ -215,7 +215,8 @@ export default {
     cta: "Enquire",
     subjectPrefix: "Enquiry: ",
     hourly: "Ongoing support for existing clients on request.",
-    smallPrint: 'All prices are total prices. As a small business under Austrian VAT law (§ 6 (1) Z 27 UStG) I do not charge VAT. For businesses with a valid VAT ID in another EU member state, the reverse charge applies.',
+    smallPrint: 'All prices are total prices. Small business under § 6 (1) Z 27 UStG (Austrian VAT law), no VAT charged. For businesses and the self-employed.',
+    reverse: 'For businesses with a valid VAT ID in another EU member state, the reverse charge applies.',
   },
 
   ki: {
@@ -385,7 +386,7 @@ export default {
       h2: 'Briefly about *me*',
       photoAlt: 'Iva Tsatskrialashvili sitting on a railing in Hallstatt',
       text: "I'm Iva Tsatskrialashvili (he/him) and I live in Graz, Austria. I studied information technology and now study marketing and sales part-time. Since 2023 I have worked for clients in Germany, Switzerland and Austria, first for online shops, in 2026 also for the online course creator Claudia Witticke. My business is registered in Austria: proper invoices and one person who is responsible.",
-      chips: ['Fixed prices', 'German and English'],
+      place: 'Graz · Austria',
     },
     steps: [
       { title: 'Free intro call, 30 minutes.', text: 'You tell me what is not working. I tell you honestly whether I can help.' },
@@ -412,6 +413,9 @@ export default {
       logoAlt: 'Logo Capture The Audience by Alexandra Fry',
       title: 'Website for an executive coach in Bern',
       text: 'One-pager with Leadpages for an executive coach in Bern: hero section with video (reduced from 15 to 3 MB), client testimonial slider with photos, interactive scenes such as flip cards and a microphone scene, booking via Calendly, cookie notice, SEO basics, legal pages with terms and conditions, domain and handover call.',
+      // Iva 16.12.2026: one result line under the name, like Claudia's; `also` holds the other facts of the text above.
+      result: 'One-page site in Leadpages: video reduced from 15 to 3 MB, booking via Calendly, basic SEO, legal pages and a handover call.',
+      also: 'Also: client testimonial slider with photos, interactive scenes such as flip cards and a microphone scene, cookie notice, terms and conditions and domain.',
       tools: ['Leadpages', 'Calendly', 'Animations', 'Domain & DNS', 'SEO', 'Cookie notice', 'Legal pages'],
       honest: 'Completed project.',
       quote: {
@@ -600,6 +604,7 @@ export default {
       byline: 'Answers from Iva',
       also: 'Also asked:',
       missing: 'Question not here? → Write to me',
+      ask: ['Question not here?', 'Write to me.'],
       related: [[3, 7], [2, 6], [6, 1], [8, 11], [3, 9], [7, 0], [10, 2], [2, 0], [3, 11], [4, 5], [6, 4], [8, 0]],
       cats: { label: 'Questions by topic', all: 'All', groups: [['Access and security', [4, 9, 10, 6]], ['Process and pricing', [1, 2, 5, 7]], ['Tech', [0, 3, 8, 11]]] },
     },
@@ -688,6 +693,7 @@ export default {
       checkAsk: 'Request a launch rehearsal',
       // Stage P (02.12.2026).
       checkCredit: 'If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.',
+      creditShort: 'Fully credited towards a launch setup.',
       checkReport: 'See a sample report (in German)',
     },
   },
@@ -853,9 +859,9 @@ export default {
       play: 'Playground and learning projects',
       all: 'More projects', // R3
       tryItems: [
-        { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off one step and see what your buyer experiences.', alt: 'Preview: Ein Kauf with step Zugang switched off' },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Preview: Sample launch rehearsal report with fictional example notice' },
-        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Preview: AI in customer service inbox and reply draft' },
+        { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off one step and see what your buyer experiences.', alt: 'Drawing: six steps of a purchase, the access step is switched off, below it «Access missing»', draw: { tag: 'Example', missing: 'Access missing', steps: ['Order', 'Payment', 'Invoice', 'Tag', 'Access', 'Email'] } },
+        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Drawing: a report with three findings, priority high, medium and low, marked as a fictional example', draw: { tag: 'Fictional example', risk: ['high', 'medium', 'low'], found: ['Confirmation in spam', 'No thank-you page', 'No reply template'] } },
+        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Drawing: a customer email becomes a draft reply, a person approves it before it is sent', draw: { tag: 'Example', mail: 'Customer email', draft: 'Draft', question: 'Where is my access?', approve: 'Approved by a person' } },
       ],
       // Shortened from the «What it shows» lines on mrlololi.com/Webprojekte/.
       items: [
@@ -922,7 +928,7 @@ export default {
       steps: 'How it works',
       // R2 / Stage P / v8 Phase 2: the door to the launch rehearsal.
       door: {
-        check: ['Not sure yet what is missing?', 'In the launch rehearsal I go through your flow for one day like a buyer, in test mode all the way into the course. €490 fixed. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.{creditWinter}'],
+        check: ['Not sure yet what is missing?', 'In the launch rehearsal I go through your flow for one day like a buyer, in test mode all the way into the course. €490 fixed. Fully credited towards a launch setup.'],
         checkAsk: 'Request a launch rehearsal',
         quick: 'One clear problem? Quick fix, €290 fixed.',
         several: 'Stuck in several places? Launch rehearsal, €490 fixed.',
@@ -977,6 +983,7 @@ export default {
           ['Handover.', 'Written instructions, and a short video on request, so your team can maintain everything.'],
         ],
         example: 'case2',
+        faqGroups: [[1, [0, 2, 4]], [0, [5, 3]], [2, [1]]],
         faq: [
           ['What does a launch setup cost?', 'From €2,000. You get the exact fixed price after the free intro call.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
@@ -1039,6 +1046,7 @@ export default {
           ['Support.', 'After the project I support you on request with maintenance and adjustments.'],
         ],
         example: 'case2',
+        faqGroups: [[1, [0, 1, 3]], [2, [2, 4]], [0, [5]]],
         faq: [
           ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Otherwise I change nothing without your approval. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.{creditWinter}'],
           ['How does ongoing support work?', 'For existing clients I offer ongoing maintenance and adjustments on request. You always know the price beforehand.'],
@@ -1133,7 +1141,7 @@ export default {
       ['Member of', 'Styrian Economic Chamber (Wirtschaftskammer Steiermark)'],
       ['Applicable law', 'Austrian Trade Act (Gewerbeordnung), www.ris.bka.gv.at'],
       ['VAT ID', '{uid}'],
-      ['VAT', 'small business exemption, § 6 (1) Z 27 UStG'],
+      ['VAT', 'small business exemption, § 6 (1) Z 27 UStG. For businesses with a valid VAT ID in another EU member state, the reverse charge applies.'],
     ],
     disclosureTitle: 'Disclosure under § 25 Austrian Media Act',
     disclosure: [

@@ -133,12 +133,14 @@ test('about (v9): one paragraph of at most five sentences, photo, two chips; no 
   }
 });
 
-test('FAQ on home (v9): six questions, collapsed, no groups, no mascot speech; every other question lives on a service page', () => {
+test('FAQ on home (v9): six questions, only the first open, no groups, no mascot speech; every other question lives on a service page', () => {
   for (const [h, t] of [[deHome, de], [enHome, en]]) {
     const f = h.slice(h.indexOf('id="faq"'), h.indexOf('id="contact"'));
     const shown = [...f.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
     assert.equal(shown.length, 6);
-    assert.ok(!/<details[^>]* open|faq__group|faq-reader|faq__logik|faq__chat/.test(f));
+    assert.deepEqual([...f.matchAll(/<details[^>]* id="([^"]+)" open>/g)].map((m) => m[1]), ['faq-5']);
+    assert.match(f, /<a class="faq9__ask" href="#contact">[\s\S]*?avatar-44\.jpg[\s\S]*?<\/a>/);
+    assert.ok(!/faq__group|faq-reader|faq__logik|faq__chat/.test(f));
     const rest = t.faq.items.map((x) => x.q).filter((q) => !shown.some((s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&') === q));
     const services = all.filter((p) => p.html.includes('class="svc-')).map((p) => p.html.replace(/&#39;/g, "'").replace(/&amp;/g, '&')).join('\n');
     for (const q of rest) assert.ok(services.includes(`<summary>${q}</summary>`), `${t.lang}: ${q}`);
