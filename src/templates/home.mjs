@@ -7,9 +7,13 @@ import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
-// One drawn object per section in the free margin, only from 1440 px (v8.1 point 9, main.css .rand).
-const MARGIN = [['id="services"', 'checklist', 'r', 34], ['id="about"', 'stopwatch', 'l', 50], ['id="process"', 'key', 'l', 50], ['id="faq"', 'loupe', 'l', 55], ['id="contact"', 'mail-trio', 'r', 50]];
-const withMargin = (html) => MARGIN.reduce((h, [mark, name, side, top]) => h.replace(new RegExp(`<section [^>]*${mark}[^>]*>`), (tag) => `${tag}\n<img class="rand rand--${side}" style="top:${top}%" src="/assets/img/breit/obj-${name}.svg" width="160" height="160" loading="lazy" decoding="async" alt="" aria-hidden="true">`), html);
+// The screen edges on wide screens (Iva 16.12.2026: small and many instead of a few big objects): an empty layer left
+// and right of the content in every section, drawn by home.css. Three variants to choose from (a figures, b bands,
+// c almost nothing): V9_EDGES=a|b|c node src/build.mjs.
+const EDGES = (typeof process !== 'undefined' && process.env.V9_EDGES) || 'c';
+const withEdges = (html) => html.replace(/<section class="[^"]*"[^>]*>/g, (tag) => `${tag}\n<span class="rim rim--l rim--${EDGES}" aria-hidden="true"></span><span class="rim rim--r rim--${EDGES}" aria-hidden="true"></span>`);
+// A small group of our own icons beside a heading (32 px, phones 26 px; «id:tone» where the icon's own tone is the section's colour).
+const accents = (ids) => `<span class="acc" aria-hidden="true">${ids.map((x) => { const [id, tone] = x.split(':'); return icon(id, { size: 32, tone }); }).join('')}</span>`;
 
 // The big photo: 4:5 beside the text, 5:4 on top on phones (the face large in both). It is the LCP picture.
 const set = (name, sizes, ext) => sizes.map((w) => `/assets/img/${name}-${w}.${ext} ${w}w`).join(', ');
@@ -64,6 +68,7 @@ function entries(t, config) {
 <div class="wrap">
 <div class="section__head">
 <h2 id="services-title" data-enter="lines">${accent(v.h2)}</h2>
+${accents(['form:lav', 'card', 'receipt', 'unlock', 'mail-star'])}
 </div>
 <div class="entries" id="pricing">
 <article class="entry entry--fix card">
@@ -134,6 +139,7 @@ function steps(t) {
 <div class="wrap">
 <div class="section__head">
 <h2 id="process-title" data-enter="lines">${accent(t.process.h2)}</h2>
+${accents(['mail', 'calendar', 'blocks:peach', 'key'])}
 </div>
 <div class="steps-wrap demo" data-demo="process">
 <span class="steps__line" aria-hidden="true"><span></span></span>
@@ -162,6 +168,7 @@ function tryIt(t) {
 <div class="wrap">
 <div class="section__head">
 <h2 id="projects-title" data-enter="lines">${accent(p.h2)}</h2>
+${accents(['tap', 'sliders', 'offer'])}
 </div>
 <ul class="tiles" role="list" data-enter="stagger">
 ${p.tryItems.filter((x) => !x.external).map(tile).join('\n')}
@@ -190,7 +197,7 @@ ${HOME_FAQ.map((i) => `<details class="faq__item" id="faq-${i + 1}">
 }
 
 export function home(t, config) {
-  return withMargin([
+  return withEdges([
     hero(t),
     entries(t, config),
     proof(t),

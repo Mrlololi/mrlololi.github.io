@@ -82,3 +82,33 @@
 .voice .quote { align-content: start; }
 .voice .quote figcaption { margin-top: var(--space-1); }
 .entry--launch .offer__actions { flex-direction: column; align-items: flex-start; }
+
+/* Small groups of icons beside a heading. */
+.services .section__head, .process .section__head, .projects .section__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.acc { display: inline-flex; gap: var(--space-3); }
+.acc .i { opacity: 0.8; }
+.acc .i:nth-child(even) { transform: translateY(0.3rem); }
+@media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } }
+
+/* Screen edges of wide screens (three variants to choose from, V9_EDGES): never under text, no clicks, static. */
+.rim { display: none; }
+@media (min-width: 1360px) {
+  .rim { display: block; position: absolute; top: 0; bottom: 0; width: calc((100% - var(--max)) / 2 - 1rem); pointer-events: none; overflow-anchor: none; }
+  .rim--l { left: 0; border-top-left-radius: inherit; } .rim--r { right: 0; border-top-right-radius: inherit; }
+  /* Soft ends, so no figure is cut at a section edge; every section starts the pattern somewhere else. */
+  .rim--a { --y: 0px; background-repeat: repeat-y; -webkit-mask-image: linear-gradient(transparent 1rem, #000 5rem, #000 calc(100% - 5rem), transparent calc(100% - 1rem)); mask-image: linear-gradient(transparent 1rem, #000 5rem, #000 calc(100% - 5rem), transparent calc(100% - 1rem)); }
+  main > :nth-child(2) .rim--a { --y: 250px; } main > :nth-child(3) .rim--a { --y: 490px; } main > :nth-child(4) .rim--a { --y: 130px; }
+  main > :nth-child(5) .rim--a { --y: 610px; } main > :nth-child(6) .rim--a { --y: 370px; } main > :nth-child(7) .rim--a { --y: 40px; } main > :nth-child(8) .rim--a { --y: 300px; }
+  .rim--a.rim--l { background-image: url("/assets/img/edges/a-l.svg"); background-position: right calc(40px + var(--y)); }
+  .rim--a.rim--r { background-image: url("/assets/img/edges/a-r.svg"); background-position: left calc(20px + var(--y)); }
+  .rim--b { background-color: var(--rim, var(--lav)); opacity: 0.7; -webkit-mask-size: 100% 900px, 100% 100%; mask-size: 100% 900px, 100% 100%; -webkit-mask-repeat: repeat-y, no-repeat; mask-repeat: repeat-y, no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; --fade: linear-gradient(transparent, #000 9rem, #000 calc(100% - 9rem), transparent); }
+  .rim--b.rim--l { -webkit-mask-image: url("/assets/img/edges/b-l.svg"), var(--fade); mask-image: url("/assets/img/edges/b-l.svg"), var(--fade); }
+  .rim--b.rim--r { -webkit-mask-image: url("/assets/img/edges/b-r.svg"), var(--fade); mask-image: url("/assets/img/edges/b-r.svg"), var(--fade); }
+  .rim--c { background-repeat: no-repeat; }
+  .rim--c.rim--l { background-image: url("/assets/img/edges/c-l.svg"); background-position: right 60px; }
+  .rim--c.rim--r { background-image: url("/assets/img/edges/c-r.svg"); background-position: left 40px; }
+  .bg-pink { --rim: var(--lav); } .bg-pist { --rim: var(--sec-paper); } .bg-peach { --rim: var(--pink); } .bg-blue { --rim: var(--lav); } .bg-lav { --rim: var(--pink); } .bg-paper { --rim: var(--peach); } .bg-hero { --rim: var(--peach); }
+  /* The strong clouds of v8.1 go: calm section colours. */
+  main > .section.edge { background-image: none; }
+  main > .bg-hero { background-image: var(--sec-hero); }
+}
