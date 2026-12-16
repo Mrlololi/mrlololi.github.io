@@ -1914,22 +1914,22 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 @media (min-width: 1440px) {
   .bg-hero {
     background-image:
-      radial-gradient(ellipse 42% 58% at 10% 20%, color-mix(in srgb, var(--peach) 76%, transparent), transparent 72%),
-      radial-gradient(ellipse 44% 60% at 88% 22%, color-mix(in srgb, var(--blue) 76%, transparent), transparent 72%),
-      radial-gradient(ellipse 46% 56% at 52% 84%, color-mix(in srgb, var(--pist) 72%, transparent), transparent 72%),
+      radial-gradient(ellipse 42% 58% at 10% 20%, rgb(247 220 200 / 0.76), rgb(247 220 200 / 0) 72%),
+      radial-gradient(ellipse 44% 60% at 88% 22%, rgb(191 216 238 / 0.76), rgb(191 216 238 / 0) 72%),
+      radial-gradient(ellipse 46% 56% at 52% 84%, rgb(207 227 194 / 0.72), rgb(207 227 194 / 0) 72%),
       var(--sec-hero);
   }
   .bg-pink, .bg-peach {
     background-image:
-      radial-gradient(ellipse 44% 58% at 10% 24%, color-mix(in srgb, var(--lav) 72%, transparent), transparent 72%),
-      radial-gradient(ellipse 42% 56% at 90% 28%, color-mix(in srgb, var(--card) 68%, transparent), transparent 72%),
-      radial-gradient(ellipse 46% 54% at 50% 82%, color-mix(in srgb, var(--blue) 66%, transparent), transparent 72%);
+      radial-gradient(ellipse 44% 58% at 10% 24%, rgb(220 211 240 / 0.72), rgb(220 211 240 / 0) 72%),
+      radial-gradient(ellipse 42% 56% at 90% 28%, rgb(255 255 255 / 0.68), rgb(255 255 255 / 0) 72%),
+      radial-gradient(ellipse 46% 54% at 50% 82%, rgb(191 216 238 / 0.66), rgb(191 216 238 / 0) 72%);
   }
   .bg-blue, .bg-pist, .bg-lav {
     background-image:
-      radial-gradient(ellipse 42% 56% at 12% 24%, color-mix(in srgb, var(--pink) 68%, transparent), transparent 72%),
-      radial-gradient(ellipse 44% 58% at 88% 26%, color-mix(in srgb, var(--card) 66%, transparent), transparent 72%),
-      radial-gradient(ellipse 46% 56% at 50% 84%, color-mix(in srgb, var(--lav) 68%, transparent), transparent 72%);
+      radial-gradient(ellipse 42% 56% at 12% 24%, rgb(244 201 211 / 0.68), rgb(244 201 211 / 0) 72%),
+      radial-gradient(ellipse 44% 58% at 88% 26%, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0) 72%),
+      radial-gradient(ellipse 46% 56% at 50% 84%, rgb(220 211 240 / 0.68), rgb(220 211 240 / 0) 72%);
   }
   .rand {
     --rand-gap: clamp(2.5rem, 2.6vw, 4rem);
