@@ -40,21 +40,18 @@ test('every quote is made of her nine sentences only, in her order, «[…]» be
   assert.equal(c.longQuote.text, `${S[0]} ${S[1]} ${S[2]} […] ${S[4]} […] ${S[6]}`);
 });
 
-test('the home card: tag, logo, link on its own line, title, text, seven tools, scrolling page preview, quote with photo, «Zusammenarbeit 2026.»', () => {
-  const card = by['index.html'].match(/<li class="ref card ref--course ref--claudia[^"]*">[\s\S]*?<\/li>\n<li class="ref card ref--site/)[0];
-  assert.ok(card.includes('<span class="label label--lav">Online-Nähkurse</span><picture class="ref__logo">'));
-  assert.ok(card.includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>\n<a class="ext ref__site" href="https://claudiawitticke.com/"'));
-  assert.ok(card.includes('<p>ActiveCampaign- und Zapier-Abläufe für Anmeldung, Launch, Onboarding und Zahlungserinnerungen, Landingpages in Leadpages, Zahlungen mit Stripe, Rechnungen mit Quaderno, Kurszugänge in GoHighLevel, Live-Termine mit Zoom, Kundenservice in GrooveHQ.</p>'));
-  const firstList = card.match(/<ul class="ref__tools" role="list">([\s\S]*?)<\/ul>/)[1];
-  assert.deepEqual([...firstList.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]), ['ActiveCampaign', 'Zapier', 'Leadpages', 'Stripe', 'Quaderno', 'Zoom', 'GrooveHQ']);
-  assert.ok(card.includes('case-claudia-long-640.jpg') && card.includes('class="quote__photo"'));
-  assert.ok(card.includes('<span>Claudia Witticke, Online-Nähkurse, claudiawitticke.com</span>'));
-  assert.ok(card.includes('<p class="ref__honest">Zusammenarbeit 2026.</p>'));
+test('the home card (v9): logo, her quote with photo and name, one approved result line, link to the full case; no 70 to 80 % outside a quote', () => {
+  const card = by['index.html'].match(/<li class="voice card voice--claudia">[\s\S]*?<\/li>/)[0];
+  assert.ok(card.includes('<picture class="ref__logo">') && card.includes('class="quote__photo"'));
+  assert.ok(text(card).includes(de.refs.case2.heroQuote.text ?? 'Iva ist ein angenehmer und lösungsorientierter Partner.'));
+  assert.ok(card.includes(`<span>${c.changes[4]}</span></p>`), 'word for word from her approved list');
+  assert.ok(card.includes('<a class="text-link voice__more" href="/launch-technik/">Zum Projekt'));
+  for (const f of SHOWS) assert.ok(!/\b70\b[^<]{0,12}\b80\b/.test(text(by[f].replace(/<blockquote[\s\S]*?<\/blockquote>|<p class="quote__translation">[\s\S]*?<\/p>/g, ''))), f);
 });
 
-test('Claudia in hero and case card on home, the /launch-technik/ case (list, long quote, two shots), the /activecampaign-einrichten/ card, «Über mich»', () => {
+test('Claudia once on home (v9), the /launch-technik/ case (list, long quote, two shots), the /activecampaign-einrichten/ card, «Über mich»', () => {
   const h = by['index.html'];
-  assert.equal((h.match(/claudia-photo-56\.jpg/g) || []).length, 2, 'Claudia photo in hero quote and case card');
+  assert.equal((h.match(/claudia-photo-56\.jpg/g) || []).length, 1, 'Claudia photo once');
   const l = text(by['launch-technik/index.html']);
   for (const x of c.changes) assert.ok(l.includes(x), x);
   assert.equal(c.changes.length, 6);

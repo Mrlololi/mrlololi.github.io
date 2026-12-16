@@ -31,20 +31,16 @@ test('2. quote fan: stacked, then fanned out one after another (transforms only)
   assert.match(s, /if \(!wide\.matches \|\| calm\(\)/);
 });
 
-test('3. FAQ themes (Design v7 Stage 4): three groups, every question in exactly one, Iva byline, all collapsed', () => {
+test('3. FAQ themes (Design v7 Stage 4): three groups in the sources, every question in exactly one', () => {
   for (const t of [de, en]) {
     const ids = t.s4.faq.cats.groups.flatMap(([, x]) => x).sort((a, b) => a - b);
     assert.deepEqual(ids, t.faq.items.map((_, i) => i));
   }
   assert.deepEqual(de.s4.faq.cats.groups.map(([n]) => n), ['Zugang und Sicherheit', 'Ablauf und Preis', 'Technik']);
   assert.deepEqual(en.s4.faq.cats.groups.map(([n]) => n), ['Access and security', 'Process and pricing', 'Tech']);
-  const h = byFile['index.html'];
-  assert.match(h, /<p class="faq__byline-text">Antworten von Iva<\/p>/);
-  assert.match(h, /<h3 class="faq__group-title">Zugang und Sicherheit<\/h3>/);
-  assert.match(h, /<details class="faq__item" id="faq-11" data-cat="1">\n<summary>Und wenn Sie ausfallen\?<\/summary>/);
-  assert.match(h, /<details class="faq__item" id="faq-10" data-cat="1">\n<summary>Gibt es einen Auftragsverarbeitungsvertrag\?/);
-  assert.match(byFile['en/index.html'], /<p class="faq__byline-text">Answers from Iva<\/p>/);
-  assert.match(byFile['en/index.html'], /<h3 class="faq__group-title">Access and security<\/h3>/);
+  // v9: home shows six of them; these two moved to the launch page.
+  assert.match(byFile['launch-technik/index.html'], /<summary>Und wenn Sie ausfallen\?<\/summary>/);
+  assert.match(byFile['launch-technik/index.html'], /<summary>Gibt es einen Auftragsverarbeitungsvertrag\?/);
 });
 
 test('3. one rounded focus ring on a question', () => {

@@ -45,7 +45,6 @@ test('2. honesty: trust line, no Italy, no «hunderte», «oft», no seconds cla
     const m = text(h).match(gone);
     assert.ok(!m, m && m[0]);
   }
-  assert.match(deHome, /Wo es bei Launches <em class="accent">hakt<\/em>/); // R1: no «oft»
   assert.equal(de.run.summary, '6 Schritte, 0 Fehler (vereinfachtes Beispiel)');
   assert.match(byFile['website-one-pager/index.html'], /Impressum- und Datenschutzseite angelegt und eingebunden \(Texte von Ihnen\)/);
   assert.match(byFile['impressum/index.html'], /Werbeagentur/, '«Werbeagentur» stays in the Impressum');
@@ -101,8 +100,8 @@ test('3. thank-you pages: noindex, not in the sitemap, Live and the way back', (
 });
 
 test('4. next step: CTA text, preferred time, «So kommt Ihre Anfrage bei mir an», the three steps', () => {
-  assert.match(deHome, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>/);
-  assert.match(enHome, /<a class="btn btn--primary" href="#contact">Request a free call<\/a>/);
+  assert.match(deHome, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch, 30 Minuten<\/a>/);
+  assert.match(enHome, /<a class="btn btn--primary" href="#contact">Free intro call, 30 minutes<\/a>/);
   assert.match(deHome, /<label for="cf-termin">Wann passt es Ihnen am besten\? \(optional\)<\/label><input id="cf-termin" name="termin" type="text" maxlength="160" autocomplete="off" placeholder="z\. B\. vormittags, Di oder Do">/);
   assert.match(deHome, /<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an<\/p>/);
   assert.ok(!/class="brief__meta"|<span>An:<\/span>/.test(deHome), 'no mail headers');
@@ -126,26 +125,16 @@ test('7. one conductor: icon pause buttons in place from the start, global «Bew
   assert.match(js('main.js'), /initMotionToggle\(\);/);
 });
 
-test('8/9/10. chips, tools marquee, quotes, home order, four projects, transcript closed', () => {
+test('8/9/10. no hover rules on the strip, no needless tab stop, transcript closed', () => {
   assert.ok(!/\.marquee:is\(:hover|tools__list li[^{]*:hover/.test(css), 'v8.3: the strip does not react to the pointer');
-  assert.match(css, /#000 3rem, #000 calc\(100% - 3rem\)/);
-  assert.ok(!/class="qcards"[^>]*tabindex/.test(deHome), 'no needless tab stop');
-  const enQ = enHome.slice(enHome.indexOf('class="qcards"'));
-  assert.ok(enQ.indexOf('Ditoma') < enQ.indexOf('He was also highly adaptable'), 'v8 Phase 3 EN parity: same quote order as DE (Ditoma then CMX)');
-  assert.ok(!/<p class="lead">Typische Stellen/.test(deHome), 'the problem intro repeating the H2 is gone');
-  assert.ok(!/<details class="vid__text[^"]*" open/.test(deHome), 'transcript closed');
-  assert.match(js('sections.js'), /once\(path, 0\.3,/);
+  assert.ok(!/class="(qcards|voices)"[^>]*tabindex/.test(deHome));
+  const launch = byFile['launch-technik/index.html'];
+  assert.ok(launch.includes('<details class="vid__text') && !/<details class="vid__text[^"]*" open/.test(launch), 'transcript closed');
 });
 
-test('11/12/13/14. Launch thread picture (EXT-09), EN audience line, 404 order, video and eyebrow', () => {
-  assert.match(deHome, /<div class="viz viz--flow viz--thread" aria-hidden="true">\n<p class="thread__trig">Zahlung: 3 Raten gewählt<\/p>\n<span class="thread__stem"><\/span>\n<p class="thread__out"><span class="thread__act">Erinnerungs-Ablauf aktiv<\/span><span class="thread__badge">Gesendet<\/span><\/p>/);
-  assert.ok(!/class="viz viz--hub"/.test(deHome));
-  assert.match(enHome, /For online course creators selling in Austria, Germany and Switzerland/);
-  assert.match(enHome, /<p class="services__audience">Selling to German-speaking customers\? I set up double opt-in, German-language emails and your legal pages \(with your texts\)\.<\/p>/);
-  assert.match(enHome, /AI in customer service \(in German\)/);
-  assert.match(deHome, /<video class="vid__v" playsinline muted preload="none" tabindex="-1"/);
-  // Stage 7b: the hand patch went; the eyebrow reads --pink-ink, which is #8E3650 now.
-  assert.match(css, /\.hero__eyebrow \{ font-size: var\(--step--1\); font-weight: 700; letter-spacing: 0\.01em; color: var\(--pink-ink\); \}/);
+test('11/12/13/14. EN audience sentence, 404 order, video on the launch page', () => {
+  assert.match(enHome, /<p class="lead">For online course creators selling in Austria, Germany and Switzerland: /);
+  assert.match(byFile['launch-technik/index.html'], /<video class="vid__v" playsinline muted preload="none" tabindex="-1"/);
   assert.match(readFileSync(new URL('../assets/css/components.css', import.meta.url), 'utf8'), /--pink-ink: #8E3650;/);
   assert.match(css, /\.nf-en \.nf__alt \{ order: -1; \}/);
 });

@@ -33,12 +33,10 @@ test('1. Datenschutz #post (DE/EN) with all its sub-headings, the link to the e-
 });
 
 test('2. honest numbers: «vereinfachtes Beispiel» at the counters, assumptions labelled, no «AVV mit allen Anbietern»', () => {
-  const sig = deHome.slice(deHome.indexOf('fixdemo--signup'), deHome.indexOf('</figure>', deHome.indexOf('fixdemo--signup')));
-  assert.match(sig, /<p class="fd-note" aria-hidden="true">Vereinfachtes Beispiel<\/p>/);
-  assert.match(sig, /<figcaption class="sr-only">[^<]*Vereinfachtes Beispiel\.<\/figcaption>/);
-  assert.match(deHome, /<p class="vid__note">Vereinfachtes Beispiel<\/p>/);
-  assert.match(deHome, /<video [^>]*aria-label="[^"]*, Vereinfachtes Beispiel"/);
-  assert.match(enHome, /Simplified example/);
+  const launch = byFile['launch-technik/index.html'];
+  assert.match(launch, /<p class="vid__note">Vereinfachtes Beispiel<\/p>/);
+  assert.match(launch, /<video [^>]*aria-label="[^"]*, Vereinfachtes Beispiel"/);
+  assert.match(byFile['en/course-launch-tech/index.html'], /Simplified example/);
   const ki = byFile['ki-antwortentwuerfe/index.html'];
   assert.match(ki, /Anteil Standardfragen in % \(Ihre Annahme\)/);
   assert.match(ki, /Stundensatz Ihres Teams in € \(Ihre Annahme\)/);
@@ -53,31 +51,28 @@ test('2. honest numbers: «vereinfachtes Beispiel» at the counters, assumptions
   assert.ok(en.faq.items.some((x) => x.q === 'Is there a data processing agreement?'));
 });
 
-test('3. showcase: the KI card first, «Spielwiese und Lernprojekte» with GeoAPP and Language Starter, no KittyCats on home', () => {
-  const p = deHome.slice(deHome.indexOf('id="projects"'), deHome.indexOf('id="faq"'));
-  // R3 (December release): only the KI card on home; the others stay on /Webprojekte/ («Weitere Projekte»).
-  assert.ok(p.includes('KI im Kundenservice') && !/Spielwiese|Language Starter|GeoAPP|KittyCats|kittycats/.test(p));
-  assert.ok(!/Playground and learning projects/.test(enHome) && enHome.includes('>More projects<'));
+test('3. showcase: no playground projects on home (they stay on /Webprojekte/)', () => {
+  for (const h of [deHome, enHome]) {
+    const p = h.slice(h.indexOf('id="projects"'), h.indexOf('id="faq"'));
+    assert.ok(p.length > 200 && !/Spielwiese|Playground|Language Starter|GeoAPP|KittyCats|kittycats/.test(p));
+  }
   assert.ok(de.s6.projects.items.some((x) => x.key === 'geoapp' && x.home === false), 'kept in the sources');
   assert.ok(!de.s6.projects.items.some((x) => x.key === 'kittycats'), 'Stage 7a: KittyCats gone from the sources');
 });
 
-test('4. Launch-Generalprobe card: badge, own button, report link only with a URL (availability sits once above the contact form)', () => {
-  const c = deHome.slice(deHome.indexOf('id="pkg-check"'), deHome.indexOf('id="pkg-launch"'));
-  assert.match(c, /<span class="label label--lav item__badge">Vor dem nächsten Launch<\/span>/);
-  // Iva 14.12.2026: «Anfragen» like the other two cards, the package name for screen readers.
-  assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Anfragen<span class="sr-only">: Launch-Generalprobe<\/span><\/a>/);
-  // R1 / v8 Phase 3: no 20-minute line; availability once above contact form (not duplicated on Check card).
-  assert.ok(!c.includes('item__call') && !c.includes('20-Minuten-Gespräch') && !c.includes('item__when'));
+test('4. Launch-Generalprobe on home: own button, report link only with a URL; availability once above the contact form', () => {
+  const part = (h) => h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
+  const c = part(deHome);
+  assert.match(c, /<a class="btn btn--sm btn--primary" href="\/\?paket=check#contact">Anfragen<span class="sr-only">: Launch-Generalprobe<\/span><\/a>/);
+  assert.ok(!/20-Minuten-Gespräch|Termine im/.test(c));
   assert.match(deHome, /<p class="contact__when"><span data-when="quick">[\s\S]*?<\/span> <span data-when="check">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\.<\/span> <span data-when="launch">Launch-Setup: Projektstart ab 22\. Februar 2027\.<\/span><\/p>/);
-  // Musterbericht / v8 Phase 3: report link sits cleanly beside CTA; with an empty URL it is not rendered.
-  assert.match(c, /<a class="item__more item__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
-  const noReport = pages({ ...config, check_report_url: '' }, { live: {} }).find((x) => x.file === 'index.html').html;
-  assert.ok(!/item__report/.test(noReport.slice(noReport.indexOf('id="pkg-check"'), noReport.indexOf('id="pkg-launch"'))), 'no report link while the URL is empty');
-  assert.match(enHome, /Before your next launch[\s\S]*?class="btn btn--sm btn--primary item__cta" href="\/en\/\?paket=check#contact">[^<]+<span class="sr-only">: [^<]+<\/span>[\s\S]*?Launch rehearsal: request now, dates in January 2027\./); // 14.12: the card asks like the others
+  assert.match(c, /<a class="text-link offer__more" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
+  const build = (url) => part(pages({ ...config, check_report_url: url }, { live: {} }).find((x) => x.file === 'index.html').html);
+  assert.ok(!/offer__more|href=""/.test(build('')), 'no report link while the URL is empty');
+  assert.match(build('https://example.com/bericht.pdf'), /offer__more" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);
+  assert.match(enHome, /<a class="btn btn--sm btn--primary" href="\/en\/\?paket=check#contact">[^<]+<span class="sr-only">: [^<]+<\/span>/);
+  assert.match(enHome, /Launch rehearsal: request now, dates in January 2027\./);
   assert.equal(note(config, 'availability', 'de', new Date('2027-02-01T12:00:00Z')), '', 'gone after 31.01.2027');
-  const withReport = pages({ ...config, check_report_url: 'https://example.com/bericht.pdf' }, { live: {} }).find((x) => x.file === 'index.html').html;
-  assert.match(withReport, /<a class="item__more item__report" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);
 });
 
 test('4. launch day: unified FAQ answer (DE/EN, no hourly rate, no «Cart Close») and «Gut zu wissen» on /launch-technik/', () => {
@@ -104,6 +99,7 @@ test('5. contact form: «Wie sind Sie auf mich aufmerksam geworden?», hidden qu
 });
 
 test('6. one positioning line: hero, meta and OG description (Launch-Generalprobe card uses distinct copy in v8 Phase 3)', () => {
+  // v9: the first screen has its own sentence; title, meta and OG keep the line Google already knows.
   const line = 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.';
   assert.ok(de.hero.lead.startsWith(line));
   assert.equal(de.s6.pricing.cards.check.line, 'Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.');
@@ -111,7 +107,7 @@ test('6. one positioning line: hero, meta and OG description (Launch-Generalprob
   assert.match(deHome, new RegExp(`<meta property="og:description" content="${line.replace(/\./g, '\\.')}`));
   assert.ok(en.hero.lead.startsWith('I test your launch before your customers do.'));
   assert.match(enHome, /<meta name="description" content="I test your launch before your customers do\./);
-  assert.ok(deHome.includes('Logik, Lösung, Live'), 'the brand slogan stays');
+  assert.ok(deHome.slice(deHome.indexOf('<footer')).replace(/<[^>]+>/g, '').includes('Logik, Lösung, Live'), 'the brand slogan stays (footer)');
 });
 
 test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, no hourly rate anywhere (Stage P)', () => {
@@ -135,9 +131,9 @@ test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, no h
   for (const [t, q, x] of [[de, 'Und wenn Sie ausfallen?', 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Ihre Assistenz kann damit weiterarbeiten.'], [en, 'And if you are unavailable?', 'Everything I set up is documented in your account from the first day. Your assistant can carry on with it.']]) {
     assert.equal(t.faq.items.find((y) => y.q === q)?.a, x);
   }
-  assert.ok(deHome.includes('Und wenn Sie ausfallen?') && enHome.includes('And if you are unavailable?') && !deHome.includes('krank'));
+  assert.ok(d.includes('Und wenn Sie ausfallen?') && byFile['en/course-launch-tech/index.html'].includes('And if you are unavailable?') && !d.includes('krank'));
   for (const h of Object.values(byFile)) assert.ok(!/ab 5 Stunden|from 5 hours|45\s?€|€\s?45/i.test(h));
   assert.equal(de.s6.pricing.ongoing, 'Begleitung für Bestandskund:innen auf Anfrage.');
   assert.equal(en.s6.pricing.ongoing, 'Ongoing support for existing clients on request.');
-  assert.ok(deHome.includes('Begleitung für Bestandskund:innen auf Anfrage.') && enHome.includes('Ongoing support for existing clients on request.'));
+  assert.ok(d.includes('Begleitung für Bestandskund:innen</option>') && byFile['en/course-launch-tech/index.html'].includes('Ongoing support for existing clients</option>'), 'v9: still a choice in the form');
 });

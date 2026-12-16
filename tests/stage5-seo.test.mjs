@@ -189,7 +189,7 @@ test('prices on the service pages match pricing.groups and never introduce unkno
     const h = byFile[s.file];
     const home = byFile[fileOf(s.t.paths.home)];
     const pk = items(s.t);
-    const homePrices = [...home.matchAll(/<p class="item__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    const homePrices = [...home.matchAll(/<p class="offer__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     for (const id of s.packages) {
       const price = pk[id].price;
       if (HOME_CARDS.has(id)) assert.ok(homePrices.some((p) => p === price || p.startsWith(`${price} `)), `home shows ${price}`);
@@ -226,14 +226,15 @@ test('service pages: no mascots in the page body', () => {
   }
 });
 
-test('service pages: structure (problem, what I do, steps, example, 3 to 5 FAQ, related, contact)', () => {
+test('service pages: structure (problem, what I do, steps, example, 3 to 6 FAQ, related, contact)', () => {
   for (const s of SERVICES) {
     const h = byFile[s.file];
     const L = s.t.services.ui;
     for (const head of [L.problem, L.does, L.steps, L.faq, L.related]) assert.ok(h.includes(`>${head}</h2>`), `${s.path}: ${head}`);
     assert.equal((h.match(/<li class="svc-step\b/g) || []).length, 4, `${s.path}: 4 steps`);
     const faq = (h.match(/<details class="faq__item/g) || []).length;
-    assert.ok(faq >= 3 && faq <= 5, `${s.path}: ${faq} FAQ items`);
+    assert.ok(faq >= 3 && faq <= 6, // v9: questions moved over from home
+       `${s.path}: ${faq} FAQ items`);
     assert.equal(s.related.length, 2);
     for (const k of s.related) {
       const target = s.t.services.pages.find((p) => p.key === k);
@@ -292,17 +293,15 @@ test('service pages: own OG image, canonical, hreflang and x-default (DE)', () =
 });
 
 /* ---------- Home page links ---------- */
-test('home: main package cards link «Mehr zu …» to their service page; problem links stay on the packages', () => {
+test('home: the offers link «Mehr zu …» to their service page; the home title stays', () => {
   for (const t of [de, en]) {
     const h = byFile[fileOf(t.paths.home)];
-    // Stage P: home shows the 3 main cards (quick, check, launch); quick -> spam, launch -> launch; check has no «Mehr …».
     for (const [id, key] of Object.entries(t.services.byPackage).filter(([id]) => ['quick', 'launch'].includes(id))) {
       const p = t.services.pages.find((x) => x.key === key);
-      const card = tag(h, new RegExp(`(<li class="item item--${id} card card--lift" id="pkg-${id}"[\\s\\S]*?</li>\\n(?=<li|</ul>))`));
+      const card = tag(h, new RegExp(`(<div class="offer" id="pkg-${id}">[\\s\\S]*?</div>\\n</div>)`));
       assert.ok(card, `${t.lang} ${id}`);
-      assert.ok(card.includes(`__more" href="${p.path}">${p.moreLabel ?? `${t.services.ui.more} ${p.short}`}</a>`), `${t.lang} ${id}`);
+      assert.ok(card.includes(`offer__more" href="${p.path}">${p.moreLabel ?? `${t.services.ui.more} ${p.short}`}</a>`), `${t.lang} ${id}`);
     }
-    for (const item of t.problems.items) assert.ok(h.includes(`<a class="pc__link" href="#pkg-${item.pkg}">`));
     assert.equal(unesc(titleOf(h)), t.meta.title, 'home title stays');
   }
   assert.deepEqual(Object.keys(de.services.byPackage).sort(), ['check', 'ki', 'launch', 'quick', 'support', 'website']);

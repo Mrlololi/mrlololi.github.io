@@ -77,16 +77,12 @@ test('Datenschutz: section «Kontaktformular» / «Contact form» before «Termi
   }
 });
 
-test('prices: main cards chain with WF-16, no access line and no 30-day promise (v8.3), no «Weitere Leistungen» disclosure (v8 Phase 3)', () => {
+test('prices on home: no access line, no 30-day promise (v8.3), no «Weitere Leistungen», no chooser; prices.js keeps one conductor', () => {
   const h = byFile['index.html'];
-  assert.match(h, /<div class="pkgs-wrap demo" data-demo="prices">\n<ul class="pkgs"/);
   assert.ok(!/tariff__trust|access-line|class="promise"/.test(h), 'v8.3 (Iva 16.12.2026): both blocks gone');
   const body = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-  assert.ok(!body.includes('more__fold') && !body.includes('Weitere Leistungen'), 'Stage P: Weitere Leistungen removed from home');
-  assert.match(h, /<p class="tariff__ongoing small">Begleitung für Bestandskund:innen auf Anfrage\./);
+  assert.ok(!body.includes('more__fold') && !body.includes('Weitere Leistungen') && !body.includes('data-wf16') && !body.includes('pkgs-wrap'), 'v9: two entries, three offers, nothing else');
   assert.ok(!/\.tariff__trust|\.access-line|\.promise|\.days/.test(css));
-  const p = readFileSync(new URL('../assets/js/prices.js', import.meta.url), 'utf8');
-  assert.match(p, /initWf16/);
-  assert.ok(!/ambient: true/.test(p), 'Stage 6f: one conductor, no exception');
+  assert.ok(!/ambient: true/.test(readFileSync(new URL('../assets/js/prices.js', import.meta.url), 'utf8')), 'Stage 6f: one conductor, no exception');
 });
 

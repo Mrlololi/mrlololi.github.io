@@ -18,7 +18,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const all = pages(config, { live: {} });
 const byFile = Object.fromEntries(all.map((p) => [p.file, p.html]));
 
-test('R7 static: speech lines archived under _altLines, zero .mbubble CSS, hero chip kept, jump link only in <noscript>', async () => {
+test('R7 static: speech lines archived under _altLines, zero .mbubble CSS, jump link only in <noscript>', async () => {
   for (const t of [de, en]) {
     assert.equal(t.brand.lines, undefined, `${t.lang}: brand.lines removed from live config`);
     assert.ok(t.brand._altLines.logik.length >= 3 && t.brand._altLines.footer.length >= 2, `${t.lang}: _altLines preserved`);
@@ -33,8 +33,6 @@ test('R7 static: speech lines archived under _altLines, zero .mbubble CSS, hero 
     const say = JSON.parse(h.match(/<script type="application\/json" id="mascot-say">([\s\S]*?)<\/script>/)[1]);
     assert.equal(say.lines, undefined, `${f}: no speech lines in #mascot-say`);
   }
-  assert.ok(byFile['index.html'].includes('Hallo, ich bin Iva'), 'DE hero chip kept');
-  assert.ok(byFile['en/index.html'].includes("Hi, I&#39;m Iva") || byFile['en/index.html'].includes("Hi, I'm Iva"), 'EN hero chip kept');
 
   const [b] = await budget();
   const inlineNav = byFile['index.html'].match(/<\/header>(<script>[\s\S]*?<\/script>)/)[1];
@@ -116,7 +114,7 @@ test('R7 browser: throttled phone menu opens at top on first tap (scrollY=0), fo
   }
 });
 
-test('R7 browser: phone first screen shows 3 static mascots + H1/lead/CTA inside 390x844; tapping gives silent reaction (DE & EN); hidden on desktop', { timeout: 60000 }, async () => {
+test('v9 browser: phone first screen shows photo, H1, sentence and button inside 390x844, CLS 0; the entry mascots are still and answer a tap silently (DE & EN, phone and desktop)', { timeout: 60000 }, async () => {
   const { chromium } = await import('../src/qa/browsers.mjs');
   const { startServer } = await import('../src/qa/serve.mjs');
   const server = await startServer({ root });
@@ -133,56 +131,33 @@ test('R7 browser: phone first screen shows 3 static mascots + H1/lead/CTA inside
       await page.waitForTimeout(1000);
       const first = await page.evaluate(() => {
         const box = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
-        const trio = document.querySelector('.hero__trio');
-        const svgs = [...trio.querySelectorAll('svg.mascot')];
-        return {
-          cls: window.__cls,
-          h1: box('#hero-title'),
-          lead: box('.hero__lead'),
-          cta: box('.hero__ctas .btn--primary'),
-          trio: box('.hero__trio'),
-          mascotWidths: svgs.map((s) => Math.round(s.getBoundingClientRect().width)),
-          loadAnims: trio.getAnimations({ subtree: true }).length,
-          role: trio.getAttribute('role'),
-          label: trio.getAttribute('aria-label'),
-        };
+        return { cls: window.__cls, photo: box('.h9__photo img'), h1: box('#hero-title'), lead: box('.h9 .lead'), cta: box('.hero__ctas .btn--primary') };
       });
       assert.equal(first.cls, 0, `${p}: CLS 0`);
+      assert.ok(first.photo.top < first.h1.top && first.photo.h >= 160, `${p}: the photo on top ${JSON.stringify(first.photo)}`);
       assert.ok(first.h1.bottom <= 844 && first.lead.bottom <= 844 && first.cta.bottom <= 844, `${p}: H1/lead/CTA inside 844px: ${JSON.stringify(first)}`);
-      assert.ok(first.trio.bottom <= 844 && first.trio.h >= 44, `${p}: hero trio inside 844px and >=44px tall: ${JSON.stringify(first.trio)}`);
-      assert.equal(first.mascotWidths.length, 3);
-      assert.ok(first.mascotWidths.every((w) => w >= 40 && w <= 48), `${p}: mascot widths 40-48px: ${first.mascotWidths}`);
-      assert.equal(first.loadAnims, 0, `${p}: static on load`);
-      assert.equal(first.role, 'button');
-      assert.match(first.label, /Logik.*Lösung.*Live/);
-
-      // Tap the first mascot in hero__trio -> silent reaction, zero bubbles, zero live-region text.
-      await page.locator('.hero__trio svg.mascot').first().click();
-      await page.waitForTimeout(250);
-      const reacted = await page.evaluate(() => ({
-        moving: [...document.querySelectorAll('.hero__trio svg.mascot')].some((s) => s.dataset.jumping === 'true' || s.dataset.emo !== s.dataset.base),
-        bubbles: document.querySelectorAll('.mbubble').length,
-        live: document.querySelector('[data-mascot-live]')?.textContent || '',
-      }));
-      assert.deepEqual(reacted, { moving: true, bubbles: 0, live: '' }, `${p}: silent reaction on hero trio tap`);
       await ctx.close();
     }
 
-    // Desktop (1280px): hero__trio is hidden; hero diagram mascot reacts silently.
-    const dpage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await dpage.goto(`${server.url}/`, { waitUntil: 'load' });
-    await dpage.waitForTimeout(1000);
-    const desk = await dpage.evaluate(() => getComputedStyle(document.querySelector('.hero__trio')).display);
-    assert.equal(desk, 'none', 'hero__trio hidden on desktop');
-    await dpage.click('.mascot-spot--live .mascot-btn');
-    await dpage.waitForTimeout(250);
-    const dReact = await dpage.evaluate(() => ({
-      moving: document.querySelector('.mascot-spot--live svg.mascot').dataset.jumping === 'true',
-      bubbles: document.querySelectorAll('.mbubble').length,
-      live: document.querySelector('[data-mascot-live]')?.textContent || '',
-    }));
-    assert.deepEqual(dReact, { moving: true, bubbles: 0, live: '' });
-    await dpage.close();
+    for (const [p, width] of [['/', 390], ['/en/', 390], ['/', 1280]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      await page.goto(server.url + p, { waitUntil: 'load' });
+      await page.waitForTimeout(800);
+      const n = await page.locator('.entry__mascot').count();
+      assert.equal(n, 2);
+      for (let i = 0; i < n; i += 1) {
+        const m = page.locator('.entry__mascot').nth(i);
+        await m.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(1200);
+        const before = await m.evaluate((e) => ({ w: Math.round(e.querySelector('svg').getBoundingClientRect().width), anims: e.getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity).length }));
+        assert.ok(before.w >= 44 && before.w <= 88 && before.anims === 0, `${p} @${width}: ${JSON.stringify(before)}`);
+        await m.click();
+        await page.waitForTimeout(250);
+        const r = await m.evaluate((e) => ({ moving: [...e.querySelectorAll('svg.mascot')].some((s) => s.dataset.jumping === 'true' || s.dataset.emo !== s.dataset.base), bubbles: document.querySelectorAll('.mbubble').length, live: document.querySelector('[data-mascot-live]')?.textContent || '' }));
+        assert.deepEqual(r, { moving: true, bubbles: 0, live: '' }, `${p} @${width}: silent reaction`);
+      }
+      await page.close();
+    }
   } finally {
     await browser.close();
     await server.close();

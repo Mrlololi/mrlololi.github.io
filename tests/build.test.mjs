@@ -118,7 +118,7 @@ test('home pages carry ProfessionalService JSON-LD without streetAddress/postalC
     const iva = graph.find((n) => n['@id'] === 'https://mrlololi.com/#iva');
     assert.deepEqual(iva.sameAs.slice(0, 2), [config.linkedin, config.malt]);
     const faq = graph.find((n) => n['@type'] === 'FAQPage');
-    assert.ok(faq && faq.mainEntity.length === 12, `${file}: FAQPage with 12 visible home questions`);
+    assert.ok(faq && faq.mainEntity.length === 6, `${file}: FAQPage with the 6 visible home questions (v9)`);
   }
 });
 

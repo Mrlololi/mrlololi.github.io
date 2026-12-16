@@ -8,25 +8,16 @@ import { scan } from '../src/qa/wortfilter.mjs';
 
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 
-test('R5 home DE and EN: heading, subline with Beispieldaten, three clickable cards in order, browser previews, Weitere Projekte', () => {
-  const deP = by['index.html'].slice(by['index.html'].indexOf('id="projects"'), by['index.html'].indexOf('id="faq"'));
-  const enP = by['en/index.html'].slice(by['en/index.html'].indexOf('id="projects"'), by['en/index.html'].indexOf('id="faq"'));
-
-  assert.ok(deP.includes('Zum <em class="accent">Ausprobieren</em>'));
-  assert.ok(deP.includes('Drei Dinge, die Sie selbst ansehen können. Alle mit Beispieldaten.'));
-  assert.ok(enP.includes('Try it <em class="accent">yourself</em>'));
-  assert.ok(enP.includes('Three things you can look at yourself. All with sample data.'));
-
-  const cards = deP.match(/<li class="proj proj--try">[\s\S]*?<\/li>/g) || [];
-  assert.equal(cards.length, 3);
-  assert.ok(cards[0].includes('href="/werkzeuge/ein-kauf/"') && cards[0].includes('preview-ein-kauf-400.jpg') && cards[0].includes('Ein Kauf: Was, wenn ein Teil fehlt?'));
-  assert.ok(cards[1].includes('href="/musterbericht/technik-check/"') && cards[1].includes('preview-musterbericht-400.jpg') && cards[1].includes('Beispiel-Protokoll: Launch-Generalprobe'));
-  assert.ok(cards[2].includes('ki-kundenservice/') && cards[2].includes('project-ki-400.jpg') && cards[2].includes('KI im Kundenservice'));
-  assert.ok(deP.includes('href="https://mrlololi.com/Webprojekte/"') && deP.includes('>Weitere Projekte<'));
-
-  const enCards = enP.match(/<li class="proj proj--try">[\s\S]*?<\/li>/g) || [];
-  assert.equal(enCards.length, 3);
-  for (const c of enCards) assert.ok(c.includes('(in German)'), 'EN cards mark German targets');
+test('R5 in v9: «Zum Ausprobieren» on home DE/EN, two small tiles in order, each one link, EN marks German targets', () => {
+  for (const [f, title, kauf, report] of [['index.html', 'Zum <em class="accent">Ausprobieren</em>', 'Ein Kauf: Was, wenn ein Teil fehlt?', 'Beispiel-Protokoll: Launch-Generalprobe'], ['en/index.html', 'Try it <em class="accent">yourself</em>', '(in German)', '(in German)']]) {
+    const p = by[f].slice(by[f].indexOf('id="projects"'), by[f].indexOf('id="faq"'));
+    assert.ok(p.includes(title), f);
+    const tiles = p.match(/<li><a class="tile card"[\s\S]*?<\/a><\/li>/g) || [];
+    assert.equal(tiles.length, 2, f);
+    assert.ok(tiles[0].includes('href="/werkzeuge/ein-kauf/"') && tiles[0].includes('preview-ein-kauf-400.jpg') && tiles[0].includes(kauf), f);
+    assert.ok(tiles[1].includes('href="/musterbericht/technik-check/"') && tiles[1].includes('preview-musterbericht-400.jpg') && tiles[1].includes(report), f);
+    for (const t of tiles) assert.equal((t.match(/<a /g) || []).length, 1, 'one link, nothing nested');
+  }
 });
 
 test('R5 Wortfilter: clean on DE and EN home', () => {

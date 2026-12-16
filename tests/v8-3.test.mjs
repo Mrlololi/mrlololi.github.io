@@ -45,7 +45,7 @@ test('2) 3) 4) 7) no 20 minutes, no 30-day promise, the password in one question
   for (const f of ['index.html', 'launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html', 'ki-antwortentwuerfe/index.html', 'website-one-pager/index.html']) assert.ok(by[f].includes('Kostenloses Erstgespräch, 30 Minuten.'), f);
 });
 
-test('5) 6) in the browser: a click on a scene or the tools strip does nothing, the arrow stays, the mascots jump', async () => {
+test('5) 6) in the browser: a click on a picture, a card, the steps or a small figure does nothing, the arrow stays, the mascots jump', async () => {
   const srv = await startServer({ root });
   const br = await chromium.launch();
   try {
@@ -53,11 +53,11 @@ test('5) 6) in the browser: a click on a scene or the tools strip does nothing, 
       const page = await br.newPage({ viewport: { width, height: 864 } });
       await page.goto(srv.url + url, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
-      for (const sel of url === '/' ? ['.hf-wrap', '.marquee', '.fixdemo__art', '.viz--quick', '.viz--scan', '.viz--thread', '.steps', '.aboutrow__chips'] : ['.kidemo__grid']) {
+      for (const sel of url === '/' ? ['.h9__photo', '.entry__cases', '.voice', '.steps', '.aboutrow__chips', '.acc'] : ['.kidemo__grid']) {
         const el = page.locator(sel).first();
         await el.scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);
-        await el.click({ position: { x: 5, y: 5 } });
+        await el.click({ position: { x: 5, y: 5 }, force: sel === '.acc' }); // .acc lets every click through
         const r = await el.evaluate((e) => {
           const bad = [e, ...e.querySelectorAll('*')].filter((x) => !x.closest('a, button, [data-poke], .mascot-spot'));
           return { pointer: bad.filter((x) => getComputedStyle(x).cursor === 'pointer').length, role: bad.filter((x) => x.matches('[role="button"], [tabindex]')).length, own: e.matches('[data-tap], .is-flash') };
@@ -68,10 +68,11 @@ test('5) 6) in the browser: a click on a scene or the tools strip does nothing, 
       assert.deepEqual(kept, { tap: 0, paused: [] }, `${url} @${width}`);
       if (url === '/' && width === 1440) {
         // The mascots keep their jump (Iva: «пусть прыгают»).
-        await page.evaluate(() => scrollTo(0, 0));
-        await page.waitForTimeout(400);
-        await page.locator('.mascot-btn').first().click();
-        const jumps = await page.waitForFunction(() => document.querySelector('.mascot-spot svg[data-jumping]') || document.querySelector('.mascot-spot svg')?.getAnimations({ subtree: true }).length > 0, null, { timeout: 2000 }).then(() => true, () => false);
+        const m = page.locator('.entry__mascot').first();
+        await m.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(600);
+        await m.click();
+        const jumps = await page.waitForFunction(() => document.querySelector('.entry__mascot svg[data-jumping]') || document.querySelector('.entry__mascot svg')?.getAnimations({ subtree: true }).length > 0, null, { timeout: 2000 }).then(() => true, () => false);
         assert.ok(jumps, 'the mascot answers the click');
       }
       await page.close();

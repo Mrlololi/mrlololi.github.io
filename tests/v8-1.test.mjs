@@ -136,19 +136,20 @@ test('5. Ein Kauf on phones: the switches and the run-log keep one height for ev
   });
 });
 
-test('7. layout: photo card as tall as the text, FAQ columns level, «Gut zu wissen» 16 px, shorter blocks on phones', { timeout: 90000 }, async () => {
+test('7. layout: about photo beside its text, FAQ columns level, «Gut zu wissen» 16 px, shorter blocks on phones', { timeout: 90000 }, async () => {
   await browse(async (open) => {
     for (const url of ['/', '/en/']) for (const width of [1024, 1280, 1440, 1536, 1920]) {
       const page = await open(url, width);
       const m = await page.evaluate(() => {
         const r = (q) => document.querySelector(q).getBoundingClientRect();
-        return { photo: r('.about__photo').height, img: r('.about__mask img').height, text: r('.about__text').height, faq: [...document.querySelectorAll('.faq__group')].map((g) => Math.round(g.getBoundingClientRect().height)) };
+        const [p, t] = [r('.a9__photo'), r('.a9__text')];
+        return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, entries: [...document.querySelectorAll('.entry')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
       });
-      assert.ok(Math.abs(m.photo - m.text) <= 12 && m.img > m.text * 0.75, `${url} @${width}: photo ${m.photo} (image ${m.img}), text ${m.text}`);
-      if (width >= 1280) assert.equal(new Set(m.faq).size, 1, `${url} @${width}: FAQ columns ${m.faq}`);
+      assert.ok(m.gap >= 24 && m.mid <= 40 && m.tall < 2.2, `${url} @${width}: photo and text ${JSON.stringify(m)}`);
+      assert.ok(new Set(m.entries).size === 1 && new Set(m.voices).size === 1, `${url} @${width}: entries ${m.entries}, quotes ${m.voices}`);
       await page.context().close();
     }
-    for (const [url, sel, max] of [['/', '.tariff', 2.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
+    for (const [url, sel, max] of [['/', '.entry--launch', 1.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
       const page = await open(url, 390);
       const h = await page.evaluate((q) => document.querySelector(q).offsetHeight / 844, sel);
       assert.ok(h <= max, `${url} ${sel}: ${h.toFixed(2)} screens`);
@@ -158,34 +159,28 @@ test('7. layout: photo card as tall as the text, FAQ columns level, «Gut zu wis
   });
 });
 
-test('9. margin objects: none below 1440 px (not fetched), >= 32 px from text and cards, never at the window edge on 2560, <= 60 KB', { timeout: 120000 }, async () => {
-  const files = [...new Set([...readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<img class="rand[^>]*src="([^"]+)"[^>]*>/g)].map((m) => m[1]))];
-  assert.equal(files.length, 9);
-  assert.ok(files.reduce((n, f) => n + statSync(path.join(root, f)).size, 0) <= 60 * 1024);
+test('9. v9: the big margin objects are gone; small figures at the edges only from 1440 px on, never under the content, never outside the window', { timeout: 120000 }, async () => {
+  assert.ok(!/<img class="rand/.test(readFileSync(path.join(root, 'index.html'), 'utf8')));
   await browse(async (open) => {
-    for (const url of ['/', '/en/']) for (const width of [1439, 1440, 1600, 1720, 1920, 2560]) {
+    for (const url of ['/', '/en/']) for (const width of [1439, 1440, 1536, 1720, 1920, 2560]) {
       const page = await open(url, width);
-      const r = await page.evaluate(() => [...document.querySelectorAll('.rand')].map((o) => {
+      const r = await page.evaluate(() => [...document.querySelectorAll('.rim__fig')].map((o) => {
         const a = o.getBoundingClientRect();
-        if (!a.width) return { hidden: true, loaded: o.complete && o.naturalWidth > 0 };
-        let min = 1e9;
+        if (!a.width) return { hidden: true };
+        let gap = 1e9;
         for (const e of o.closest('section').querySelectorAll('*')) {
-          if (e === o || e.closest('.sr-only')) continue;
+          if (e.closest('.rim, .sr-only')) continue;
           const c = getComputedStyle(e);
-          const paints = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || /^(img|video|svg)$/i.test(e.tagName) || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+          const paints = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || /^(img|svg)$/i.test(e.tagName) || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const q = e.getBoundingClientRect();
           if (!paints || !q.width || !q.height) continue;
-          min = Math.min(min, Math.hypot(Math.max(q.left - a.right, a.left - q.right, 0), Math.max(q.top - a.bottom, a.top - q.bottom, 0)));
+          gap = Math.min(gap, Math.hypot(Math.max(q.left - a.right, a.left - q.right, 0), Math.max(q.top - a.bottom, a.top - q.bottom, 0)));
         }
-        return { src: o.getAttribute('src'), gap: min, edge: Math.min(a.left, document.documentElement.clientWidth - a.right), alt: o.alt, aria: o.getAttribute('aria-hidden'), lazy: o.loading };
+        const s = o.closest('section').getBoundingClientRect();
+        return { gap: Math.round(gap), edge: Math.round(Math.min(a.left, document.documentElement.clientWidth - a.right)), in: a.top >= s.top - 1 && a.bottom <= s.bottom + 1, w: Math.round(a.width) };
       }));
-      assert.equal(r.length, 9, url);
-      if (width < 1440) assert.ok(r.every((x) => x.hidden && !x.loaded), `${url} @${width}`);
-      else for (const x of r) {
-        assert.ok(x.gap >= 32 && x.edge >= 0, `${url} @${width} ${x.src}: ${x.gap} px from the content, ${x.edge} px from the edge`);
-        assert.ok(x.alt === '' && x.aria === 'true' && x.lazy === 'lazy', x.src);
-        if (width === 2560) assert.ok(x.edge > 250, `${x.src} at the window edge`);
-      }
+      if (width < 1440) assert.ok(r.every((x) => x.hidden), `${url} @${width}`);
+      else for (const x of r) assert.ok(x.gap >= 16 && x.edge >= 4 && x.in, `${url} @${width}: ${JSON.stringify(x)}`);
       await page.context().close();
     }
   });
@@ -210,7 +205,7 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       const page = await open(url, 390);
       const r = await trace(page);
       const names = Object.keys(r.runs);
-      assert.ok(['hero', 'fix-signup', 'process', 'about'].every((k) => names.includes(k)), `${url}: ${names}`);
+      assert.ok(names.includes('process') && names.length <= 2, `${url}: ${names}`);
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);

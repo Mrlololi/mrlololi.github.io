@@ -119,12 +119,12 @@ test('8. clients: case2 named Claudia Witticke (no «seit April», no «laufend�
   for (const [f, h] of Object.entries(by)) {
     for (const w of ['seit April', 'since April', 'Laufende Zusammenarbeit', 'Ongoing work', 'Name nicht genannt', 'name not disclosed']) assert.ok(!h.toLowerCase().includes(w.toLowerCase()), `${f}: ${w}`);
   }
-  assert.ok(by['index.html'].includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));
-  assert.ok(by['en/index.html'].includes("<h3>Launch tech for Claudia Witticke&#39;s online sewing courses</h3>") || by['en/index.html'].includes("<h3>Launch tech for Claudia Witticke's online sewing courses</h3>"));
-  assert.ok(by['index.html'].includes('<p class="ref__honest">Zusammenarbeit 2026.</p>') && by['en/index.html'].includes('<p class="ref__honest">Collaboration in 2026.</p>'));
+  assert.ok(by['launch-technik/index.html'].includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));
+  assert.ok(by['en/course-launch-tech/index.html'].includes("<h3>Launch tech for Claudia Witticke&#39;s online sewing courses</h3>") || by['en/course-launch-tech/index.html'].includes("<h3>Launch tech for Claudia Witticke's online sewing courses</h3>"));
+  assert.ok(by['launch-technik/index.html'].includes('Zusammenarbeit 2026.') && by['en/course-launch-tech/index.html'].includes('Collaboration in 2026.'));
   assert.ok(by['index.html'].includes('zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke.'));
   assert.ok(by['en/index.html'].includes('first for online shops, in 2026 also for the online course creator Claudia Witticke.'));
-  assert.ok(by['index.html'].includes('<h3>Website für eine Executive-Coachin in Bern</h3>\n<a class="ext ref__site" href='));
+  assert.ok(by['website-one-pager/index.html'].includes('<h3>Website für eine Executive-Coachin in Bern</h3>'));
   assert.ok(!Object.values(by).some((h) => h.includes('<h3>undefined</h3>')), 'every case title is there');
   assert.equal(config.case2_url, 'https://claudiawitticke.com/');
   assert.equal(de.refs.study.title, 'Fallbeispiel: Online-Kursanbieterin');

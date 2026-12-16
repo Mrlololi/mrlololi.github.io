@@ -320,7 +320,7 @@ export async function stage7bGates(browser, base, { quick = false } = {}) {
     check(`run-log ${w}, paused: at rest, nothing running`, e.anims === 0 && e.summary === 'visible', JSON.stringify(e));
     await still.close();
   }
-  // Gate 5: the conductor (1280: the process block and the hero line).
+  // Gate 5: the conductor (1280: the process block; the focus rule on the KI demo).
   {
     const ctx = await ctxFor(1280);
     const page = await ctx.newPage();
@@ -347,15 +347,23 @@ export async function stage7bGates(browser, base, { quick = false } = {}) {
     const heldSel = await steady(P, 6500);
     await page.evaluate(() => getSelection().removeAllRanges());
     check('conductor: a text selection inside holds the loop', heldSel);
-    // Focus inside (the hero chip; v8.3: the nodes are no buttons any more).
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(500);
-    const H = '.hero__flow';
-    await waitFor(H, 'end', 9000);
-    await page.evaluate(() => document.querySelector('.hero__chip')?.focus());
-    const heldFocus = await steady(H, 6500);
-    await page.evaluate(() => document.activeElement?.blur());
-    check('conductor: the focus inside holds the loop', heldFocus);
+    // Focus inside (v9: home has no control inside a scene, so the KI demo and its own button).
+    {
+      const kp = await ctx.newPage();
+      await kp.goto(base + '/ki-antwortentwuerfe/', { waitUntil: 'load' });
+      await kp.waitForTimeout(1500);
+      await kp.evaluate(() => document.querySelector('.kidemo').scrollIntoView({ block: 'center' }));
+      await kp.mouse.move(1, 1);
+      const st = () => kp.evaluate(() => document.querySelector('.kidemo').dataset.play);
+      const until = async (v, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (await st() === v) return true; await kp.waitForTimeout(100); } return false; };
+      const ranK = await until('run', 6000);
+      await kp.evaluate(() => document.querySelector('.kidemo__controls .loopctl').focus({ preventScroll: true }));
+      await until('end', 20000);
+      let heldFocus = true;
+      for (let t = 0; t < 6500 && heldFocus; t += 100) { if (await st() === 'run') heldFocus = false; await kp.waitForTimeout(100); }
+      check('conductor: the focus inside holds the loop', ranK && heldFocus, JSON.stringify({ ranK, heldFocus }));
+      await kp.close();
+    }
     // A claim silences the running loop for its length.
     await page.evaluate(() => document.querySelector('.steps-wrap').scrollIntoView({ block: 'center' }));
     await waitFor(P, 'run', 9000);

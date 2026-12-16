@@ -10,19 +10,13 @@ const de = all.find((p) => p.file === 'index.html').html;
 const en = all.find((p) => p.file === 'en/index.html').html;
 const count = (html, re) => (html.match(re) || []).length;
 
-test('problem cards link to the matching package', () => {
-  assert.deepEqual([...de.matchAll(/<a class="pc__link" href="#pkg-(\w+)">Passendes Paket: ([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]),
-    [['launch', 'Launch-Setup'], ['quick', 'Quick-Fix'], ['launch', 'Launch-Setup']]); // Stage 6b: card 1 builds the retry flow
-  assert.match(en, /Matching package: /);
-});
-
-test('hero: chip links to «Über mich», the flow is a picture, no buttons on its nodes (v8.3), its lines for screen readers', () => {
-  assert.match(de, /<a class="hero__chip" href="#about">/);
-  assert.ok(!/hf__btn|hf-line/.test(de + en));
-  assert.match(de, /<text[^>]*>Formular<\/text>[\s\S]*<text[^>]*>ActiveCampaign<\/text>[\s\S]*<text[^>]*>Zahlung<\/text>[\s\S]*<text[^>]*>Kurs offen<\/text>/);
-  assert.match(de, /<ul class="sr-only" role="list"><li>Die Anmeldung kommt herein und wird geprüft\.<\/li>/);
-  assert.match(de, /<li>Der Zugang wird freigeschaltet, ohne Handarbeit\.<\/li>/);
-  assert.match(en, /<li>Payment or instalment is recognised, the invoice goes out\.<\/li>/);
+test('hero: a photo and text, no diagram, no tool names, nothing clickable but the button and the link (v9)', () => {
+  for (const h of [de, en]) {
+    const hero = h.slice(h.indexOf('<section class="hero'), h.indexOf('</section>'));
+    assert.ok(!/hf__btn|hf-line|hero__flow|hero__chip|<svg class="hf/.test(hero));
+    assert.ok(!/ActiveCampaign|Zapier|Stripe|Leadpages/.test(hero.replace(/<[^>]+>/g, ' ')));
+    assert.equal(count(hero, /<(a|button)\b/g), 2);
+  }
 });
 
 // Own contrast test (axe skips text on gradients): every text colour on every surface it sits on.

@@ -7,13 +7,24 @@ import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
-// The screen edges on wide screens (Iva 16.12.2026: small and many instead of a few big objects): an empty layer left
-// and right of the content in every section, drawn by home.css. Three variants to choose from (a figures, b bands,
-// c almost nothing): V9_EDGES=a|b|c node src/build.mjs.
-const EDGES = (typeof process !== 'undefined' && process.env.V9_EDGES) || 'c';
-const withEdges = (html) => html.replace(/<section class="[^"]*"[^>]*>/g, (tag) => `${tag}\n<span class="rim rim--l rim--${EDGES}" aria-hidden="true"></span><span class="rim rim--r rim--${EDGES}" aria-hidden="true"></span>`);
-// A small group of our own icons beside a heading (32 px, phones 26 px; «id:tone» where the icon's own tone is the section's colour).
-const accents = (ids) => `<span class="acc" aria-hidden="true">${ids.map((x) => { const [id, tone] = x.split(':'); return icon(id, { size: 32, tone }); }).join('')}</span>`;
+// Small figures (Iva 16.12.2026): a few hand-placed details from our own icons, never a pattern, no clicks, static.
+// EDGES: beside the content on wide screens only (home.css). Per section [icon, side, x, y, size, turn]: x in % of the
+// free margin from the window's edge, y in % of the section. None beside the menu bar or the big photo.
+const EDGES = {
+  hero: [['mail', 'l', 34, 38, 32, -8], ['key', 'l', 66, 76, 32, 12]],
+  services: [['form', 'l', 62, 14, 32, 6], ['tag', 'l', 18, 39, 24, -10], ['receipt', 'l', 70, 66, 32, -6], ['unlock', 'l', 30, 90, 32, 8], ['card', 'r', 48, 26, 32, -9], ['mail-star', 'r', 20, 55, 40, 7], ['calendar', 'r', 72, 82, 32, 5]],
+  references: [['calendar', 'l', 24, 24, 32, -7], ['mail', 'l', 68, 62, 32, 9], ['tag', 'r', 60, 36, 32, 8], ['blocks', 'r', 26, 80, 32, -5]],
+  about: [['card', 'l', 58, 30, 32, 8], ['unlock', 'l', 22, 74, 24, -8], ['form', 'r', 30, 22, 32, -5], ['key', 'r', 66, 68, 32, -12]],
+  process: [['receipt', 'l', 30, 34, 32, 6], ['tag', 'l', 70, 80, 24, -8], ['mail', 'r', 56, 56, 32, 8]],
+  projects: [['calendar', 'l', 64, 50, 32, 6], ['card', 'r', 26, 34, 32, -8], ['unlock', 'r', 70, 78, 24, 8]],
+  faq: [['key', 'l', 26, 46, 32, 10], ['form', 'r', 62, 66, 32, -6]],
+  contact: [['mail', 'l', 60, 16, 32, -8], ['blocks', 'l', 22, 44, 32, 5], ['tag', 'l', 66, 74, 24, 9], ['receipt', 'r', 30, 22, 32, 7], ['unlock', 'r', 68, 50, 32, -7], ['card', 'r', 24, 84, 32, 8]],
+};
+const edge = (list) => `<span class="rim" aria-hidden="true">${list.map(([id, side, x, y, size, turn]) => icon(id, { size, tone: null }).replace('class="i ', `style="--x:${x / 100};--y:${y}%;--turn:${turn}deg" class="rim__fig rim__fig--${side} i `)).join('')}</span>`;
+const withEdges = (html) => html.replace(/<section class="([^"]*)"[^>]*>/g, (tag, cls) => { const key = /id="([^"]+)"/.exec(tag)?.[1] ?? (/\bh9\b/.test(cls) ? 'hero' : ''); return EDGES[key] ? `${tag}\n${edge(EDGES[key])}` : tag; });
+// Inside the content: one to three figures of a section, beside a heading, a line or in the free corner of a card
+// («id:tone» where the icon's own tone is the section's colour).
+const accents = (ids, cls = '') => `<span class="acc${cls && ` ${cls}`}" aria-hidden="true">${ids.map((x) => { const [id, tone] = x.split(':'); return icon(id, { size: 32, tone }); }).join('')}</span>`;
 
 // The big photo: 4:5 beside the text, 5:4 on top on phones (the face large in both). It is the LCP picture.
 const set = (name, sizes, ext) => sizes.map((w) => `/assets/img/${name}-${w}.${ext} ${w}w`).join(', ');
@@ -53,8 +64,7 @@ function offer(t, config, it, { line, sub = '', link }) {
 <p class="offer__line">${esc(line)}</p>
 <div class="offer__actions">
 <a class="btn btn--sm btn--primary" href="${esc(`${t.paths.home}?paket=${it.id}#contact`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
-<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[1])}</a>
-</div>
+${link[0] ? `<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[1])}</a>\n` : ''}</div>
 </div>`;
 }
 
@@ -68,7 +78,7 @@ function entries(t, config) {
 <div class="wrap">
 <div class="section__head">
 <h2 id="services-title" data-enter="lines">${accent(v.h2)}</h2>
-${accents(['form:lav', 'card', 'receipt', 'unlock', 'mail-star'])}
+${accents(['card', 'unlock', 'mail-star'])}
 </div>
 <div class="entries" id="pricing">
 <article class="entry entry--fix card">
@@ -98,7 +108,7 @@ function proof(t) {
   const card = (cls, logo, quote, extra, href) => `<li class="voice card ${cls}">
 ${logo}
 ${quote}${extra ? `
-<p class="voice__result">${esc(extra)}</p>` : ''}
+<p class="voice__result">${accents(['form'])}<span>${esc(extra)}</span></p>` : accents(['blocks'], 'voice__corner')}
 <a class="text-link voice__more" href="${href}">${esc(v.more)}<span class="sr-only">: ${esc(cls === 'voice--claudia' ? 'Claudia Witticke' : 'Alexandra Fry')}</span></a>
 </li>`;
   return `<section class="section refs bg-pist edge" id="references" aria-labelledby="refs-title">
@@ -125,7 +135,10 @@ function about(t) {
 <img src="/assets/img/about-340.jpg" srcset="${set('about', [340, 680], 'jpg')}" sizes="${sizes}" width="340" height="425" loading="lazy" decoding="async" alt="${esc(v.photoAlt)}">
 </picture></div>
 <div class="a9__text">
+<div class="a9__head">
 <h2 id="about-title" data-enter="lines">${accent(v.h2)}</h2>
+${accents(['receipt', 'tag'])}
+</div>
 <p>${esc(v.text)}</p>
 <ul class="aboutrow__chips" role="list">${v.chips.map((x) => `<li class="trust">${esc(x)}</li>`).join('')}</ul>
 </div>
@@ -139,7 +152,6 @@ function steps(t) {
 <div class="wrap">
 <div class="section__head">
 <h2 id="process-title" data-enter="lines">${accent(t.process.h2)}</h2>
-${accents(['mail', 'calendar', 'blocks:peach', 'key'])}
 </div>
 <div class="steps-wrap demo" data-demo="process">
 <span class="steps__line" aria-hidden="true"><span></span></span>
@@ -168,7 +180,7 @@ function tryIt(t) {
 <div class="wrap">
 <div class="section__head">
 <h2 id="projects-title" data-enter="lines">${accent(p.h2)}</h2>
-${accents(['tap', 'sliders', 'offer'])}
+${accents(['tap', 'sliders'])}
 </div>
 <ul class="tiles" role="list" data-enter="stagger">
 ${p.tryItems.filter((x) => !x.external).map(tile).join('\n')}
@@ -184,7 +196,7 @@ function faq(t) {
 <div class="wrap faq__wrap">
 <div class="faq__head">
 <h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
-<a class="faq__more text-link" href="#contact">${esc(t.s4.faq.missing)}</a>
+<p class="faq9__ask">${accents(['mail'])}<a class="faq__more text-link" href="#contact">${esc(t.s4.faq.missing)}</a></p>
 </div>
 <div class="faq9">
 ${HOME_FAQ.map((i) => `<details class="faq__item" id="faq-${i + 1}">
@@ -205,7 +217,7 @@ export function home(t, config) {
     steps(t),
     tryIt(t),
     faq(t),
-    contact(t, config),
+    contact(t, config).replace(/<h2 class="contact__title"[\s\S]*?<\/h2>/, (h2) => `<div class="contact9__head">${h2}\n${accents(['mail-star'])}</div>`),
     `<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>${esc(t.hero.floatCta || t.hero.primary)}</a>`,
   ].join('\n'));
 }

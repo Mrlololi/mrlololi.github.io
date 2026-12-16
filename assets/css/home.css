@@ -38,7 +38,7 @@
 .entries__else { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin-top: var(--space-5); font-weight: 700; }
 .entries__tax { max-width: var(--content); margin-top: var(--space-2); }
 @media (min-width: 960px) {
-  .entries { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .entries { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: start; }
   .entry { grid-template-rows: auto auto 1fr; padding: var(--space-6); }
   .entry__offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entry--launch { grid-template-rows: auto 1fr auto; }
@@ -54,7 +54,7 @@
 .voice .quote { padding: 0; border: 0; background: none; }
 .voice__result { padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .voice__more { margin-top: auto; }
-@media (min-width: 800px) { .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .voice { padding: var(--space-6); grid-template-rows: auto auto 1fr auto; } .voice--alex { grid-template-rows: auto 1fr auto; } }
+@media (min-width: 800px) { .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .voice { padding: var(--space-6); grid-template-rows: auto auto 1fr auto; } .voice--alex { grid-template-rows: auto 1fr auto; } }
 
 /* About: photo and one paragraph. */
 .a9 { display: grid; gap: var(--space-5); align-items: center; }
@@ -83,31 +83,27 @@
 .voice .quote figcaption { margin-top: var(--space-1); }
 .entry--launch .offer__actions { flex-direction: column; align-items: flex-start; }
 
-/* Small groups of icons beside a heading. */
-.services .section__head, .process .section__head, .projects .section__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
-.acc { display: inline-flex; gap: var(--space-3); }
+/* Small figures inside the content: beside a heading or a line, in the free corner of a card. Static, no clicks. */
+.services .section__head, .projects .section__head, .a9__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.acc { display: inline-flex; flex: none; gap: var(--space-3); pointer-events: none; }
 .acc .i { opacity: 0.8; }
 .acc .i:nth-child(even) { transform: translateY(0.3rem); }
-@media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } }
+.voice { position: relative; }
+.voice__result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+.voice__corner { position: absolute; right: var(--space-5); bottom: var(--space-5); }
+.faq9__ask { display: flex; align-items: center; gap: var(--space-3); }
+.contact9__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); }
+.contact9__head .acc { margin-bottom: 0.5rem; }
+.contact9__head .i { width: 2.5rem; height: 2.5rem; --i-stroke: 1.4; }
+@media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } .contact9__head .i { width: 2rem; height: 2rem; } }
 
-/* Screen edges of wide screens (three variants to choose from, V9_EDGES): never under text, no clicks, static. */
+/* Wide screens: a few figures beside the content, low contrast. The margin ends 1rem before the content. */
 .rim { display: none; }
-@media (min-width: 1360px) {
-  .rim { display: block; position: absolute; top: 0; bottom: 0; width: calc((100% - var(--max)) / 2 - 1rem); pointer-events: none; overflow-anchor: none; }
-  .rim--l { left: 0; border-top-left-radius: inherit; } .rim--r { right: 0; border-top-right-radius: inherit; }
-  /* Soft ends, so no figure is cut at a section edge; every section starts the pattern somewhere else. */
-  .rim--a { --y: 0px; background-repeat: repeat-y; -webkit-mask-image: linear-gradient(transparent 1rem, #000 5rem, #000 calc(100% - 5rem), transparent calc(100% - 1rem)); mask-image: linear-gradient(transparent 1rem, #000 5rem, #000 calc(100% - 5rem), transparent calc(100% - 1rem)); }
-  main > :nth-child(2) .rim--a { --y: 250px; } main > :nth-child(3) .rim--a { --y: 490px; } main > :nth-child(4) .rim--a { --y: 130px; }
-  main > :nth-child(5) .rim--a { --y: 610px; } main > :nth-child(6) .rim--a { --y: 370px; } main > :nth-child(7) .rim--a { --y: 40px; } main > :nth-child(8) .rim--a { --y: 300px; }
-  .rim--a.rim--l { background-image: url("/assets/img/edges/a-l.svg"); background-position: right calc(40px + var(--y)); }
-  .rim--a.rim--r { background-image: url("/assets/img/edges/a-r.svg"); background-position: left calc(20px + var(--y)); }
-  .rim--b { background-color: var(--rim, var(--lav)); opacity: 0.7; -webkit-mask-size: 100% 900px, 100% 100%; mask-size: 100% 900px, 100% 100%; -webkit-mask-repeat: repeat-y, no-repeat; mask-repeat: repeat-y, no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; --fade: linear-gradient(transparent, #000 9rem, #000 calc(100% - 9rem), transparent); }
-  .rim--b.rim--l { -webkit-mask-image: url("/assets/img/edges/b-l.svg"), var(--fade); mask-image: url("/assets/img/edges/b-l.svg"), var(--fade); }
-  .rim--b.rim--r { -webkit-mask-image: url("/assets/img/edges/b-r.svg"), var(--fade); mask-image: url("/assets/img/edges/b-r.svg"), var(--fade); }
-  .rim--c { background-repeat: no-repeat; }
-  .rim--c.rim--l { background-image: url("/assets/img/edges/c-l.svg"); background-position: right 60px; }
-  .rim--c.rim--r { background-image: url("/assets/img/edges/c-r.svg"); background-position: left 40px; }
-  .bg-pink { --rim: var(--lav); } .bg-pist { --rim: var(--sec-paper); } .bg-peach { --rim: var(--pink); } .bg-blue { --rim: var(--lav); } .bg-lav { --rim: var(--pink); } .bg-paper { --rim: var(--peach); } .bg-hero { --rim: var(--peach); }
+@media (min-width: 1440px) {
+  .rim { --free: calc((100% - var(--max)) / 2 - 1rem); display: block; position: absolute; inset: 0; pointer-events: none; overflow-anchor: none; }
+  .rim__fig { --i-fill: var(--card); position: absolute; top: var(--y); opacity: 0.34; transform: translateY(-50%) rotate(var(--turn)); }
+  .rim__fig--l { left: calc((var(--free) - 2.5rem) * var(--x)); }
+  .rim__fig--r { right: calc((var(--free) - 2.5rem) * var(--x)); }
   /* The strong clouds of v8.1 go: calm section colours. */
   main > .section.edge { background-image: none; }
   main > .bg-hero { background-image: var(--sec-hero); }

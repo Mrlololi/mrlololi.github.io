@@ -39,20 +39,23 @@ test('1. ActiveCampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no s
   }
 });
 
-test('2. home hero: «Preise ansehen» and «Beispiel-Protokoll ansehen» sit side by side under the CTA (v8 Phase 3, Sichtprüfung 12)', () => {
-  const h = by['index.html'];
-  assert.ok(h.includes('<p class="hero__proof">'));
-  assert.ok(h.includes(`<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen</a> <a class="text-link hero__report" href="${R}">Beispiel-Protokoll ansehen</a></p>`));
-  assert.ok(by['en/index.html'].includes(`<p class="hero__links"><a class="text-link" href="#pricing">See pricing</a> <a class="text-link hero__report" href="${R}">See a sample report (in German)</a></p>`));
+test('2. home: «Preise ansehen» beside the button of the first screen, «Beispiel-Protokoll ansehen» with the Launch-Generalprobe (v9)', () => {
+  for (const [f, prices, report] of [['index.html', 'Preise ansehen', 'Beispiel-Protokoll ansehen'], ['en/index.html', 'See pricing', 'See a sample report (in German)']]) {
+    const h = by[f];
+    assert.ok(h.includes('<p class="hero__proof">'));
+    assert.match(h, new RegExp(`<a class="btn btn--primary" href="#contact">[^<]+</a>\\n<a class="text-link" href="#services">${prices}</a>`));
+    const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
+    assert.ok(c.includes(`<a class="text-link offer__more" href="${R}">${report}</a>`), f);
+  }
 });
 
-test('3. Launch-Generalprobe card: buyer sentence (v8.3), no access line, no «Lesezugriff»; 490 € fix, talk, 1-2 fixes and crediting', () => {
+test('3. Launch-Generalprobe on home: buyer sentence (v8.3), no access line, no «Lesezugriff»; 490 € fix and crediting', () => {
   const h = by['index.html'];
   const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
-  assert.ok(c.includes('Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.') && c.includes('Kompletter Testkauf im Testmodus, bis in den Kurs hinein.'));
+  assert.ok(c.includes('Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.') && c.includes('490 € fix'));
   assert.ok(!h.includes('access-line') && !h.includes('Ich bitte Sie nie um Ihr Passwort'));
-  assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.') && c.includes('Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'));
   assert.ok(h.includes('Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.'));
+  assert.ok(by['musterbericht/technik-check/index.html'].includes('Sonst ändere ich nichts ohne Ihre Zustimmung.'), 'one or two small fixes, nothing else without approval');
   for (const [f, x] of Object.entries(by)) assert.ok(!/Lesezugriff|read access/.test(x), f);
 });
 

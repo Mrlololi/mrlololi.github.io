@@ -11,36 +11,23 @@ import { scan, RULES } from '../src/qa/wortfilter.mjs';
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 const home = by['index.html'];
 
-test('1. home: one teaser card (tool and report) instead of the run-log; no Language Starter, no GeoAPP; KI demo stays', () => {
-  assert.ok(home.includes('<div class="rl-teaser card">\n<p><a class="text-link" href="/werkzeuge/ein-kauf/">Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren</a></p>\n<p><a class="text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a></p>\n</div>'));
-  for (const h of [home, by['en/index.html']]) {
-    assert.ok(!h.includes('<li class="rl__step') && !h.includes('class="vtabs'));
+test('1. home: no run-log, no Language Starter, no GeoAPP; tool and report as two tiles (v9); the KI demo stays on its page', () => {
+  for (const h of [home, by['en/index.html']].map((x) => x.slice(x.indexOf('<main')))) {
+    assert.ok(!h.includes('<li class="rl__step') && !h.includes('class="vtabs') && !h.includes('rl-teaser'));
     const p = h.slice(h.indexOf('id="projects"'), h.indexOf('id="faq"'));
     assert.ok(!/Language Starter|GeoAPP/.test(p));
-    assert.ok(p.includes('href="https://mrlololi.com/Webprojekte/"'), '«Weitere Projekte» to /Webprojekte/');
-    assert.ok(p.includes('ki-kundenservice/'), 'the KI project stays');
+    assert.ok(p.includes('href="/werkzeuge/ein-kauf/"') && p.includes('href="/musterbericht/technik-check/"'));
   }
   assert.ok(by['ki-antwortentwuerfe/index.html'].includes('id="ki-demo"'), 'the KI demo stays');
 });
 
-test('1. problem cards: the buyer\'s words as headline, the former headline as subline (DE, EN)', () => {
-  const titles = [...home.matchAll(/<h3 class="pc__title">([^<]+)<\/h3>\n<p class="pc__sub">([^<]+)<\/p>/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(titles, [
-    ['Angemeldet, aber nie in der Liste angekommen.', 'Anmeldungen verschwinden zwischen Formular und CRM.'],
-    ['Die Bestätigungsmail liegt im Spam.', 'Launch-Mails landen im Spam.'],
-    ['Rate nicht bezahlt, Kurs trotzdem offen.', 'Die Ratenzahlung ist fehlgeschlagen, der Zugang bleibt trotzdem offen.'],
-  ]);
-  assert.ok(!/<h3 class="pc__title">[^<]*[«»„“"]/.test(home), 'no quote marks');
-  assert.equal((by['en/index.html'].match(/<p class="pc__sub">/g) || []).length, 3);
-});
-
-test('2. reference Claudia Witticke (approved 25.11.2026): named card, no video link (home and service pages)', () => {
-  const card = home.match(/<li class="ref card ref--course ref--claudia[^"]*">[\s\S]*?<\/li>\n<li class="ref card ref--site/)[0];
-  assert.ok(card.includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));
-  assert.ok(!/Ablauf im Video ansehen|href="#video"/.test(card));
+test('2. reference Claudia Witticke (approved 25.11.2026): her quote on home links the full case on /launch-technik/, no video link', () => {
+  const card = home.match(/<li class="voice card voice--claudia">[\s\S]*?<\/li>/)[0];
+  assert.ok(card.includes('href="/launch-technik/"') && !/Ablauf im Video ansehen|href="#video"/.test(card));
   assert.ok(by['launch-technik/index.html'].includes('svc-case--claudia'));
+  assert.ok(by['launch-technik/index.html'].includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));
   assert.ok(by['activecampaign-einrichten/index.html'].includes('svc-card--claudia'));
-  assert.ok(by['index.html'].includes('2026 auch für die Online-Kursanbieterin Claudia Witticke.'), 'the About line stays');
+  assert.ok(home.includes('2026 auch für die Online-Kursanbieterin Claudia Witticke.'), 'the About line stays');
 });
 
 test('3. Ein Kauf: the label on top and at the end, the short tag per panel, step names on the switches, title and meta', () => {

@@ -53,7 +53,7 @@ test('exit: one priced exit from the package data (490 € fix), paket=check and
   assert.equal((main.match(/€/g) || []).length, 1, 'one price in the page body (the JSON-LD priceRange «€€» aside)');
 });
 
-test('head: title (<= 60), description (120-155), WebApplication and BreadcrumbList; the home links the page under the run-log', () => {
+test('head: title (<= 60), description (120-155), WebApplication and BreadcrumbList; the home links the page with a tile', () => {
   // Phase 8: shortened title and description within SERP limits.
   assert.ok(de.einKauf.title.length <= 60 && de.einKauf.description.length >= 120 && de.einKauf.description.length <= 155, `${de.einKauf.title.length} / ${de.einKauf.description.length}`);
   assert.match(html, /<title>Testkauf vor dem Launch: Wenn ein Teil fehlt \| mrlololi<\/title>/);
@@ -62,7 +62,7 @@ test('head: title (<= 60), description (120-155), WebApplication and BreadcrumbL
   assert.match(html, /"@type":"WebApplication","name":"Ein Kauf: Was, wenn ein Teil fehlt\?","url":"https:\/\/mrlololi.com\/werkzeuge\/ein-kauf\/","applicationCategory":"BusinessApplication"/);
   assert.match(html, /"isAccessibleForFree":true,"inLanguage":"de","author":\{"@id":"https:\/\/mrlololi.com\/#iva"\}/);
   assert.match(html, /"@type":"BreadcrumbList"/);
-  assert.ok(by['index.html'].includes(`<p><a class="text-link" href="${P}">Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren</a></p>`)); // R3 teaser card
+  assert.ok(by['index.html'].includes(`<li><a class="tile card" href="${P}">`)); // v9: one of the two tiles
 });
 
 test('word check on the page text (Wortfilter lists for /werkzeuge/ein-kauf/ and the tool scope)', () => {

@@ -21,7 +21,12 @@ test('1a. photos (Iva 5.11): badge and contact from the Hallstatt lake portrait,
     const m = await sharp(readFileSync(root(`assets/img/${f}.jpg`))).metadata();
     assert.deepEqual([m.width, m.height], [w, h], f);
   }
-  assert.match(deHome, /<a class="hero__chip" href="#about"><picture><source type="image\/avif" srcset="\/assets\/img\/avatar-44\.avif 1x, \/assets\/img\/avatar-88\.avif 2x">/);
+  // v9: the big photo of the first screen, the file Iva named (hero-hallstatt.jpg), without metadata.
+  for (const [f, w, h] of [['hero-iva-560', 560, 700], ['hero-iva-1080', 1080, 1350], ['hero-iva-m-400', 400, 320], ['hero-iva-m-800', 800, 640]]) {
+    for (const ext of ['avif', 'webp', 'jpg']) assert.ok(existsSync(root(`assets/img/${f}.${ext}`)), `${f}.${ext}`);
+    const m = await sharp(readFileSync(root(`assets/img/${f}.jpg`))).metadata();
+    assert.deepEqual([m.width, m.height, m.exif, m.iptc, m.xmp], [w, h, undefined, undefined, undefined], f);
+  }
   assert.match(deHome, /<img src="\/assets\/img\/about-340\.jpg"[^>]*width="340" height="425"/);
   assert.ok(!deHome.includes('about__second'), 'no second photo in «Über mich»');
   // Design v7 Stage 4 (UX-07): ONE photo of Iva in Kontakt (round avatar in .contact__card, no duplicate .contact__iva).
@@ -40,7 +45,7 @@ test('1a. OG cards and Person.image stay as they were', async () => {
 });
 
 test('2/6. one video element, chapters inside the transcript, controls only after the first play', () => {
-  const h = deHome;
+  const h = byFile['launch-technik/index.html'];
   assert.equal((h.match(/<video\b/g) || []).length, 1);
   assert.match(h, /data-media="\(orientation: portrait\) and \(max-width: 767px\)"/);
   assert.match(h, /<source media="\(orientation: portrait\) and \(max-width: 767px\)" type="image\/webp" srcset="\/assets\/video\/anmeldung-9x16\.webp"/);

@@ -101,7 +101,7 @@ test('JSON-LD: a CreativeWork by the Person, about the Launch-Generalprobe, the 
 test('links to the report: home (DE, EN), the service pages (DE, EN) and /werkzeuge/ein-kauf/; no other page', () => {
   const linking = Object.entries(by).filter(([f, h]) => f !== 'musterbericht/technik-check/index.html' && h.includes('href="/musterbericht/technik-check/"')).map(([f]) => f).sort();
   assert.deepEqual(linking, ['activecampaign-einrichten/index.html', 'e-mails-landen-im-spam/index.html', 'en/activecampaign-setup/index.html', 'en/ai-reply-drafts/index.html', 'en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/index.html', 'en/one-page-website/index.html', 'index.html', 'ki-antwortentwuerfe/index.html', 'launch-technik/index.html', 'website-one-pager/index.html', 'werkzeuge/ein-kauf/index.html']);
-  assert.ok(by['index.html'].includes('<a class="item__more item__report" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
+  assert.ok(by['index.html'].includes('<a class="text-link offer__more" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   assert.ok(by['activecampaign-einrichten/index.html'].includes('<a class="text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   const ek = by['werkzeuge/ein-kauf/index.html'];
   assert.match(ek, /<h2>Wenn Sie das nicht selbst prüfen möchten<\/h2>\n<p>[^<]+<\/p>\n<p><a class="text-link" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);

@@ -177,14 +177,13 @@ export async function checkStage6(browser, base) {
     // (no addStyleTag here: it waits for a load event that never comes without JS)
     const r = await page.evaluate(() => ({
       attrs: document.querySelectorAll('[data-play]').length,
-      card3: document.querySelector('.fixdemo--rate .fixdemo__art').innerText,
-      checks: [...document.querySelectorAll('.hf__check')].map((c) => getComputedStyle(c).opacity),
-      count: document.querySelector('.sig__n').textContent,
+      offers: [...document.querySelectorAll('.offer')].filter((o) => o.getBoundingClientRect().height > 60).length,
+      steps: [...document.querySelectorAll('.steps .step')].filter((o) => getComputedStyle(o).opacity === '1').length,
+      faq: [...document.querySelectorAll('#faq .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length,
+      photo: document.querySelector('.hero img').getBoundingClientRect().width > 200,
     }));
     check('no JS: no demo state set', r.attrs === 0, String(r.attrs));
-    check('no JS: card 3 solved (quiet «Rate 2 fehlgeschlagen», then «Rate 2 bezahlt»; no red «Kartenzahlung fehlgeschlagen»)', /Rate 2 fehlgeschlagen[\s\S]*Rate 2 bezahlt/.test(r.card3) && !/Kartenzahlung/.test(r.card3), r.card3);
-    check('no JS: hero line lit', r.checks.every((o) => o === '1'), r.checks.join(','));
-    check('no JS: 47/47', r.count === '47', r.count);
+    check('no JS (v9): photo, three offers, three steps and six questions are there', r.photo && r.offers === 3 && r.steps === 3 && r.faq === 6, JSON.stringify(r));
     await page.close();
     await ctx.close();
   }
@@ -208,9 +207,7 @@ export async function checkStage6(browser, base) {
   log('loops');
   // 5. Stage 6c / Design v7 Stage 0: desktop (>= 800 px) runs within 3 s, loops while visible, comes back, pauses;
   // below 800 px (R6 rule, v8.1) NO scene loops: each plays at most once and rests on its end frame.
-  const DEMOS = (w) => [
-    ['/', w >= 1100 ? '.pcs' : '.fixdemo--signup', w >= 1100 ? 21000 : 9000],
-    ['/', '.pkgs-wrap', 12000],
+  const DEMOS = () => [ // v9: one quiet scene on home, the steps
     ['/', '.steps-wrap', 9000],
     ['/ki-antwortentwuerfe/', '.kidemo', 14000],
   ];
@@ -240,7 +237,7 @@ export async function checkStage6(browser, base) {
       // paused, also after a reload.
       const ki = sel === '.kidemo';
       if (!ki) {
-        const art = await page.$(`${sel} ${{ '.pcs': '.fixdemo__art', '.pkgs-wrap': '.viz', '.steps-wrap': '.steps' }[sel] ?? '.fixdemo__art'}`);
+        const art = await page.$(`${sel} .steps`);
         const before = await page.evaluate(() => window.__runs);
         await art.click({ position: { x: 6, y: 6 } });
         const cursor = await art.evaluate((e) => getComputedStyle(e).cursor);
@@ -291,8 +288,8 @@ export async function checkStage6(browser, base) {
       await page.close();
     }
   }
-  // The hero line and the 404 scene: they play from CSS on load, then loop; away and back runs again.
-  for (const [path, sel] of [['/', '.hero__flow'], ['/diese-seite-gibt-es-nicht/', '.nf__scene']]) {
+  // The 404 scene (v9: the hero line left home): it plays from CSS on load, then loop; away and back runs again.
+  for (const [path, sel] of [['/diese-seite-gibt-es-nicht/', '.nf__scene']]) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + path, { waitUntil: 'load' });
     await page.waitForTimeout(9000);
@@ -307,41 +304,41 @@ export async function checkStage6(browser, base) {
   }
 
   log('marquees, slider, run-log, faq, quotes, reveals');
-  // 6. The marquees move and have their buttons.
-  {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    for (const sel of ['.tools__in']) {
-      await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
-      await page.waitForTimeout(900);
-      const x1 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      await page.waitForTimeout(1200);
-      const x2 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      // v8.3: a click on the row does nothing, it goes on.
-      await page.click(`${sel} .marquee`, { position: { x: 10, y: 10 } });
-      await page.mouse.move(2, 2);
-      await page.waitForTimeout(300);
-      const x3 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      await page.waitForTimeout(1000);
-      const x4 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      check(`${sel}: the row moves, also after a click on it`, x2 < x1 - 2 && x4 < x3 - 2, `${x1} -> ${x2}; after the click ${x3} -> ${x4}`);
-    }
-    // Price pictures: each one runs during its chain (3 main cards; v8.3: no 30-day strip).
-    const seen = new Set();
-    for (const chain of ['.pkgs-wrap']) {
-      await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), chain);
-      // Stage 7b: the pointer away from the pictures (a pointer inside holds a loop, conductor v2).
-      await page.mouse.move(2, 2);
-      for (let i = 0; i < 50; i += 1) {
-        for (const k of await page.evaluate(() => [...document.querySelectorAll('.tariff .viz')].filter((v) => v.dataset.play === 'run').map((v) => v.className))) seen.add(k);
-        await page.waitForTimeout(200);
+  // 6. v9 (Iva 16.12.2026, Claudia's feedback): home is quiet. No strip, no pictures that play, no video; the small
+  // figures lie behind the content, never on a text, a button or a photo, and nothing moves them.
+  for (const [w, p] of [[390, '/'], [1280, '/'], [1440, '/'], [1536, '/'], [1920, '/'], [1536, '/en/'], [1920, '/en/']]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+    await page.goto(base + p, { waitUntil: 'load' });
+    await walk(page);
+    await page.addStyleTag({ content: SHOW_ALL });
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => {
+      const box = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width, h: b.height }; };
+      const figs = [...document.querySelectorAll('.rim__fig, .acc > svg, .acc > .i')].filter((e) => e.getBoundingClientRect().width);
+      const nav = box(document.querySelector('.site-header__in'));
+      const range = document.createRange();
+      const texts = [];
+      const tw = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { if (!tw.currentNode.data.trim() || tw.currentNode.parentElement.closest('.sr-only, details:not([open]) > :not(summary), svg')) continue; range.selectNodeContents(tw.currentNode); for (const c of range.getClientRects()) texts.push({ l: c.left, r: c.right, t: c.top, b: c.bottom }); }
+      const solid = [...document.querySelectorAll('main .btn, main input, main textarea, main select, main picture img, main svg.mascot')].filter((e) => e.getBoundingClientRect().width).map(box);
+      const hit = (a, b, m) => a.l - m < b.r && a.r + m > b.l && a.t - m < b.b && a.b + m > b.t;
+      const bad = [];
+      for (const f of figs) {
+        const a = box(f);
+        if (texts.some((t) => hit(a, t, 4))) bad.push(`text ${Math.round(a.l)},${Math.round(a.t + scrollY)}`);
+        if (solid.some((t) => hit(a, t, 8))) bad.push(`button, field or picture ${Math.round(a.l)},${Math.round(a.t + scrollY)}`);
+        if (a.t + scrollY < nav.b + 12) bad.push('beside the menu bar');
+        if (a.w < 14 || a.w > 48) bad.push(`size ${Math.round(a.w)}`);
+        if (getComputedStyle(f).animationName !== 'none' || f.getAnimations().length) bad.push('moves');
       }
-    }
-    check('price pictures: every picture moves (checkout, list, launch)', seen.size >= 3, [...seen].join(' | '));
+      return { n: figs.length, edges: figs.filter((f) => f.matches('.rim__fig')).length, bad: [...new Set(bad)], old: document.querySelectorAll('main video, .marquee, .viz, .fixdemo, .hf-wrap, main img.rand').length };
+    });
+    check(`figures ${p} @${w}: few (${r.n}, at the edges ${r.edges}), static, never on a text, a button, a field or a picture`, r.n >= 8 && r.n <= 60 && (w < 1440 ? r.edges === 0 : r.edges >= 16) && r.bad.length === 0, r.bad.slice(0, 8).join('; '));
+    check(`home ${p} @${w}: no strip, no playing pictures, no video`, r.old === 0, String(r.old));
     await page.close();
   }
   // Design v7 polish (03.12.2026): Variant B header (pill from y=0, never hides, transparent nav list on desktop),
-  // .tools__copy hidden when paused/reduced, and Claudia/Alexandra reference cards aligned via subgrid.
+  // v9: the two quotes stand side by side and level; every card and tile is only as tall as its content (Iva 16.12.2026).
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
@@ -376,38 +373,35 @@ export async function checkStage6(browser, base) {
     await page.evaluate(() => document.getElementById('references').scrollIntoView({ block: 'start' }));
     await page.waitForTimeout(400);
     const refAlign = await page.evaluate(() => {
-      const cards = [...document.querySelectorAll('.refs__list > .ref--scroll')];
-      const tops = (sel) => cards.map((c) => Math.round(c.querySelector(sel).getBoundingClientRect().top));
-      return { h3: tops('h3'), tags: tops('.ref__tools'), browser: tops('.browser'), quote: tops('.quote'), honest: tops('.ref__honest') };
+      const b = [...document.querySelectorAll('.voices > .voice')].map((c) => c.getBoundingClientRect());
+      const slack = [...document.querySelectorAll('.voice, .entry, .offer, .tile, .steps .step')].map((c) => {
+        const inner = [...c.querySelectorAll('*')].filter((e) => !e.closest('.sr-only, .voice__corner') && !e.children.length && e.getBoundingClientRect().height);
+        const gaps = inner.map((e) => e.getBoundingClientRect()).sort((x, y) => x.top - y.top);
+        let y = c.getBoundingClientRect().top; let max = 0;
+        for (const g of gaps) { max = Math.max(max, g.top - y); y = Math.max(y, g.bottom); }
+        return Math.round(Math.max(max, c.getBoundingClientRect().bottom - y));
+      });
+      return { n: b.length, top: Math.abs(b[0].top - b[1].top), apart: b[1].left - b[0].right, slack };
     });
-    const aligned = Object.values(refAlign).every(([a, b]) => Math.abs(a - b) <= 2);
-    check('references subgrid @1440: Claudia and Alexandra rows (title, tags, browser, quote, footer) align horizontally', aligned, JSON.stringify(refAlign));
+    check('quotes @1440: two cards side by side and level; no card or tile on home has an empty stretch over 64 px', refAlign.n === 2 && refAlign.top <= 2 && refAlign.apart >= 12 && Math.max(...refAlign.slack) <= 64, JSON.stringify(refAlign));
     await page.close();
   }
-  {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    const page = await ctx.newPage();
-    await page.goto(base + '/', { waitUntil: 'load' });
-    const copyDisplay = await page.evaluate(() => getComputedStyle(document.querySelector('.tools__copy')).display);
-    check('tools strip (reduced motion): .tools__copy stays display:none (no duplicate block)', copyDisplay === 'none', copyDisplay);
-    await ctx.close();
-  }
-  // R3 (December release): the run-log tab left home; one teaser card leads to /werkzeuge/ein-kauf/ (where the
-  // run-log lives, tested in tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.
+  // v9: two tiles lead to /werkzeuge/ein-kauf/ (where the run-log lives, tested in
+  // tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.
   for (const w of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
     const files = [];
     page.on('request', (r) => { if (/runlog\.js/.test(r.url())) files.push(r.url()); });
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.evaluate(() => document.querySelector('.rl-teaser').scrollIntoView({ block: 'center' }));
+    await page.evaluate(() => document.querySelector('.tiles').scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(1200);
     const r = await page.evaluate(() => {
-      const t = document.querySelector('.rl-teaser');
+      const t = document.querySelector('.tiles');
       const box = t.getBoundingClientRect();
       return { links: [...t.querySelectorAll('a')].map((a) => a.getAttribute('href')), visible: box.height > 0 && getComputedStyle(t).visibility === 'visible', inside: box.right <= innerWidth + 1, tabs: !!document.querySelector('.vtabs, .rl') };
     });
-    check(`teaser @${w}: one card with the tool and the sample report instead of the run-log tab, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/', JSON.stringify(r));
-    check(`teaser @${w}: runlog.js is not loaded on home`, files.length === 0, files.join(' '));
+    check(`tiles @${w}: the tool and the sample report, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/', JSON.stringify(r));
+    check(`tiles @${w}: runlog.js is not loaded on home`, files.length === 0, files.join(' '));
     await page.close();
   }
   // Reduced motion: the tool page shows its run-log at rest (nothing plays) and the switches work.
@@ -423,39 +417,21 @@ export async function checkStage6(browser, base) {
     check('run-log (tool page), reduced motion: nothing plays, one step off, a switch moves it', r.running === 0 && r.pressed === 1 && after === 'zahlung', JSON.stringify({ ...r, after }));
     await ctx.close();
   }
-  // FAQ (Design v7 Stage 4, CHOICE 9 A + C): Iva's round photo + «Antworten von Iva», 3 themes, all 12 collapsed, no mascot speech.
+  // FAQ (v9): six questions, all collapsed, no mascot speech.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.locator('#faq').scrollIntoViewIfNeeded();
     const faqInit = await page.evaluate(() => ({
-      groups: document.querySelectorAll('#faq .faq__group').length,
       items: document.querySelectorAll('#faq .faq__item').length,
       open: document.querySelectorAll('#faq .faq__item[open]').length,
-      byline: document.querySelector('#faq .faq__byline-text')?.textContent || '',
-      photo: Boolean(document.querySelector('#faq .faq__byline img')),
       mascots: document.querySelectorAll('#faq .mascot, #faq .faq__chat').length,
     }));
     await page.locator('#faq summary').nth(3).click();
     const opened = await page.evaluate(() => document.querySelector('#faq .faq__item[open] .faq__a p')?.textContent || '');
-    check('FAQ (CHOICE 9 A + C): Iva photo + byline, 3 themes, 12 collapsed, opens natively, no mascot speech', faqInit.groups === 3 && faqInit.items === 12 && faqInit.open === 0 && /Antworten von Iva/.test(faqInit.byline) && faqInit.photo && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
-    const listFits = await page.evaluate(() => { const l = document.querySelector('.faq__list'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
+    check('FAQ (v9): six questions, collapsed, opens natively, no mascot speech', faqInit.items === 6 && faqInit.open === 0 && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
+    const listFits = await page.evaluate(() => { const l = document.querySelector('.faq9'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
     check('FAQ: every question visible (no inner scroll box)', listFits, String(listFits));
-    await page.close();
-  }
-  // References: the quote stack is fully spread (no overlap) when its centre is at 60 %.
-  {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await walk(page);
-    await page.evaluate(() => { const d = document.querySelector('.refs__more'); if (d) d.open = true; });
-    await page.addStyleTag({ content: SHOW_ALL });
-    const box = await page.evaluate(() => { const r = document.querySelector('.qcards').getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; });
-    await page.evaluate((v) => scrollTo(0, v), box.top + box.h / 2 - 900 * 0.6);
-    await page.waitForTimeout(1500);
-    const rects = await page.evaluate(() => [...document.querySelectorAll('.qcard')].map((c) => { const r = c.getBoundingClientRect(); return [r.left, r.right]; }));
-    const apart = rects.every((r, i) => i === 0 || r[0] >= rects[i - 1][1] - 12);
-    check('references: the quote stack is spread and readable at 60 %', apart, JSON.stringify(rects.map((r) => r.map(Math.round))));
     await page.close();
   }
   // Reveals (Stage 6e): jump to the bottom, then up step by step: every [data-enter] is visible.
@@ -607,7 +583,7 @@ export async function checkStage6(browser, base) {
     await ctx.close();
   }
   // Stage 6f: after each round at least 2.5 s on the end frame; every picture of a chain runs each round (desktop >= 800 px).
-  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
+  for (const [w, sel, parts] of [[1440, '.steps-wrap', null]]) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
@@ -679,45 +655,20 @@ export async function checkStage6(browser, base) {
     await page.evaluate(() => document.querySelector('.motion-toggle').scrollIntoView({ block: 'center' }));
     await page.waitForFunction(() => !document.querySelector('.motion-toggle').hidden);
     await page.click('.motion-toggle');
-    await page.evaluate(() => { window.__r = 0; document.addEventListener('demo:run', () => { window.__r += 1; }, true); document.querySelector('.pkgs-wrap').scrollIntoView({ block: 'center' }); });
+    await page.evaluate(() => { window.__r = 0; document.addEventListener('demo:run', () => { window.__r += 1; }, true); document.querySelector('.steps-wrap').scrollIntoView({ block: 'center' }); });
     await page.waitForTimeout(4000);
     const p1 = await page.evaluate(() => ({ runs: window.__r, running: document.querySelectorAll('[data-play="run"]').length, stored: localStorage.getItem('motion-paused'), label: document.querySelector('.motion-toggle').textContent }));
     await page.reload({ waitUntil: 'load' });
-    await page.evaluate(() => { window.__r = 0; document.addEventListener('demo:run', () => { window.__r += 1; }, true); document.querySelector('.pkgs-wrap').scrollIntoView({ block: 'center' }); });
+    await page.evaluate(() => { window.__r = 0; document.addEventListener('demo:run', () => { window.__r += 1; }, true); document.querySelector('.steps-wrap').scrollIntoView({ block: 'center' }); });
     await page.waitForTimeout(3500);
     const p2 = await page.evaluate(() => window.__r);
     check('global «Bewegung pausieren»: no demo runs, remembered after a reload', p1.runs === 0 && p1.running === 0 && p1.stored === '1' && /abspielen/i.test(p1.label) && p2 === 0, JSON.stringify({ ...p1, p2 }));
     await page.evaluate(() => document.querySelector('.motion-toggle').click());
-    await page.evaluate(() => document.querySelector('.pkgs-wrap').scrollIntoView({ block: 'center' }));
+    await page.evaluate(() => document.querySelector('.steps-wrap').scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(3500);
     const p3 = await page.evaluate(() => window.__r);
     check('global pause off again: demos run again', p3 >= 1, String(p3));
     await page.evaluate(() => { try { localStorage.removeItem('motion-paused'); } catch {} });
-    await page.close();
-  }
-  // R6 (25.11.2026): «Mein Weg» timeline is hidden on phones (<800 px) and draws on desktop (>=800 px).
-  {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    const hidden = await page.evaluate(() => getComputedStyle(document.querySelector('.path')).display === 'none');
-    check('timeline @390: hidden on phones (<800 px, R6)', hidden, String(hidden));
-    await page.close();
-  }
-  {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await walk(page);
-    await page.addStyleTag({ content: SHOW_ALL });
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(500);
-    await page.evaluate(() => document.querySelector('.path').scrollIntoView({ block: 'center' }));
-    const seen = await page.evaluate(async () => {
-      const p = document.querySelector('.path');
-      const vals = new Set();
-      for (let i = 0; i < 40; i += 1) { vals.add(getComputedStyle(p).getPropertyValue('--draw').trim()); await new Promise((r) => setTimeout(r, 80)); }
-      return [...vals];
-    });
-    check('timeline @1280: draws on desktop (values between 0 and 1 seen)', seen.some((v) => Number(v) > 0 && Number(v) < 1) && seen.includes('1.000'), seen.slice(0, 8).join(','));
     await page.close();
   }
   // Nothing shifts when the pause buttons appear (phone, first screen and while the modules load).
@@ -770,7 +721,7 @@ export async function checkStage6(browser, base) {
   for (const playing of [true, false]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36' });
     const page = await ctx.newPage();
-    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.goto(base + '/launch-technik/', { waitUntil: 'load' });
     await page.evaluate(() => document.querySelector('.vid').scrollIntoView({ block: 'center' }));
     await page.waitForFunction(() => !document.querySelector('.vid__play').hidden, null, { timeout: 15000 });
     await page.tap('.vid__play');
@@ -790,7 +741,7 @@ export async function checkStage6(browser, base) {
   {
     const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage();
-    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.goto(base + '/launch-technik/', { waitUntil: 'load' });
     await page.evaluate(() => document.querySelector('.vid').scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(800);
     const r = await page.evaluate(() => { const fr = document.querySelector('.vid__frame').getBoundingClientRect(); return { h: Math.round(fr.height), vh: innerHeight, poster: document.querySelector('.vid__poster img').currentSrc.split('/').pop() }; });
@@ -879,7 +830,7 @@ export async function checkStage6(browser, base) {
     await ctx.close();
   }
   // Stage 6i: scrolling slowly and fast through the whole home page, up and down, with the loops
-  // running at the problem cards and the video: no layout shift after the first paint.
+  // running at the steps: no layout shift after the first paint.
   for (const w of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
     await page.addInitScript(() => {
@@ -889,7 +840,7 @@ export async function checkStage6(browser, base) {
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     const H = await page.evaluate(() => document.body.scrollHeight);
-    const at = await page.evaluate(() => ['problems', 'video'].map((id) => document.getElementById(id).getBoundingClientRect().top + scrollY));
+    const at = await page.evaluate(() => ['services', 'process'].map((id) => document.getElementById(id).getBoundingClientRect().top + scrollY));
     const wheel = async (to, step, ms) => { let y = await page.evaluate(() => scrollY); const dir = Math.sign(to - y); while ((to - y) * dir > 0) { await page.mouse.wheel(0, dir * step); await page.waitForTimeout(ms); y += dir * step; } };
     await page.mouse.move(w / 2, 400);
     for (let r = 0; r < 3; r += 1) {
@@ -907,7 +858,7 @@ export async function checkStage6(browser, base) {
   // Stage 6i: opening and closing «Text des Videos» moves nothing above it.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.goto(base + '/launch-technik/', { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     await page.evaluate(() => { const s = document.querySelector('.vid__text > summary'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 500); });
     await page.waitForTimeout(500);
@@ -920,31 +871,15 @@ export async function checkStage6(browser, base) {
     check('video: opening and closing the transcript moves nothing above it', JSON.stringify(a) === JSON.stringify(b) && JSON.stringify(a) === JSON.stringify(c), JSON.stringify([a, b, c]));
     await page.close();
   }
-  // UX-04 (Design v7 Stage 2): further quotes (Ditoma with logo, CMX) start collapsed under «Weitere Projekte»
-  // and open into a calm non-overlapping 2-column grid (no stacked fan).
-  {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await page.waitForTimeout(800);
-    const closed = await page.evaluate(() => !document.querySelector('.refs__more').open);
-    await page.click('.refs__more-sum');
-    await page.waitForTimeout(400);
-    const rects = await page.evaluate(() => [...document.querySelectorAll('.refs__more .qcard')].map((c) => { const r = c.getBoundingClientRect(); return [r.left, r.right]; }));
-    const apart = rects.length === 2 && rects[1][0] >= rects[0][1] - 4;
-    check('references disclosure (UX-04): collapsed on load, opens to two non-overlapping quote cards', closed && apart, JSON.stringify({ closed, rects: rects.map((r) => r.map(Math.round)) }));
-    await page.close();
-  }
-  // Design v7 Stage 4 (CHOICE 9 A + C): 3 themes, one rounded focus ring, works on phones and without JS.
+  // FAQ: one rounded focus ring, works on phones and without JS.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.locator('#faq').scrollIntoViewIfNeeded();
-    const titles = await page.evaluate(() => [...document.querySelectorAll('#faq .faq__group-title')].map((h) => h.textContent));
-    check('FAQ themes: three grouped headings', titles.join(' | ') === 'Zugang und Sicherheit | Ablauf und Preis | Technik', titles.join(' | '));
     // One focus ring: no outline on the summary, a 3 px ring on the rounded question.
-    await page.focus('#faq-2 > summary'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
+    await page.focus('#faq-3 > summary'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
     const ring = await page.evaluate(() => { const sm = document.activeElement; const it = sm.closest('.faq__item'); return { id: it?.id, summary: getComputedStyle(sm).outlineStyle, item: getComputedStyle(it).outlineStyle + ' ' + getComputedStyle(it).outlineWidth, radius: getComputedStyle(it).borderTopLeftRadius }; });
-    check('FAQ: one rounded focus ring on the question (none on the summary)', ring.id === 'faq-2' && ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '16px', JSON.stringify(ring));
+    check('FAQ: one rounded focus ring on the question (none on the summary)', ring.id === 'faq-3' && ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '16px', JSON.stringify(ring));
     await page.close();
     const ph = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await ph.goto(base + '/', { waitUntil: 'load' });
@@ -956,8 +891,8 @@ export async function checkStage6(browser, base) {
     const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const np = await nj.newPage();
     await np.goto(base + '/', { waitUntil: 'load' });
-    const nojs = await np.evaluate(() => ({ groups: document.querySelectorAll('#faq .faq__group').length, items: [...document.querySelectorAll('.faq__list .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
-    check('FAQ without JS: all 3 themes and 12 questions visible', nojs.groups === 3 && nojs.items === 12, JSON.stringify(nojs));
+    const nojs = await np.evaluate(() => ({ items: [...document.querySelectorAll('#faq .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
+    check('FAQ without JS: all six questions visible', nojs.items === 6, JSON.stringify(nojs));
     await nj.close();
   }
   // Design v7 Stage 0 (nothing ever disappears): at 360, 390 and 1280 px, sample every 100 ms for 15 s
@@ -990,7 +925,7 @@ export async function checkStage6(browser, base) {
         const ticks = Math.round(totalMs / stepMs);
         for (let i = 0; i < ticks; i += 1) {
           if (isHome && i === 45) document.querySelector('#pkg-check')?.scrollIntoView({ block: 'center' });
-          if (isHome && i === 120) document.querySelector('.pcs')?.scrollIntoView({ block: 'center' });
+          if (isHome && i === 120) document.querySelector('.steps-wrap')?.scrollIntoView({ block: 'center' });
           const roots = [...document.querySelectorAll(SCENE_SEL)];
           const checked = new Set();
           for (const root of roots) {

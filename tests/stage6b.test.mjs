@@ -37,30 +37,19 @@ test('softer claims: no «nichts bricht», no «nie Ihr Passwort», no course cl
   assert.equal(de.s6.pricing.cards.quick.bullets[0], 'E-Mail-Zustellung (SPF, DKIM, DMARC)');
 });
 
-test('references: the course card (Claudia Witticke, approved 25.11.2026) with seven tools, honest line and no video link; no out-of-place support line; the H2 like the others', () => {
+test('references: no invented numbers, no out-of-place support line, no video link in the cards (v9)', () => {
   const h = byFile['index.html'];
-  const course = h.match(/<li class="ref card ref--course[^"]*">[\s\S]*?<\/li>\n<li class="ref card ref--site/)[0];
-  for (const tool of ['ActiveCampaign', 'Zapier', 'Leadpages', 'Stripe', 'Quaderno', 'Zoom', 'GrooveHQ']) assert.ok(course.includes(`<li>${tool}</li>`), tool);
-  assert.ok(course.includes('<p class="ref__honest">Zusammenarbeit 2026.</p>'));
-  assert.ok(!course.includes('Ablauf im Video ansehen') && !course.includes('href="#video"'));
+  const refs = h.slice(h.indexOf('id="references"'), h.indexOf('id="about"'));
+  assert.ok(!/Ablauf im Video ansehen|href="#video"|Workflows, 0/.test(refs));
   assert.ok(!h.includes('Daher kenne ich Support-Teams von innen'), 'removed out-of-place support line');
-  assert.match(h, /<h2 id="refs-title" data-enter="lines">Arbeit und <em class="accent">Referenzen<\/em><\/h2>/);
-  assert.ok(!/Workflows, 0/.test(course), 'no invented numbers');
+  assert.match(h, /<h2 id="refs-title" data-enter="lines">Das sagen <em class="accent">Kundinnen<\/em><\/h2>/);
 });
 
-test('prices: WF-16 selector recommends Launch-Generalprobe, no «Weitere Leistungen» rows on home (Stage P)', () => {
-  const h = byFile['index.html'];
-  assert.match(h, /<select class="wf16__select" id="wf16-goal"[^>]*>[\s\S]*meinen nächsten Launch[\s\S]*eine kaputte Verbindung[\s\S]*einen kompletten Neuaufbau/);
-  assert.match(h, /<strong class="wf16__name">Launch-Generalprobe<\/strong>/);
-  assert.equal((h.match(/class="btn btn--secondary btn--sm row__ask"/g) || []).length, 0);
-  assert.ok(!h.includes('id="pkg-support"'), 'Betreuung row replaced by single line in tariff__foot');
-});
-
-test('video: flat posters from the film, a quiet CTA line under the block', () => {
+test('video: flat posters from the film, not on home (v9)', () => {
   const tools = readFileSync(root('src/tools/stage6-images.mjs'), 'utf8');
   assert.match(tools, /video-poster-16x9\.png/);
   assert.ok(!/a_cover\.png/.test(tools), 'no 3D cover poster');
-  assert.match(byFile['index.html'], /<p class="vid__cta"><span>Fragen zu Ihrem Ablauf\?<\/span> <a class="btn btn--secondary btn--sm" href="#contact">Erstgespräch anfragen<\/a><\/p>/);
+  assert.ok(!/class="vid__/.test(byFile['index.html'].slice(byFile['index.html'].indexOf('<main'))), 'v9: the video is on the launch page only');
 });
 
 test('404: the text and links first, then the picture with «Repariert. Hier geht es weiter:» (Stage 6f)', () => {

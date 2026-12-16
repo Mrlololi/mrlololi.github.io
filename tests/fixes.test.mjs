@@ -79,7 +79,7 @@ test('dates come from the content, not from the build day', () => {
 test('external links open in a new tab and say so', () => {
   for (const [page, hint] of [[deHome, '(öffnet in neuem Tab)'], [enHome, '(opens in a new tab)']]) {
     const ext = [...page.matchAll(/<a [^>]*href="(https?:\/\/[^"]+)"[^>]*>[\s\S]*?<\/a>/g)].filter((m) => !m[1].startsWith('https://mrlololi.com/') || m[1].includes('/Webprojekte/'));
-    assert.ok(ext.length >= 4, `${ext.length} external links`);
+    assert.ok(ext.length >= 2, `${ext.length} external links`);
     for (const [a] of ext) {
       assert.match(a, /target="_blank"/, a);
       assert.match(a, /rel="(me )?noopener"/, a); // Stage 7b-S: rel="me" on Iva's own profiles
@@ -115,8 +115,6 @@ test('wording: new strings exist in DE and EN alike', () => {
     assert.ok(!/Cart-Open|cart open|\(DSGVO\)\.|\(GDPR\)\.|Strecke/.test(JSON.stringify(t)));
   }
   assert.match(deHome, /<p class="contact__free">Kostenloses Erstgespräch, 30 Minuten\.<\/p>/);
-  assert.match(deHome, /„\[…\] halten wir Iva Tsatskrialashvili/);
-  assert.match(deHome, /Übersetzung: „Er war außerdem sehr anpassungsfähig/);
   assert.match(enHome, /subject=Enquiry%20via%20mrlololi\.com/);
 });
 

@@ -18,7 +18,7 @@ const js = (f) => readFileSync(new URL(`../assets/js/${f}`, import.meta.url), 'u
 // header and the footer (WCAG 2.2.2); text controls only on the KI demo
 // and the run-log.
 test('pause: no button on the pictures, the global toggle in header and footer, text controls only on the two demos', () => {
-  for (const sel of ['data-demo="hero"', 'data-demo="tools"', 'data-demo="prices"', 'data-demo="process"', 'data-demo="about"']) assert.ok(deHome.includes(sel), sel);
+  assert.deepEqual([...deHome.matchAll(/data-demo="(\w+)"/g)].map((m) => m[1]), ['process'], 'v9: one quiet scene on home');
   for (const f of ['index.html', 'en/index.html', '404.html']) assert.ok(!/class="loopctl/.test(byFile[f]), f);
   for (const f of ['index.html', 'en/index.html', 'impressum/index.html', '404.html']) assert.equal((byFile[f].match(/<button class="motion-toggle/g) || []).length, 2, f);
   assert.match(deHome, /<button class="motion-toggle btn btn--secondary btn--sm motion-toggle--head" type="button" aria-pressed="false"/);
@@ -44,19 +44,14 @@ test('loops.js: loop while visible, pause kept for the visit, no cap on plays', 
   assert.match(l, /distance\(a\) - distance\(b\)/);
 });
 
-test('tool row: marquee again with its copy hidden from screen readers; the label inside the band', () => {
-  assert.match(deHome, /<div class="wrap tools__in demo" data-demo="tools">\n<p class="tools__label" id="tools-title">Ich arbeite mit<\/p>\n<div class="marquee">/);
-  assert.match(deHome, /<ul class="tools__list tools__copy" role="list" aria-hidden="true">/);
-  assert.ok(!/0\.06 \* innerHeight/.test(js('motion.js')), 'no upward drift on any section');
+test('no upward drift on any section', () => {
+  assert.ok(!/0\.06 \* innerHeight/.test(js('motion.js')));
 });
 
-test('prices (Stage 3 + Stage P): MRL-05 scanner, EXT-09 thread, Quick-Fix card, no 30-day strip since v8.3 (no One-Pager/KI rows on home)', () => {
-  for (const c of ['viz--quick', 'viz--scan', 'viz--thread']) assert.ok(deHome.includes(c), c);
+test('offers: no pictures, no 30-day strip, the card is not one big link (v9)', () => {
   const homeBody = deHome.slice(deHome.indexOf('<main'), deHome.indexOf('</main>'));
-  assert.ok(!homeBody.includes('viz--site') && !homeBody.includes('viz--chat'), 'Stage P: One-Pager and KI rows removed from home');
-  assert.match(deHome, /<span class="scan-ex">Beispiel<\/span>[\s\S]*<span class="scan-beam"><\/span>[\s\S]*Formular[\s\S]*SPF &amp; Mail[\s\S]*geprüft[\s\S]*Kurszugang/);
-  assert.ok(!deHome.includes('class="days"'));
-  assert.ok(!/item__cta::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8')), 'the price card is not one big link (calm cursor)');
+  assert.ok(!/class="viz|class="days"/.test(homeBody));
+  assert.ok(!/(item__cta|offer__actions[^{]*)::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8') + readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8')));
 });
 
 test('problems: directly the three problem cards under H2 (wires and .cable archived in _alt/)', () => {
@@ -68,10 +63,9 @@ test('problems: directly the three problem cards under H2 (wires and .cable arch
 
 // R3 (December release): the embedded run-log became one teaser card (the tool page and the sample report);
 // runlog.js stays for /werkzeuge/ein-kauf/.
-test('run-log: home shows the teaser card instead of the embedded run-log (R3 / v8 unified report label)', () => {
-  for (const [h, tool, report] of [[deHome, 'Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren', 'Beispiel-Protokoll ansehen'], [byFile['en/index.html'], 'What happens when a step is missing? Try it yourself (in German)', 'See a sample report (in German)']]) {
+test('run-log: not on home, not linked there; its beat is the kit\'s', () => {
+  for (const h of [deHome, byFile['en/index.html']]) {
     assert.ok(!h.includes('class="vtabs') && !h.includes('<li class="rl__step'), 'no tabs, no run-log');
-    assert.ok(h.includes(`<div class="rl-teaser card">\n<p><a class="text-link" href="/werkzeuge/ein-kauf/">${tool}</a></p>\n<p><a class="text-link" href="/musterbericht/technik-check/">${report}</a></p>\n</div>`));
     assert.ok(!/runlog\.(css|js)/.test(h), 'runlog.js is not linked in the page');
   }
   const r = js('runlog.js');
@@ -85,32 +79,15 @@ test('old run-log behind «Ablauf selbst ausprobieren» (Stage 6e): kept in src/
   assert.ok(readFileSync(new URL('../src/_alt/stage6e/runlog.js', import.meta.url), 'utf8').includes('export function open'));
 });
 
-test('«Über mich» row: what clients can rely on; no access chip since v8.3', () => {
-  assert.match(deHome, /<div class="aboutrow demo" data-demo="about"/);
-  // Stage 6f: static chips, no marquee copy.
-  for (const x of de.s6.e.aboutRow) assert.ok(deHome.includes(`<li class="trust">${x}</li>`), x);
-  assert.ok(!/aboutrow[\s\S]{0,400}marquee/.test(deHome.slice(deHome.indexOf('class="aboutrow'), deHome.indexOf('class="aboutrow') + 900)));
-  assert.ok(!/Passwor|password/.test(JSON.stringify([de.s6.e.aboutRow, en.s6.e.aboutRow])));
+test('«Kurz über mich» chips: fixed prices and the two languages, nothing about passwords (v8.3, v9)', () => {
+  assert.deepEqual([...deHome.matchAll(/<li class="trust">([^<]+)<\/li>/g)].map((m) => m[1]), ['Festpreise', 'Deutsch und Englisch']);
+  assert.deepEqual([...byFile['en/index.html'].matchAll(/<li class="trust">([^<]+)<\/li>/g)].map((m) => m[1]), ['Fixed prices', 'German and English']);
   assert.ok(!/nie Ihr Passwort/.test(deHome) && !/never your password/.test(byFile['en/index.html']));
-  assert.equal(en.s6.e.aboutRow.length, 4);
-  assert.equal(de.s6.e.aboutRow.length, 4);
 });
 
-test('FAQ (Design v7 Stage 4): Iva small round photo, 3 themes, all 12 questions covered, no mascot speech', () => {
-  assert.equal(de.s4.faq.cats.groups.length, 3);
-  assert.equal(de.s4.faq.cats.groups.flatMap(([, ids]) => ids).length, 12);
-  assert.match(deHome, /<div class="faq__byline">[\s\S]*avatar-88\.webp[\s\S]*Antworten von Iva/);
-  assert.ok(!deHome.includes('faq__chat') && !deHome.includes('faq__logik'));
-});
-
-test('references: the long screenshot scrolls in its frame; the stack opens from the first moment', () => {
-  assert.match(deHome, /<div class="browser__view">\n<picture class="case__shot">[\s\S]*case-alexandrafry-long-640/);
-  // Stage 6f: timed, not scrubbed: the screenshot pans through the conductor, the quotes fan out once.
-  assert.match(js('sections.js'), /function browserPan\(\)/);
-  // Stage 6i: stacked while out of view, fanned out one after another on every return.
-  assert.match(js('sections.js'), /box\.classList\.add\('is-fanning'\);\n    box\.classList\.remove\('is-stacked'\);/);
+test('no scroll-scrubbed motion on what people read (the photo reveal stays)', () => {
   const code = js('sections.js').replace(/\/\/.*$/gm, '').replace(/function aboutPhoto[\s\S]*?\n}\n/, '');
-  assert.ok(!/scrub/.test(code), 'no scroll-scrubbed motion on what people read (the photo reveal stays)');
+  assert.ok(!/scrub/.test(code));
 });
 
 test('reveals: once, as soon as any part is on screen, never reversed', () => {

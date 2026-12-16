@@ -22,17 +22,13 @@ test('R6 #7 /qualitaet/ exit button links to /?paket=check&quelle=qualitaet#cont
   assert.ok(by['qualitaet/index.html'].includes('href="/?paket=check&amp;quelle=qualitaet#contact"'));
 });
 
-test('R6 browser checks at 360/390px: circular portraits, zero fade, Mein Weg hidden, Ein Kauf clickable rail icons & 1-screen height, qualitaet exit preselects check', async () => {
+test('R6 browser checks at 360/390px: circular portraits, zero fade, Ein Kauf clickable rail icons & 1-screen height, qualitaet exit preselects check', async () => {
   const srv = await startServer({ root });
   const br = await chromium.launch();
   try {
     const p390 = await br.newPage({ viewport: { width: 390, height: 844 } });
     await p390.goto(srv.url + '/', { waitUntil: 'load' });
     await p390.waitForTimeout(400);
-
-    // #3 Mein Weg hidden < 800px
-    const pathDisp = await p390.evaluate(() => getComputedStyle(document.querySelector('.path')).display);
-    assert.equal(pathDisp, 'none', 'Mein Weg hidden on phone');
 
     // #2 zero opacity < 1 while scrolling at 390px
     const h = await p390.evaluate(() => document.documentElement.scrollHeight - innerHeight);
@@ -52,10 +48,11 @@ test('R6 browser checks at 360/390px: circular portraits, zero fade, Mein Weg hi
     for (const w of [360, 390]) {
       await p390.setViewportSize({ width: w, height: 844 });
       await p390.waitForTimeout(150);
-      const imgs = await p390.evaluate(() => [...document.querySelectorAll('img')].filter((i) => /avatar-|claudia-photo/.test(i.src)).map((i) => {
+      const imgs = await p390.evaluate(() => [...document.querySelectorAll('img')].filter((i) => /avatar-|claudia-photo|alexandra-photo/.test(i.src)).map((i) => {
         const r = i.getBoundingClientRect();
         return { src: i.src.split('/').pop(), rw: Math.round(r.width), rh: Math.round(r.height) };
       }));
+      assert.ok(imgs.length >= 2, `${imgs.length} portraits`);
       for (const im of imgs) assert.ok(Math.abs(im.rw - im.rh) <= 1, `${w}px ${im.src}: ${im.rw}x${im.rh}`);
     }
 
@@ -90,11 +87,6 @@ test('R6 browser checks at 360/390px: circular portraits, zero fade, Mein Weg hi
     }));
     assert.deepEqual(qExit, { paket: 'check', quelle: 'qualitaet', open: true });
 
-    // Desktop check: Mein Weg visible >= 800px
-    const p1280 = await br.newPage({ viewport: { width: 1280, height: 900 } });
-    await p1280.goto(srv.url + '/', { waitUntil: 'load' });
-    assert.notEqual(await p1280.evaluate(() => getComputedStyle(document.querySelector('.path')).display), 'none');
-    await p1280.close();
     await p390.close();
   } finally {
     await br.close();
