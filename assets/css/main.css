@@ -1672,7 +1672,7 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 .scan-nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
 .scan-node { display: grid; justify-items: center; align-content: center; gap: 0.15rem; padding: var(--space-2) var(--space-1); border-radius: var(--radius-field); background: var(--card); border: 1px solid var(--done); text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
 .scan-node--target { background: var(--pist-tint); border-color: var(--done); transition: background-color 0.3s ease, border-color 0.3s ease; }
-.scan-pill { padding: 0.05rem 0.4rem; border-radius: var(--radius-tag); background: var(--done); color: var(--card); font-size: 0.8125rem; font-weight: 700; transition: background-color 0.3s ease; }
+.scan-pill { min-width: 4.5rem; padding: 0.05rem 0.4rem; text-align: center; border-radius: var(--radius-tag); background: var(--done); color: var(--card); font-size: 0.8125rem; font-weight: 700; transition: background-color 0.3s ease; }
 .viz--scan[data-fixed="0"] .scan-node--target { background: var(--pink-tint); border-color: var(--error); }
 .viz--scan[data-fixed="0"] .scan-pill { background: var(--error); }
 .scan-beam { position: absolute; top: 0; bottom: 0; left: 0; width: 2.5rem; background: linear-gradient(90deg, transparent, var(--lav), transparent); border-left: 2px solid var(--lav-ink); visibility: hidden; pointer-events: none; }

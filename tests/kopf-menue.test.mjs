@@ -46,3 +46,7 @@ test('header: backdrop from the top of the window to below the pill once scrolle
     }
   } finally { await br.close(); await srv.close(); }
 });
+
+test('CLS 0: the label in the Launch-Generalprobe picture keeps one width («Check»/«checked»)', () => {
+  assert.match(read('assets/css/main.css'), /\.scan-pill \{ min-width: 4\.5rem;[^}]*text-align: center;/);
+});
