@@ -36,6 +36,13 @@
   --muted: #6E6A78;
   --card: #FFFFFF;
   --sec-paper: #FDF9F6;
+  /* clouds of wide screens (v8.1 point 9): the pastel at 0.7 and its own zero, so a cloud never fades through grey */
+  --haze-peach: rgb(247 220 200 / 0.7); --haze-peach-0: rgb(247 220 200 / 0);
+  --haze-blue: rgb(191 216 238 / 0.7); --haze-blue-0: rgb(191 216 238 / 0);
+  --haze-pist: rgb(207 227 194 / 0.7); --haze-pist-0: rgb(207 227 194 / 0);
+  --haze-lav: rgb(220 211 240 / 0.7); --haze-lav-0: rgb(220 211 240 / 0);
+  --haze-card: rgb(255 255 255 / 0.7); --haze-card-0: rgb(255 255 255 / 0);
+  --haze-pink: rgb(244 201 211 / 0.7); --haze-pink-0: rgb(244 201 211 / 0);
 
   --font-display: "Bricolage Grotesque", "Bricolage Fallback", Arial, sans-serif;
   --font-body: "Atkinson Hyperlegible Next", "Atkinson Fallback", Arial, sans-serif;
