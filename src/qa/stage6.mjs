@@ -375,7 +375,7 @@ export async function checkStage6(browser, base) {
     const refAlign = await page.evaluate(() => {
       const b = [...document.querySelectorAll('.voices > .voice')].map((c) => c.getBoundingClientRect());
       const slack = [...document.querySelectorAll('.voice, .entry, .offer, .tile, .steps .step')].map((c) => {
-        const inner = [...c.querySelectorAll('*')].filter((e) => !e.closest('.sr-only, .voice__corner') && !e.children.length && e.getBoundingClientRect().height);
+        const inner = [...c.querySelectorAll('*')].filter((e) => !e.closest('.sr-only, .voice__corner') && (!e.children.length || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) && e.getBoundingClientRect().height);
         const gaps = inner.map((e) => e.getBoundingClientRect()).sort((x, y) => x.top - y.top);
         let y = c.getBoundingClientRect().top; let max = 0;
         for (const g of gaps) { max = Math.max(max, g.top - y); y = Math.max(y, g.bottom); }
@@ -862,7 +862,7 @@ export async function checkStage6(browser, base) {
     await page.waitForTimeout(1500);
     await page.evaluate(() => { const s = document.querySelector('.vid__text > summary'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 500); });
     await page.waitForTimeout(500);
-    const pos = () => page.evaluate(() => [scrollY, Math.round(document.getElementById('video').getBoundingClientRect().top), Math.round(document.querySelector('.vid__text > summary').getBoundingClientRect().top)]);
+    const pos = () => page.evaluate(() => [scrollY, Math.round(document.querySelector('.vid').getBoundingClientRect().top), Math.round(document.querySelector('.vid__text > summary').getBoundingClientRect().top)]);
     const a = await pos();
     await page.click('.vid__text > summary'); await page.waitForTimeout(400);
     const b = await pos();

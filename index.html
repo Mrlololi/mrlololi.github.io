@@ -49,13 +49,13 @@
 }
 
 /* Two entries: something is broken / a launch is coming. */
-.entries { display: grid; gap: var(--space-5); }
-.entry { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--blue-ink); }
+.entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--blue-ink); }
 .entry--launch { border-top-color: var(--pink-ink); }
 .entry__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .entry__title { font-size: var(--step-2); }
 .entry__mascot { flex: none; display: grid; place-items: center; min-width: var(--target); min-height: var(--target); }
-.entry__mascot .mascot { display: block; width: 3.25rem; height: auto; overflow: visible; }
+.entry__mascot .mascot { display: block; width: 3.5rem; height: auto; overflow: visible; }
 .entry__cases { display: grid; }
 .entry__cases li { padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
 .entry__cases li:first-child { border-top: 1px solid var(--line); }
@@ -81,7 +81,7 @@
 }
 
 /* Proof: two quotes with their logos. */
-.voices { display: grid; gap: var(--space-5); }
+.voices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .voice { display: grid; gap: var(--space-4); align-content: start; justify-items: start; padding: var(--space-5); background: var(--card); }
 .voice .ref__logo, .voice .ref__logo img { display: block; height: 3.75rem; width: auto; }
 .voice--claudia .ref__logo, .voice--claudia .ref__logo img { height: 3rem; }
@@ -96,20 +96,20 @@
 .a9__photo { width: min(60vw, 21rem); }
 .a9__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
 .a9__text { display: grid; gap: var(--space-4); max-width: var(--measure); }
-@media (min-width: 800px) { .a9 { grid-template-columns: 21rem minmax(0, 1fr); gap: var(--space-8); } .a9__photo { width: auto; } }
+@media (min-width: 800px) { .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); gap: var(--space-8); } .a9__photo { width: auto; } }
 
 /* Three steps instead of four. */
 @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .steps__line { right: calc(33.333% - 1.375rem); } }
 
 /* Two small tiles. */
 .tiles { display: grid; gap: var(--space-4); }
-.tile { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-4); align-items: center; height: 100%; padding: var(--space-3); color: var(--ink); text-decoration: none; background: var(--card); }
+.tile { display: grid; grid-template-columns: min(7rem, 40%) minmax(0, 1fr); gap: var(--space-4); align-items: center; height: 100%; padding: var(--space-3); color: var(--ink); text-decoration: none; background: var(--card); }
 .tile img { display: block; width: 100%; height: auto; border-radius: var(--radius-field); border: 1px solid var(--line); }
 .tile__text { display: grid; gap: var(--space-1); }
 .tile__name { font-family: var(--font-display); font-weight: 700; line-height: 1.25; }
 .tile__line { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.45; }
 .tile:hover .tile__name { text-decoration: underline; }
-@media (min-width: 800px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile { grid-template-columns: 11rem minmax(0, 1fr); padding: var(--space-4); } .tile__name { font-size: var(--step-1); } }
+@media (min-width: 800px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile { grid-template-columns: min(11rem, 40%) minmax(0, 1fr); padding: var(--space-4); } .tile__name { font-size: var(--step-1); } }
 
 .faq9 { display: grid; gap: var(--space-2) var(--space-5); align-items: start; }
 @media (min-width: 900px) { .faq9 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -132,11 +132,14 @@
 .contact9__head .i { width: 2.5rem; height: 2.5rem; --i-stroke: 1.4; }
 @media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } .contact9__head .i { width: 2rem; height: 2rem; } }
 
+/* Large text (200 %): long words break instead of pushing the page wide; the figures go when the margin is gone. */
+main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9__head, .contact__main, .contact__main > *, .contact__card, .contact__after { min-width: 0; overflow-wrap: anywhere; }
+
 /* Wide screens: a few figures beside the content, low contrast. The margin ends 1rem before the content. */
 .rim { display: none; }
 @media (min-width: 1440px) {
-  .rim { --free: calc((100% - var(--max)) / 2 - 1rem); display: block; position: absolute; inset: 0; pointer-events: none; overflow-anchor: none; }
-  .rim__fig { --i-fill: var(--card); position: absolute; top: var(--y); opacity: 0.34; transform: translateY(-50%) rotate(var(--turn)); }
+  .rim { --free: calc((100% - var(--max)) / 2 - 1rem); display: block; position: absolute; inset: 0; overflow: clip; pointer-events: none; overflow-anchor: none; }
+  .rim__fig { max-width: max(0px, calc((var(--free) - 3rem) * 9)); --i-fill: var(--card); position: absolute; top: var(--y); opacity: 0.34; transform: translateY(-50%) rotate(var(--turn)); }
   .rim__fig--l { left: calc((var(--free) - 2.5rem) * var(--x)); }
   .rim__fig--r { right: calc((var(--free) - 2.5rem) * var(--x)); }
   /* The strong clouds of v8.1 go: calm section colours. */
