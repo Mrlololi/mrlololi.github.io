@@ -712,7 +712,7 @@ html:not(.js) .brief__preview { display: none; }
 .hero__flow > .loopctl { margin-top: var(--space-2); }
 /* The line: plays on load from CSS on desktop (>= 800 px), again on re-entry (data-play="run");
    Stage 0: ticks clear to grey and nodes unlight while every element stays visible (never opacity 0). */
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   :is(.js .hero__flow:not([data-play]), .hero__flow[data-play="run"]) .hf__node rect { animation: hf-lit 0.45s ease both; }
   :is(.js .hero__flow:not([data-play]), .hero__flow[data-play="run"]) .hf__check circle { animation: hf-check-bg 0.35s var(--ease-soft) both; }
   :is(.js .hero__flow:not([data-play]), .hero__flow[data-play="run"]) .hf__check path { animation: hf-check-ink 0.35s var(--ease-soft) both; }
@@ -728,6 +728,8 @@ html:not(.js) .brief__preview { display: none; }
   .hero__flow[data-play="start"] .hf__check circle { fill: var(--wire); }
   .hero__flow[data-play="start"] .hf__check path { stroke: var(--wire); }
 }
+/* Phones (v8.1): the line and the 404 picture wait for kit/motion.js, which plays them once in view. */
+@media (max-width: 799.98px) { .js :is(.hero__flow, .nf__scene):not([data-play]) * { animation: none !important; } }
 @keyframes hf-lit { from { fill: var(--t); stroke: var(--c); } to { fill: var(--c); stroke: var(--k); } }
 @keyframes hf-check-bg { from { fill: var(--wire); } to { fill: var(--k); } }
 @keyframes hf-check-ink { from { stroke: var(--wire); } to { stroke: var(--card); } }
@@ -809,9 +811,9 @@ html:not(.js) .brief__preview { display: none; }
 .fixdemo[data-play="start"] .spam__folder--spam { background: #FBE7EC; color: #8A2F45; }
 .fixdemo[data-play="start"] .rate__bad { visibility: visible; }
 .fixdemo[data-play="start"] .rate__lock { color: #8A2F45; }
-/* The film (about 3.6 s, desktop >= 800 px): broken first, then fixed; every visible element stays at opacity 1. */
+/* The film (about 3.6 s; phones play it once): broken first, then fixed; every visible element stays at opacity 1. */
 :root { --pop: cubic-bezier(0.3, 1.12, 0.6, 1); }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   .fixdemo[data-play="run"] .sig__lane { animation: lane 0.9s linear calc(var(--i) * 0.18s) both; }
   .fixdemo[data-play="run"] .sig__dot { animation: dot-life 0.9s linear calc(var(--i) * 0.18s) both; }
   .fixdemo[data-play="run"] .sig__lane--lost { animation-name: lane-lost; }
@@ -1096,7 +1098,7 @@ html:not(.js) .kisteps, html:not(.js) .kidemo__controls, html:not(.js) .kidemo__
 .kidemo.is-running .hl:not(.is-on) .hl__tag { visibility: hidden; }
 .kidemo.is-running .kidemo__line:not(.is-on) { color: var(--ink-soft); }
 @media (prefers-reduced-motion: no-preference) {
-  .kidemo.is-running .hl.is-on .hl__tag { animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .kidemo.is-running .hl.is-on .hl__tag { animation: arrive-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
   .kidemo.is-running .kidemo__grid[data-step="2"] .kidemo__arrow path { stroke-dasharray: 1; animation: draw 0.35s ease both; }
   .kidemo.is-running .kidemo__line.is-on { animation: line-on 0.5s ease-out both; }
 }
@@ -1145,7 +1147,7 @@ html:not(.js) .calc__fields { display: none; }
 .nf__card { display: flex; align-items: center; min-height: 3.25rem; height: 100%; padding: var(--space-3) var(--space-4); border-radius: 14px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .nf__card::after { content: "\2192"; margin-inline-start: auto; padding-inline-start: var(--space-3); color: var(--lav-ink); }
 @media (hover: hover) { .nf__card:hover { border-color: var(--lav-ink); color: var(--ink); } }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   /* Stage 0: all three mascots stay visible at opacity 1; the broken line draws repaired, Lösung hops, Live waves. */
   :is(.js .nf__scene:not([data-play]), .nf__scene[data-play="run"]) .nf__fixed { stroke-dasharray: 1; animation: draw 0.35s ease 1.3s both; }
   :is(.js .nf__scene:not([data-play]), .nf__scene[data-play="run"]) .nf__wire { animation: gone 0.01s linear 1.55s forwards; }
@@ -1242,7 +1244,7 @@ html:not(.js) .calc__fields { display: none; }
 .days li::before { content: ""; position: absolute; left: 0; top: -1.6rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--done) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 8.3l2.2 2.2 4.6-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; box-shadow: 0 0 0 3px var(--pist-tint); }
 .days[data-play="start"]::before { transform: scaleX(0); }
 .days[data-play="start"] li::before { background-color: var(--wire); }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   .viz--quick[data-play="run"] .mini-co__bad { visibility: visible; animation: gone 0.01s linear 0.9s forwards; }
   .viz--quick[data-play="run"] .mini-co__ok { animation: arrive-pop 0.35s var(--pop) 0.9s both; }
   .viz--quick[data-play="run"] .mini-co__line { animation: fill-in 0.5s var(--ease-soft) 0.6s both; }
@@ -1719,7 +1721,7 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .access-line__step { flex-direction: column; text-align: center; gap: var(--space-1); }
 }
 .access-line__dot { flex: none; width: 0.9rem; height: 0.9rem; border-radius: var(--radius-pill); background: var(--done); border: 2px solid var(--card); outline: 2px solid var(--done); }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   html.js:not([data-motion="paused"]) .access-line[data-entered] .access-line__dot { animation: access-dot 0.6s var(--ease-soft) 1 both; }
   html.js:not([data-motion="paused"]) .access-line[data-entered] .access-line__step--2 .access-line__dot { animation-delay: 0.4s; }
   html.js:not([data-motion="paused"]) .access-line[data-entered] .access-line__step--3 .access-line__dot { animation-delay: 0.8s; }
@@ -1755,7 +1757,7 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 .viz--scan[data-fixed="0"] .scan-node--target { background: var(--pink-tint); border-color: var(--error); }
 .viz--scan[data-fixed="0"] .scan-pill { background: var(--error); }
 .scan-beam { position: absolute; top: 0; bottom: 0; left: 0; width: 2.5rem; background: linear-gradient(90deg, transparent, var(--lav), transparent); border-left: 2px solid var(--lav-ink); visibility: hidden; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   .viz--scan[data-play="run"] .scan-beam { animation: scan-sweep 1.8s var(--ease-io) 1 both; }
 }
 @keyframes scan-sweep {
@@ -1774,7 +1776,7 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 .viz--thread[data-play="start"] .thread__stem { transform: scaleY(0.15); background: var(--wire); }
 .viz--thread[data-play="start"] .thread__out { border-color: var(--wire); color: var(--ink-soft); }
 .viz--thread[data-play="start"] .thread__badge { background: var(--field); }
-@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+@media (prefers-reduced-motion: no-preference) {
   .viz--thread[data-play="run"] .thread__stem { animation: thread-grow 0.8s var(--ease-soft) 1 both; }
 }
 @keyframes thread-grow { from { transform: scaleY(0.15); background: var(--wire); } to { transform: scaleY(1); background: var(--done); } }

@@ -1,6 +1,6 @@
 // Design v7 Stage 3: the tariff scenes (MRL-05 scanner, EXT-09 thread),
 // lazy-loaded as one separate module when #pricing enters range (IntersectionObserver).
-// Each plays via kit/motion.js (max 3 rounds, rests on end frame, static on phones < 800 px,
+// Each plays via kit/motion.js (max 3 rounds, rests on end frame, once on phones < 800 px,
 // obeys prefers-reduced-motion and global pause). Nothing ever fades to opacity 0.
 import { demo } from './kit/motion.js';
 
@@ -26,6 +26,11 @@ function initTariffScenes() {
     const el = root.querySelector(sel);
     return el && { el, at, ms, extra: extra?.(el) };
   }).filter(Boolean);
+  // v8.1: on a phone the cards stand one below the other, so each picture plays on its own (once, in view).
+  if (matchMedia('(max-width: 799.98px)').matches) {
+    for (const p of parts) demo(p.el, { tap: true, duration: p.ms, reset: () => p.extra?.reset(), finish: () => p.extra?.finish(), play: () => { p.extra?.play(); return p.ms; } });
+    return;
+  }
   let timers = [];
   const clear = () => { timers.forEach(clearTimeout); timers = []; parts.forEach((p) => p.extra?.stop()); };
   const all = (phase) => parts.forEach((p) => {

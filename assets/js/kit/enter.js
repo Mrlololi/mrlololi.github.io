@@ -17,7 +17,12 @@ const SAFETY = 600;
 
 // skip(el): elements another script animates (the SplitText lines on wide home pages, motion.js).
 export function initEnter({ skip = () => false } = {}) {
-  // R6 (25.11.2026): below 800 px no entrance animations at all (content always visible at rest).
+  // R6 (25.11.2026): below 800 px no entrance animations at all (content always visible at rest). v8.1: what
+  // is marked data-enter-phone only gets its data-entered in view (its CSS lights up once, nothing waits hidden).
+  if (matchMedia('(max-width: 799.98px)').matches && !reduceMotion.matches && !motion.paused && 'IntersectionObserver' in window) {
+    const see = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { see.unobserve(e.target); e.target.setAttribute('data-entered', ''); } }), { threshold: 0.6 });
+    document.querySelectorAll('[data-enter-phone]').forEach((el) => see.observe(el));
+  }
   if (reduceMotion.matches || motion.paused || matchMedia('(max-width: 799.98px)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return { adopt() {} };
   const waiting = new Set();
   const busy = new Map(); // section -> running entrances

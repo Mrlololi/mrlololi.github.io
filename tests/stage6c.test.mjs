@@ -34,7 +34,7 @@ test('loops.js: loop while visible, pause kept for the visit, no cap on plays', 
   assert.ok(!/MAX_AUTO/.test(l), 'no cap of two plays');
   assert.match(l, /function cycle\(d\)/);
   // Stage 6f / Design v7 Stage 0: nearest the centre, at least 2.5 s rest, state reset without fade-to-0,
-  // max 3 rounds default, no loops below 800 px, global pause in localStorage.
+  // max 3 rounds default, no loops below 800 px (v8.1: once there), global pause in localStorage.
   assert.match(l, /const MIN_REST = 2500;/);
   assert.match(l, /rounds = 3/);
   assert.match(l, /max-width: 799\.98px/);

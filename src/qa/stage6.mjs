@@ -207,7 +207,7 @@ export async function checkStage6(browser, base) {
 
   log('loops');
   // 5. Stage 6c / Design v7 Stage 0: desktop (>= 800 px) runs within 3 s, loops while visible, comes back, pauses;
-  // below 800 px (R6 rule) NO scene loops at all and every finite scene stays on its end frame.
+  // below 800 px (R6 rule, v8.1) NO scene loops: each plays at most once and rests on its end frame.
   const DEMOS = (w) => [
     ['/', w >= 1100 ? '.pcs' : '.fixdemo--signup', w >= 1100 ? 21000 : 9000],
     ['/', '.pkgs-wrap', 12000],
@@ -253,7 +253,7 @@ export async function checkStage6(browser, base) {
       await page.close();
     }
   }
-  // Design v7 Stage 0 (R6 rule): below 800 px no scene loops at all; scenes show their end frame.
+  // Design v7 Stage 0 (R6 rule), v8.1 (Iva 15.12.2026): below 800 px no scene loops; each plays once in view, then its end frame.
   for (const w of [360, 390]) {
     for (const p of ['/', '/ki-antwortentwuerfe/', '/diese-seite-gibt-es-nicht/']) {
       const page = await browser.newPage({ viewport: { width: w, height: 844 } });
@@ -266,12 +266,14 @@ export async function checkStage6(browser, base) {
       });
       await walk(page);
       await page.waitForTimeout(2500);
+      await walk(page);
+      await page.waitForTimeout(8000);
       const ph = await page.evaluate(() => ({
         runs: window.__sceneRuns,
         states: [...document.querySelectorAll('[data-demo]')].filter((d) => d.dataset.demo !== 'tools').map((d) => `${d.dataset.demo || d.className}:${d.dataset.play || 'none'}`),
       }));
       const allEnd = ph.states.every((s) => s.endsWith(':end') || s.endsWith(':none'));
-      check(`phone ${p} @${w}: no scene loops below 800 px, every scene on end frame`, ph.runs.length === 0 && allEnd, JSON.stringify(ph));
+      check(`phone ${p} @${w}: no scene loops below 800 px, each at most once, every scene on end frame`, new Set(ph.runs).size === ph.runs.length && allEnd, JSON.stringify(ph));
       await page.close();
     }
   }

@@ -82,7 +82,7 @@ export function pricing(t, config) {
 <p class="wf16__row"><label class="wf16__prefix" for="wf16-goal">${esc(w.prefix)}</label><select class="wf16__select" id="wf16-goal" aria-label="${esc(w.label)}">${w.options.map(([id, text]) => `<option value="${id}" data-name="${esc(items[id].name)}">${esc(text)}</option>`).join('')}</select></p>
 <p class="wf16__out" aria-live="polite"><span class="wf16__match">${esc(w.match)}</span> <strong class="wf16__name">${esc(items[firstId].name)}</strong> <a class="btn btn--secondary btn--sm wf16__go" href="${esc(`${t.paths.home}?paket=${firstId}#contact`)}">${esc(w.go)}</a></p>
 </div>`;
-  const access = `<div class="access-line card" data-enter role="group" aria-label="${esc(p.access.label)}">
+  const access = `<div class="access-line card" data-enter data-enter-phone role="group" aria-label="${esc(p.access.label)}">
 <div class="access-line__head">
 <p class="access-line__lead">${esc(p.access.lead)}</p>${p.access.sub ? `
 <p class="access-line__sub small">${esc(p.access.sub)}</p>` : ''}

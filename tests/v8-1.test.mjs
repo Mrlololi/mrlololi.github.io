@@ -190,3 +190,43 @@ test('9. margin objects: none below 1440 px (not fetched), >= 32 px from text an
     }
   });
 });
+
+test('11. phone: each scene plays once in view and keeps its end frame; no fade, no shift; a mascot answers a tap; pause and reduced motion: still', { timeout: 180000 }, async () => {
+  await browse(async (open) => {
+    const trace = (page) => page.evaluate(async () => {
+      const runs = {}, low = new Set(); let cls = 0;
+      document.addEventListener('demo:run', (e) => { const k = e.target.dataset.demo || e.target.className; if (k !== 'tools') runs[k] = (runs[k] || 0) + 1; }, true);
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) cls += e.value; })).observe({ type: 'layout-shift' });
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const look = () => document.querySelectorAll('[data-play] :not(svg *)').forEach((el) => { const c = getComputedStyle(el); if (c.visibility === 'visible' && Number(c.opacity) < 0.9) low.add(el.className.baseVal ?? el.className); });
+      for (let round = 0; round < 2; round += 1) for (let y = 0; y < document.documentElement.scrollHeight; y += 260) { scrollTo(0, y); await wait(260); look(); }
+      await wait(5500);
+      const finite = [...document.querySelectorAll('[data-play]')].filter((e) => e.dataset.demo !== 'tools');
+      return { runs, cls, low: [...low], open: finite.filter((e) => e.dataset.play !== 'end').map((e) => e.className), n: finite.length };
+    });
+    for (const url of ['/', '/en/']) {
+      const page = await open(url, 390);
+      const r = await trace(page);
+      const names = Object.keys(r.runs);
+      assert.ok(['hero', 'fix-signup', 'process', 'about'].every((k) => names.includes(k)), `${url}: ${names}`);
+      assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
+      assert.deepEqual(r.open, [], `${url}: not on the end frame`);
+      assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);
+      assert.ok(r.cls < 0.01, `${url}: CLS ${r.cls}`);
+      await page.evaluate(() => document.querySelector('.footer-mascots').scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(900);
+      await page.touchscreen.tap(...await middle(page, '.footer-mascots'));
+      await page.waitForTimeout(150);
+      assert.ok(await page.evaluate(() => Boolean(document.querySelector('.footer-mascots [data-jumping], .footer-mascots svg[data-jumping]'))), `${url}: a tapped mascot jumps`);
+      await page.context().close();
+    }
+    for (const how of ['reduce', 'pause']) {
+      const page = await open('/', 390, how === 'reduce' ? { reducedMotion: 'reduce' } : {});
+      if (how === 'pause') { await page.evaluate(() => localStorage.setItem('motion-paused', '1')); await page.reload(); }
+      const r = await trace(page);
+      assert.deepEqual(r.runs, {}, how);
+      assert.equal(how === 'pause' ? r.open.length : 0, 0, how);
+      await page.context().close();
+    }
+  });
+});

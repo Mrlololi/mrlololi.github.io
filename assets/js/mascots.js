@@ -24,14 +24,14 @@ export function initMascots() {
     document.querySelector(`.hf__btn--${b.dataset.node}`)?.addEventListener('click', () => jump(svg, 18));
   }
   const flow = document.querySelector('.hero__flow');
-  if (flow && spots.length && !reduceMotion.matches && !motion.paused && matchMedia('(min-width: 800px)').matches) {
+  if (flow && spots.length && !reduceMotion.matches && !motion.paused) {
     let timers = [];
     const hops = (since = 0) => {
       timers.forEach(clearTimeout);
       timers = spots.map((b) => setTimeout(() => jump(b.querySelector('.mascot'), 16), Math.max(0, LIT[b.dataset.node] + 350 - since)));
     };
     // The line already plays from CSS on load: join it where it is now.
-    if (performance.now() < LIT[4] + 300) hops(performance.now());
+    if (performance.now() < LIT[4] + 300 && matchMedia('(min-width: 800px)').matches) hops(performance.now());
     flow.addEventListener('demo:run', () => hops(0));
   }
   footer();
