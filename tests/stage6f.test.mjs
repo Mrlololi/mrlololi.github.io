@@ -126,9 +126,8 @@ test('7. one conductor: icon pause buttons in place from the start, global «Bew
   assert.match(js('main.js'), /initMotionToggle\(\);/);
 });
 
-test('8/9/10. chips, tools marquee, quotes, home order, four projects, transcript closed', () => {
+test('8/9/10. chips, quotes, home order, four projects, transcript closed', () => {
   assert.ok(!/\.marquee:is\(:hover|tools__list li[^{]*:hover/.test(css), 'v8.3: the strip does not react to the pointer');
-  assert.match(css, /#000 3rem, #000 calc\(100% - 3rem\)/);
   assert.ok(!/class="qcards"[^>]*tabindex/.test(deHome), 'no needless tab stop');
   const enQ = enHome.slice(enHome.indexOf('class="qcards"'));
   assert.ok(enQ.indexOf('Ditoma') < enQ.indexOf('He was also highly adaptable'), 'v8 Phase 3 EN parity: same quote order as DE (Ditoma then CMX)');

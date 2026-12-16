@@ -53,10 +53,10 @@ export default {
     example: 'Example',
   },
 
-  // R7 (25.11.2026): «Try it yourself» matches the R5 section heading.
+  // R7 (25.11.2026): «Try it», short for the R5 section «Try it yourself» (Iva 16.12.2026).
   nav: [
     { label: 'Services', href: '#services' },
-    { label: 'Try it yourself', href: '#projects' },
+    { label: 'Try it', href: '#projects' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],

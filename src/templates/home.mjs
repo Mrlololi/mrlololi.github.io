@@ -1,5 +1,5 @@
 import { esc } from './util.mjs';
-import { hero, tools } from './hero.mjs';
+import { hero } from './hero.mjs';
 import { problems } from './problems.mjs';
 import { videoBlock, stepStrip } from './video.mjs';
 import { pricing } from './pricing.mjs';
@@ -22,7 +22,6 @@ function withMargin(html) {
 export function home(t, config) {
   return withMargin([
     hero(t, config),
-    tools(t),
     problems(t),
     t.s6.video ? videoBlock(t) : stepStrip(t),
     pricing(t, config),

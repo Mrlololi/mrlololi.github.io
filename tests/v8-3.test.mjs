@@ -45,7 +45,7 @@ test('2) 3) 4) 7) no 20 minutes, no 30-day promise, the password in one question
   for (const f of ['index.html', 'launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html', 'ki-antwortentwuerfe/index.html', 'website-one-pager/index.html']) assert.ok(by[f].includes('Kostenloses Erstgespräch, 30 Minuten.'), f);
 });
 
-test('5) 6) in the browser: a click on a scene or the tools strip does nothing, the arrow stays, the mascots jump', async () => {
+test('5) 6) in the browser: a click on a scene does nothing, the arrow stays, the mascots jump', async () => {
   const srv = await startServer({ root });
   const br = await chromium.launch();
   try {
@@ -53,7 +53,7 @@ test('5) 6) in the browser: a click on a scene or the tools strip does nothing, 
       const page = await br.newPage({ viewport: { width, height: 864 } });
       await page.goto(srv.url + url, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
-      for (const sel of url === '/' ? ['.hf-wrap', '.marquee', '.fixdemo__art', '.viz--quick', '.viz--scan', '.viz--thread', '.steps', '.aboutrow__chips'] : ['.kidemo__grid']) {
+      for (const sel of url === '/' ? ['.hf-wrap', '.fixdemo__art', '.viz--quick', '.viz--scan', '.viz--thread', '.steps', '.aboutrow__chips'] : ['.kidemo__grid']) {
         const el = page.locator(sel).first();
         await el.scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);

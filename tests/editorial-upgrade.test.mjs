@@ -52,7 +52,6 @@ test('references: Claudia and Alexandra are symmetric with scrolling previews, t
     assert.ok(!html.includes('Support-Teams von innen'), `${label}: DE Support-Teams line removed`);
     assert.ok(!html.includes('support teams from the inside'), `${label}: EN support teams line removed`);
   }
-  assert.match(css, /\.tools__list\.tools__copy \{ display: none; \}/, 'tools copy stays hidden when marquee is not running');
   assert.match(css, /grid-template-rows: subgrid;/, 'reference cards aligned via subgrid on desktop');
   assert.ok(!/\.site-header\.is-hidden/.test(css), 'header never hides on scroll');
 });

@@ -22,17 +22,17 @@ test('home: no KI demo, no finder, no slider, no run log; block order as in the 
   for (const h of [deHome, enHome]) {
     assert.ok(!/id="ki-demo"|class="kidemo|id="ki-rechner"/.test(h), 'KI demo and calculator only on the KI page');
     assert.ok(!/id="finder"|class="chat\b/.test(h), 'no finder section');
-    // Stage 6e brought back the slider, the run-log (behind its button) and the marquees.
+    // Stage 6e brought back the slider, the run-log (behind its button).
     assert.ok(!/id="signup"|class="ribbon|class="trows|class="notdo"/.test(h), 'removed blocks stay removed');
   }
   // Stage 6f: «Über mich» before «Eigene Projekte».
-  const order = ['hero-title', 'tools-title', 'id="problems"', 'id="video"', 'id="services"', 'id="process"', 'id="references"', 'id="about"', 'id="projects"', 'id="faq"', 'id="contact"'];
+  const order = ['hero-title', 'id="problems"', 'id="video"', 'id="services"', 'id="process"', 'id="references"', 'id="about"', 'id="projects"', 'id="faq"', 'id="contact"'];
   const at = order.map((k) => deHome.indexOf(k));
   assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `order ${at}`);
   assert.ok(enHome.indexOf('id="video"') > enHome.indexOf('id="problems"') && enHome.indexOf('id="video"') < enHome.indexOf('id="services"'), 'v8 Phase 2 EN parity: 50 s video on EN home');
 });
 
-test('hero: eyebrow, H1, one primary button, prices and report links side by side, micro line, one trust line, static tools', () => {
+test('hero: eyebrow, H1, one primary button, prices and report links side by side, micro line, one trust line, no tool row', () => {
   const hero = deHome.slice(deHome.indexOf('<section class="hero'), deHome.indexOf('</section>'));
   assert.match(hero, /<p class="hero__eyebrow">Für Online-Kursanbieter:innen im DACH-Raum<\/p>/);
   assert.equal((hero.match(/class="btn /g) || []).length, 1, 'one button');
@@ -42,14 +42,13 @@ test('hero: eyebrow, H1, one primary button, prices and report links side by sid
   for (const h of [deHome, enHome]) assert.ok(!/seit 2026|since 2026/.test(h.slice(h.indexOf('<section class="hero'), h.indexOf('</section>'))), 'no «seit 2026» in the hero');
   assert.match(hero, /keine Anmeldung verloren geht\. Feste Preise, ohne laufende Uhr\./);
   assert.match(hero, /Hallo, ich bin Iva/);
-  assert.match(deHome, /<ul class="tools__list" role="list">(<li>[^<]+<\/li>){9}<\/ul>/); // Stage 6f: one tool less
   assert.ok(!/data-magnet|data-wave|data-tilt/.test(deHome), 'no magnet, letter wave or tilt');
 });
 
-test('nav: Leistungen, Zum Ausprobieren, Über mich, Kontakt (EN alike, R7)', () => {
-  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Zum Ausprobieren', 'Über mich', 'Kontakt']);
-  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'Try it yourself', 'About', 'Contact']);
-  assert.match(deHome, /<li><a href="#projects">Zum Ausprobieren<\/a><\/li>/);
+test('nav: Leistungen, Ausprobieren, Über mich, Kontakt (EN alike, R7; short label Iva 16.12.2026)', () => {
+  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Ausprobieren', 'Über mich', 'Kontakt']);
+  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'Try it', 'About', 'Contact']);
+  assert.match(deHome, /<li><a href="#projects">Ausprobieren<\/a><\/li>/);
   assert.match(deHome, /<section class="section projects[^"]*" id="projects"/);
 });
 

@@ -18,7 +18,7 @@ const js = (f) => readFileSync(new URL(`../assets/js/${f}`, import.meta.url), 'u
 // header and the footer (WCAG 2.2.2); text controls only on the KI demo
 // and the run-log.
 test('pause: no button on the pictures, the global toggle in header and footer, text controls only on the two demos', () => {
-  for (const sel of ['data-demo="hero"', 'data-demo="tools"', 'data-demo="prices"', 'data-demo="process"', 'data-demo="about"']) assert.ok(deHome.includes(sel), sel);
+  for (const sel of ['data-demo="hero"', 'data-demo="prices"', 'data-demo="process"', 'data-demo="about"']) assert.ok(deHome.includes(sel), sel);
   for (const f of ['index.html', 'en/index.html', '404.html']) assert.ok(!/class="loopctl/.test(byFile[f]), f);
   for (const f of ['index.html', 'en/index.html', 'impressum/index.html', '404.html']) assert.equal((byFile[f].match(/<button class="motion-toggle/g) || []).length, 2, f);
   assert.match(deHome, /<button class="motion-toggle btn btn--secondary btn--sm motion-toggle--head" type="button" aria-pressed="false"/);
@@ -44,9 +44,7 @@ test('loops.js: loop while visible, pause kept for the visit, no cap on plays', 
   assert.match(l, /distance\(a\) - distance\(b\)/);
 });
 
-test('tool row: marquee again with its copy hidden from screen readers; the label inside the band', () => {
-  assert.match(deHome, /<div class="wrap tools__in demo" data-demo="tools">\n<p class="tools__label" id="tools-title">Ich arbeite mit<\/p>\n<div class="marquee">/);
-  assert.match(deHome, /<ul class="tools__list tools__copy" role="list" aria-hidden="true">/);
+test('no upward drift on any section', () => {
   assert.ok(!/0\.06 \* innerHeight/.test(js('motion.js')), 'no upward drift on any section');
 });
 

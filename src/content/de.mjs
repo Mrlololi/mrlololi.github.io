@@ -55,10 +55,10 @@ export default {
     example: 'Beispiel',
   },
 
-  // R7 (25.11.2026): «Zum Ausprobieren» matches the R5 section heading.
+  // R7 (25.11.2026): «Ausprobieren», short for the R5 section «Zum Ausprobieren» (Iva 16.12.2026).
   nav: [
     { label: 'Leistungen', href: '#services' },
-    { label: 'Zum Ausprobieren', href: '#projects' },
+    { label: 'Ausprobieren', href: '#projects' },
     { label: 'Über mich', href: '#about' },
     { label: 'Kontakt', href: '#contact' },
   ],

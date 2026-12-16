@@ -1,5 +1,6 @@
 import { esc, accent, headline, absUrl, extLink, quoted, note, holiday, when, dates } from './util.mjs';
 import { faqLd } from './seo.mjs';
+import { toolRow } from './hero.mjs';
 import { shotFrame, alexandraLogo, claudiaQuote } from './references.mjs';
 import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
@@ -273,7 +274,8 @@ ${pkgs.map(priceChip(config, t)).join('\n')}
 </aside>
 </div>
 </section>
-<section class="svc-sec bg-blue edge" aria-labelledby="svc-problem">
+${s.key === 'launch' && config.tool_row ? `${toolRow(t)}
+` : ''}<section class="svc-sec bg-blue edge" aria-labelledby="svc-problem">
 <div class="wrap svc-band">
 ${row('problem', L.problem, problemBody)}
 ${row('does', L.does, doesBody, { split: true })}

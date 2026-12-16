@@ -296,7 +296,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 }
 
 /* ---------- Hero: soft pastel light behind, the automation flow on the right ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.5rem, 3.5vw, 2.75rem) var(--section); }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.5rem, 3.5vw, 2.75rem) var(--section-end); }
 .hero__grid { display: grid; gap: var(--space-8); align-items: center; }
 .hero__text { display: grid; gap: var(--space-5); max-width: 42rem; }
 .hero h1 { max-width: 15ch; }
@@ -1200,20 +1200,9 @@ html:not(.js) .calc__fields { display: none; }
 }
 
 /* ---------- Stage 6c/6d (29.10.2026): loops while visible ---------- */
-/* Tool row: the label inside the peach band right above the icons; moves as a marquee while running. */
-.tools__in { position: relative; display: grid; gap: var(--space-2); }
+/* Tool row: static, only for /launch-technik/, switched off (config.tool_row). */
+.tools__in { display: grid; gap: var(--space-2); }
 .tools__label { font-size: var(--step--1); font-weight: 700; color: var(--ink-soft); }
-.tools__in > .loopctl { margin: 0; justify-self: end; }
-.marquee { width: 100%; min-width: 0; contain: inline-size; }
-.marquee__track { display: flex; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
-  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .marquee__track { width: max-content; }
-  /* Stage 1 (ВЫБОР 7 A): slower ambient marquee, soft edge fade; stops with the global pause (v8.3: no hover, no click). */
-  .tools__in:is([data-play="run"], [data-play="hold"]) .marquee__track { animation: marquee calc(var(--marquee-s, 60s) * 1.5) linear infinite; }
-  .tools__in[data-play="hold"] .marquee__track { animation-play-state: paused; } /* a scene plays on a phone: the row waits where it is */
-}
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Price pictures: each reads its own data-play (start = before, run = the film, end = solved). */
 .mini-co__state { display: inline-grid; }
@@ -1287,11 +1276,10 @@ html:not(.js) .calc__fields { display: none; }
 .aboutrow { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
 .aboutrow__label { font-size: var(--step--1); font-weight: 700; color: var(--ink-soft); }
 .aboutrow > .loopctl { margin: 0; justify-self: end; }
-/* Tool row and «Über mich» row: the label and the pause button on one line, the row under them. */
-.tools__in, .aboutrow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label ctl" "row row"; align-items: center; justify-items: stretch; }
-.tools__label, .aboutrow__label { grid-area: label; }
-.tools__in > .loopctl, .aboutrow > .loopctl { grid-area: ctl; justify-self: end; }
-.tools__in > .marquee, .aboutrow > .marquee { grid-area: row; }
+/* «Über mich» row: the label and the pause button on one line, the row under them. */
+.aboutrow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label ctl" "row row"; align-items: center; justify-items: stretch; }
+.aboutrow__label { grid-area: label; }
+.aboutrow > .loopctl { grid-area: ctl; justify-self: end; }
 /* 200 % text: the price column never grows past the window. */
 .tariff { grid-template-columns: minmax(0, 1fr); }
 
@@ -1590,11 +1578,6 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 
 /* 2c. Tools strip «Ich arbeite mit» (ВЫБОР 7 A): 24 px monochrome category icons from our line set, no reaction to pointer or click (v8.3) */
 .tools__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.tools__list.tools__copy { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .tools__list { flex-wrap: nowrap; padding-inline-end: var(--space-4); }
-  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .tools__list.tools__copy { display: flex; }
-}
 .tools__list li { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: var(--step--1); line-height: 1.5rem; white-space: nowrap; }
 .tools__list li::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background-color: currentColor; -webkit-mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; }
 .tools__list li:nth-child(2)::before, .tools__list li:nth-child(3)::before { -webkit-mask-position: -1.5rem 0; mask-position: -1.5rem 0; }
@@ -1608,12 +1591,13 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   :root { --head-b: calc(var(--header-h) + var(--space-3)); }
   .site-header__in { gap: var(--space-4); }
   .wordmark .logo { height: 2rem; }
-  .site-nav__list { gap: var(--space-1) var(--space-3); font-size: var(--step--1); }
+  .site-nav__list { gap: var(--space-1) clamp(var(--space-4), 4.6vw - 1.4rem, var(--space-6)); font-size: var(--step--1); }
+  .site-nav__list a { color: var(--ink); } /* Iva 16.12.2026: the items read as single words, not as a sentence */
 }
 @media (min-width: 80rem) {
   .site-header__in { gap: var(--space-5); }
   .wordmark .logo { height: 2.6rem; }
-  .site-nav__list { gap: var(--space-1) var(--space-5); font-size: inherit; }
+  .site-nav__list { gap: var(--space-1) var(--space-6); font-size: inherit; }
 }
 
 /* 3. Always-pill floating desktop header (Variant B: pill from y=0, never hides, no backdrop-filter swap, shadow strengthens on scroll) */
@@ -1621,6 +1605,8 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .site-header[data-variant="light"] { position: fixed; inset-inline: 0; top: 0; padding-top: var(--space-3); background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
   .site-header[data-variant="light"] .site-header__in { pointer-events: auto; padding-inline: var(--space-5); background: var(--header-pill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: var(--radius-pill); box-shadow: var(--shadow-soft); transition: box-shadow 0.25s ease; }
   .site-header[data-variant="light"].is-scrolled .site-header__in { box-shadow: var(--shadow-hover); }
+  /* Iva 16.12.2026: a soft backdrop from the top of the window to just below the pill, so no text peeks out above or beside it. */
+  .site-header[data-variant="light"].is-scrolled::before { content: ""; position: absolute; inset: 0 0 calc(-1 * var(--space-4)); z-index: -1; background: color-mix(in srgb, var(--sec-paper) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
   .site-header[data-variant="light"] .site-nav__list { background: transparent; }
   .hero { padding-top: calc(var(--header-h) + var(--space-6)); }
   .svc-hero, .mb-head, .ek-head, .q-head, .doc, .nf, .thanks-page { padding-top: calc(var(--header-h) + var(--space-7)); }

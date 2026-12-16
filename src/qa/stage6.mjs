@@ -306,26 +306,11 @@ export async function checkStage6(browser, base) {
     await page.close();
   }
 
-  log('marquees, slider, run-log, faq, quotes, reveals');
-  // 6. The marquees move and have their buttons.
+  log('price pictures, slider, run-log, faq, quotes, reveals');
+  // 6. The price pictures move (the tool marquee left home: Iva 16.12.2026, tests/kopf-menue.test.mjs).
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
-    for (const sel of ['.tools__in']) {
-      await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
-      await page.waitForTimeout(900);
-      const x1 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      await page.waitForTimeout(1200);
-      const x2 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      // v8.3: a click on the row does nothing, it goes on.
-      await page.click(`${sel} .marquee`, { position: { x: 10, y: 10 } });
-      await page.mouse.move(2, 2);
-      await page.waitForTimeout(300);
-      const x3 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      await page.waitForTimeout(1000);
-      const x4 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      check(`${sel}: the row moves, also after a click on it`, x2 < x1 - 2 && x4 < x3 - 2, `${x1} -> ${x2}; after the click ${x3} -> ${x4}`);
-    }
     // Price pictures: each one runs during its chain (3 main cards; v8.3: no 30-day strip).
     const seen = new Set();
     for (const chain of ['.pkgs-wrap']) {
@@ -341,7 +326,7 @@ export async function checkStage6(browser, base) {
     await page.close();
   }
   // Design v7 polish (03.12.2026): Variant B header (pill from y=0, never hides, transparent nav list on desktop),
-  // .tools__copy hidden when paused/reduced, and Claudia/Alexandra reference cards aligned via subgrid.
+  // and Claudia/Alexandra reference cards aligned via subgrid.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
@@ -383,14 +368,6 @@ export async function checkStage6(browser, base) {
     const aligned = Object.values(refAlign).every(([a, b]) => Math.abs(a - b) <= 2);
     check('references subgrid @1440: Claudia and Alexandra rows (title, tags, browser, quote, footer) align horizontally', aligned, JSON.stringify(refAlign));
     await page.close();
-  }
-  {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    const page = await ctx.newPage();
-    await page.goto(base + '/', { waitUntil: 'load' });
-    const copyDisplay = await page.evaluate(() => getComputedStyle(document.querySelector('.tools__copy')).display);
-    check('tools strip (reduced motion): .tools__copy stays display:none (no duplicate block)', copyDisplay === 'none', copyDisplay);
-    await ctx.close();
   }
   // R3 (December release): the run-log tab left home; one teaser card leads to /werkzeuge/ein-kauf/ (where the
   // run-log lives, tested in tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.

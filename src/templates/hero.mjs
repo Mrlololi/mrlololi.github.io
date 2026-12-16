@@ -67,20 +67,13 @@ ${t.refs?.case1?.heroQuote ? clientQuote(t, 'alexandra-photo', t.refs.case1.hero
 </section>`;
 }
 
-// «Ich arbeite mit»: the label inside the peach band right above the pills (Iva 29.10.2026). Stage
-// 6d: the row moves again as a marquee (a copy for the seamless loop, hidden from screen readers)
-// with its pause button; without JS or with reduced motion the pills simply wrap.
-export function tools(t) {
-  const pills = t.tools.items.map((name) => `<li>${esc(name)}</li>`).join('');
+// «Ich arbeite mit»: one small static row, only for /launch-technik/ and switched OFF (config.tool_row, Iva 16.12.2026).
+// It goes on only with tool logos that have written permission. No marquee; the row before: src/_alt/v8-3-marquee/.
+export function toolRow(t) {
   return `<section class="tools bg-peach edge" aria-labelledby="tools-title">
-<div class="wrap tools__in demo" data-demo="tools">
+<div class="wrap tools__in">
 <p class="tools__label" id="tools-title">${esc(t.tools.label)}</p>
-<div class="marquee">
-<div class="marquee__track">
-<ul class="tools__list" role="list">${pills}</ul>
-<ul class="tools__list tools__copy" role="list" aria-hidden="true">${pills}</ul>
-</div>
-</div>
+<ul class="tools__list" role="list">${t.tools.items.map((name) => `<li>${esc(name)}</li>`).join('')}</ul>
 </div>
 </section>`;
 }
