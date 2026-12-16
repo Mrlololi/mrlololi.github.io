@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
   "measured": "2026-12-16",
-  "measuredAt": "2026-12-16T10:24:53.448Z",
-  "commit": "cbb448a",
+  "measuredAt": "2026-12-16T13:25:22.514Z",
+  "commit": "ce6cb82",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -13,8 +13,8 @@
   },
   "lighthouseRuns": 3,
   "tests": {
-    "total": 360,
-    "pass": 360,
+    "total": 362,
+    "pass": 362,
     "fail": 0
   },
   "gates": {
@@ -33,7 +33,7 @@
     "axeSerious": 0,
     "cookies": 0,
     "external": 0,
-    "budget": "JS 97.6 KB gzip (limit 100)",
+    "budget": "JS 98.1 KB gzip (limit 100)",
     "budgetOk": true
   },
   "form_live": "2026-11-18",
@@ -52,7 +52,7 @@
           "pass": true
         },
         {
-          "name": "76 tab stops with a visible focus ring",
+          "name": "80 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -127,7 +127,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -158,7 +158,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -189,7 +189,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.8,
+      "lcp": 1.81,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -375,7 +375,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.95,
+      "lcp": 1.96,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -437,7 +437,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
+      "lcp": 1.66,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -499,8 +499,8 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
-      "tbt": 0,
+      "lcp": 1.73,
+      "tbt": 10,
       "clsLighthouse": 0
     },
     {
