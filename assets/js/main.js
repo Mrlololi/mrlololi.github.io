@@ -13,7 +13,6 @@ const locale = root.lang === 'de' ? 'de-AT' : 'en-GB';
 initHeader();
 initDock();
 initFloatCta();
-initFlowNodes();
 initHeroLine();
 initMarquee();
 initTabs();
@@ -109,9 +108,8 @@ function initHeroLine() {
     flow.closest('.hero__visual').dataset.motion = on ? 'on' : 'off';
     document.dispatchEvent(new CustomEvent('hero:motion', { detail: on }));
   };
-  d = demo(flow, { duration: 4300, rest: 3000, loadMs: Math.max(0, 4300 - performance.now()), tap: '.hf-wrap', state: () => queueMicrotask(tell) });
+  d = demo(flow, { duration: 4300, rest: 3000, loadMs: Math.max(0, 4300 - performance.now()), state: () => queueMicrotask(tell) });
   if (d && !d.paused && d.timer) { d.phase = 'load'; tell(); }
-  flow.addEventListener('click', () => queueMicrotask(tell));
 }
 
 /* ---------- Tool row: a marquee while visible (ambient: it never takes the focus), with its button ---------- */
@@ -121,7 +119,7 @@ function initMarquee() {
     // About 20 px a second, whatever the row's width (Stage 6f).
     const speed = () => { const tr = box.querySelector('.marquee__track'); if (tr) box.style.setProperty('--marquee-s', `${Math.max(20, Math.round(tr.scrollWidth / 2 / 20))}s`); };
     // Stage 7b: ambient, so no round limit (design system 5.3).
-    demo(box, { duration: 2147483000, rest: 0, rounds: Infinity, frames: 1, tap: '.marquee', state: (p) => { if (p === 'run') speed(); } });
+    demo(box, { duration: 2147483000, rest: 0, rounds: Infinity, frames: 1, state: (p) => { if (p === 'run') speed(); } });
   }
   for (const tr of document.querySelectorAll('.ref__marquee-track')) {
     const s = Math.max(16, Math.round(tr.scrollWidth / 2 / 24));
@@ -164,20 +162,6 @@ function initTabs() {
     box.classList.add('is-ready');
     select(0);
   }
-}
-
-/* ---------- Hero flow: each node explains its step in one line under the diagram ---------- */
-function initFlowNodes() {
-  const buttons = [...document.querySelectorAll('.hf__btn')];
-  if (!buttons.length) return;
-  const show = (i) => buttons.forEach((b, k) => {
-    b.setAttribute('aria-expanded', String(k === i));
-    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('is-active', k === i);
-  });
-  buttons.forEach((b, i) => {
-    b.addEventListener('click', () => show(i));
-    b.addEventListener('focus', () => show(i));
-  });
 }
 
 /* ---------- Header: always visible; strengthens pill shadow on scroll ---------- */

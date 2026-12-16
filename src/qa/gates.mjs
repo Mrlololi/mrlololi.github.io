@@ -347,12 +347,12 @@ export async function stage7bGates(browser, base, { quick = false } = {}) {
     const heldSel = await steady(P, 6500);
     await page.evaluate(() => getSelection().removeAllRanges());
     check('conductor: a text selection inside holds the loop', heldSel);
-    // Focus inside (the hero flow buttons).
+    // Focus inside (the hero chip; v8.3: the nodes are no buttons any more).
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(500);
     const H = '.hero__flow';
     await waitFor(H, 'end', 9000);
-    await page.evaluate(() => document.querySelector('.hf__btn--1')?.focus());
+    await page.evaluate(() => document.querySelector('.hero__chip')?.focus());
     const heldFocus = await steady(H, 6500);
     await page.evaluate(() => document.activeElement?.blur());
     check('conductor: the focus inside holds the loop', heldFocus);

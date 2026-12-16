@@ -20,7 +20,6 @@ function initTariffScenes() {
     ['.viz--quick', 0, 1800],
     ['.viz--scan', 900, 2100, scanner],
     ['.viz--thread', 1900, 1600],
-    ['.days', 2400, 1800],
   ];
   const parts = list.map(([sel, at, ms, extra]) => {
     const el = root.querySelector(sel);
@@ -28,7 +27,7 @@ function initTariffScenes() {
   }).filter(Boolean);
   // v8.1: on a phone the cards stand one below the other, so each picture plays on its own (once, in view).
   if (matchMedia('(max-width: 799.98px)').matches) {
-    for (const p of parts) demo(p.el, { tap: true, duration: p.ms, reset: () => p.extra?.reset(), finish: () => p.extra?.finish(), play: () => { p.extra?.play(); return p.ms; } });
+    for (const p of parts) demo(p.el, { duration: p.ms, reset: () => p.extra?.reset(), finish: () => p.extra?.finish(), play: () => { p.extra?.play(); return p.ms; } });
     return;
   }
   let timers = [];
@@ -39,7 +38,6 @@ function initTariffScenes() {
     if (phase === 'start') p.extra?.reset();
   });
   demo(root, {
-    tap: '.viz, .days',
     rest: 600,
     reset: () => { clear(); all('start'); },
     finish: () => { clear(); all('end'); },

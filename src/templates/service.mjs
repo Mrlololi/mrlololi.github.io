@@ -18,7 +18,7 @@ export const serviceTitle = (s) => (s.title || (`${s.h1} | mrlololi`.length <= 6
 const amount = (price) => Number(price.replace(/[^\d]/g, ''));
 
 // Stage P (02.12.2026): fixed amounts («290 € fix», «490 € fix») emit numeric price + EUR;
-// custom fixed prices («Festpreis nach Erstgespräch», «Auf Anfrage») emit Offer.description without price 0.
+// custom fixed prices («Festpreis nach kurzem Gespräch», «Auf Anfrage») emit Offer.description without price 0.
 function offer(t, it, url) {
   if (!/\d/.test(it.price)) return { '@type': 'Offer', name: it.name, url, description: it.price };
   const base = { '@type': 'Offer', name: it.name, url, priceCurrency: 'EUR' };

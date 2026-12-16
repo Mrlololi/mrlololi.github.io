@@ -2,7 +2,8 @@ import { esc, accent, note, when } from './util.mjs';
 
 // Stage 6 / v8 Phase 3: «Leistungen und Preise» in one glance (<= 640 px card height so WF-16 + 3 cards
 // fit inside 1536 x 860). .viz sits first in the DOM (no order:-1); 3 cards share 5 subgrid rows on
-// desktop; access line and 30-day promise sit side by side in full width below; small print is plain text.
+// desktop; small print is plain text. v8.3 (Iva 16.12.2026, Claudia's feedback): the access line and the
+// 30-day promise are gone from the site (old blocks in src/_alt/v8-2).
 const check = '<svg class="viz-check" viewBox="0 0 16 16" focusable="false"><circle cx="8" cy="8" r="7.5"/><path d="M4.6 8.3l2.2 2.2 4.6-5"/></svg>';
 const MAIN = ['quick', 'check', 'launch'];
 
@@ -41,8 +42,8 @@ const moreLink = (t, id, cls) => {
   return NO_MORE.has(id) || !page ? '' : `<a class="${cls}" href="${page.path}">${esc(page.moreLabel ?? `${t.services.ui.more} ${page.short}`)}</a>`;
 };
 
-// v8.2: the price in the display font, small underneath how it is fixed (Launch-Setup: «Festpreis nach
-// Erstgespräch») or when the work starts (Quick-Fix).
+// v8.2: the price in the display font, small underneath what it covers (Launch-Setup, v8.3) or when the
+// work starts (Quick-Fix).
 function priceMarkup(config, t, it) {
   const sub = it.when ? when(config, it, t.lang) : esc(it.priceSub || '');
   return `<p class="item__price">${esc(it.price)}${sub ? ` <span class="item__price-sub">${sub}</span>` : ''}</p>`;
@@ -81,13 +82,6 @@ export function pricing(t, config) {
 <p class="wf16__row"><label class="wf16__prefix" for="wf16-goal">${esc(w.prefix)}</label><select class="wf16__select" id="wf16-goal" aria-label="${esc(w.label)}">${w.options.map(([id, text]) => `<option value="${id}" data-name="${esc(items[id].name)}">${esc(text)}</option>`).join('')}</select></p>
 <p class="wf16__out" aria-live="polite"><span class="wf16__match">${esc(w.match)}</span> <strong class="wf16__name">${esc(items[firstId].name)}</strong> <a class="btn btn--secondary btn--sm wf16__go" href="${esc(`${t.paths.home}?paket=${firstId}#contact`)}">${esc(w.go)}</a></p>
 </div>`;
-  const access = `<div class="access-line card" data-enter data-enter-phone role="group" aria-label="${esc(p.access.label)}">
-<div class="access-line__head">
-<p class="access-line__lead">${esc(p.access.lead)}</p>${p.access.sub ? `
-<p class="access-line__sub small">${esc(p.access.sub)}</p>` : ''}
-</div>
-<ol class="access-line__steps" role="list">${p.access.steps.map((s, i) => `<li class="access-line__step access-line__step--${i + 1}"><span class="access-line__dot" aria-hidden="true"></span><span>${esc(s)}</span></li>`).join('')}</ol>
-</div>`;
   return `<section class="section services bg-pink edge" id="services" aria-labelledby="services-title">
 <div class="wrap">
 <div class="section__head">
@@ -101,12 +95,6 @@ ${wf16}
 <ul class="pkgs" role="list">
 ${MAIN.map((id) => card(t, items[id], config.contact_email, config)).join('\n')}
 </ul>
-<div class="tariff__trust">
-${access}
-<div class="promise"><p>${esc(p.promise)}</p>
-<ol class="days" role="list" aria-hidden="true">${t.s6.c.days.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
-</div>
-</div>
 </div>
 <div class="tariff__foot">
 <p class="small tariff__credit"><strong>${esc(items.check.name)}:</strong> ${esc(creditFull)}</p>
@@ -119,7 +107,7 @@ ${access}
 </section>`;
 }
 
-// «Nicht sicher, was passt?» strip: closes «So arbeiten wir zusammen».
+// «Nicht sicher, was passt?» strip: closes «So können wir zusammenarbeiten».
 export function ctaStrip(t) {
   return `<div class="ctastrip">
 <p class="ctastrip__text">${esc(t.s6.cta.text)}</p>

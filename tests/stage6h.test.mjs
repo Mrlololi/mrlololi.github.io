@@ -106,7 +106,7 @@ test('5. contact form: «Wie sind Sie auf mich aufmerksam geworden?», hidden qu
 test('6. one positioning line: hero, meta and OG description (Launch-Generalprobe card uses distinct copy in v8 Phase 3)', () => {
   const line = 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut.';
   assert.ok(de.hero.lead.startsWith(line));
-  assert.equal(de.s6.pricing.cards.check.line, 'Ein Tag Analyse im Testmodus: ich gehe Ihren Launch vor dem Start durch.');
+  assert.equal(de.s6.pricing.cards.check.line, 'Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.');
   assert.match(deHome, new RegExp(`<meta name="description" content="${line.replace(/\./g, '\\.')}`));
   assert.match(deHome, new RegExp(`<meta property="og:description" content="${line.replace(/\./g, '\\.')}`));
   assert.ok(en.hero.lead.startsWith('I test your launch before your customers do.'));
@@ -130,7 +130,7 @@ test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, no h
   const d = byFile['launch-technik/index.html'];
   assert.match(d, /Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Tools\./);
   assert.match(d, /50 % bei Auftrag, 50 % nach dem Livegang\. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen\./);
-  assert.match(d, /Tests mit Testkontakten bis in den Kurs, schriftliche Dokumentation, Übergabe und die 30-Tage-Zusage\./); // v8 Phase 2: launch-day window sits only under «Launch-Tag» (no contradiction)
+  assert.match(d, /Tests mit Testkontakten bis in den Kurs, schriftliche Dokumentation und Übergabe\./); // v8 Phase 2: launch-day window sits only under «Launch-Tag» (no contradiction)
   // R4 (December release): «Und wenn Sie ausfallen?».
   for (const [t, q, x] of [[de, 'Und wenn Sie ausfallen?', 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Ihre Assistenz kann damit weiterarbeiten.'], [en, 'And if you are unavailable?', 'Everything I set up is documented in your account from the first day. Your assistant can carry on with it.']]) {
     assert.equal(t.faq.items.find((y) => y.q === q)?.a, x);

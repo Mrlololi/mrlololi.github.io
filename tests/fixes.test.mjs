@@ -71,9 +71,9 @@ test('dates come from the content, not from the build day', () => {
   assert.equal((sitemap(config).match(/<lastmod>2026-11-25<\/lastmod>/g) || []).length, 2, 'privacy DE/EN (v8 changed only quote marks and the title there, so the «Stand» date stays)');
   assert.equal((sitemap(config).match(/<lastmod>2026-11-27<\/lastmod>/g) || []).length, 0, 'home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/');
   // v8 (14.12.2026): every page except the privacy policy changed against main (design and texts).
-  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 4, 'v8: the pages v8.2 did not change');
+  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 3, 'v8: the pages v8.2 and v8.3 did not change (Impressum DE/EN, /qualitaet/)');
   // v8.2 (16.12.2026): home, the service pages (DE/EN) and the Musterbericht.
-  assert.equal((sitemap(config).match(/<lastmod>2026-12-16<\/lastmod>/g) || []).length, 17 - 4, 'v8.2');
+  assert.equal((sitemap(config).match(/<lastmod>2026-12-16<\/lastmod>/g) || []).length, 17 - 3, 'v8.2, v8.3 (Ein Kauf: 30 minutes)');
 });
 
 test('external links open in a new tab and say so', () => {
@@ -111,10 +111,10 @@ test('performance hints: three font preloads incl. the accent, module preloads, 
 test('wording: new strings exist in DE and EN alike', () => {
   for (const t of [de, en]) {
     assert.equal(t.pricing.groups[1].items[0].bullets.length, 5);
-    assert.ok(t.contact.free.includes('20'));
+    assert.ok(t.contact.free.includes('30'));
     assert.ok(!/Cart-Open|cart open|\(DSGVO\)\.|\(GDPR\)\.|Strecke/.test(JSON.stringify(t)));
   }
-  assert.match(deHome, /<p class="contact__free">Das Erstgespräch \(20 Minuten\) ist kostenlos\.<\/p>/);
+  assert.match(deHome, /<p class="contact__free">Kostenloses Erstgespräch, 30 Minuten\.<\/p>/);
   assert.match(deHome, /„\[…\] halten wir Iva Tsatskrialashvili/);
   assert.match(deHome, /Übersetzung: „Er war außerdem sehr anpassungsfähig/);
   assert.match(enHome, /subject=Enquiry%20via%20mrlololi\.com/);

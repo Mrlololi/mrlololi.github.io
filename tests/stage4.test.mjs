@@ -98,14 +98,14 @@ test('KI data: 20 examples in 5 tabs, DE and EN, every highlight found in its ma
   assert.equal(KI_EXAMPLES.de[0].body, de.ki.mail, 'example 1 is the approved Anna mail');
 });
 
-test('process: «So arbeiten wir zusammen», a line and four pictograms', () => {
+test('process: «So können wir zusammenarbeiten», a line and four pictograms', () => {
   const p = section(DE, 'process');
-  assert.match(p, /So arbeiten wir <em class="accent">zusammen<\/em>/);
+  assert.match(p, /So können wir <em class="accent">zusammenarbeiten<\/em>/);
   assert.match(p, /<span class="steps__line" aria-hidden="true"><span><\/span><\/span>/);
   // Stage 7b: the four pictos come from the icon module, inline at 40 px with their tone.
   assert.equal((p.match(/<svg class="step__icon i i--40 tone-(pink|blue|pist)" data-icon="(calendar|offer|blocks|key)" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g) || []).length, 4);
   assert.ok(!/pi--/.test(p), 'no old pi-- hooks');
-  assert.match(section(EN, 'process'), /How we work <em class="accent">together<\/em>/);
+  assert.match(section(EN, 'process'), /How we can work <em class="accent">together<\/em>/);
 });
 
 test('contact: brief builder with a live preview, mailto, Iva bubble, Graz time, the note only after the click', () => {

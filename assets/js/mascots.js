@@ -20,8 +20,6 @@ export function initMascots() {
   for (const b of spots) {
     const svg = b.querySelector('.mascot');
     b.querySelector('.mascot-btn').addEventListener('click', () => { react(svg, 30); });
-    // Choosing a flow node also greets it.
-    document.querySelector(`.hf__btn--${b.dataset.node}`)?.addEventListener('click', () => jump(svg, 18));
   }
   const flow = document.querySelector('.hero__flow');
   if (flow && spots.length && !reduceMotion.matches && !motion.paused) {

@@ -126,7 +126,7 @@ export function llmsTxt(config) {
 ## Leistungen und Preise
 - [Quick-Fix (290 € fix)](${u('/#services')}): Ein konkretes Technik-Problem (z. B. E-Mail-Zustellbarkeit mit SPF/DKIM/DMARC, eine Automation oder ein Fehler im Ablauf) sauber gelöst und getestet.
 - [Launch-Generalprobe (490 € fix)](${u('/#services')}): Kompletter Testkauf und Technik-Prüfung vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.${note(config, 'credit_winter', 'de') ? ` ${note(config, 'credit_winter', 'de')}` : ''} Beispiel: [Beispiel-Protokoll ansehen](${u('/musterbericht/technik-check/')}).
-- [Launch-Setup (ab 2.000 €, Festpreis nach Erstgespräch)](${u('/launch-technik/')}): Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
+- [Launch-Setup (ab 2.000 €)](${u('/launch-technik/')}): Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang. Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
 - [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](${u('/e-mails-landen-im-spam/')}): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
 - [ActiveCampaign einrichten und betreuen](${u('/activecampaign-einrichten/')}): Automationen, Listen, Tags und Übergaben für Online-Kurse.
 - [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Automatische Antwortentwürfe für wiederkehrende Kundinnen-Fragen, Ihr Team prüft und sendet jede Mail selbst.

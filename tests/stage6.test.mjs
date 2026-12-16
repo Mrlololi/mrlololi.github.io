@@ -38,7 +38,7 @@ test('hero: eyebrow, H1, one primary button, prices and report links side by sid
   assert.equal((hero.match(/class="btn /g) || []).length, 1, 'one button');
   assert.match(hero, /<a class="text-link" href="#pricing">Preise ansehen<\/a>/);
   // v8 Phase 3 (Sichtprüfung 12): micro line right under the button, then Preise + Beispiel-Protokoll side by side.
-  assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">20 Minuten · Antwort innerhalb von zwei Werktagen(?: <span class="hol">[^<]+<\/span>)?<\/p>\n<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen<\/a> <a class="text-link hero__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);
+  assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">30 Minuten · Antwort innerhalb von zwei Werktagen(?: <span class="hol">[^<]+<\/span>)?<\/p>\n<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen<\/a> <a class="text-link hero__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);
   for (const h of [deHome, enHome]) assert.ok(!/seit 2026|since 2026/.test(h.slice(h.indexOf('<section class="hero'), h.indexOf('</section>'))), 'no «seit 2026» in the hero');
   assert.match(hero, /keine Anmeldung verloren geht\. Feste Preise, ohne laufende Uhr\./);
   assert.match(hero, /Hallo, ich bin Iva/);
@@ -120,12 +120,12 @@ test('problem cards: solved HTML, card 3 never says «fehlgeschlagen» there, li
   assert.equal(de.problems.intro, 'Typische Stellen, an denen Launches haken.');
 });
 
-test('prices: WF-16 sentence builder, three main cards with at most four bullets, WF-14 access line, no «Weitere Leistungen», promise, ongoing line, small print', () => {
+test('prices: WF-16 sentence builder, three main cards with at most four bullets, no access line, no «Weitere Leistungen», no 30-day promise (v8.3), ongoing line, small print', () => {
   const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="process"'));
   assert.match(s, /<div class="wf16 card" data-wf16/);
   assert.match(s, /<select class="wf16__select" id="wf16-goal"/);
   assert.equal((s.match(/<option value="(check|quick|launch)"/g) || []).length, 3);
-  assert.match(s, /<div class="access-line card" data-enter[\s\S]*Eigener Zugang[\s\S]*Testmodus[\s\S]*Doku[\s\S]*Übergabe/);
+  assert.ok(!/access-line|Eigener Zugang|Passwor/.test(s));
   assert.ok(!s.includes('more__fold') && !s.includes('Weitere Leistungen'), 'Stage P: no Weitere Leistungen on home');
   const cards = s.match(/<li class="item item--(\w+) card card--lift" id="pkg-\1">[\s\S]*?<\/li>\n(?=<li class="item|<\/ul>)/g);
   assert.deepEqual(cards.map((c) => c.match(/item--(\w+)/)[1]), ['quick', 'check', 'launch']);
@@ -138,10 +138,10 @@ test('prices: WF-16 sentence builder, three main cards with at most four bullets
   assert.match(cards[1], /Vor dem nächsten Launch/); // Stage 6h
   assert.ok(!/Mehr zu/.test(cards[1]), 'Launch-Generalprobe without «Mehr zu …» (shows Beispiel-Protokoll link)');
   assert.match(s, /Was ich nicht mache: Werbetexte, Werbeanzeigen und laufenden Kundensupport\./);
-  assert.match(s, /30-Tage-Zusage: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nach Übergabe/);
+  assert.ok(!/30-Tage-Zusage|in den ersten 30 Tagen/.test(s));
+  assert.match(cards[2], /<p class="item__price">ab 2\.000 € <span class="item__price-sub">Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang\.<\/span><\/p>/);
   assert.ok(!s.includes('id="pkg-website"') && !s.includes('id="pkg-ki"') && !s.includes('id="pkg-support"'), 'no One-Pager/KI/Betreuung rows on home');
   assert.match(s, /<p class="tariff__ongoing small">Begleitung für Bestandskund:innen auf Anfrage\./);
-  assert.match(s, /<div class="promise">[\s\S]*?30-Tage-Zusage/);
   assert.match(s, /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG/);
   assert.ok(!/Garantie/.test(text(s)));
 });

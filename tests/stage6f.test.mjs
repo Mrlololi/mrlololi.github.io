@@ -127,7 +127,7 @@ test('7. one conductor: icon pause buttons in place from the start, global «Bew
 });
 
 test('8/9/10. chips, tools marquee, quotes, home order, four projects, transcript closed', () => {
-  assert.match(css, /\.tools__in\[data-play="run"\] \.marquee:is\(:hover, :focus-within\) \.marquee__track \{ animation-play-state: paused; \}/);
+  assert.ok(!/\.marquee:is\(:hover|tools__list li[^{]*:hover/.test(css), 'v8.3: the strip does not react to the pointer');
   assert.match(css, /#000 3rem, #000 calc\(100% - 3rem\)/);
   assert.ok(!/class="qcards"[^>]*tabindex/.test(deHome), 'no needless tab stop');
   const enQ = enHome.slice(enHome.indexOf('class="qcards"'));

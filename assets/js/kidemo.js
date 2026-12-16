@@ -66,8 +66,6 @@ export function init() {
   };
   const d = demo(box, { reset, play, finish, rest: 6000, frames: 3, button: box.querySelector('.kidemo__controls .loopctl'), frame: (i) => { clear(); settle(); show(i); } });
 
-  // A tap on the picture skips to the end (never «tap to replay»: phones tap by accident).
-  grid.addEventListener('click', () => d?.skip());
   steps.forEach((b, i) => b.addEventListener('click', () => { d?.skip(); clear(); settle(); show(i); }));
   $('.kidemo__other').addEventListener('click', () => {
     current = (current + 1) % examples.length;

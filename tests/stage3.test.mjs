@@ -16,13 +16,13 @@ test('problem cards link to the matching package', () => {
   assert.match(en, /Matching package: /);
 });
 
-test('hero: chip links to «Über mich», flow nodes are buttons with one line each', () => {
+test('hero: chip links to «Über mich», the flow is a picture, no buttons on its nodes (v8.3), its lines for screen readers', () => {
   assert.match(de, /<a class="hero__chip" href="#about">/);
-  const btns = [...de.matchAll(/<button class="hf__btn hf__btn--(\d)" type="button" aria-expanded="false" aria-controls="hf-line-\1">([^<]+)<\/button>/g)].map((m) => m[2]);
-  assert.deepEqual(btns, ['Formular', 'ActiveCampaign', 'Zahlung', 'Kurs offen']);
-  assert.match(de, /<li id="hf-line-1">Die Anmeldung kommt herein und wird geprüft\.<\/li>/);
-  assert.match(de, /<li id="hf-line-4">Der Zugang wird freigeschaltet, ohne Handarbeit\.<\/li>/);
-  assert.match(en, /<li id="hf-line-3">Payment or instalment is recognised, the invoice goes out\.<\/li>/);
+  assert.ok(!/hf__btn|hf-line/.test(de + en));
+  assert.match(de, /<text[^>]*>Formular<\/text>[\s\S]*<text[^>]*>ActiveCampaign<\/text>[\s\S]*<text[^>]*>Zahlung<\/text>[\s\S]*<text[^>]*>Kurs offen<\/text>/);
+  assert.match(de, /<ul class="sr-only" role="list"><li>Die Anmeldung kommt herein und wird geprüft\.<\/li>/);
+  assert.match(de, /<li>Der Zugang wird freigeschaltet, ohne Handarbeit\.<\/li>/);
+  assert.match(en, /<li>Payment or instalment is recognised, the invoice goes out\.<\/li>/);
 });
 
 // Own contrast test (axe skips text on gradients): every text colour on every surface it sits on.

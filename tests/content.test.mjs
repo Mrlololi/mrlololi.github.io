@@ -84,14 +84,15 @@ test('prices as decided by Iva (Stage P, Preise 2027, 02.12.2026)', () => {
   const prices = (t) => t.pricing.groups.flatMap((g) => g.items.map((i) => i.price));
   assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'ab 2.000 €', 'Festpreis nach kurzem Gespräch', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
   assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'from €2,000', 'Fixed price after a short call', 'Fixed price after a short call', 'On request']);
-  // v8.2 f (Iva 16.12.2026): the price anchor, «Festpreis nach Erstgespräch» stays under it.
+  // v8.2 f (Iva 16.12.2026): the price anchor, v8.3 what it covers stands under it.
   const launch = (t) => t.pricing.groups.flatMap((g) => g.items).find((i) => i.id === 'launch');
-  assert.equal(launch(de).priceSub, 'Festpreis nach Erstgespräch');
-  assert.equal(launch(en).priceSub, 'fixed price after an intro call');
-  assert.equal(de.pricing.groups[1].note, 'Festpreis nach Erstgespräch.');
+  assert.equal(launch(de).priceSub, 'Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang.');
+  assert.equal(launch(en).priceSub, 'Complete setup: emails, automations, payment, course access.');
+  assert.equal(de.pricing.groups[1].note, undefined);
   assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
   assert.equal(de.pricing.groups[1].items[2].extra, undefined);
   assert.equal(de.faq.items[0].q, 'Muss ich mich mit Technik auskennen?');
-  // Stage 6b: softer, without absolute promises.
-  assert.equal(de.faq.items[4].a, 'Ich bekomme einen eigenen Benutzerzugang statt Ihres Passworts. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.');
+  // v8.3 (Iva 16.12.2026): one password question, merged with the data question.
+  assert.equal(de.faq.items[4].q, 'Brauchen Sie meine Passwörter?');
+  assert.equal(de.faq.items[4].a, 'Nein. Ich bekomme einen eigenen Zugang, wo ein Tool das kennt. Sonst arbeiten wir gemeinsam per Bildschirmfreigabe. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.');
 });

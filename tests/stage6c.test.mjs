@@ -15,7 +15,7 @@ const deHome = byFile['index.html'];
 const js = (f) => readFileSync(new URL(`../assets/js/${f}`, import.meta.url), 'utf8');
 
 // Stage 6g (Iva 4.11.2026: «слишком много»): no pause button on the pictures; one global toggle in the
-// header and the footer (WCAG 2.2.2), a tap on a picture pauses it; text controls only on the KI demo
+// header and the footer (WCAG 2.2.2); text controls only on the KI demo
 // and the run-log.
 test('pause: no button on the pictures, the global toggle in header and footer, text controls only on the two demos', () => {
   for (const sel of ['data-demo="hero"', 'data-demo="tools"', 'data-demo="prices"', 'data-demo="process"', 'data-demo="about"']) assert.ok(deHome.includes(sel), sel);
@@ -25,7 +25,8 @@ test('pause: no button on the pictures, the global toggle in header and footer, 
   assert.match(byFile['ki-antwortentwuerfe/index.html'], /class="loopctl btn btn--secondary btn--sm" type="button"/);
   assert.ok(!deHome.includes('class="rl__ctl"'), 'R3: the run-log left home (teaser card)');
   assert.ok(!/class="replay\b/.test(deHome), 'no «Nochmal ansehen» button while it loops');
-  for (const f of ['main.js', 'scenes.js', 'fixdemos.js', 'sections.js']) assert.match(js(f), /tap: /, f);
+  // v8.3 (Iva 16.12.2026, Claudia clicked on them): scenes and strips do not react to clicks.
+  for (const f of ['main.js', 'scenes.js', 'fixdemos.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
 });
 
 test('loops.js: loop while visible, pause kept for the visit, no cap on plays', () => {
@@ -49,12 +50,12 @@ test('tool row: marquee again with its copy hidden from screen readers; the labe
   assert.ok(!/0\.06 \* innerHeight/.test(js('motion.js')), 'no upward drift on any section');
 });
 
-test('prices (Stage 3 + Stage P): MRL-05 scanner, EXT-09 thread, Quick-Fix card, 30-day strip (no One-Pager/KI rows on home)', () => {
+test('prices (Stage 3 + Stage P): MRL-05 scanner, EXT-09 thread, Quick-Fix card, no 30-day strip since v8.3 (no One-Pager/KI rows on home)', () => {
   for (const c of ['viz--quick', 'viz--scan', 'viz--thread']) assert.ok(deHome.includes(c), c);
   const homeBody = deHome.slice(deHome.indexOf('<main'), deHome.indexOf('</main>'));
   assert.ok(!homeBody.includes('viz--site') && !homeBody.includes('viz--chat'), 'Stage P: One-Pager and KI rows removed from home');
   assert.match(deHome, /<span class="scan-ex">Beispiel<\/span>[\s\S]*<span class="scan-beam"><\/span>[\s\S]*Formular[\s\S]*SPF &amp; Mail[\s\S]*geprüft[\s\S]*Kurszugang/);
-  assert.match(deHome, /<ol class="days" role="list" aria-hidden="true"><li>Tag 1<\/li><li>Tag 14<\/li><li>Tag 30<\/li><\/ol>/);
+  assert.ok(!deHome.includes('class="days"'));
   assert.ok(!/item__cta::after/.test(readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8')), 'the price card is not one big link (calm cursor)');
 });
 
@@ -84,16 +85,15 @@ test('old run-log behind «Ablauf selbst ausprobieren» (Stage 6e): kept in src/
   assert.ok(readFileSync(new URL('../src/_alt/stage6e/runlog.js', import.meta.url), 'utf8').includes('export function open'));
 });
 
-test('«Über mich» row: what clients can rely on; the access item in the FAQ wording (Iva 29.10.2026)', () => {
+test('«Über mich» row: what clients can rely on; no access chip since v8.3', () => {
   assert.match(deHome, /<div class="aboutrow demo" data-demo="about"/);
-  // Stage 6f: five static chips, no marquee copy.
+  // Stage 6f: static chips, no marquee copy.
   for (const x of de.s6.e.aboutRow) assert.ok(deHome.includes(`<li class="trust">${x}</li>`), x);
   assert.ok(!/aboutrow[\s\S]{0,400}marquee/.test(deHome.slice(deHome.indexOf('class="aboutrow'), deHome.indexOf('class="aboutrow') + 900)));
-  assert.ok(de.s6.e.aboutRow.includes('Eigener Zugang statt Ihres Passworts'));
-  assert.ok(en.s6.e.aboutRow.includes('My own login instead of your password'));
+  assert.ok(!/Passwor|password/.test(JSON.stringify([de.s6.e.aboutRow, en.s6.e.aboutRow])));
   assert.ok(!/nie Ihr Passwort/.test(deHome) && !/never your password/.test(byFile['en/index.html']));
-  assert.equal(en.s6.e.aboutRow.length, 5);
-  assert.equal(de.s6.e.aboutRow.length, 5);
+  assert.equal(en.s6.e.aboutRow.length, 4);
+  assert.equal(de.s6.e.aboutRow.length, 4);
 });
 
 test('FAQ (Design v7 Stage 4): Iva small round photo, 3 themes, all 12 questions covered, no mascot speech', () => {

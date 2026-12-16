@@ -9,7 +9,7 @@ import { icon } from '../../assets/js/kit/icons.mjs';
 const STEP_ICONS = ['calendar', 'offer', 'blocks', 'key'];
 const stepIcon = (i) => icon(STEP_ICONS[i], { size: 40, inline: true }).replace('class="i ', 'class="step__icon i '); // the step's class beside the icon classes
 
-// «So arbeiten wir zusammen» (moved up under the prices, text unchanged), closed by the «Nicht sicher,
+// «So können wir zusammenarbeiten» (moved up under the prices, text unchanged), closed by the «Nicht sicher,
 // was passt?» strip. Stage 6c: the line draws again, each number fills when the line reaches it and
 // its pictogram moves; it loops while visible (loops.js) with its pause button. HTML: line full.
 export function processSteps(t) {

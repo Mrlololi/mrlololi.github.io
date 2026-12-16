@@ -1,4 +1,4 @@
-// «So arbeiten wir zusammen», Referenzen and «Über mich».
+// «So können wir zusammenarbeiten», Referenzen and «Über mich».
 // Stage 6c: the process line draws again, each number fills when the line reaches it and its
 // pictogram moves; it loops while visible (loops.js) with its pause button.
 // Stage 6d: back from before Stage 6 (3a1bd91), scrubbed with the scroll (GSAP): the long screenshot
@@ -37,7 +37,7 @@ function once(el, share, fn) {
 function processSteps() {
   const wrap = document.querySelector('.steps-wrap');
   if (!wrap) return;
-  demo(wrap, { tap: '.steps', duration: 3200, rest: 2500 });
+  demo(wrap, { duration: 3200, rest: 2500 });
 }
 
 /* ---------- Über mich: the timeline line draws in 2 s; each dot comes on as it passes ---------- */
@@ -171,7 +171,6 @@ function aboutChips() {
   let timers = [];
   const clear = () => { timers.forEach(clearTimeout); timers = []; chips.forEach((c) => c.classList.remove('is-lit')); };
   demo(row, {
-    tap: '.aboutrow__chips',
     frames: 1,
     rest: 3000,
     reset: clear,

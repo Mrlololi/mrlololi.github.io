@@ -54,13 +54,9 @@ ${heroTrio()}
 <a class="hero__chip" href="#about"><picture><source type="image/avif" srcset="/assets/img/avatar-44.avif 1x, /assets/img/avatar-88.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-44.webp 1x, /assets/img/avatar-88.webp 2x"><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture>${esc(h.flow.chip)}</a>
 <div class="hf-wrap">
 ${flowSvg(h.flow.nodes)}
-${h.flow.nodes.map((n, i) => {
-  const btn = `<button class="hf__btn hf__btn--${i + 1}" type="button" aria-expanded="false" aria-controls="hf-line-${i + 1}">${esc(n)}</button>`;
-  // Each mascot button next to its node in Tab order; Live stands left of and above «Kurs offen», so it comes first.
-  return i === 3 ? heroMascots(t, 4) + btn : btn + heroMascots(t, i + 1);
-}).join('')}
+${[1, 2, 4, 3].map((n) => heroMascots(t, n)).join('')}
 </div>
-<ul class="hf__lines" role="list">${h.flow.lines.map((l, i) => `<li id="hf-line-${i + 1}">${esc(l)}</li>`).join('')}</ul>
+<ul class="sr-only" role="list">${h.flow.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 </figure>
 </div>
 </div>${t.refs?.case2?.heroQuote || t.refs?.case1?.heroQuote ? `

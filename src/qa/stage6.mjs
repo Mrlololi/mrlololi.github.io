@@ -235,21 +235,35 @@ export async function checkStage6(browser, base) {
       check(`loop ${path} ${sel} @${w}: runs again after coming back`, again != null, String(again));
       const max = await page.evaluate(() => window.__max);
       check(`loop ${path} ${sel} @${w}: one demo at a time`, max <= 1, String(max));
-      // Pause: it stops on its end frame and stays paused, also after a reload (for the visit).
-      // Stage 6g: no pause button on the pictures; a tap on the picture pauses it (the KI demo: its button).
-      const btn = await page.evaluateHandle((x) => { const d = document.querySelector(x); return d.querySelector('.kidemo__controls .loopctl') || d.querySelector('[data-tap]'); }, sel);
-      await btn.asElement().scrollIntoViewIfNeeded();
-      await btn.asElement().click({ position: { x: 6, y: 6 } });
+      // v8.3 (Iva 16.12.2026, Claudia's feedback): a click on the picture does nothing (no pause, no state icon, the
+      // normal arrow). Pause: the global toggle (the KI demo: its own button); it stops on its end frame and stays
+      // paused, also after a reload.
+      const ki = sel === '.kidemo';
+      if (!ki) {
+        const art = await page.$(`${sel} ${{ '.pcs': '.fixdemo__art', '.pkgs-wrap': '.viz', '.steps-wrap': '.steps' }[sel] ?? '.fixdemo__art'}`);
+        const before = await page.evaluate(() => window.__runs);
+        await art.click({ position: { x: 6, y: 6 } });
+        const cursor = await art.evaluate((e) => getComputedStyle(e).cursor);
+        await page.mouse.move(2, 2);
+        let after = before;
+        for (let t = 0; t < cycle + 4000 && after <= before; t += 200) { await page.waitForTimeout(200); after = await page.evaluate(() => window.__runs); }
+        const taps = await page.evaluate(() => ({ marks: document.querySelectorAll('[data-tap]').length, kept: Object.keys(sessionStorage).filter((k) => k.startsWith('demo-paused')).length }));
+        check(`loop ${path} ${sel} @${w}: a click on the picture changes nothing, the loop goes on`, after > before && cursor !== 'pointer' && taps.marks === 0 && taps.kept === 0, JSON.stringify({ before, after, cursor, ...taps }));
+      }
+      const btn = await page.$(ki ? '.kidemo__controls .loopctl' : '.site-header .motion-toggle');
+      if (ki) await btn.scrollIntoViewIfNeeded();
+      await btn.click();
+      await page.mouse.move(2, 2);
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
       const r0 = await page.evaluate(() => window.__runs);
       await page.waitForTimeout(3500);
-      const p1 = { runs: await page.evaluate(() => window.__runs), play: await state(), label: await btn.asElement().evaluate((b) => b.querySelector('.loopctl__text')?.textContent || b.dataset.tap) };
-      check(`loop ${path} ${sel} @${w}: a tap on the picture (KI: its button) pauses it`, p1.runs === r0 && p1.play === 'end' && /Abspielen|Play|paused/.test(p1.label), JSON.stringify(p1));
+      const p1 = { runs: await page.evaluate(() => window.__runs), play: await state(), label: await btn.evaluate((b) => b.querySelector('.loopctl__text, .motion-toggle__text')?.textContent) };
+      check(`loop ${path} ${sel} @${w}: ${ki ? 'its button' : 'the global toggle'} pauses it`, p1.runs === r0 && p1.play === 'end' && /abspielen|Play/i.test(p1.label), JSON.stringify(p1));
       await page.reload({ waitUntil: 'load' });
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
       const still = await waitRun(3000);
       check(`loop ${path} ${sel} @${w}: still paused after a reload`, still == null, String(still));
-      await page.evaluate(() => sessionStorage.clear());
+      await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
       await page.close();
     }
   }
@@ -303,28 +317,27 @@ export async function checkStage6(browser, base) {
       const x1 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
       await page.waitForTimeout(1200);
       const x2 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      // Stage 6g: a tap on the row holds it.
+      // v8.3: a click on the row does nothing, it goes on.
       await page.click(`${sel} .marquee`, { position: { x: 10, y: 10 } });
       await page.mouse.move(2, 2);
       await page.waitForTimeout(300);
       const x3 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
       await page.waitForTimeout(1000);
       const x4 = await page.evaluate((x) => document.querySelector(`${x} .marquee__track`).getBoundingClientRect().left, sel);
-      check(`${sel}: the row moves; a tap holds it`, x2 < x1 - 2 && Math.abs(x4 - x3) < 1, `${x1} -> ${x2}; after the tap ${x3} -> ${x4}`);
-      await page.click(`${sel} .marquee`, { position: { x: 10, y: 10 } });
+      check(`${sel}: the row moves, also after a click on it`, x2 < x1 - 2 && x4 < x3 - 2, `${x1} -> ${x2}; after the click ${x3} -> ${x4}`);
     }
-    // Price pictures: each one runs during its chain (Stage P: 3 main cards + 30-day promise).
+    // Price pictures: each one runs during its chain (3 main cards; v8.3: no 30-day strip).
     const seen = new Set();
     for (const chain of ['.pkgs-wrap']) {
       await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), chain);
       // Stage 7b: the pointer away from the pictures (a pointer inside holds a loop, conductor v2).
       await page.mouse.move(2, 2);
       for (let i = 0; i < 50; i += 1) {
-        for (const k of await page.evaluate(() => [...document.querySelectorAll('.tariff .viz, .tariff .days')].filter((v) => v.dataset.play === 'run').map((v) => v.className))) seen.add(k);
+        for (const k of await page.evaluate(() => [...document.querySelectorAll('.tariff .viz')].filter((v) => v.dataset.play === 'run').map((v) => v.className))) seen.add(k);
         await page.waitForTimeout(200);
       }
     }
-    check('price pictures: every picture moves (checkout, list, launch, 30 days)', seen.size >= 4, [...seen].join(' | '));
+    check('price pictures: every picture moves (checkout, list, launch)', seen.size >= 3, [...seen].join(' | '));
     await page.close();
   }
   // Design v7 polish (03.12.2026): Variant B header (pill from y=0, never hides, transparent nav list on desktop),
@@ -594,7 +607,7 @@ export async function checkStage6(browser, base) {
     await ctx.close();
   }
   // Stage 6f: after each round at least 2.5 s on the end frame; every picture of a chain runs each round (desktop >= 800 px).
-  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz, .days'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
+  for (const [w, sel, parts] of [[1440, '.pkgs-wrap', '.viz'], [1440, '.pcs', '.fixdemo'], [1440, '.steps-wrap', null]]) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: 'center' }), sel);
@@ -956,7 +969,7 @@ export async function checkStage6(browser, base) {
       await page.goto(base + p, { waitUntil: 'load' });
       await page.mouse.move(2, 2);
       const dips = await page.evaluate(async (isHome) => {
-        const SCENE_SEL = '[data-demo], .hero__flow, .fixdemo, .pkgs-wrap, .viz, .days, .more, .steps-wrap, .ref--scroll .browser, .nf__scene, .rl';
+        const SCENE_SEL = '[data-demo], .hero__flow, .fixdemo, .pkgs-wrap, .viz, .more, .steps-wrap, .ref--scroll .browser, .nf__scene, .rl';
         const effOpacity = (el) => {
           let o = 1;
           for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);

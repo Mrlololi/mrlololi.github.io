@@ -68,7 +68,7 @@ export default {
     primary: 'Request a free call',
     floatCta: 'Request a free call',
     secondary: 'See pricing',
-    micro: '20 minutes · reply within two working days',
+    micro: '30 minutes · reply within two working days',
     trust: 'From Graz, working remotely · Online marketing since 2023 · Registered business in Austria',
     report: 'See a sample report (in German)',
     ribbon: 'Sign-up received · Email confirmed · Tag added · Payment received · Access granted · Welcome email arrived ·',
@@ -169,20 +169,19 @@ export default {
             "id": "check",
             "name": "Launch rehearsal",
             "price": "€490 fixed",
-            "summary": "One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.",
+            "summary": "I test your launch like a buyer before it goes live: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.",
             "details": "You get a list with priorities, effort and prices and a 45-minute review call. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days."
           }
         ]
       },
       {
         "title": "Projects",
-        "note": "Fixed price after an intro call.",
         "items": [
           {
             "id": "launch",
             "name": "Launch setup",
             "price": "from €2,000",
-            "priceSub": "fixed price after an intro call",
+            "priceSub": "Complete setup: emails, automations, payment, course access.",
             "bullets": ["Landing pages and checkout", "ActiveCampaign flows for sign-up, reminders, launch, onboarding and failed payments", "Forms with double opt-in and tags", "Connections via Zapier, Make or Google Apps Script to your CRM and members area", "Course setup in your members area, Zoom and calendar"],
             "summary": "Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented."
           },
@@ -216,7 +215,6 @@ export default {
     cta: "Enquire",
     subjectPrefix: "Enquiry: ",
     hourly: "Ongoing support for existing clients on request.",
-    promise: "On top of statutory warranty rights: if a flow I built does not work as agreed within the first 30 days, I fix it free of charge. This covers my work, not outages of the tools themselves.",
     smallPrint: 'All prices are total prices. As a small business under Austrian VAT law (§ 6 (1) Z 27 UStG) I do not charge VAT. For businesses with a valid VAT ID in another EU member state, the reverse charge applies.',
   },
 
@@ -365,9 +363,9 @@ export default {
   },
 
   process: {
-    h2: 'How we work *together*',
+    h2: 'How we can work *together*',
     steps: [
-      { title: 'First call, 20 minutes, free.', text: 'You tell me what is not working. I tell you honestly whether I can help.' },
+      { title: 'Free intro call, 30 minutes.', text: 'You tell me what is not working. I tell you honestly whether I can help.' },
       { title: 'Quick fix or quote.', text: 'Small things I fix right away, bigger ones get a fixed price.' },
       { title: 'Build.', text: 'I work in your accounts, document every step and test with test contacts before real sign-ups go through.' },
       { title: 'Handover.', text: 'Written instructions, and a short video on request, so your team can maintain everything.' },
@@ -464,7 +462,7 @@ export default {
       { q: 'Do you work remotely?', a: 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.' },
       { q: 'How soon can you start?', a: 'I schedule a quick fix within one week of your go-ahead. Projects by arrangement.' },
       { q: 'Do I need specific tools?', a: 'No. I work with what you already have and only suggest a switch when it pays off.' },
-      { q: 'How do you handle data?', a: 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.' },
+      { q: 'Do you need my passwords?', a: 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.' },
       { q: 'Do you also do customer support?', a: 'No. I build the tech that takes load off your support, for example draft replies for recurring questions.' },
       { q: 'Are you available on launch day?', a: 'On request, I am available on launch day in an agreed time window, for example two hours from the start of sales and the last two hours before sales close. I bill this window separately by effort, and you know the price beforehand. Outside it I reply by 3 pm the next day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers.' },
       { q: "What if my problem doesn't fit a package?", a: "Send me a short note on what isn't working. You get the price before I start." },
@@ -479,7 +477,7 @@ export default {
   contact: {
     h2: "Tell me *what's not working.*",
     text: 'I reply within two working days.',
-    free: 'The intro call (20 minutes) is free.',
+    free: 'Free intro call, 30 minutes.',
     mail: 'Write an email',
     subject: 'Enquiry%20via%20mrlololi.com',
     booking: 'Book a call',
@@ -538,7 +536,7 @@ export default {
       ask: 'Enquire',
       lines: {
         quick: 'One clearly defined fault in your course or email setup.',
-        check: 'One day of analysis, then you know where it breaks.',
+        check: 'I test your launch like a buyer before it goes live.',
         launch: 'Everything is ready when sales open.',
         website: 'A one-pager, published and handed over.',
         ki: 'Draft replies your team only has to check.',
@@ -550,9 +548,6 @@ export default {
       switch: 'per month',
       options: [5, 10, 20],
       total: '{h} h = {eur} €',
-      promiseTitle: 'My promise',
-      days: ['Day 1', 'Day 14', 'Day 30'],
-      stamp: '30-day promise',
     },
     process: {
       icons: ['Calendar', 'Quote', 'Building blocks', 'Key'],
@@ -678,7 +673,7 @@ export default {
       slow: 'Slow motion. In reality this takes only seconds after the payment.',
       short: ['Sign-up', 'Automation', 'In'],
       aboutLabel: 'What you can rely on',
-      aboutRow: ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'My own login instead of your password', 'German and English'],
+      aboutRow: ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'German and English'],
     },
     // Stage 6c (29.10.2026): every looping demo has one pause button; its name says which demo.
     c: {
@@ -686,7 +681,6 @@ export default {
       play: 'Play',
       step: 'Next step',
       names: { more: 'Pictures in «More services»', runlog: 'Flow demo', about: 'Row in «About»', hero: 'Flow at the top', problems: 'Examples for the problems', card: 'Example', prices: 'Package pictures', process: 'How we work', tools: 'Tool row', ki: 'AI example', notFound: 'Picture of the line' },
-      days: ['Day 1', 'Day 14', 'Day 30'],
       faqTyping: 'Logik is typing',
     },
     r: {
@@ -796,18 +790,11 @@ export default {
         ],
       },
       moreHint: 'One-pager, AI, Support',
-      access: {
-        lead: 'I never ask for your password.',
-        sub: 'Where a tool has no separate access, we work together via screen sharing.',
-        label: 'How I work in your accounts',
-        steps: ['My own login', 'Test mode', 'Docs', 'Handover'],
-      },
       cards: {
         quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
-        check: { line: 'One day of analysis in test mode: I go through your launch before it opens.', bullets: ['I go through your purchase like a buyer: in test mode, all the way into the course.', 'I fix one or two small items right away. Otherwise I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup (details below).'] },
+        check: { line: 'I test your launch like a buyer before it goes live.', bullets: ['Complete test purchase in test mode, all the way into the course.', 'I fix one or two small items right away. Otherwise I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup (details below).'] },
         launch: { line: 'Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
       },
-      promise: '30-day promise: if a flow I built does not work as agreed within the first 30 days after handover, I fix it free of charge. On top of statutory warranty rights.',
       ongoing: 'Ongoing support for existing clients on request.',
       flow: ['Form', 'Payment', 'Access', 'Emails'],
       scanner: { label: 'Example', nodes: ['Form', 'SPF & email', 'Course access'], bad: 'Check', ok: 'checked' },
@@ -944,7 +931,7 @@ export default {
           title: 'Good to know',
           place: 'does',
           parts: [
-            ['Included', 'Tests with test contacts all the way into the course, written documentation, handover and the 30-day promise.'],
+            ['Included', 'Tests with test contacts all the way into the course, written documentation and handover.'],
             ['Not included', 'Copy for emails and sales pages, ads, course content and videos, legal texts, the costs of your tools.'],
             ['Timing', 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
             ['Payment', '50% when you place the order, 50% after go-live. Invoice by email, payable within 14 days.'],
@@ -952,18 +939,17 @@ export default {
           ],
         },
         steps: [
-          ['First call, 20 minutes, free.', 'You tell me what you are planning for your launch. I tell you honestly whether I can help.'],
-          ['Quote.', 'Fixed price after an intro call, before work begins.'],
+          ['Free intro call, 30 minutes.', 'You tell me what you are planning for your launch. I tell you honestly whether I can help.'],
+          ['Quote.', 'You get a fixed price before work begins.'],
           ['Build.', 'I work in your accounts and test with test contacts before real sign-ups go through.'],
           ['Handover.', 'Written instructions, and a short video on request, so your team can maintain everything.'],
         ],
         example: 'case2',
         faq: [
-          ['What does a launch setup cost?', 'From €2,000. Fixed price after an intro call: you know the exact amount before we start.'],
+          ['What does a launch setup cost?', 'From €2,000. You get the exact fixed price after the free intro call.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How soon can you start?', 'Projects by arrangement, because I take on only a few at a time.'],
-          ['What if a flow does not work after the launch?', 'On top of statutory warranty rights: if a flow I built does not work as agreed within the first 30 days, I fix it free of charge. This covers my work, not outages of the tools themselves.'],
-          ['How do you handle data?', 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
+          ['Do you need my passwords?', 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
         ],
         related: ['activecampaign', 'spam'],
       },
@@ -982,7 +968,7 @@ export default {
         explain: { title: 'In short', text: 'SPF sets which servers may send email on behalf of your domain. DKIM signs every email, so the recipient can see it was not changed on the way. DMARC tells the recipient what to do with emails that fail the check, and sends you reports. Since 2024 Gmail and Yahoo require all three records from senders of large volumes of email, and since 2025 Microsoft does too for Outlook and Hotmail.' },
         does: ['Set up SPF, DKIM and DMARC correctly', 'Test delivery with several test addresses'],
         steps: [
-          ['First call, 20 minutes, free.', 'You tell me which emails land in spam. I tell you honestly whether I can help.'],
+          ['Free intro call, 30 minutes.', 'You tell me which emails land in spam. I tell you honestly whether I can help.'],
           ['Quick fix.', 'Small things I fix right away, at a fixed price.'],
           ['Build.', 'I set the records in your accounts, document every step and test delivery.'],
           ['Handover.', 'Written instructions, so your team knows what is set up.'],
@@ -993,7 +979,7 @@ export default {
         faq: [
           ['How soon can you start?', 'I schedule a quick fix within one week of your go-ahead.'],
           ['What if it is more than one fault?', 'Then we talk briefly and you get a fixed price before I start.'],
-          ['Do you need my password?', 'No. I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
+          ['Do you need my passwords?', 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
           ['Do I need to know about tech?', 'No. You tell me what should happen, I take care of the rest and explain everything in plain words.'],
         ],
         related: ['activecampaign', 'launch'],
@@ -1008,12 +994,12 @@ export default {
         description: 'ActiveCampaign setup and support: launch rehearsal for €490 fixed, then ongoing support for existing clients on request. From Graz, remotely.',
         promise: 'I check your ActiveCampaign account, set up flows and support you afterwards on request, remotely for clients in Austria, Germany and Switzerland.',
         // Iva 14.12: back to the text of main (no «reliable automations»).
-        summaryNote: 'One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.',
+        summaryNote: 'I test your launch like a buyer before it goes live: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.',
         packages: ['check', 'support'],
         problem: ['Sign-ups get lost between the form and the CRM.', 'And nobody knows exactly where the problem is.', 'Each of these failures only shows up when a customer writes to you.'],
-        does: ['One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Care for your automations, small adjustments and troubleshooting after the project on request'],
+        does: ['I test your launch like a buyer before it goes live: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent', 'Flows that check every sign-up and resend it automatically on errors, even when many come in at once', 'Care for your automations, small adjustments and troubleshooting after the project on request'],
         steps: [
-          ['First call, 20 minutes, free.', 'You tell me what is not working in ActiveCampaign. I tell you honestly whether I can help.'],
+          ['Free intro call, 30 minutes.', 'You tell me what is not working in ActiveCampaign. I tell you honestly whether I can help.'],
           ['Launch rehearsal or quote.', 'You get a clear review with the most important next steps.'],
           ['Build.', 'I work in your accounts, document every step and test with test contacts.'],
           ['Support.', 'After the project I support you on request with maintenance and adjustments.'],
@@ -1024,7 +1010,7 @@ export default {
           ['How does ongoing support work?', 'For existing clients I offer ongoing maintenance and adjustments on request. You always know the price beforehand.'],
           ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
-          ['How do you handle data?', 'I get my own user access instead of your password. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
+          ['Do you need my passwords?', 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
         ],
         related: ['launch', 'spam'],
       },
@@ -1042,7 +1028,7 @@ export default {
         does: ['A knowledge base from your FAQ and course rules', 'A flow in Make or Zapier', 'Draft replies with topic and urgency in GrooveHQ, Gmail or Help Scout', 'A test with 50 sample emails from your inbox, anonymised', 'Handover'],
         doesText: ['Only drafts are created: your team reviews and sends every reply itself.'],
         steps: [
-          ['First call, 20 minutes, free.', 'You tell me which questions keep coming up. I tell you honestly whether I can help.'],
+          ['Free intro call, 30 minutes.', 'You tell me which questions keep coming up. I tell you honestly whether I can help.'],
           ['Quote.', 'Fixed price after a short call.'],
           ['Build.', 'I build the knowledge base and the flow and test with 50 anonymised sample emails.'],
           ['Handover.', 'Written instructions, and a short video on request, so your team can maintain everything.'],
@@ -1071,7 +1057,7 @@ export default {
         problem: ['You need a website.', 'Design, booking, legal pages and the domain cost time and stress before the page is even online.'],
         does: ['Leadpages, Wix, WordPress or custom HTML, responsive', 'Booking via Calendly', 'Cookie notice and SEO basics', 'Legal notice and privacy pages set up and linked (texts from you)', 'Domain and publishing', 'A handover call and three rounds of revisions'],
         steps: [
-          ['First call, 20 minutes, free.', 'You tell me what your website should show. I tell you honestly whether I can help.'],
+          ['Free intro call, 30 minutes.', 'You tell me what your website should show. I tell you honestly whether I can help.'],
           ['Quote.', 'Fixed price after a short call.'],
           ['Build.', 'I build the one-pager responsively and refine it based on your feedback.'],
           ['Handover.', 'Publishing on your domain and a handover call.'],

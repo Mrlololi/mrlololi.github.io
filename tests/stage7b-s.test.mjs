@@ -100,7 +100,7 @@ test('6. IndexNow: key in config, key file at both roots, a server-to-server pay
   }
   assert.match(r, /User-agent: \*\nAllow: \//);
   const llms = llmsTxt(config);
-  assert.ok(llms.includes('290 € fix') && llms.includes('490 € fix') && llms.includes('ab 2.000 €, Festpreis nach Erstgespräch'));
+  assert.ok(llms.includes('290 € fix') && llms.includes('490 € fix') && llms.includes('Launch-Setup (ab 2.000 €)') && llms.includes('Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang.'));
   assert.ok(llms.includes('/musterbericht/technik-check/') && llms.includes('/#services'));
   for (const forbidden of ['Brevo', 'MailerLite', 'Help Scout', 'IONOS', 'Strato', '12 Prüfpunkte', 'tel:', '+43']) {
     assert.ok(!llms.includes(forbidden), `llms.txt must not contain ${forbidden}`);
