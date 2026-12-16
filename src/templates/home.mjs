@@ -1,35 +1,202 @@
-import { esc } from './util.mjs';
-import { hero, tools } from './hero.mjs';
-import { problems } from './problems.mjs';
-import { videoBlock, stepStrip } from './video.mjs';
-import { pricing } from './pricing.mjs';
-import { references, projects } from './references.mjs';
-import { processSteps, about, faq, contact } from './sections.mjs';
+// v9 «Einfach» (Iva 16.12.2026 after Claudia's feedback): a simple home page with two entries. Order: photo and one
+// sentence, «Wobei brauchen Sie Hilfe?» (something is broken / a launch is coming), the two quotes, about, three steps,
+// two things to try, six questions, the form. The details stay on the service pages. The page before: src/_alt/v8-3/.
+import { esc, accent, headline, when, note } from './util.mjs';
+import { mascotScene } from './mascots.mjs';
+import { clientQuote, caseLogo } from './references.mjs';
+import { contact } from './sections.mjs';
+import { icon } from '../../assets/js/kit/icons.mjs';
 
-// v8.1 point 9: one drawn object per section in the free margin, only from 1440 px (CSS .rand; below that the images
-// are not rendered, so they are never fetched). Pure decoration: empty alt, hidden from screen readers, no motion.
-const MARGIN = [
-  ['class="hero ', 'plug', 'l', 44], ['id="problems"', 'cable-reel', 'r', 50], ['id="video"', 'portal', 'l', 50], ['id="services"', 'checklist', 'r', 34],
-  ['id="process"', 'key', 'l', 50], ['id="references"', 'card', 'r', 40], ['id="about"', 'stopwatch', 'l', 50], ['id="faq"', 'loupe', 'l', 55], ['id="contact"', 'mail-trio', 'r', 50],
-];
-function withMargin(html) {
-  return MARGIN.reduce((h, [mark, name, side, top]) => h.replace(new RegExp(`<section [^>]*${mark}[^>]*>`), (tag) => `${tag}\n<img class="rand rand--${side}" style="top:${top}%" src="/assets/img/breit/obj-${name}.svg" width="160" height="160" loading="lazy" decoding="async" alt="" aria-hidden="true">`), html);
+// One drawn object per section in the free margin, only from 1440 px (v8.1 point 9, main.css .rand).
+const MARGIN = [['id="services"', 'checklist', 'r', 34], ['id="about"', 'stopwatch', 'l', 50], ['id="process"', 'key', 'l', 50], ['id="faq"', 'loupe', 'l', 55], ['id="contact"', 'mail-trio', 'r', 50]];
+const withMargin = (html) => MARGIN.reduce((h, [mark, name, side, top]) => h.replace(new RegExp(`<section [^>]*${mark}[^>]*>`), (tag) => `${tag}\n<img class="rand rand--${side}" style="top:${top}%" src="/assets/img/breit/obj-${name}.svg" width="160" height="160" loading="lazy" decoding="async" alt="" aria-hidden="true">`), html);
+
+// The big photo: 4:5 beside the text, 5:4 on top on phones (the face large in both). It is the LCP picture.
+const set = (name, sizes, ext) => sizes.map((w) => `/assets/img/${name}-${w}.${ext} ${w}w`).join(', ');
+const WIDE = '(min-width: 1440px) 36rem, 42vw';
+const heroPhoto = (alt) => `<picture>
+${['avif', 'webp'].map((x) => `<source media="(min-width: 800px)" type="image/${x}" srcset="${set('hero-iva', [560, 1080], x)}" sizes="${WIDE}">
+<source type="image/${x}" srcset="${set('hero-iva-m', [400, 800], x)}" sizes="calc(100vw - 2rem)">`).join('\n')}
+<source media="(min-width: 800px)" srcset="${set('hero-iva', [560, 1080], 'jpg')}" sizes="${WIDE}">
+<img src="/assets/img/hero-iva-m-400.jpg" srcset="${set('hero-iva-m', [400, 800], 'jpg')}" sizes="calc(100vw - 2rem)" width="800" height="640" fetchpriority="high" decoding="async" alt="${esc(alt)}">
+</picture>`;
+
+function hero(t) {
+  const h = t.v9.hero;
+  return `<section class="hero h9 bg-hero" aria-labelledby="hero-title">
+<div class="wrap h9__grid">
+<div class="h9__photo">
+${heroPhoto(h.photoAlt)}
+</div>
+<div class="h9__text">
+<h1 id="hero-title">${headline(h.h1)}</h1>
+<p class="lead">${esc(h.lead)}</p>
+<div class="hero__ctas h9__ctas">
+<a class="btn btn--primary" href="#contact">${esc(h.primary)}</a>
+<a class="text-link" href="#services">${esc(t.hero.secondary)}</a>
+</div>
+<p class="hero__proof">${esc(t.hero.trust)}</p>
+</div>
+</div>
+</section>`;
 }
 
-// Stage 6 order: one message per block, one main action (the free first call). Block 3 is the
-// video on the German page; the English page shows the four steps until its video exists.
-// Stage 6f (4.11.2026): «Über mich» before «Eigene Projekte»; the second CTA band is gone.
+// One offer: name, price, one sentence, «Anfragen» (opens the form with the package chosen) and one small link.
+function offer(t, config, it, { line, sub = '', link }) {
+  return `<div class="offer" id="pkg-${it.id}">
+<h4 class="offer__name">${esc(it.name)}</h4>
+<p class="offer__price">${esc(it.price)}${sub ? ` <span class="offer__sub">${sub}</span>` : ''}</p>
+<p class="offer__line">${esc(line)}</p>
+<div class="offer__actions">
+<a class="btn btn--sm btn--primary" href="${esc(`${t.paths.home}?paket=${it.id}#contact`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
+<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[1])}</a>
+</div>
+</div>`;
+}
+
+function entries(t, config) {
+  const v = t.v9.entries;
+  const it = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((x) => [x.id, x]));
+  const page = (key) => { const p = t.services.pages.find((x) => x.key === key); return [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`]; };
+  const credit = [t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' ');
+  const head = (title, scene, member) => `<div class="entry__head"><h3 class="entry__title">${esc(title)}</h3>${mascotScene(scene, [member], 'entry__mascot')}</div>`;
+  return `<section class="section services bg-pink edge" id="services" aria-labelledby="services-title">
+<div class="wrap">
+<div class="section__head">
+<h2 id="services-title" data-enter="lines">${accent(v.h2)}</h2>
+</div>
+<div class="entries" id="pricing">
+<article class="entry entry--fix card">
+${head(v.fix.title, 'entry-fix', [1, 'idle'])}
+<ul class="entry__cases" role="list">${v.fix.cases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${offer(t, config, it.quick, { line: v.fix.line, sub: when(config, it.quick, t.lang), link: page('spam') })}
+</article>
+<article class="entry entry--launch card">
+${head(v.launch.title, 'entry-launch', [2, 'joy'])}
+<div class="entry__offers">
+${offer(t, config, it.check, { line: t.s6.pricing.cards.check.line, link: [config.check_report_url, t.s4.starter.checkReport] })}
+${offer(t, config, it.launch, { line: it.launch.priceSub, link: page('launch') })}
+</div>
+<p class="entry__credit small">${esc(credit)}</p>
+</article>
+</div>
+<p class="entries__else">${esc(t.s6.cta.text)} <a class="text-link" href="#contact">${esc(v.talk)}</a></p>
+<p class="small entries__tax">${esc(t.pricing.smallPrint)} ${esc(t.s6.pricing.b2b)}</p>
+</div>
+</section>`;
+}
+
+function proof(t) {
+  const v = t.v9.proof;
+  const r = t.refs;
+  const path = (key) => t.services.pages.find((x) => x.key === key).path;
+  const card = (cls, logo, quote, extra, href) => `<li class="voice card ${cls}">
+${logo}
+${quote}${extra ? `
+<p class="voice__result">${esc(extra)}</p>` : ''}
+<a class="text-link voice__more" href="${href}">${esc(v.more)}<span class="sr-only">: ${esc(cls === 'voice--claudia' ? 'Claudia Witticke' : 'Alexandra Fry')}</span></a>
+</li>`;
+  return `<section class="section refs bg-pist edge" id="references" aria-labelledby="refs-title">
+<div class="wrap">
+<div class="section__head">
+<h2 id="refs-title" data-enter="lines">${accent(v.h2)}</h2>
+</div>
+<ul class="voices" role="list" data-enter="stagger">
+${card('voice--claudia', caseLogo('claudia-logo', 135, 48, r.case2.logoAlt), clientQuote(t, 'claudia-photo', r.case2.heroQuote), r.case2.changes[4], path('launch'))}
+${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), clientQuote(t, 'alexandra-photo', r.case1.heroQuote), '', path('website'))}
+</ul>
+</div>
+</section>`;
+}
+
+function about(t) {
+  const v = t.v9.about;
+  const sizes = '(min-width: 800px) 21rem, 60vw';
+  return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
+<div class="wrap a9">
+<div class="a9__photo" data-enter><picture>
+<source type="image/avif" srcset="${set('about', [340, 680], 'avif')}" sizes="${sizes}">
+<source type="image/webp" srcset="${set('about', [340, 680], 'webp')}" sizes="${sizes}">
+<img src="/assets/img/about-340.jpg" srcset="${set('about', [340, 680], 'jpg')}" sizes="${sizes}" width="340" height="425" loading="lazy" decoding="async" alt="${esc(v.photoAlt)}">
+</picture></div>
+<div class="a9__text">
+<h2 id="about-title" data-enter="lines">${accent(v.h2)}</h2>
+<p>${esc(v.text)}</p>
+<ul class="aboutrow__chips" role="list">${v.chips.map((x) => `<li class="trust">${esc(x)}</li>`).join('')}</ul>
+</div>
+</div>
+</section>`;
+}
+
+const STEP_ICONS = ['calendar', 'offer', 'key'];
+function steps(t) {
+  return `<section class="section process bg-blue edge" id="process" aria-labelledby="process-title">
+<div class="wrap">
+<div class="section__head">
+<h2 id="process-title" data-enter="lines">${accent(t.process.h2)}</h2>
+</div>
+<div class="steps-wrap demo" data-demo="process">
+<span class="steps__line" aria-hidden="true"><span></span></span>
+<ol class="steps" role="list">
+${t.v9.steps.map((s, i) => `<li class="step">
+<span class="step__n" aria-hidden="true">${i + 1}</span>
+<div class="step__card card">
+${icon(STEP_ICONS[i], { size: 40, inline: true }).replace('class="i ', 'class="step__icon i ')}
+<h3 class="step__title">${esc(s.title)}</h3>
+<p>${esc(s.text)}</p>
+</div>
+</li>`).join('\n')}
+</ol>
+</div>
+</div>
+</section>`;
+}
+
+function tryIt(t) {
+  const p = t.s6.projects;
+  const tile = (it) => `<li><a class="tile card" href="${esc(it.href)}">
+<picture><source type="image/avif" srcset="/assets/img/${it.img}-400.avif"><source type="image/webp" srcset="/assets/img/${it.img}-400.webp"><img src="/assets/img/${it.img}-400.jpg" width="${it.w}" height="${it.h}" loading="lazy" decoding="async" alt=""></picture>
+<span class="tile__text"><span class="tile__name">${esc(it.name)}</span><span class="tile__line">${esc(it.text)}</span></span>
+</a></li>`;
+  return `<section class="section projects bg-lav edge" id="projects" aria-labelledby="projects-title">
+<div class="wrap">
+<div class="section__head">
+<h2 id="projects-title" data-enter="lines">${accent(p.h2)}</h2>
+</div>
+<ul class="tiles" role="list" data-enter="stagger">
+${p.tryItems.filter((x) => !x.external).map(tile).join('\n')}
+</ul>
+</div>
+</section>`;
+}
+
+// The six questions of the home page (indexes into t.faq.items); the others are on the service pages.
+export const HOME_FAQ = [4, 2, 0, 8, 6, 7];
+function faq(t) {
+  return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
+<div class="wrap faq__wrap">
+<div class="faq__head">
+<h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
+<a class="faq__more text-link" href="#contact">${esc(t.s4.faq.missing)}</a>
+</div>
+<div class="faq9">
+${HOME_FAQ.map((i) => `<details class="faq__item" id="faq-${i + 1}">
+<summary>${esc(t.faq.items[i].q)}</summary>
+<div class="faq__a"><p>${esc(t.faq.items[i].a)}</p></div>
+</details>`).join('\n')}
+</div>
+</div>
+</section>`;
+}
+
 export function home(t, config) {
   return withMargin([
-    hero(t, config),
-    tools(t),
-    problems(t),
-    t.s6.video ? videoBlock(t) : stepStrip(t),
-    pricing(t, config),
-    processSteps(t),
-    references(t, config),
-    about(t, config),
-    projects(t, config),
+    hero(t),
+    entries(t, config),
+    proof(t),
+    about(t),
+    steps(t),
+    tryIt(t),
     faq(t),
     contact(t, config),
     `<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>${esc(t.hero.floatCta || t.hero.primary)}</a>`,

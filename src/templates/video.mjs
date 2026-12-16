@@ -96,13 +96,13 @@ ${teaser(t)}
 </section>`;
 }
 
-// VideoObject for the pages that show the video (DE home, /launch-technik/).
+// VideoObject for the page that shows the video (/launch-technik/; v9: no longer the home page).
 export function videoLd(t, config) {
   const v = t.s6.video;
   return {
     '@type': 'VideoObject',
-    // One @id per language, pointing at the video section of that home page (DE and EN names differ; check 14.12).
-    '@id': absUrl(config, `${t.paths.home}#video`),
+    // One @id per language, pointing at the video section of the launch page (v9: it left the home page).
+    '@id': absUrl(config, `${t.services.pages.find((p) => p.key === 'launch').path}#svc-video`),
     name: v.name,
     description: v.description,
     thumbnailUrl: [absUrl(config, `${FILES.wide.poster}.jpg`), absUrl(config, `${FILES.tall.poster}.jpg`)],

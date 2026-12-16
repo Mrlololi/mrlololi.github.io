@@ -1,5 +1,6 @@
 // Renders all pages from src/content/*.mjs into static HTML at the repo root.
 // Usage: npm run build
+import { readFileSync } from 'node:fs';
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -7,10 +8,9 @@ import config from './config.json' with { type: 'json' };
 import de from './content/de.mjs';
 import en from './content/en.mjs';
 import { layout } from './templates/layout.mjs';
-import { home } from './templates/home.mjs';
+import { home, HOME_FAQ } from './templates/home.mjs';
 import { impressum, privacy, notFound, thanksPage } from './templates/legal.mjs';
 import { robots, sitemap, cname, manifest, faqLd, llmsTxt } from './templates/seo.mjs';
-import { videoLd } from './templates/video.mjs';
 import { servicePage, serviceLd, serviceTitle } from './templates/service.mjs';
 import { ratgeberIndex, ratgeberArticle, blogPostingLd } from './templates/ratgeber.mjs';
 import { loadArticles } from './ratgeber.mjs';
@@ -21,6 +21,7 @@ import { musterberichtPage, musterberichtLd, musterberichtCss } from './template
 export { sitemap, cname, llmsTxt };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const homeCss = readFileSync(path.join(root, 'assets/css/home.css'), 'utf8'); // v9: rules of the home page alone
 const fileFor = (p) => (p.endsWith('/') ? `${p.slice(1)}index.html` : p.slice(1));
 
 // Dates come from config.page_dates (change them only with the page's content), never from the build day.
@@ -33,10 +34,10 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
   const qualitaet = Boolean(protokoll);
   for (const [t, other] of [[de, en], [en, de]]) {
     const ctx = { t, other, config: cfg, ratgeber, qualitaet };
-    const homeFaq = t.s4.faq.cats.groups.flatMap(([, ids]) => ids.map((i) => [t.faq.items[i].q, t.faq.items[i].a]));
+    const homeFaq = HOME_FAQ.map((i) => [t.faq.items[i].q, t.faq.items[i].a]);
     out.push({
       file: fileFor(t.paths.home),
-      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, ld: [...(t.s6.video ? [videoLd(t, cfg)] : []), faqLd(homeFaq, t.lang)] }, main: home(t, cfg) }),
+      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, css: homeCss, ld: [faqLd(homeFaq, t.lang)] }, main: home(t, cfg) }),
     });
     out.push({
       file: fileFor(t.paths.legal),
@@ -199,7 +200,7 @@ ${[20, 24, 48].map(row).join('\n')}
 // or (3) its entry has a «project» field (drawn for a Webprojekte page).
 export async function checkIcons(htmls) {
   const { ICONS } = await import('../assets/js/kit/icons.mjs');
-  const { readdirSync, readFileSync } = await import('node:fs');
+  const { readdirSync } = await import('node:fs');
   const onPages = new Set(htmls.flatMap((h) => [...h.matchAll(/href="#i-([\w-]+)"|data-icon="([\w-]+)"/g)].map((m) => m[1] || m[2])));
   const unknown = [...onPages].filter((id) => !ICONS[id]);
   if (unknown.length) throw new Error(`icons: unknown id on a page: ${unknown.join(', ')}`);

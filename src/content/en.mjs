@@ -362,6 +362,38 @@ export default {
     ]
   },
 
+  // v9 «Einfach» (Iva 16.12.2026): see de.mjs.
+  v9: {
+    hero: {
+      h1: 'I take care of the tech for your *launch.*',
+      lead: 'For online course creators selling in Austria, Germany and Switzerland: I set everything up, test it before the start and am there when something gets stuck.',
+      primary: 'Free intro call, 30 minutes',
+      photoAlt: 'Iva Tsatskrialashvili in Hallstatt, the church by the lake in the background',
+    },
+    entries: {
+      h2: 'What do you need *help* with?',
+      fix: {
+        title: 'Something is not working',
+        cases: ['The confirmation email lands in spam.', 'After the purchase, course access is missing.', 'Sign-ups do not arrive in your list.'],
+        line: 'One clearly defined fault: fixed, tested and documented.',
+      },
+      launch: { title: 'Your launch is coming up' },
+      talk: 'Free intro call',
+    },
+    proof: { h2: 'What *clients* say', more: 'See the project' },
+    about: {
+      h2: 'Briefly about *me*',
+      photoAlt: 'Iva Tsatskrialashvili sitting on a railing in Hallstatt',
+      text: "I'm Iva Tsatskrialashvili (he/him) and I live in Graz, Austria. I studied information technology and now study marketing and sales part-time. Since 2023 I have worked for clients in Germany, Switzerland and Austria, first for online shops, in 2026 also for the online course creator Claudia Witticke. My business is registered in Austria: proper invoices and one person who is responsible.",
+      chips: ['Fixed prices', 'German and English'],
+    },
+    steps: [
+      { title: 'Free intro call, 30 minutes.', text: 'You tell me what is not working. I tell you honestly whether I can help.' },
+      { title: 'Fixed-price quote.', text: 'You get a fixed price before work begins.' },
+      { title: 'Build and test.', text: 'I work in your accounts, test everything and hand over written instructions.' },
+    ],
+  },
+
   process: {
     h2: 'How we can work *together*',
     steps: [
@@ -949,6 +981,8 @@ export default {
           ['What does a launch setup cost?', 'From €2,000. You get the exact fixed price after the free intro call.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How soon can you start?', 'Projects by arrangement, because I take on only a few at a time.'],
+          ['Is there a data processing agreement?', 'Yes. Before the project starts we sign a data processing agreement under Art. 28 GDPR (the WKO template), including the sub-processors.'],
+          ['And if you are unavailable?', 'Everything I set up is documented in your account from the first day. Your assistant can carry on with it.'],
           ['Do you need my passwords?', 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
         ],
         related: ['activecampaign', 'spam'],
@@ -1008,6 +1042,7 @@ export default {
         faq: [
           ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Otherwise I change nothing without your approval. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.{creditWinter}'],
           ['How does ongoing support work?', 'For existing clients I offer ongoing maintenance and adjustments on request. You always know the price beforehand.'],
+          ["My setup already exists, but it's messy. Do you clean up too?", 'Yes. I check tags, automations and Zaps, clean them up and document what happens where. The best start is the launch rehearsal.'],
           ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['Do you need my passwords?', 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.'],

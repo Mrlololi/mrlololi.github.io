@@ -33,6 +33,10 @@ await mkdir(out, { recursive: true });
 // Über mich: Hallstatt photo 900x1200 -> 4:5 crop (a little sky trimmed), shown at 340 px. Back by Iva's
 // choice (29.10.2026, after Stage 6b); the #252 photo of Stage 6b is kept in src/_alt/stage6b/img/.
 await variants(src('about-hallstatt.jpg'), 'about', [[340, 425], [680, 850]], { crop: { left: 0, top: 75, width: 900, height: 1125 } });
+// v9 (Iva 16.12.2026): the big photo of the first screen. 4:5 beside the text, 5:4 above it on phones; the face is large in
+// both, the church of Hallstatt stays in. The source is 1440x1920, re-encoded without metadata.
+await variants(src('hero-hallstatt.jpg'), 'hero-iva', [[560, 700], [1080, 1350]], { crop: { left: 260, top: 400, width: 1080, height: 1350 } });
+await variants(src('hero-hallstatt.jpg'), 'hero-iva-m', [[400, 320], [800, 640]], { crop: { left: 270, top: 440, width: 1060, height: 848 } });
 // Stage 6g, section 1a (Iva, 5.11.2026): the portrait at the lake in Hallstatt (573x768) is the only new
 // photo: the contact block beside «Ich lese Ihre Anfrage selbst» (340 and 573 wide, never above the
 // source) and the round badge below. The other AI portraits stay in input/ (sources in src/_alt/stage6g/).

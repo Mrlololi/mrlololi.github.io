@@ -367,6 +367,38 @@ export default {
     ]
   },
 
+  // v9 «Einfach» (Iva 16.12.2026): the texts of the simple home page that are new or shorter than before.
+  v9: {
+    hero: {
+      h1: 'Ich begleite Ihren Launch in der *Technik.*',
+      lead: 'Für Online-Kursanbieter:innen im DACH-Raum: Ich richte alles ein, teste es vor dem Start und bin da, wenn etwas hakt.',
+      primary: 'Kostenloses Erstgespräch, 30 Minuten',
+      photoAlt: 'Iva Tsatskrialashvili in Hallstatt, im Hintergrund die Kirche am See',
+    },
+    entries: {
+      h2: 'Wobei brauchen Sie *Hilfe?*',
+      fix: {
+        title: 'Etwas funktioniert nicht',
+        cases: ['Die Bestätigungsmail landet im Spam.', 'Nach dem Kauf fehlt der Kurszugang.', 'Anmeldungen kommen nicht in der Liste an.'],
+        line: 'Ein klar umrissener Fehler: behoben, getestet und dokumentiert.',
+      },
+      launch: { title: 'Ihr Launch steht bevor' },
+      talk: 'Kostenloses Erstgespräch',
+    },
+    proof: { h2: 'Das sagen *Kundinnen*', more: 'Zum Projekt' },
+    about: {
+      h2: 'Kurz über *mich*',
+      photoAlt: 'Iva Tsatskrialashvili sitzt auf einem Geländer in Hallstatt',
+      text: 'Ich bin Iva Tsatskrialashvili (er/ihm) und lebe in Graz. Ich habe Informationstechnologie studiert und studiere jetzt berufsbegleitend Marketing & Sales. Seit 2023 arbeite ich für Kund:innen in Deutschland, der Schweiz und Österreich, zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke. Mein Gewerbe ist in Österreich angemeldet: ordentliche Rechnungen, ein fester Ansprechpartner.',
+      chips: ['Festpreise', 'Deutsch und Englisch'],
+    },
+    steps: [
+      { title: 'Kostenloses Erstgespräch, 30 Minuten.', text: 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.' },
+      { title: 'Festpreis-Angebot.', text: 'Sie bekommen einen Festpreis, bevor die Arbeit beginnt.' },
+      { title: 'Umsetzung und Test.', text: 'Ich arbeite in Ihren Konten, teste alles und übergebe Ihnen eine schriftliche Anleitung.' },
+    ],
+  },
+
   process: {
     h2: 'So können wir *zusammenarbeiten*',
     steps: [
@@ -973,6 +1005,8 @@ export default {
           ['Was kostet ein Launch-Setup?', 'Ab 2.000 €. Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
           ['Wie schnell können Sie starten?', 'Projekte nach Absprache, weil ich bewusst nur wenige gleichzeitig annehme.'],
+          ['Gibt es einen Auftragsverarbeitungsvertrag?', 'Ja. Vor Projektstart schließen wir einen AVV nach Art. 28 DSGVO (Muster der WKO), inklusive der Unterauftragsverarbeiter.'],
+          ['Und wenn Sie ausfallen?', 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Ihre Assistenz kann damit weiterarbeiten.'],
           ['Brauchen Sie meine Passwörter?', 'Nein. Ich bekomme einen eigenen Zugang, wo ein Tool das kennt. Sonst arbeiten wir gemeinsam per Bildschirmfreigabe. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.'],
         ],
         related: ['activecampaign', 'spam'],
@@ -1033,6 +1067,7 @@ export default {
         faq: [
           ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.{creditWinter}'],
           ['Wie funktioniert die Begleitung nach dem Projekt?', 'Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an. Sie erfahren den Preis immer vorab.'],
+          ['Mein Setup ist schon da, aber unübersichtlich. Räumen Sie auch auf?', 'Ja. Ich prüfe Tags, Automationen und Zaps, räume auf und dokumentiere, was wo passiert. Am besten starten wir mit der Launch-Generalprobe.'],
           ['Arbeiten Sie auch remote?', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
           ['Brauchen Sie meine Passwörter?', 'Nein. Ich bekomme einen eigenen Zugang, wo ein Tool das kennt. Sonst arbeiten wir gemeinsam per Bildschirmfreigabe. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.'],

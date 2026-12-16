@@ -50,7 +50,7 @@ export const clientQuote = (t, photo, q, cls = '') => {
 </figure>`;
 };
 export const claudiaQuote = (t, c, q, cls = '') => clientQuote(t, 'claudia-photo', q, cls);
-const caseLogo = (n, w, h, alt) => `<picture class="ref__logo"><source type="image/avif" srcset="/assets/img/${n}-${w}.avif 1x, /assets/img/${n}-${2 * w}.avif 2x"><source type="image/webp" srcset="/assets/img/${n}-${w}.webp 1x, /assets/img/${n}-${2 * w}.webp 2x"><img src="/assets/img/${n}-${w}.png" srcset="/assets/img/${n}-${2 * w}.png 2x" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}"></picture>`;
+export const caseLogo = (n, w, h, alt) => `<picture class="ref__logo"><source type="image/avif" srcset="/assets/img/${n}-${w}.avif 1x, /assets/img/${n}-${2 * w}.avif 2x"><source type="image/webp" srcset="/assets/img/${n}-${w}.webp 1x, /assets/img/${n}-${2 * w}.webp 2x"><img src="/assets/img/${n}-${w}.png" srcset="/assets/img/${n}-${2 * w}.png 2x" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}"></picture>`;
 const claudiaLogo = (c) => caseLogo('claudia-logo', 135, 48, c.logoAlt);
 // v8.1 (Iva 16.12.2026): the logo Alexandra sent herself, only in her case card (home and one-pager pages).
 export const alexandraLogo = (c) => caseLogo('alexandra-logo', 107, 60, c.logoAlt);
