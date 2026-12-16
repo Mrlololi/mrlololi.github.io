@@ -884,8 +884,8 @@ export async function checkStage6(browser, base) {
     const ph = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await ph.goto(base + '/', { waitUntil: 'load' });
     await ph.locator('#faq').scrollIntoViewIfNeeded();
-    await ph.click('#faq-5 > summary');
-    const phone = await ph.evaluate(() => ({ open: document.querySelector('#faq-5').open, over: document.documentElement.scrollWidth - innerWidth }));
+    await ph.click('#faq-3 > summary'); // #faq-5 is open from the start (Iva 16.12.2026)
+    const phone = await ph.evaluate(() => ({ open: document.querySelector('#faq-3').open, over: document.documentElement.scrollWidth - innerWidth }));
     check('FAQ @390: question opens natively, nothing wider than the screen', phone.open && phone.over <= 0, JSON.stringify(phone));
     await ph.close();
     const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });

@@ -87,6 +87,7 @@
 @media (min-width: 900px) { .faq9 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
 .faq9__ask { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .faq9__ask .text-link { color: var(--lav-ink); text-decoration: underline; min-height: 0; }
+.faq9__ask picture { flex: none; }
 .faq9__ask img { display: block; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); object-fit: cover; }
 .voice .quote { align-content: start; }
 .voice .quote figcaption { margin-top: var(--space-1); }

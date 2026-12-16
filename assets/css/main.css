@@ -646,6 +646,7 @@ html:not(.js) .brief__preview { display: none; }
 .faqs__card { background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--space-2) var(--space-5); }
 .faqs__card .faq__item, .faqs__card .faq__item:is([open], :hover) { padding-inline: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
 .faqs__card .faq__item + .faq__item:is(*, [open], :hover) { border-top: 1px solid var(--line); }
+.faqs__card .faq__item.faq__item:has(> summary:focus-visible) { border-radius: 16px; outline-offset: 2px; }
 .faqs__card .faq__item summary { min-height: 3.5rem; align-items: center; }
 .faqs__card .faq__item > p { padding-bottom: var(--space-4); max-width: var(--measure); color: var(--ink-soft); }
 .svc-rels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
