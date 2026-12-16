@@ -80,9 +80,11 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», dates of the package, 
     const f = await open('/', { width: 1536 });
     const h = await f.page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < h; y += 500) { await f.page.evaluate((v) => scrollTo(0, v), y); await f.page.waitForTimeout(80); }
-    await f.page.waitForTimeout(1200);
-    const cut = await f.page.evaluate(() => [...document.querySelectorAll('[data-enter="lines"]')].flatMap((el) => [...el.children].filter((m) => getComputedStyle(m).overflowY !== 'visible' && m.scrollHeight > m.clientHeight + 1).map((m) => m.textContent)));
-    assert.deepEqual(cut, []);
+    // Once the last line has come to rest (the animation may start late on a busy machine), no mask cuts a line.
+    const cut = () => f.page.evaluate(() => [...document.querySelectorAll('[data-enter="lines"]')].flatMap((el) => [...el.children].filter((m) => getComputedStyle(m).overflowY !== 'visible' && m.scrollHeight > m.clientHeight + 1).map((m) => m.textContent)));
+    let left = await cut();
+    for (let i = 0; i < 40 && left.length; i += 1) { await f.page.waitForTimeout(200); left = await cut(); }
+    assert.deepEqual(left, []);
     await f.ctx.close();
   } finally {
     await br.close();
