@@ -53,10 +53,10 @@ export default {
     example: 'Example',
   },
 
-  // R7 (25.11.2026): «Try it yourself» matches the R5 section heading.
+  // R7 (25.11.2026): «Try it», short for the R5 section «Try it yourself» (Iva 16.12.2026).
   nav: [
     { label: 'Services', href: '#services' },
-    { label: 'Try it yourself', href: '#projects' },
+    { label: 'Try it', href: '#projects' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -861,7 +861,7 @@ export default {
       tryItems: [
         { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off one step and see what your buyer experiences.', alt: 'Drawing: six steps of a purchase, the access step is switched off, below it «Access missing»', draw: { tag: 'Example', missing: 'Access missing', steps: ['Order', 'Payment', 'Invoice', 'Tag', 'Access', 'Email'] } },
         { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: 'A sample report with 12 findings for a fictional online school.', alt: 'Drawing: a report with three findings, priority high, medium and low, marked as a fictional example', draw: { tag: 'Fictional example', risk: ['high', 'medium', 'low'], found: ['Confirmation in spam', 'No thank-you page', 'No reply template'] } },
-        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Drawing: a customer email becomes a draft reply, a person approves it before it is sent', draw: { tag: 'Example', mail: 'Customer email', draft: 'Draft', question: 'Where is my access?', approve: 'Approved by a person' } },
+        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Drawing: a customer email becomes a draft reply, a person approves it before it is sent', draw: { tag: 'Example', draft: 'Draft', question: 'Where is my access?', approve: 'Approved by a person' } },
       ],
       // Shortened from the «What it shows» lines on mrlololi.com/Webprojekte/.
       items: [

@@ -45,7 +45,7 @@
   --haze-pink: rgb(244 201 211 / 0.7); --haze-pink-0: rgb(244 201 211 / 0);
 
   --font-display: "Bricolage Grotesque", "Bricolage Fallback", Arial, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", "Atkinson Fallback", Arial, sans-serif;
+  --font-body: "Ziffern", "Atkinson Hyperlegible Next", "Atkinson Fallback", Arial, sans-serif;
   --font-accent: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
 
   /* fluid type, 360 px -> 1440 px */

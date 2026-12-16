@@ -55,10 +55,10 @@ export default {
     example: 'Beispiel',
   },
 
-  // R7 (25.11.2026): «Zum Ausprobieren» matches the R5 section heading.
+  // R7 (25.11.2026): «Ausprobieren», short for the R5 section «Zum Ausprobieren» (Iva 16.12.2026).
   nav: [
     { label: 'Leistungen', href: '#services' },
-    { label: 'Zum Ausprobieren', href: '#projects' },
+    { label: 'Ausprobieren', href: '#projects' },
     { label: 'Über mich', href: '#about' },
     { label: 'Kontakt', href: '#contact' },
   ],
@@ -880,7 +880,7 @@ export default {
       tryItems: [
         { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Käuferin erlebt.', alt: 'Zeichnung: sechs Schritte eines Kaufs, der Schritt Zugang ist ausgeschaltet, darunter «Zugang fehlt»', draw: { tag: 'Beispiel', missing: 'Zugang fehlt', steps: ['Bestellung', 'Zahlung', 'Rechnung', 'Tag', 'Zugang', 'Mail'] } },
         { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Zeichnung: Protokoll mit drei Befunden, Priorität hoch, mittel und niedrig, gekennzeichnet als fiktives Beispiel', draw: { tag: 'Fiktives Beispiel', risk: ['hoch', 'mittel', 'niedrig'], found: ['Bestätigung im Spam', 'Danke-Seite fehlt', 'Antwortvorlage fehlt'] } },
-        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Zeichnung: Eine Kundenmail wird zum Antwortentwurf, vor dem Senden steht die Freigabe durch einen Menschen', draw: { tag: 'Beispiel', mail: 'Kundenmail', draft: 'Entwurf', question: 'Wo ist mein Zugang?', approve: 'Freigabe durch einen Menschen' } },
+        { key: 'ki', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/Webprojekte/ki-kundenservice', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Zeichnung: Eine Kundenmail wird zum Antwortentwurf, vor dem Senden steht die Freigabe durch einen Menschen', draw: { tag: 'Beispiel', draft: 'Entwurf', question: 'Wo ist mein Zugang?', approve: 'Freigabe durch einen Menschen' } },
       ],
       // Shortened from the «Was es zeigt» lines on mrlololi.com/Webprojekte/.
       items: [

@@ -303,7 +303,7 @@ export async function checkStage6(browser, base) {
     await page.close();
   }
 
-  log('marquees, slider, run-log, faq, quotes, reveals');
+  log('slider, run-log, faq, quotes, reveals');
   // 6. v9 (Iva 16.12.2026, Claudia's feedback): home is quiet. No strip, no pictures that play, no video; the small
   // figures lie behind the content, never on a text, a button or a photo, and nothing moves them.
   for (const [w, p] of [[390, '/'], [1280, '/'], [1440, '/'], [1536, '/'], [1920, '/'], [1536, '/en/'], [1920, '/en/']]) {

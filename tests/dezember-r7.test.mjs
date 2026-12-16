@@ -85,7 +85,7 @@ test('R7 browser: throttled phone menu opens at top on first tap (scrollY=0), fo
     assert.equal(open.jumpVisible, false, 'jump link never visible with JS on');
     assert.ok(open.listTop <= 75, `dropdown opens at top (${open.listTop}px)`);
     assert.equal(open.headerHidden, false);
-    assert.deepEqual(open.items.map((x) => x.text), ['Leistungen', 'Zum Ausprobieren', 'Über mich', 'Kontakt', 'EN', 'Bewegung pausieren']);
+    assert.deepEqual(open.items.map((x) => x.text), ['Leistungen', 'Ausprobieren', 'Über mich', 'Kontakt', 'EN', 'Bewegung pausieren']);
     assert.ok(open.items.every((x) => x.h >= 48), `every menu row >= 48px: ${JSON.stringify(open.items)}`);
 
     // Focus stays inside the menu while open (Tab wraps back to toggle).

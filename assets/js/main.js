@@ -14,7 +14,6 @@ initHeader();
 initDock();
 initFloatCta();
 initHeroLine();
-initMarquee();
 initTabs();
 initMotionToggle();
 initSwipeFocus();
@@ -110,21 +109,6 @@ function initHeroLine() {
   };
   d = demo(flow, { duration: 4300, rest: 3000, loadMs: Math.max(0, 4300 - performance.now()), state: () => queueMicrotask(tell) });
   if (d && !d.paused && d.timer) { d.phase = 'load'; tell(); }
-}
-
-/* ---------- Tool row: a marquee while visible (ambient: it never takes the focus), with its button ---------- */
-// Stage 6f: the «Über mich» row is static chips now (sections.js).
-function initMarquee() {
-  for (const box of document.querySelectorAll('.tools__in[data-demo="tools"]')) {
-    // About 20 px a second, whatever the row's width (Stage 6f).
-    const speed = () => { const tr = box.querySelector('.marquee__track'); if (tr) box.style.setProperty('--marquee-s', `${Math.max(20, Math.round(tr.scrollWidth / 2 / 20))}s`); };
-    // Stage 7b: ambient, so no round limit (design system 5.3).
-    demo(box, { duration: 2147483000, rest: 0, rounds: Infinity, frames: 1, state: (p) => { if (p === 'run') speed(); } });
-  }
-  for (const tr of document.querySelectorAll('.ref__marquee-track')) {
-    const s = Math.max(16, Math.round(tr.scrollWidth / 2 / 24));
-    tr.style.setProperty('--ref-marquee-s', `${s}s`);
-  }
 }
 
 /* ---------- Video frame: «Video | Schritt für Schritt» (Stage 6f), the run-log loads on its tab ---------- */

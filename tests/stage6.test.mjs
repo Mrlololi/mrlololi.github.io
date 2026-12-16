@@ -41,10 +41,10 @@ test('hero (v9): photo, H1, one sentence, one primary button, the prices link, o
   assert.ok(deHome.includes('Für Online-Kursanbieter:innen im DACH-Raum: Ich richte alles ein, teste es vor dem Start und bin da, wenn etwas hakt.'));
 });
 
-test('nav: Leistungen, Zum Ausprobieren, Über mich, Kontakt (EN alike, R7)', () => {
-  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Zum Ausprobieren', 'Über mich', 'Kontakt']);
-  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'Try it yourself', 'About', 'Contact']);
-  assert.match(deHome, /<li><a href="#projects">Zum Ausprobieren<\/a><\/li>/);
+test('nav: Leistungen, Ausprobieren, Über mich, Kontakt (EN alike, R7; short label Iva 16.12.2026)', () => {
+  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Ausprobieren', 'Über mich', 'Kontakt']);
+  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'Try it', 'About', 'Contact']);
+  assert.match(deHome, /<li><a href="#projects">Ausprobieren<\/a><\/li>/);
   assert.match(deHome, /<section class="section projects[^"]*" id="projects"/);
 });
 
