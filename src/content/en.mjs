@@ -377,6 +377,7 @@ export default {
     h2: 'Work and *references*',
     case1: {
       domain: 'alexandrafry.ch',
+      logoAlt: 'Logo Capture The Audience by Alexandra Fry',
       title: 'Website for an executive coach in Bern',
       text: 'One-pager with Leadpages for an executive coach in Bern: hero section with video (reduced from 15 to 3 MB), client testimonial slider with photos, interactive scenes such as flip cards and a microphone scene, booking via Calendly, cookie notice, SEO basics, legal pages with terms and conditions, domain and handover call.',
       tools: ['Leadpages', 'Calendly', 'Animations', 'Domain & DNS', 'SEO', 'Cookie notice', 'Legal pages'],

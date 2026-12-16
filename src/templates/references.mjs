@@ -50,7 +50,10 @@ export const clientQuote = (t, photo, q, cls = '') => {
 </figure>`;
 };
 export const claudiaQuote = (t, c, q, cls = '') => clientQuote(t, 'claudia-photo', q, cls);
-const claudiaLogo = (c) => `<picture class="ref__logo"><source type="image/avif" srcset="/assets/img/claudia-logo-135.avif 1x, /assets/img/claudia-logo-270.avif 2x"><source type="image/webp" srcset="/assets/img/claudia-logo-135.webp 1x, /assets/img/claudia-logo-270.webp 2x"><img src="/assets/img/claudia-logo-135.png" srcset="/assets/img/claudia-logo-270.png 2x" width="135" height="48" loading="lazy" decoding="async" alt="${esc(c.logoAlt)}"></picture>`;
+const caseLogo = (n, w, h, alt) => `<picture class="ref__logo"><source type="image/avif" srcset="/assets/img/${n}-${w}.avif 1x, /assets/img/${n}-${2 * w}.avif 2x"><source type="image/webp" srcset="/assets/img/${n}-${w}.webp 1x, /assets/img/${n}-${2 * w}.webp 2x"><img src="/assets/img/${n}-${w}.png" srcset="/assets/img/${n}-${2 * w}.png 2x" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}"></picture>`;
+const claudiaLogo = (c) => caseLogo('claudia-logo', 135, 48, c.logoAlt);
+// v8.1 (Iva 16.12.2026): the logo Alexandra sent herself, only in her case card (home and one-pager pages).
+export const alexandraLogo = (c) => caseLogo('alexandra-logo', 107, 60, c.logoAlt);
 const scrollShot = (name, domain, alt) => `<div class="browser"><div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(domain)}</span></div>
 <div class="browser__view">
 <picture class="case__shot">
@@ -69,8 +72,8 @@ const toolMarquee = (items) => {
 export function references(t, config) {
   const r = t.refs;
   const L = t.s6.refs.labels;
-  // UX-04 (Design v7 Stage 2): two top case cards (Claudia once with logo + quote, Alexandra with photo + quote,
-  // no Alexandra logo); Ditoma (with official logo next to Ditoma GmbH quote only) and CMX under «Weitere Projekte».
+  // UX-04 (Design v7 Stage 2): two top case cards (Claudia once with logo + quote, Alexandra with logo, photo + quote,
+  // v8.1); Ditoma (with official logo next to Ditoma GmbH quote only) and CMX under «Weitere Projekte».
   const cards = [
     `<li class="ref card ref--course ref--claudia ref--scroll"><div class="ref__head"><span class="label label--lav">${esc(r.case2.tag)}</span>${claudiaLogo(r.case2)}</div>
 <h3>${esc(r.case2.title)}</h3>
@@ -80,7 +83,7 @@ ${toolMarquee(r.case2.tools)}
 ${scrollShot('case-claudia-long', r.case2.domain, r.case2.shotAlt)}
 ${claudiaQuote(t, r.case2, r.case2.quote)}
 <p class="ref__honest">${esc(r.case2.honest)}</p></li>`,
-    `<li class="ref card ref--site ref--scroll"><div class="ref__head"><span class="label label--pink">${esc(L.site)}</span></div>
+    `<li class="ref card ref--site ref--scroll"><div class="ref__head"><span class="label label--pink">${esc(L.site)}</span>${alexandraLogo(r.case1)}</div>
 <h3>${esc(r.case1.title)}</h3>
 ${extLink(config.case1_url, esc(r.case1.domain), t, { cls: 'ref__site' })}
 <p>${esc(r.case1.text)}</p>

@@ -382,6 +382,7 @@ export default {
     h2: 'Arbeit und *Referenzen*',
     case1: {
       domain: 'alexandrafry.ch',
+      logoAlt: 'Logo Capture The Audience by Alexandra Fry',
       // Iva 18.11.2026: the title without the domain; the site link stands on its own line under it.
       title: 'Website für eine Executive-Coachin in Bern',
       text: 'One-Pager mit Leadpages für eine Executive-Coachin in Bern: Startbereich mit Video (von 15 auf 3 MB verkleinert), Kundenstimmen-Slider mit Fotos, interaktive Szenen wie Wendekarten und eine Mikrofon-Szene, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten mit AGB, Domain und Übergabe-Gespräch.',

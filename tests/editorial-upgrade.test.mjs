@@ -20,7 +20,7 @@ test('disappearing-block bug fixed (Stage 0): .is-fading never sets opacity:0 an
   assert.ok(!/classList\.add\(['"]is-fading['"]\)/.test(read('assets/js/kit/motion.js')), 'motion.js never adds is-fading');
 });
 
-test('Hero dual quotes + separate Alexandra case quote + Ditoma logo only next to Ditoma quote (no Alexandra/CMX logo)', () => {
+test('Hero dual quotes + separate Alexandra case quote + Ditoma logo only next to Ditoma quote (no CMX logo); Alexandra logo once, in her card (v8.1, Iva 16.12.2026)', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     const hero = html.slice(html.indexOf('<section class="hero'), html.indexOf('</section>'));
     assert.ok(hero.includes('hero__quotes'), `${label}: dual quotes in hero`);
@@ -31,7 +31,7 @@ test('Hero dual quotes + separate Alexandra case quote + Ditoma logo only next t
     assert.equal((refs.match(/alexandra-photo-56\.jpg/g) || []).length, 1, `${label}: Alexandra quoted once in references`);
     assert.ok(refs.includes('Sollte ich wieder Unterstützung in Zusammenhang mit einer Website benötigen, werde ich auf jeden Fall wieder mit Iva Tsatskrialashvili arbeiten.'), `${label}: Alexandra distinct 05.08.2026 quote in case card`);
     assert.ok(!refs.includes('Sehr gerne bestätige ich'), `${label}: Alexandra hero quote not repeated in case card`);
-    assert.ok(!/alexandra[^"]*logo/i.test(html), `${label}: no Alexandra logo`);
+    assert.ok((html.match(/alexandra-logo-107\.png/g) || []).length === 1 && refs.includes('alexandra-logo-107.png'), `${label}: Alexandra logo once, in her case card`);
     assert.equal((html.match(/ditoma-logo-110\.png/g) || []).length, 1, `${label}: Ditoma logo appears once`);
     assert.match(refs, /class="quote quote--ditoma">[\s\S]*ditoma-logo-110\.png[\s\S]*Ditoma GmbH, Ludwigsburg/, `${label}: Ditoma logo only next to Ditoma quote`);
     assert.ok(!/cmx[^"]*logo/i.test(html), `${label}: no CMX logo`);

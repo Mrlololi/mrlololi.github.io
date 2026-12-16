@@ -1,6 +1,6 @@
 import { esc, accent, headline, absUrl, extLink, quoted, note } from './util.mjs';
 import { faqLd } from './seo.mjs';
-import { shotFrame, claudiaQuote } from './references.mjs';
+import { shotFrame, alexandraLogo, claudiaQuote } from './references.mjs';
 import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
 import { contactForm } from './sections.mjs';
@@ -151,6 +151,7 @@ ${claudiaQuote(t, c, c.acQuote)}
 </div>
 </div>
 <div class="svc-case__info">
+${alexandraLogo(c1)}
 <h3>${esc(c1.title)}</h3>
 ${extLink(config.case1_url, esc(c1.domain), t, { cls: 'ref__site' })}
 <p>${esc(c1.text)}</p>

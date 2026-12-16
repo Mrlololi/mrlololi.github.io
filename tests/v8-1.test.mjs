@@ -230,3 +230,18 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
     }
   });
 });
+
+test('12. Alexandra logo: her own file, only resized, only in her case card (home and one-pager pages, DE and EN)', async () => {
+  const sharp = (await import('sharp')).default;
+  const m = await sharp(readFileSync(path.join(root, 'src/images/alexandra-logo.png'))).metadata();
+  for (const w of [107, 214]) for (const f of ['avif', 'webp', 'png']) {
+    const i = await sharp(readFileSync(path.join(root, `assets/img/alexandra-logo-${w}.${f}`))).metadata();
+    assert.ok(i.width === w && Math.abs(i.width / i.height - m.width / m.height) < 0.02 && i.hasAlpha, `${w} ${f}: ${i.width} x ${i.height}`);
+  }
+  for (const { file, html } of pages(config)) {
+    const n = (html.match(/<picture class="ref__logo">(?:(?!<\/picture>).)*alexandra-logo-107\.png(?:(?!<\/picture>).)*alt="Logo Capture The Audience by Alexandra Fry"/g) || []).length;
+    const want = ['index.html', 'en/index.html', 'website-one-pager/index.html', 'en/one-page-website/index.html'].includes(file) ? 1 : 0;
+    assert.equal(n, want, file);
+    assert.equal((html.match(/alexandra-logo-107\.png/g) || []).length, want, file);
+  }
+});
