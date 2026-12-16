@@ -192,7 +192,7 @@ test('prices on the service pages match pricing.groups and never introduce unkno
     const homePrices = [...home.matchAll(/<p class="item__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     for (const id of s.packages) {
       const price = pk[id].price;
-      if (HOME_CARDS.has(id)) assert.ok(homePrices.includes(price), `home shows ${price}`);
+      if (HOME_CARDS.has(id)) assert.ok(homePrices.some((p) => p === price || p.startsWith(`${price} `)), `home shows ${price}`);
       assert.ok(h.includes(`<span class="svc-price__value">${price}</span>`), `${s.path} shows ${price}`);
     }
     // No other euro amount than the ones on the home page.
@@ -372,14 +372,14 @@ test('sitemap contains exactly the live pages, with lastmod from page_dates', ()
     .sort();
   assert.deepEqual(locs, live);
   assert.equal(locs.length, INDEXABLE); // tests/pages-manifest.mjs
-  assert.equal(config.page_dates.website, '2026-12-14'); // v8 14.12.2026; // R6: WordPress added to One-Pager H1/description/promise
+  assert.equal(config.page_dates.website, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // R6: WordPress added to One-Pager H1/description/promise
   // Stage 6 (29.10.2026): the KI demo and calculator moved to the KI page, the video to the launch page.
-  assert.equal(config.page_dates.ki, '2026-12-14'); // v8 14.12.2026; // R1 // 18.11.2026: the calculator note (Wortfilter)
-  assert.equal(config.page_dates.launch, '2026-12-14'); // v8 14.12.2026; // Referenz Claudia (27.11.2026)
+  assert.equal(config.page_dates.ki, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // R1 // 18.11.2026: the calculator note (Wortfilter)
+  assert.equal(config.page_dates.launch, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // Referenz Claudia (27.11.2026)
   // Iva's corrections of 29.10.2026 changed these two pages; 27.11.2026: Referenz Claudia.
-  assert.equal(config.page_dates.activecampaign, '2026-12-14'); // v8 14.12.2026; // Referenz Claudia (27.11.2026)
-  assert.equal(config.page_dates.spam, '2026-12-14'); // v8 14.12.2026; // R1 // 18.11.2026: the problem line (Wortfilter)
-  assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-14</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
+  assert.equal(config.page_dates.activecampaign, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // Referenz Claudia (27.11.2026)
+  assert.equal(config.page_dates.spam, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // R1 // 18.11.2026: the problem line (Wortfilter)
+  assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-16</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
 });
 
 test('robots.txt names the Webprojekte sitemap only when it answered 200', () => {

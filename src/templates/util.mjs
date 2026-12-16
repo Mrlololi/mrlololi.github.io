@@ -38,11 +38,27 @@ export const extLink = (href, label, t, { me = false, cls = '' } = {}) =>
 export const join = (parts) => parts.filter((p) => p !== false && p != null && p !== '').join('\n');
 
 // Stage 6h: a dated note from config.notes in the page's language, or '' after its «until» day (and, R1, before
-// its «from» day). R1 (December release): «availability» is the one availability value; on the days of the
-// «holiday» note that line follows it.
+// its «from» day).
 export function note(config, key, lang, now = new Date()) {
   const n = config.notes?.[key];
   const day = now.toISOString().slice(0, 10);
-  const text = n && (!n.from || n.from <= day) && day <= n.until ? n[lang] || '' : '';
-  return key === 'availability' ? [text, note(config, 'holiday', lang, now)].filter(Boolean).join(' ') : text;
+  return n && (!n.from || n.from <= day) && day <= n.until ? n[lang] || '' : '';
+}
+
+// v8.2: the holiday line (it follows every «innerhalb von zwei Werktagen»). .hol hides itself once the holidays
+// are over (html.no-hol, set in the head), also on a page that was built before.
+export const holiday = (config, lang, now) => { const h = note(config, 'holiday', lang, now); return h ? ` <span class="hol">${esc(h.replace(/(\d\.?) (?=[A-Z])/g, '$1\u00a0'))}</span>` : ''; };
+export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
+  ? `<script>if(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna'}).format()>'${config.notes.holiday.until}')document.documentElement.classList.add('no-hol')</script>` : '';
+// When a package can start, next to its price (Quick-Fix).
+export const when = (config, it, lang, now) => `${note(config, 'holiday', lang, now) ? `<span class="hol">${esc(config.notes.holiday.start[lang])}, </span>` : ''}${esc(it.when)}`;
+
+// v8.2: the dates above a form, one line per package. ids: the packages of the page; more: packages a link on the
+// page can preselect (?paket=), hidden until then (assets/js/contact.js).
+export function dates(config, t, ids, more = [], now) {
+  const items = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it]));
+  const fixed = note(config, 'availability', t.lang, now) || {};
+  const line = (id) => (items[id].when ? `${esc(items[id].name)}: ${when(config, items[id], t.lang, now)}.` : fixed[id] ? esc(fixed[id]) : '');
+  const lines = [...ids.map((id) => [id, '']), ...more.map((id) => [id, ' hidden'])].filter(([id]) => line(id));
+  return lines.length ? `<p class="contact__when"${lines.every(([, h]) => h) ? ' hidden' : ''}>${lines.map(([id, h]) => `<span data-when="${id}"${h}>${line(id)}</span>`).join(' ')}</p>` : '';
 }

@@ -49,7 +49,7 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
     // Stage 6f: the thank-you page for the form without JavaScript (noindex, not in the sitemap).
     out.push({
       file: fileFor(t.thanksPage.path),
-      html: layout({ ...ctx, page: { key: 'thanks', path: t.thanksPage.path, altPath: other.thanksPage.path, noindex: true, title: t.thanksPage.title, description: t.thanksPage.description }, main: thanksPage(t) }),
+      html: layout({ ...ctx, page: { key: 'thanks', path: t.thanksPage.path, altPath: other.thanksPage.path, noindex: true, title: t.thanksPage.title, description: t.thanksPage.description }, main: thanksPage(t, config) }),
     });
     // Stage 5: the five service pages.
     for (const s of t.services.pages) {

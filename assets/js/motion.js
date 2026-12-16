@@ -65,7 +65,11 @@ function entrances(gsap, wide, getSplit) {
         splits.push(SplitText.create(el, {
           // aria none: the words stay in the DOM as text (aria-label is not allowed on <p>).
           type: 'lines', mask: 'lines', autoSplit: true, aria: 'none',
-          onSplit: (self) => gsap.from(self.lines, { yPercent: 100, duration: 0.6, ease: 'power3.out', stagger: 0.07, scrollTrigger: st(el), onStart: () => el.setAttribute('data-entered', '') }),
+          // v8.2: the mask reaches below the line box, so g, y, p, j and f (italic) keep their lower ends.
+          onSplit: (self) => {
+            for (const m of self.masks) { m.style.paddingBottom = '0.2em'; m.style.marginBottom = '-0.2em'; }
+            return gsap.from(self.lines, { yPercent: 125, duration: 0.6, ease: 'power3.out', stagger: 0.07, scrollTrigger: st(el), onStart: () => el.setAttribute('data-entered', '') });
+          },
         }));
       });
     }

@@ -1,5 +1,5 @@
 import { claudiaQuote, clientQuote } from './references.mjs';
-import { esc, headline } from './util.mjs';
+import { esc, headline, holiday } from './util.mjs';
 import { heroMascots, heroTrio } from './mascots.mjs';
 
 // Stage 6c: one pause button for every looping demo (WCAG 2.2.2), a secondary button with icon and
@@ -43,7 +43,7 @@ export function hero(t, config) {
 <p class="hero__lead lead">${esc(h.lead)}</p>
 <div class="hero__ctas">
 <a class="btn btn--primary" href="#contact">${esc(h.primary)}</a>
-<p class="hero__micro small">${esc(h.micro)}</p>
+<p class="hero__micro small">${esc(h.micro)}${holiday(config, t.lang)}</p>
 <p class="hero__links"><a class="text-link" href="#pricing">${esc(h.secondary)}</a>${h.report && config?.check_report_url ? ` <a class="text-link hero__report" href="${esc(config.check_report_url)}">${esc(h.report)}</a>` : ''}</p>
 </div>
 <p class="hero__proof">${esc(h.trust)}</p>

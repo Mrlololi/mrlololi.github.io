@@ -1,4 +1,4 @@
-import { esc, accent, note } from './util.mjs';
+import { esc, accent, note, when } from './util.mjs';
 
 // Stage 6 / v8 Phase 3: «Leistungen und Preise» in one glance (<= 640 px card height so WF-16 + 3 cards
 // fit inside 1536 x 860). .viz sits first in the DOM (no order:-1); 3 cards share 5 subgrid rows on
@@ -41,12 +41,11 @@ const moreLink = (t, id, cls) => {
   return NO_MORE.has(id) || !page ? '' : `<a class="${cls}" href="${page.path}">${esc(page.moreLabel ?? `${t.services.ui.more} ${page.short}`)}</a>`;
 };
 
-// Sichtprüfung point 8: Launch-Setup shows «Festpreis» / «Fixed price» in the display price font
-// and «nach Erstgespräch» / «after intro call» small underneath so it never wraps into two heavy lines.
-function priceMarkup(it) {
-  const m = it.price.match(/^(Festpreis|Fixed price)\s+(.+)$/);
-  if (!m) return `<p class="item__price">${esc(it.price)}</p>`;
-  return `<p class="item__price">${esc(m[1])} <span class="item__price-sub">${esc(m[2])}</span></p>`;
+// v8.2: the price in the display font, small underneath how it is fixed (Launch-Setup: «Festpreis nach
+// Erstgespräch») or when the work starts (Quick-Fix).
+function priceMarkup(config, t, it) {
+  const sub = it.when ? when(config, it, t.lang) : esc(it.priceSub || '');
+  return `<p class="item__price">${esc(it.price)}${sub ? ` <span class="item__price-sub">${sub}</span>` : ''}</p>`;
 }
 
 function card(t, it, email, config) {
@@ -61,7 +60,7 @@ function card(t, it, email, config) {
   return `<li class="item item--${it.id} card card--lift" id="pkg-${it.id}">
 ${VIZ[it.id](t)}
 <div class="item__head">${badge}<h3 class="item__name">${esc(it.name)}</h3>
-${priceMarkup(it)}</div>
+${priceMarkup(config, t, it)}</div>
 <p class="item__line">${esc(c.line)}${c.scope ? `<span class="item__scope">${esc(c.scope)}</span>` : ''}</p>
 <ul class="item__bullets" role="list">${c.bullets.map((b) => `<li><span>${esc(b)}</span></li>`).join('')}</ul>
 <div class="item__actions">

@@ -193,7 +193,7 @@
     }
   ],
   "prices": {
-    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (290 € Quick-Fix, 490 € Launch-Generalprobe). Old prices (190, 45, 90, 590, 990, 1.190) fail.",
+    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (290 € Quick-Fix, 490 € Launch-Generalprobe, from 16.12.2026 also «ab 2.000 €» Launch-Setup). Old prices (190, 45, 90, 590, 990, 1.190) fail.",
     "hourly": null,
     "allow": [
       {

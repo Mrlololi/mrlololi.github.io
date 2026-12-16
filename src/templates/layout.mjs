@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { esc, absUrl, join } from './util.mjs';
+import { esc, absUrl, join, holidayScript } from './util.mjs';
 import { alternatesFor, jsonLd } from './seo.mjs';
 import { lockup, wordmark, iconTight, taglineHtml, WHITE } from './brand.mjs';
 import { footerMascots } from './mascots.mjs';
@@ -76,6 +76,8 @@ export function layout({ t, other, config, page, main, ratgeber = false, qualita
 ${page.css}` : ''}</style>`,
     // Runs before first paint: marks JS as available (the CSS lays out the JS versions of the demos).
     `<script>document.documentElement.classList.add('js')</script>`,
+    // v8.2: after the holidays their lines hide themselves (only on pages built during them).
+    holidayScript(config),
     // main.js is fetched only after the first frame is on screen, so the headline (LCP) never
     // waits for it; the page works without it until then ("Menü" link, example result).
     // main.js in turn loads the GSAP files after load (home pages only).

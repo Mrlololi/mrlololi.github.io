@@ -21,8 +21,14 @@ export function briefMail(c, choices) {
   if (!choices) return { subject: c.subject, body: `${c.greeting}\n\n${c.closing}` };
   let tpl = c.sentenceOpen && choices.via === c.viaOpen ? c.sentenceOpen : c.sentence;
   for (const [option, part, own] of c.special || []) if (Object.values(choices).includes(option)) tpl = tpl.replace(part, own);
+  // v8.2: what was not chosen is left out, with its part of the sentence.
+  if (choices.via === '') tpl = tpl.includes('{what}') ? tpl.replace(/ \S+ \{via\}/, '') : tpl.replace(/ ?[^.]*\{via\}\./, '');
+  if (choices.what === '') tpl = tpl.replace(/^[^.]*\{what\}[^.]*\./, choices.via && choices.via !== c.viaOpen ? c.viaOnly : '');
+  for (const k of ['issue', 'start']) if (choices[k] === '') tpl = tpl.replace(new RegExp(` ?[^.]*\\{${k}\\}\\.`), '');
+  tpl = tpl.trim();
+  if (!tpl) return briefMail(c, null);
   const sentence = tpl.replace(/\{(\w+)\}/g, (m, k) => choices[k] ?? m);
-  const first = c.lower ? sentence[0].toLowerCase() : sentence[0].toUpperCase();
+  const first = c.lower && !/^(Start|Plattform)\b/.test(sentence) ? sentence[0].toLowerCase() : sentence[0].toUpperCase();
   return { subject: c.subject, body: `${c.greeting}\n\n${first}${sentence.slice(1)}\n\n${c.closing}` };
 }
 

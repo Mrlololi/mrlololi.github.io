@@ -1,4 +1,4 @@
-import { esc, fill, formatDate } from './util.mjs';
+import { esc, fill, formatDate, holiday } from './util.mjs';
 import { mascotSvg } from '../../assets/js/kit/mascot-art.js';
 import { mascotScene } from './mascots.mjs';
 
@@ -119,13 +119,13 @@ ${links.map(([href, label]) => `<li><a class="nf__card card" href="${href}">${es
 
 // Stage 6f (4.11.2026): /danke/ and /en/thanks/, where the form lands without JavaScript (Make answers
 // 302 for nojs=1). Calm: Live in joy, the text of the success panel, the way back. noindex, not in the sitemap.
-export function thanksPage(t) {
+export function thanksPage(t, config) {
   const p = t.thanksPage;
   return `<article class="thanks-page">
 <div class="thanks-page__in">
 ${mascotScene('thanks-page', [[2, 'joy']])}
 <h1>${esc(p.h1)}</h1>
-<p class="lead">${esc(p.text)}</p>
+<p class="lead">${esc(p.text)}${holiday(config, t.lang)}</p>
 <p><a class="btn btn--primary" href="${t.paths.home}">${esc(p.back)}</a></p>
 </div>
 </article>`;

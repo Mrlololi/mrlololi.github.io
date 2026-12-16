@@ -82,8 +82,12 @@ test('en: German quotes keep the original plus a translation', () => {
 
 test('prices as decided by Iva (Stage P, Preise 2027, 02.12.2026)', () => {
   const prices = (t) => t.pricing.groups.flatMap((g) => g.items.map((i) => i.price));
-  assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'Festpreis nach Erstgespräch', 'Festpreis nach kurzem Gespräch', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
-  assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'Fixed price after intro call', 'Fixed price after a short call', 'Fixed price after a short call', 'On request']);
+  assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'ab 2.000 €', 'Festpreis nach kurzem Gespräch', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
+  assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'from €2,000', 'Fixed price after a short call', 'Fixed price after a short call', 'On request']);
+  // v8.2 f (Iva 16.12.2026): the price anchor, «Festpreis nach Erstgespräch» stays under it.
+  const launch = (t) => t.pricing.groups.flatMap((g) => g.items).find((i) => i.id === 'launch');
+  assert.equal(launch(de).priceSub, 'Festpreis nach Erstgespräch');
+  assert.equal(launch(en).priceSub, 'fixed price after an intro call');
   assert.equal(de.pricing.groups[1].note, 'Festpreis nach Erstgespräch.');
   assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
   assert.equal(de.pricing.groups[1].items[2].extra, undefined);

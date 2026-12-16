@@ -71,7 +71,9 @@ test('dates come from the content, not from the build day', () => {
   assert.equal((sitemap(config).match(/<lastmod>2026-11-25<\/lastmod>/g) || []).length, 2, 'privacy DE/EN (v8 changed only quote marks and the title there, so the «Stand» date stays)');
   assert.equal((sitemap(config).match(/<lastmod>2026-11-27<\/lastmod>/g) || []).length, 0, 'home, launch, activecampaign, website (DE/EN), Ein Kauf, /qualitaet/');
   // v8 (14.12.2026): every page except the privacy policy changed against main (design and texts).
-  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 17, 'v8: all pages except privacy');
+  assert.equal((sitemap(config).match(/<lastmod>2026-12-14<\/lastmod>/g) || []).length, 4, 'v8: the pages v8.2 did not change');
+  // v8.2 (16.12.2026): home, the service pages (DE/EN) and the Musterbericht.
+  assert.equal((sitemap(config).match(/<lastmod>2026-12-16<\/lastmod>/g) || []).length, 17 - 4, 'v8.2');
 });
 
 test('external links open in a new tab and say so', () => {

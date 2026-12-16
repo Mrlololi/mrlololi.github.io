@@ -26,6 +26,7 @@ export function init() {
   f.noValidate = true;
   builder(section);
   form(section);
+  forPackage(section);
   preselect(section);
   thanks(section);
   bubble(section);
@@ -42,11 +43,31 @@ function preselect(section) {
   // R4: the package sits in «Mehr Details»: open it so the choice can be seen.
   const more = section.querySelector('.cf-more');
   if (more) more.open = true;
+  asked = true;
   sel.dispatchEvent(new Event('change'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // v8.1: to the heading, just below the header (the form starts right under it).
   (section.querySelector('#svc-form') || section).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   section.querySelector('#cf-name').focus({ preventScroll: true });
+}
+
+// v8.2: after «Anfragen» on a package the form says what is asked («Ihre Anfrage: …») and shows only the dates of
+// that package; both follow the choice in «Mir geht es um».
+let asked = false;
+function forPackage(section) {
+  const sel = section.querySelector('#cf-paket');
+  const line = section.querySelector('.contact__for');
+  const dates = section.querySelector('.contact__when');
+  if (!sel || !line) return;
+  sel.addEventListener('change', () => {
+    if (!asked) return;
+    line.querySelector('strong').textContent = sel.value ? sel.options[sel.selectedIndex].text : '';
+    line.hidden = !sel.value;
+    if (!dates) return;
+    const all = [...dates.querySelectorAll('[data-when]')];
+    for (const d of all) d.hidden = Boolean(sel.value) && d.dataset.when !== sel.value;
+    dates.hidden = all.every((d) => d.hidden);
+  });
 }
 
 // The package line that opens the text (empty when «Weiß ich noch nicht»).
@@ -83,9 +104,8 @@ function builder(section) {
   const open = section.querySelector('.brief__open');
   if (!brief || !open) return;
   const selects = [...brief.querySelectorAll('.brief__select')];
-  // R4: the preview stands under «Mehr Details»; the sentence counts once the details have been opened.
+  // v8.2: nothing is preselected, so the preview and the request hold only what the visitor chose.
   const body = section.querySelector('.brief__body');
-  const more = section.querySelector('.cf-more');
   const name = section.querySelector('#cf-name');
   const text = section.querySelector('#cf-text');
   const termin = section.querySelector('#cf-termin');
@@ -98,12 +118,13 @@ function builder(section) {
     closing: brief.dataset.closing,
     sentenceOpen: brief.dataset.sentenceOpen,
     viaOpen: brief.dataset.viaOpen,
+    viaOnly: brief.dataset.viaOnly,
     lower: 'lower' in brief.dataset,
     special: JSON.parse(brief.dataset.special || '[]'),
   };
   const update = () => {
     // The selects carry the payload names (was, plattform, problem, start); data-key is the sentence slot.
-    const choices = !more || f.dataset.more ? Object.fromEntries(selects.map((s) => [s.dataset.key, s.value])) : null;
+    const choices = Object.fromEntries(selects.map((s) => [s.dataset.key, s.value]));
     const m = briefMail(c, choices);
     // Package, preferred time and the optional text go before the closing, the name under it
     // (preview and mailto alike).
@@ -125,7 +146,6 @@ function builder(section) {
   for (const el of [name, text, termin]) el?.addEventListener('input', update);
   section.querySelector('#cf-paket')?.addEventListener('change', update);
   section.querySelector('#cf-gefunden')?.addEventListener('change', update);
-  more?.addEventListener('toggle', () => { if (more.open) { f.dataset.more = '1'; update(); } });
   update();
   copier(section, brief);
 }
@@ -207,8 +227,8 @@ function form(section) {
     const payload = {
       name: fields.name.value.trim(),
       email: fields.email.value.trim(),
-      // The sentence values only when «Mehr Details» was opened (the keys always go, the Make scenario is unchanged).
-      ...Object.fromEntries([...f.querySelectorAll('.brief__select')].map((s) => [s.name, f.dataset.more || !f.querySelector('.cf-more') ? s.value : ''])),
+      // The sentence values only when chosen, else empty (the keys always go, the Make scenario is unchanged).
+      ...Object.fromEntries([...f.querySelectorAll('.brief__select')].map((s) => [s.name, s.value])),
       text: [paketLine(f), f.elements.text.value.trim()].filter(Boolean).join('\n\n'),
       termin: f.elements.termin.value.trim(),
       gefunden: f.elements.gefunden?.value || '',
@@ -228,7 +248,7 @@ function form(section) {
     send.disabled = false;
     send.textContent = label;
     if (ok) {
-      done.querySelector('.contact__done-text').textContent = done.dataset.text.replace('{name}', payload.name);
+      done.querySelector('.contact__done-text').textContent = done.dataset.text.replace('{name}', payload.name) + (done.dataset.holiday && !document.documentElement.classList.contains('no-hol') ? ` ${done.dataset.holiday}` : '');
       f.hidden = true;
       done.hidden = false;
       done.focus();

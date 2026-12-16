@@ -39,24 +39,26 @@ test('2. contradictions: launch day reachability (no hourly rate), 45-minute rev
   assert.ok(c.includes('45-Minuten-Auswertungsgespräch') && !c.includes('Gespräch von 45 Minuten'));
   assert.ok(!c.includes('20-Minuten-Gespräch'), 'no 20-minute line on Launch-Generalprobe card');
   assert.ok(c.includes('Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'));
-  assert.ok(by['index.html'].includes('Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.'));
+  assert.ok(by['index.html'].includes('Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.'));
   assert.ok(!all.includes('Auf Empfehlung einer Kundin: Der Technik-Check'), 'no separate referral line anywhere');
   assert.equal(de.s4.starter.checkReferral, undefined);
 });
 
 test('3. availability: one value above both contact forms (v8 removes redundant card/facts repeats); old lines gone', () => {
   const now = note(config, 'availability', 'de');
-  assert.ok(now.startsWith(AVAIL));
-  assert.ok(by['index.html'].includes(`<p class="contact__when">${now}</p>\n<form class="contact__form"`));
-  assert.ok(by['launch-technik/index.html'].includes(`<div class="svc-form" id="svc-form">\n<p class="contact__when">${now}</p>`));
-  assert.ok(by['en/index.html'].includes('Launch rehearsal: request now, dates in January 2027. Launch setup: project start from 22 February 2027.'));
+  assert.equal(`${now.check} ${now.launch}`, AVAIL);
+  // v8.2 c: above a form only the dates of the packages of that page.
+  const when = (f) => [...(by[f].match(/<p class="contact__when"[\s\S]*?<\/p>/)?.[0] ?? '').matchAll(/data-when="(\w+)"( hidden)?/g)].map((m) => m[1] + (m[2] ? ' hidden' : ''));
+  assert.deepEqual(when('index.html'), ['quick', 'check', 'launch']);
+  assert.deepEqual(when('launch-technik/index.html'), ['launch', 'check hidden']);
+  for (const f of Object.keys(by).filter((x) => x.includes('ki-antwort') || x.includes('webseite'))) assert.deepEqual(when(f), [], f);
+  assert.ok(by['index.html'].includes(`<span data-when="check">${now.check}</span> <span data-when="launch">${now.launch}</span></p>\n<form class="contact__form"`));
+  assert.ok(text(by['en/index.html']).includes('Launch rehearsal: request now, dates in January 2027. Launch setup: project start from 22 February 2027.'));
   assert.ok(!all.includes('Termine ab Januar 2027') && !all.includes('Im Februar 2027 plane ich keine Launches ein'));
   assert.ok(!/noch \d+ frei|\d+ (Plätze|Termine) frei/.test(all), 'no counts');
-  // From 15.12 to 03.01 the holiday line follows (on the build day).
-  assert.equal(note(config, 'availability', 'de', new Date('2026-12-14T12:00:00Z')), AVAIL);
-  assert.equal(note(config, 'availability', 'de', new Date('2026-12-15T12:00:00Z')), `${AVAIL} ${HOLIDAY}`);
-  assert.equal(note(config, 'availability', 'de', new Date('2027-01-03T12:00:00Z')), `${AVAIL} ${HOLIDAY}`);
-  assert.equal(note(config, 'availability', 'de', new Date('2027-01-04T12:00:00Z')), AVAIL);
+  // v8.2 b: from 15.12 to 03.01 the holiday line stands beside every «innerhalb von zwei Werktagen».
+  const day = (d) => note(config, 'holiday', 'de', new Date(`${d}T12:00:00Z`));
+  assert.deepEqual(['2026-12-14', '2026-12-15', '2027-01-03', '2027-01-04'].map(day), ['', HOLIDAY, HOLIDAY, '']);
 });
 
 // The cheap reminder (brief R1.3): once a month named in the availability line is over, this fails, so the line
@@ -64,7 +66,7 @@ test('3. availability: one value above both contact forms (v8 removes redundant 
 test('3. the availability line names no month that is already over', () => {
   const MONTHS = { Januar: 0, Februar: 1, März: 2, April: 3, Mai: 4, Juni: 5, Juli: 6, August: 7, September: 8, Oktober: 9, November: 10, Dezember: 11 };
   const today = new Date();
-  for (const m of config.notes.availability.de.matchAll(/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (\d{4})/g)) {
+  for (const m of Object.values(config.notes.availability.de).join(' ').matchAll(/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (\d{4})/g)) {
     const end = new Date(Date.UTC(Number(m[2]), MONTHS[m[1]] + 1, 1));
     assert.ok(today < end, `«${m[0]}» is over: update config.notes.availability (and its EN twin)`);
   }
@@ -86,10 +88,10 @@ test('5. Musterbericht: fixed-price block without hours or 45 €, «nur zwei Be
   assert.ok(m.includes('Ein bis zwei kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.'));
   assert.ok(m.includes('Quick-Fix für 290 € fix') && m.includes('Festpreis-Angebot nach Erstgespräch'));
   assert.ok(!/45\s?€|rund 7 Stunden|1\.190/.test(m), 'no 45 €, no 7-hour estimate, no 1.190 €');
-  const winter = 'Für Generalproben bis 31. Januar 2027 gilt die Anrechnung bis 15. März 2027.';
+  const winter = 'Für Generalproben bis 31. Januar 2027 gilt das bis 15. März 2027.';
   if (note(config, 'credit_winter', 'de')) {
     assert.ok(m.includes(winter), 'Musterbericht');
-    assert.ok(by['index.html'].includes(`auf Empfehlung einer Kundin 60 Tage. ${winter}`), 'crediting note in tariff__foot');
+    assert.ok(by['index.html'].includes(`haben Sie 60 Tage Zeit. ${winter}`), 'crediting note in tariff__foot');
   }
   assert.equal(note(config, 'credit_winter', 'de', new Date('2027-02-01T12:00:00Z')), '');
 });

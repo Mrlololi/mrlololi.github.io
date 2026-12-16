@@ -1,0 +1,91 @@
+// v8.2 (Iva 16.12.2026): the form sends only chosen details and names the package, the holiday line hides itself,
+// the headlines keep their descenders. Nothing here reaches Make: the route is answered locally.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import config from '../src/config.json' with { type: 'json' };
+import { pages } from '../src/build.mjs';
+import { chromium } from '../src/qa/browsers.mjs';
+import { startServer } from '../src/qa/serve.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('b) every page with «zwei Werktagen» beside a form or on Danke has the holiday line only in its period', () => {
+  const now = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
+  const inside = new Date().toISOString().slice(0, 10) <= config.notes.holiday.until;
+  for (const f of ['index.html', 'en/index.html', 'launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'danke/index.html', 'en/thanks/index.html']) {
+    assert.equal(now[f].includes('class="hol"'), inside, f);
+    assert.equal(now[f].includes("classList.add('no-hol')"), inside, `${f}: hides itself after ${config.notes.holiday.until}`);
+  }
+});
+
+test('a) c) e) in the browser: payload, «Ihre Anfrage», dates of the package, holiday switch, descenders', async () => {
+  const srv = await startServer({ root });
+  const br = await chromium.launch();
+  const open = async (url, { width = 390, clock } = {}) => {
+    const ctx = await br.newContext({ viewport: { width, height: 864 } });
+    const posts = [];
+    await ctx.route('https://hook.eu1.make.com/**', (r) => { posts.push(r.request().postDataJSON()); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } }); });
+    const page = await ctx.newPage();
+    if (clock) await page.clock.setFixedTime(new Date(clock));
+    await page.goto(srv.url + url, { waitUntil: 'load' });
+    if (!url.includes('#')) await page.evaluate(() => document.querySelector('#contact').scrollIntoView()); // contact.js loads near the form
+    await page.waitForFunction(() => window.__cfReady === true, null, { timeout: 10000 });
+    return { page, posts, ctx };
+  };
+  const state = (page) => page.evaluate(() => ({
+    line: document.querySelector('.contact__for').hidden ? '' : document.querySelector('.contact__for').textContent.trim(),
+    dates: [...document.querySelectorAll('.contact__when [data-when]')].filter((x) => x.getClientRects().length).map((x) => x.dataset.when),
+  }));
+  const send = async ({ page, posts }) => {
+    await page.fill('#cf-name', 'Anna');
+    await page.fill('#cf-email', 'anna@example.com');
+    await page.fill('#cf-text', 'Testtext');
+    await page.click('.contact__send');
+    await page.waitForSelector('.contact__done:not([hidden])', { timeout: 5000 });
+    return posts[0];
+  };
+  try {
+    // Nothing touched, although «Mehr Details» is open: the four keys go, empty.
+    const a = await open('/?paket=check#contact');
+    assert.deepEqual(await state(a.page), { line: 'Ihre Anfrage: Launch-Generalprobe', dates: ['check'] });
+    const p = await send(a);
+    for (const k of ['was', 'plattform', 'problem', 'start']) assert.equal(p[k], '', k);
+    assert.ok(p.text.includes('Launch-Generalprobe') && p.text.includes('Testtext'), p.text);
+    await a.ctx.close();
+
+    const b = await open('/en/?paket=launch#contact');
+    assert.deepEqual(await state(b.page), { line: 'Your enquiry: Launch setup', dates: ['launch'] });
+    await b.page.selectOption('#brief-start', { index: 1 });
+    const q = await send(b);
+    assert.deepEqual([q.was, q.plattform, q.problem], ['', '', '']);
+    assert.ok(q.start.length > 2);
+    await b.ctx.close();
+
+    const c = await open('/');
+    assert.deepEqual(await state(c.page), { line: '', dates: ['quick', 'check', 'launch'] });
+    await c.ctx.close();
+
+    const d = await open('/launch-technik/?paket=check#svc-form');
+    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', dates: ['check'] });
+    await d.ctx.close();
+
+    // A page built during the holidays, opened on 4 January.
+    const e = await open('/', { clock: '2027-01-04T09:00:00+01:00' });
+    assert.equal(await e.page.evaluate(() => [...document.querySelectorAll('.hol')].filter((x) => x.getClientRects().length).length), 0);
+    await e.ctx.close();
+
+    // The line masks of the headlines reach below the line box (g, y, p, j, f).
+    const f = await open('/', { width: 1536 });
+    const h = await f.page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < h; y += 500) { await f.page.evaluate((v) => scrollTo(0, v), y); await f.page.waitForTimeout(80); }
+    await f.page.waitForTimeout(1200);
+    const cut = await f.page.evaluate(() => [...document.querySelectorAll('[data-enter="lines"]')].flatMap((el) => [...el.children].filter((m) => getComputedStyle(m).overflowY !== 'visible' && m.scrollHeight > m.clientHeight + 1).map((m) => m.textContent)));
+    assert.deepEqual(cut, []);
+    await f.ctx.close();
+  } finally {
+    await br.close();
+    await srv.close();
+  }
+});

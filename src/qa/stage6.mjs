@@ -509,8 +509,10 @@ export async function checkStage6(browser, base) {
     await page.fill('#cf-name', 'Anna');
     await page.fill('#cf-email', 'anna@beispiel');
     await page.fill('#cf-text', 'Bitte um Rückruf');
-    // R4: the sentence values go once «Mehr Details (freiwillig)» has been opened.
+    // v8.2: only what was chosen goes; «Mehr Details» opened, two of the four lists left alone.
     await page.click('.cf-more__sum');
+    await page.selectOption('#brief-what', { index: 1 });
+    await page.selectOption('#brief-via', { label: 'Leadpages' });
     await page.click('.contact__send');
     const bad = await page.evaluate(() => document.querySelector('#cf-email').getAttribute('aria-invalid') === 'true' && !document.querySelector('#cf-email-err').hidden);
     check(`${tag}: an incomplete e-mail address blocks sending`, bad && posts.length === 0, String(bad));
@@ -524,7 +526,7 @@ export async function checkStage6(browser, base) {
     check(`${tag}: success replaces the form with Live (at least 56 px) and the thank-you, focus on it (role=status)`, done.shown && done.focus && done.role === 'status' && done.form && done.mascot >= 55.5 && /Anna/.test(done.text), JSON.stringify(done));
     const p = posts[0]?.body || {};
     check(`${tag}: one POST, JSON, exactly the agreed fields`, posts.length === 1 && /application\/json/.test(posts[0].type) && JSON.stringify(Object.keys(p).sort()) === JSON.stringify(KEYS), JSON.stringify(Object.keys(p)));
-    check(`${tag}: payload values (consent true, honeypot empty, lang, page, elapsed_ms, the sentence values)`, p.consent === true && p.website === '' && p.lang === (lang ? 'en' : 'de') && String(p.page).startsWith(base) && Number.isFinite(p.elapsed_ms) && p.elapsed_ms > 0 && p.was === (lang ? 'an online course' : 'einen Online-Kurs') && p.plattform === 'Leadpages' && p.name === 'Anna', JSON.stringify(p));
+    check(`${tag}: payload values (consent true, honeypot empty, lang, page, elapsed_ms, the sentence values)`, p.consent === true && p.website === '' && p.lang === (lang ? 'en' : 'de') && String(p.page).startsWith(base) && Number.isFinite(p.elapsed_ms) && p.elapsed_ms > 0 && p.was === (lang ? 'an online course' : 'einen Online-Kurs') && p.plattform === 'Leadpages' && p.problem === '' && p.start === '' && p.name === 'Anna', JSON.stringify(p));
     check(`${tag}: no other third-party request`, foreign.length === 0, foreign.join(' '));
     await ctx.close();
   }

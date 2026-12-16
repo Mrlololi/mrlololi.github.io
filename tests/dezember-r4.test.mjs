@@ -61,8 +61,14 @@ test('no tel: link, no fixed call slots in the form; «Und wenn Sie ausfallen?»
   assert.ok(!de.faq.items.some((x) => /krank/.test(x.q)) && en.faq.items.some((x) => x.q === 'And if you are unavailable?'));
 });
 
-test('payload keys unchanged; the sentence values only after «Mehr Details» was opened', () => {
+test('payload keys unchanged; the sentence values only when chosen (v8.2 a)', () => {
   for (const k of ['name:', 'email:', 'text:', 'termin:', 'gefunden:', 'quelle:', 'consent:', 'website:', 'elapsed_ms:', 'lang:', 'page:']) assert.ok(js.includes(`      ${k}`), k);
-  assert.ok(js.includes("f.dataset.more || !f.querySelector('.cf-more') ? s.value : ''"));
+  assert.ok(js.includes("[...f.querySelectorAll('.brief__select')].map((s) => [s.name, s.value])"));
+  for (const f of ['index.html', 'launch-technik/index.html', 'en/index.html']) assert.equal((form(f).match(/<select class="brief__select"[^>]*><option value="">/g) || []).length, 4, `${f}: the first option is empty`);
+  const none = { what: '', via: '', issue: '', start: '' };
+  assert.equal(briefMail(frame(de), none).body, 'Hallo Iva,\n\nViele Grüße');
+  assert.equal(sentence(de, { ...none, what: 'einen Workshop', start: 'sofort' }), 'ich verkaufe einen Workshop. Start: sofort.');
+  assert.equal(sentence(de, { ...none, via: 'Wix' }), 'Plattform: Wix.');
+  assert.equal(sentence(en, { ...none, via: 'Wix', issue: 'payments' }), 'Platform: Wix. The problem is payments.');
   assert.equal(briefMail(frame(de), null).body, 'Hallo Iva,\n\nViele Grüße');
 });

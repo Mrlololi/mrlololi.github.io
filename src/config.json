@@ -17,17 +17,17 @@
   "header_variant": "light",
   "ratgeber_live": false,
   "page_dates": {
-    "home": "2026-12-14",
+    "home": "2026-12-16",
     "legal": "2026-12-14",
     "privacy": "2026-11-25",
-    "launch": "2026-12-14",
-    "spam": "2026-12-14",
-    "activecampaign": "2026-12-14",
-    "ki": "2026-12-14",
-    "website": "2026-12-14",
+    "launch": "2026-12-16",
+    "spam": "2026-12-16",
+    "activecampaign": "2026-12-16",
+    "ki": "2026-12-16",
+    "website": "2026-12-16",
     "qualitaet": "2026-12-14",
     "ein_kauf": "2026-12-14",
-    "musterbericht": "2026-12-14"
+    "musterbericht": "2026-12-16"
   },
   "github_dpf_verified": true,
   "github_dpf_checked": "2026-10-15: dataprivacyframework.gov/list shows GitHub (San Francisco, CA) Active for the EU-U.S. DPF, Non-HR data",
@@ -35,23 +35,24 @@
   "google_dpf_checked": "2026-10-21: dataprivacyframework.gov/participant/5780 Google LLC: EU-U.S. DPF Active, next due 09/13/2027",
   "notes": {
     "availability": {
-      "about": "R1 / Stage P (02.12.2026): ONE value, shown on the Launch-Generalprobe card, in «Gut zu wissen» of /launch-technik/ and above the contact form. tests/dezember-r1.test.mjs fails once a month named in the line is over.",
+      "about": "R1 / Stage P (02.12.2026): ONE value per package. v8.2: above a form stand only the dates of the packages of that page (and of ?paket=). tests/dezember-r1.test.mjs fails once a month named in the line is over.",
       "until": "2027-01-31",
-      "de": "Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027. Launch-Setup: Projektstart ab 22. Februar 2027.",
-      "en": "Launch rehearsal: request now, dates in January 2027. Launch setup: project start from 22 February 2027."
+      "de": { "check": "Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027.", "launch": "Launch-Setup: Projektstart ab 22. Februar 2027." },
+      "en": { "check": "Launch rehearsal: request now, dates in January 2027.", "launch": "Launch setup: project start from 22 February 2027." }
     },
     "holiday": {
-      "about": "Appended to the availability line on builds from 15.12 to 03.01 (static site: the line follows the build day).",
+      "about": "v8.2: shown next to every «innerhalb von zwei Werktagen» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «start»: the Quick-Fix beside its price.",
       "from": "2026-12-15",
       "until": "2027-01-03",
       "de": "Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.",
-      "en": "Requests sent between 21 December and 3 January will be answered from 4 January."
+      "en": "Requests sent between 21 December and 3 January will be answered from 4 January.",
+      "start": { "de": "ab 4. Januar", "en": "from 4 January" }
     },
     "credit_winter": {
       "about": "Stage P (02.12.2026): Generalproben until 31.01.2027 are credited until 15.03.2027 (crediting bullet and Musterbericht).",
       "until": "2027-01-31",
-      "de": "Für Generalproben bis 31. Januar 2027 gilt die Anrechnung bis 15. März 2027.",
-      "en": "For launch rehearsals until 31 January 2027, the credit applies until 15 March 2027."
+      "de": "Für Generalproben bis 31. Januar 2027 gilt das bis 15. März 2027.",
+      "en": "For launch rehearsals until 31 January 2027, this applies until 15 March 2027."
     }
   },
   "check_report_url": "/musterbericht/technik-check/",

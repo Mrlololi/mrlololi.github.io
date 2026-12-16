@@ -1,4 +1,4 @@
-import { esc, accent, headline, absUrl, extLink, quoted, note } from './util.mjs';
+import { esc, accent, headline, absUrl, extLink, quoted, note, holiday, when, dates } from './util.mjs';
 import { faqLd } from './seo.mjs';
 import { shotFrame, alexandraLogo, claudiaQuote } from './references.mjs';
 import { kiDemo, calculator } from './ki.mjs';
@@ -22,7 +22,7 @@ const amount = (price) => Number(price.replace(/[^\d]/g, ''));
 function offer(t, it, url) {
   if (!/\d/.test(it.price)) return { '@type': 'Offer', name: it.name, url, description: it.price };
   const base = { '@type': 'Offer', name: it.name, url, priceCurrency: 'EUR' };
-  if (/^(ab|from) /.test(it.price)) return { ...base, priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(it.price), priceCurrency: 'EUR' } };
+  if (/^(ab|from) /.test(it.price)) return { ...base, description: [it.price, it.priceSub].filter(Boolean).join(', '), priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(it.price), priceCurrency: 'EUR' } };
   return { ...base, price: amount(it.price) };
 }
 
@@ -71,7 +71,9 @@ function crumbs(t, s) {
 </nav>`;
 }
 
-const priceChip = (it) => `<p class="svc-price"><span class="label label--pist">${esc(it.name)}</span> <span class="svc-price__value">${esc(it.price)}</span></p>`;
+// v8.2: small under a price: how it is fixed (Launch-Setup) or when the work starts (Quick-Fix).
+const priceSub = (config, t, it) => (it.priceSub || it.when ? ` <span class="item__price-sub">${it.when ? when(config, it, t.lang) : esc(it.priceSub)}</span>` : '');
+const priceChip = (config, t) => (it) => `<p class="svc-price"><span class="label label--pist">${esc(it.name)}</span> <span class="svc-price__value">${esc(it.price)}</span>${priceSub(config, t, it)}</p>`;
 
 // Decorative copy of the problem-card mini-demo as one static picture: the mail sits in the inbox,
 // the three records are ticked. It carries its own text alternative.
@@ -183,7 +185,7 @@ function door(t, config, s) {
   if (!s.door || !report) return '';
   const link = (text) => `<a class="text-link" href="${esc(report)}">${esc(text)}</a>`;
   const body = s.door === 'check'
-    ? `<p><strong>${esc(D.check[0])}</strong> ${esc(D.check[1])}</p>
+    ? `<p><strong>${esc(D.check[0])}</strong> ${esc(D.check[1].replace('{creditWinter}', note(config, 'credit_winter', t.lang) ? ` ${note(config, 'credit_winter', t.lang)}` : ''))}</p>
 <p class="svc-door__links">${link(D.report)}<a class="text-link" href="${esc(`${s.path}?paket=check#svc-form`)}">${esc(D.checkAsk)}</a></p>`
     : s.door === 'quickcheck'
       ? `<p>${esc(D.quick)}</p>
@@ -206,7 +208,7 @@ export function servicePage(t, config, s, { live = {} } = {}) {
   const text = [...(s.doesText ?? []), ...(!s.does || s.withSummary ? pkgs.map((it) => it.summary) : [])];
   const cards = pkgs.map((it) => `<li class="svc-pkg">
 <h3 class="svc-pkg__name">${esc(it.name)}</h3>
-<p class="svc-pkg__price">${esc(it.price)}</p>
+<p class="svc-pkg__price">${esc(it.price)}${priceSub(config, t, it)}</p>
 ${it.extra ? `<p class="item__extra"><strong>${esc(it.extra.label)}</strong>, ${esc(it.extra.text)}</p>` : ''}${it.id === 'check' ? `
 <p class="item__referral small">${esc([t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' '))}</p>` : ''}
 <a class="btn btn--sm btn--primary" href="${esc(`${s.path}?paket=${it.id}#svc-form`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
@@ -265,7 +267,7 @@ ${crumbs(t, s)}
 <aside class="sub-summary card" aria-label="${esc(L.summaryTitle)}">
 <p class="sub-summary__k">${esc(L.summaryTitle)}</p>
 <div class="svc-prices">
-${pkgs.map(priceChip).join('\n')}
+${pkgs.map(priceChip(config, t)).join('\n')}
 </div>
 <p class="sub-summary__note">${esc(summaryNote)}</p>
 </aside>
@@ -291,7 +293,7 @@ ${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul
 <div class="svc-row svc-row--split svc-contact-row" aria-labelledby="svc-contact-title">
 <div class="svc-contact__intro">
 <h2 class="svc-contact__title" id="svc-contact-title">${accent(t.contact.h2)}</h2>
-<p class="lead">${esc(t.contact.text)} ${esc(t.contact.free)}</p>
+<p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)} ${esc(t.contact.free)}</p>
 <ul class="svc-links" role="list">
 <li><a class="text-link" href="${esc(subjectOnly)}">${esc(config.contact_email)}</a></li>
 <li>${extLink(config.linkedin, esc(t.contact.linkedin), t, { me: true })}</li>
@@ -299,8 +301,8 @@ ${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul
 </ul>
 </div>
 <div class="svc-sec__body">
-<div class="svc-form" id="svc-form">${note(config, 'availability', t.lang) ? `
-<p class="contact__when">${esc(note(config, 'availability', t.lang))}</p>` : ''}
+<div class="svc-form" id="svc-form">
+${dates(config, t, s.packages, s.door === 'check' ? ['check'] : [])}
 ${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true })}
 </div>
 </div>

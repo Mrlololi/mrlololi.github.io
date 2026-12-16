@@ -1,4 +1,4 @@
-import { esc, accent, extLink, fill, absUrl, note } from './util.mjs';
+import { esc, accent, extLink, fill, absUrl, note, holiday, dates } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { ctaStrip } from './pricing.mjs';
 import { briefMail } from '../../assets/js/pure.js';
@@ -153,7 +153,7 @@ export function contactForm(t, config, { page, paket = '', compact = false } = {
   const mail = briefMail(c, null);
   const select = (key) => {
     const [label, opts] = c.fields[key];
-    return `<label class="sr-only" for="brief-${key}">${esc(label)}</label><select class="brief__select" id="brief-${key}" name="${PAYLOAD[key]}" data-key="${key}">${opts.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
+    return `<label class="sr-only" for="brief-${key}">${esc(label)}</label><select class="brief__select" id="brief-${key}" name="${PAYLOAD[key]}" data-key="${key}"><option value="">${esc(c.pick)}</option>${opts.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
   };
   const sentence = fill(esc(c.sentence), Object.fromEntries(Object.keys(c.fields).map((k) => [k, select(k)])));
   const booking = config.booking_url ? `<a class="btn btn--ghost" href="${esc(config.booking_url)}" rel="noopener">${esc(t.contact.booking)}</a>` : '';
@@ -167,12 +167,13 @@ export function contactForm(t, config, { page, paket = '', compact = false } = {
 <p class="brief__body">${esc(mail.body).replace(/\n/g, '<br>')}</p>
 </div>`;
   // The service pages stay without mascots (Stage 5): the compact form's panels have none.
-  const thanks = `<div class="thanks">${compact ? '' : mascotScene('contact', [[2, 'wave']])}<div class="thanks__text"><p>${esc(c.thanks)}</p></div></div>`;
+  const thanks = `<div class="thanks">${compact ? '' : mascotScene('contact', [[2, 'wave']])}<div class="thanks__text"><p>${esc(c.thanks)}${holiday(config, t.lang)}</p></div></div>`;
   return `<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" action="${esc(config.contact_hook)}" method="post" onsubmit="return window.__cfReady===true" data-endpoint="${esc(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-summary-one="${esc(f.summaryOne)}" data-summary-many="${esc(f.summaryMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
 <input type="hidden" name="nojs" value="1">
 <input type="hidden" name="lang" value="${t.lang}">
 <input type="hidden" name="page" value="${esc(absUrl(config, page))}">
 <input type="hidden" name="quelle" value="">
+<p class="contact__for" hidden>${esc(f.forPaket)} <strong></strong></p>
 <div class="contact__errsum" role="alert" tabindex="-1" hidden><p class="contact__errsum-title"></p><ul role="list"></ul></div>
 <div class="contact__fields">
 ${field('name', 'text', 'autocomplete="name" maxlength="120" required')}
@@ -181,7 +182,7 @@ ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="fals
 </div>
 <details class="cf-more faq__item">
 <summary class="cf-more__sum">${esc(f.more)}</summary>
-<div class="brief" role="group" aria-labelledby="brief-label" data-sentence="${esc(c.sentence)}" data-sentence-open="${esc(c.sentenceOpen)}" data-via-open="${esc(c.viaOpen)}"${c.lower ? ' data-lower' : ''} data-greeting="${esc(c.greeting)}" data-closing="${esc(c.closing)}" data-special="${esc(JSON.stringify(c.special || []))}">
+<div class="brief" role="group" aria-labelledby="brief-label" data-sentence="${esc(c.sentence)}" data-sentence-open="${esc(c.sentenceOpen)}" data-via-open="${esc(c.viaOpen)}" data-via-only="${esc(c.viaOnly)}"${c.lower ? ' data-lower' : ''} data-greeting="${esc(c.greeting)}" data-closing="${esc(c.closing)}" data-special="${esc(JSON.stringify(c.special || []))}">
 <p class="brief__label" id="brief-label">${esc(c.builderLabel)}</p>
 <p class="brief__sentence">${sentence}</p>
 </div>
@@ -214,7 +215,7 @@ ${booking}
 </div>
 ${QUELLE}
 </form>
-<div class="contact__done" role="status" tabindex="-1" hidden data-text="${esc(f.done)}">${compact ? '' : mascotScene('contact-done', [[2, 'joy']])}<p class="contact__done-text"></p></div>
+<div class="contact__done" role="status" tabindex="-1" hidden data-text="${esc(f.done)}"${note(config, 'holiday', t.lang) ? ` data-holiday="${esc(note(config, 'holiday', t.lang))}"` : ''}>${compact ? '' : mascotScene('contact-done', [[2, 'joy']])}<p class="contact__done-text"></p></div>
 <div class="contact__thanks" role="status"></div>
 <template id="contact-thanks">${thanks}</template>`;
 }
@@ -227,9 +228,9 @@ export function contact(t, config) {
 <div class="wrap contact__grid">
 <div class="contact__main">
 <h2 class="contact__title" id="contact-title" data-enter="lines">${accent(t.contact.h2)}</h2>
-<p class="lead">${esc(t.contact.text)}</p>
-<p class="contact__free">${esc(t.contact.free)}</p>${note(config, 'availability', t.lang) ? `
-<p class="contact__when">${esc(note(config, 'availability', t.lang))}</p>` : ''}
+<p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)}</p>
+<p class="contact__free">${esc(t.contact.free)}</p>
+${dates(config, t, ['quick', 'check', 'launch'])}
 ${contactForm(t, config, { page: t.paths.home })}
 </div>
 <div class="contact__side">

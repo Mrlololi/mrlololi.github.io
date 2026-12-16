@@ -79,9 +79,9 @@ test('4. form sources in the new order (DE and EN), the letter option still pres
 });
 
 test('5. referral crediting under Launch-Generalprobe (home and /activecampaign-einrichten/), ongoing support on request (Stage P)', () => {
-  const ref = 'Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.';
+  const ref = 'Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.';
   for (const f of ['index.html', 'activecampaign-einrichten/index.html']) assert.ok(by[f].includes(ref) && !by[f].includes('Auf Empfehlung einer Kundin: Der Technik-Check'), f);
-  assert.ok(by['en/index.html'].includes('Fully credited towards a launch setup within 30 days, 60 days if a client referred you.'));
+  assert.ok(by['en/index.html'].includes('If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.'));
   assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
   assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
 });
@@ -100,7 +100,7 @@ test('6. IndexNow: key in config, key file at both roots, a server-to-server pay
   }
   assert.match(r, /User-agent: \*\nAllow: \//);
   const llms = llmsTxt(config);
-  assert.ok(llms.includes('290 € fix') && llms.includes('490 € fix') && llms.includes('Festpreis nach Erstgespräch'));
+  assert.ok(llms.includes('290 € fix') && llms.includes('490 € fix') && llms.includes('ab 2.000 €, Festpreis nach Erstgespräch'));
   assert.ok(llms.includes('/musterbericht/technik-check/') && llms.includes('/#services'));
   for (const forbidden of ['Brevo', 'MailerLite', 'Help Scout', 'IONOS', 'Strato', '12 Prüfpunkte', 'tel:', '+43']) {
     assert.ok(!llms.includes(forbidden), `llms.txt must not contain ${forbidden}`);

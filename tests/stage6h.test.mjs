@@ -69,7 +69,7 @@ test('4. Launch-Generalprobe card: badge, own button, report link only with a UR
   assert.match(c, /<a class="btn btn--sm btn--primary item__cta" href="\/\?paket=check#contact">Anfragen<span class="sr-only">: Launch-Generalprobe<\/span><\/a>/);
   // R1 / v8 Phase 3: no 20-minute line; availability once above contact form (not duplicated on Check card).
   assert.ok(!c.includes('item__call') && !c.includes('20-Minuten-Gespräch') && !c.includes('item__when'));
-  assert.match(deHome, /<p class="contact__when">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\. Launch-Setup: Projektstart ab 22\. Februar 2027\.(?: Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.)?<\/p>/);
+  assert.match(deHome, /<p class="contact__when"><span data-when="quick">[\s\S]*?<\/span> <span data-when="check">Launch-Generalprobe: jetzt anfragen, Termine im Januar 2027\.<\/span> <span data-when="launch">Launch-Setup: Projektstart ab 22\. Februar 2027\.<\/span><\/p>/);
   // Musterbericht / v8 Phase 3: report link sits cleanly beside CTA; with an empty URL it is not rendered.
   assert.match(c, /<a class="item__more item__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
   const noReport = pages({ ...config, check_report_url: '' }, { live: {} }).find((x) => x.file === 'index.html').html;

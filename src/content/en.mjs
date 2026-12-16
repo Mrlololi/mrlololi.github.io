@@ -162,6 +162,7 @@ export default {
             "id": "quick",
             "name": "Quick fix",
             "price": "€290 fixed",
+            "when": "within one week of your go-ahead",
             "summary": "One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running."
           },
           {
@@ -169,20 +170,21 @@ export default {
             "name": "Launch rehearsal",
             "price": "€490 fixed",
             "summary": "One day of analysis in test mode: ActiveCampaign, Zapier or Make, payments, landing pages, double opt-in and consent.",
-            "details": "You get a list with priorities, effort and prices and a 45-minute review call. Fully credited towards a launch setup within 30 days, 60 days if a client referred you."
+            "details": "You get a list with priorities, effort and prices and a 45-minute review call. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days."
           }
         ]
       },
       {
         "title": "Projects",
-        "note": "Fixed price after intro call.",
+        "note": "Fixed price after an intro call.",
         "items": [
           {
             "id": "launch",
             "name": "Launch setup",
-            "price": "Fixed price after intro call",
+            "price": "from €2,000",
+            "priceSub": "fixed price after an intro call",
             "bullets": ["Landing pages and checkout", "ActiveCampaign flows for sign-up, reminders, launch, onboarding and failed payments", "Forms with double opt-in and tags", "Connections via Zapier, Make or Google Apps Script to your CRM and members area", "Course setup in your members area, Zoom and calendar"],
-            "summary": "Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented. Fixed price after intro call."
+            "summary": "Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented."
           },
           {
             "id": "website",
@@ -580,6 +582,8 @@ export default {
       // Stage 6b: «not decided yet» as platform gets its own sentence.
       sentenceOpen: 'I sell {what}. The platform is not decided yet. The problem is {issue}. Start: {start}.',
       viaOpen: 'not decided yet',
+      pick: 'please choose',
+      viaOnly: 'Platform: {via}.',
       fields: {
         what: ['What', ['an online course', 'a coaching programme', 'a membership', 'a workshop', 'digital products', 'I am asking for a client (agency, OBM)']],
         via: ['Via', ['Leadpages', 'WordPress', 'Wix', 'Digistore24', 'CopeCart', 'ablefy', 'Kajabi', 'Memberspot', 'Skool', 'my own website', 'another tool', 'not decided yet']],
@@ -613,6 +617,7 @@ export default {
         sending: 'Sending…',
         showcase: 'This request runs through an automation like the ones I build for you.',
         paket: 'I am interested in',
+        forPaket: 'Your enquiry:',
         paketOpen: 'Not sure yet',
         termin: 'What time suits you best? (optional)',
         terminPlaceholder: 'e.g. mornings, Tue or Thu',
@@ -655,7 +660,7 @@ export default {
       recommended: 'Before your next launch',
       checkAsk: 'Request a launch rehearsal',
       // Stage P (02.12.2026).
-      checkCredit: 'Fully credited towards a launch setup within 30 days, 60 days if a client referred you.',
+      checkCredit: 'If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.',
       checkReport: 'See a sample report (in German)',
     },
   },
@@ -898,7 +903,7 @@ export default {
       steps: 'How it works',
       // R2 / Stage P / v8 Phase 2: the door to the launch rehearsal.
       door: {
-        check: ['Not sure yet what is missing?', 'In the launch rehearsal I go through your flow for one day like a buyer, in test mode all the way into the course. €490 fixed, fully credited towards a launch setup within 30 days (60 days on referral).'],
+        check: ['Not sure yet what is missing?', 'In the launch rehearsal I go through your flow for one day like a buyer, in test mode all the way into the course. €490 fixed. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.{creditWinter}'],
         checkAsk: 'Request a launch rehearsal',
         quick: 'One clear problem? Quick fix, €290 fixed.',
         several: 'Stuck in several places? Launch rehearsal, €490 fixed.',
@@ -924,7 +929,7 @@ export default {
         short: 'Launch tech',
         h1: 'Launch tech for online courses',
         h1Accent: 'Launch tech for *online courses*',
-        description: 'Launch tech for online courses: landing pages, checkout, ActiveCampaign, double opt-in and course access, ready for launch. Fixed price after intro call.',
+        description: 'Launch tech for online courses: landing pages, checkout, ActiveCampaign, double opt-in and course access, ready for launch. From €2,000, fixed price.',
         promise: 'I connect forms, ActiveCampaign, Zapier, checkout and your members area and test everything, so no sign-up gets lost when sales open.',
         packages: ['launch'],
         does: [
@@ -948,13 +953,13 @@ export default {
         },
         steps: [
           ['First call, 20 minutes, free.', 'You tell me what you are planning for your launch. I tell you honestly whether I can help.'],
-          ['Quote.', 'Fixed price after intro call, before work begins.'],
+          ['Quote.', 'Fixed price after an intro call, before work begins.'],
           ['Build.', 'I work in your accounts and test with test contacts before real sign-ups go through.'],
           ['Handover.', 'Written instructions, and a short video on request, so your team can maintain everything.'],
         ],
         example: 'case2',
         faq: [
-          ['What does a launch setup cost?', 'Fixed price after intro call. You know the exact amount before we start.'],
+          ['What does a launch setup cost?', 'From €2,000. Fixed price after an intro call: you know the exact amount before we start.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How soon can you start?', 'Projects by arrangement, because I take on only a few at a time.'],
           ['What if a flow does not work after the launch?', 'On top of statutory warranty rights: if a flow I built does not work as agreed within the first 30 days, I fix it free of charge. This covers my work, not outages of the tools themselves.'],
@@ -1015,7 +1020,7 @@ export default {
         ],
         example: 'case2',
         faq: [
-          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Otherwise I change nothing without your approval. If you book a launch setup within 30 days, the fixed €490 is fully credited, 60 days if a client referred you.{creditWinter}'],
+          ['What do I get from the launch rehearsal?', 'You get a list with priorities, effort and prices and a 45-minute review call. I fix one or two small items right away. Otherwise I change nothing without your approval. If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.{creditWinter}'],
           ['How does ongoing support work?', 'For existing clients I offer ongoing maintenance and adjustments on request. You always know the price beforehand.'],
           ['Do you work remotely?', 'Yes. I work remotely for clients in Austria, Germany and Switzerland. In Graz I am happy to meet in person.'],
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],

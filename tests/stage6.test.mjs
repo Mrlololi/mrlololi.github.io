@@ -38,7 +38,7 @@ test('hero: eyebrow, H1, one primary button, prices and report links side by sid
   assert.equal((hero.match(/class="btn /g) || []).length, 1, 'one button');
   assert.match(hero, /<a class="text-link" href="#pricing">Preise ansehen<\/a>/);
   // v8 Phase 3 (Sichtprüfung 12): micro line right under the button, then Preise + Beispiel-Protokoll side by side.
-  assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">20 Minuten · Antwort innerhalb von zwei Werktagen<\/p>\n<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen<\/a> <a class="text-link hero__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);
+  assert.match(hero, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch anfragen<\/a>\n<p class="hero__micro small">20 Minuten · Antwort innerhalb von zwei Werktagen(?: <span class="hol">[^<]+<\/span>)?<\/p>\n<p class="hero__links"><a class="text-link" href="#pricing">Preise ansehen<\/a> <a class="text-link hero__report" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a><\/p>/);
   for (const h of [deHome, enHome]) assert.ok(!/seit 2026|since 2026/.test(h.slice(h.indexOf('<section class="hero'), h.indexOf('</section>'))), 'no «seit 2026» in the hero');
   assert.match(hero, /keine Anmeldung verloren geht\. Feste Preise, ohne laufende Uhr\./);
   assert.match(hero, /Hallo, ich bin Iva/);

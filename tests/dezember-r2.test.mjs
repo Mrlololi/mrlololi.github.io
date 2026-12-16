@@ -15,7 +15,7 @@ const before = (h, a, b) => h.indexOf(a) >= 0 && h.indexOf(a) < h.indexOf(b);
 test('1. /launch-technik/: the check door before «So läuft es ab», report and local request', () => {
   const h = by['launch-technik/index.html'];
   const d = door(h);
-  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix, bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet (60 Tage auf Empfehlung).</p>'));
+  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.'));
   assert.ok(d.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
   assert.ok(d.includes('<a class="text-link" href="/launch-technik/?paket=check#svc-form">Launch-Generalprobe anfragen</a>'));
   assert.ok(before(h, '<div class="svc-door', '>So läuft es ab</h2>'));
@@ -52,7 +52,7 @@ test('3. Launch-Generalprobe card & access line: buyer sentence, password senten
   assert.ok(c.includes('Ich gehe Ihren Kauf wie eine Käuferin durch: im Testmodus, bis in den Kurs hinein.'));
   assert.ok(h.includes('<p class="access-line__lead">Ich bitte Sie nie um Ihr Passwort.</p>\n<p class="access-line__sub small">Wo ein Tool keinen eigenen Zugang kennt, arbeiten wir gemeinsam per Bildschirmfreigabe.</p>'));
   assert.ok(c.includes('490 € fix') && c.includes('45-Minuten-Auswertungsgespräch') && c.includes('Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.') && c.includes('Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'));
-  assert.ok(h.includes('Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet'));
+  assert.ok(h.includes('Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.'));
   for (const [f, x] of Object.entries(by)) assert.ok(!/Lesezugriff|read access/.test(x), f);
 });
 

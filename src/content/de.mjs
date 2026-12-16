@@ -166,6 +166,7 @@ export default {
             "id": "quick",
             "name": "Quick-Fix",
             "price": "290 € fix",
+            "when": "innerhalb einer Woche nach Ihrer Zusage",
             "summary": "Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr."
           },
           {
@@ -173,7 +174,7 @@ export default {
             "name": "Launch-Generalprobe",
             "price": "490 € fix",
             "summary": "Ein Tag Analyse im Testmodus: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen.",
-            "details": "Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage."
+            "details": "Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit."
           }
         ]
       },
@@ -184,9 +185,10 @@ export default {
           {
             "id": "launch",
             "name": "Launch-Setup",
-            "price": "Festpreis nach Erstgespräch",
+            "price": "ab 2.000 €",
+            "priceSub": "Festpreis nach Erstgespräch",
             "bullets": ["Landingpages und Checkout", "ActiveCampaign-Abläufe für Anmeldung, Erinnerung, Start, Onboarding und Zahlungsausfall", "Formulare mit Double-Opt-In und Tags", "Verbindungen über Zapier, Make oder Google Apps Script zu CRM und Mitgliederbereich", "Kurs-Einrichtung in Ihrem Mitgliederbereich, Zoom und Kalender"],
-            "summary": "Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert. Festpreis nach Erstgespräch."
+            "summary": "Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert."
           },
           {
             "id": "website",
@@ -587,6 +589,9 @@ export default {
       // Stage 6b: «noch offen» as platform gets its own sentence; after «Hallo Iva,» the mail goes on in lower case.
       sentenceOpen: 'Ich verkaufe {what}. Die Plattform ist noch offen. Es hakt bei {issue}. Start: {start}.',
       viaOpen: 'noch offen',
+      // v8.2: nothing is preselected; only what was chosen is sent and stands in the preview.
+      pick: 'bitte wählen',
+      viaOnly: 'Plattform: {via}.',
       lower: true,
       fields: {
         what: ['Was', ['einen Online-Kurs', 'ein Coaching-Programm', 'eine Mitgliedschaft', 'einen Workshop', 'digitale Produkte', 'Ich frage für eine Kundin an (Agentur, OBM)']],
@@ -625,6 +630,7 @@ export default {
         showcase: 'Diese Anfrage läuft über eine Automation, wie ich sie für Sie baue.',
         // Stage 6f (4.11.2026): package choice, preferred time, next step, error summary.
         paket: 'Mir geht es um',
+        forPaket: 'Ihre Anfrage:',
         paketOpen: 'Weiß ich noch nicht',
         termin: 'Wann passt es Ihnen am besten? (optional)',
         terminPlaceholder: 'z. B. vormittags, Di oder Do',
@@ -671,7 +677,7 @@ export default {
       // Stage 6h / Stage P: the Launch-Generalprobe card's own button and its small line.
       checkAsk: 'Launch-Generalprobe anfragen',
       // R1 / Stage P: the referral line merged into the crediting bullet (РЕШЕНИЕ 02.12.2026).
-      checkCredit: 'Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.',
+      checkCredit: 'Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.',
       checkReport: 'Beispiel-Protokoll ansehen',
     },
   },
@@ -918,7 +924,7 @@ export default {
       steps: 'So läuft es ab',
       // R2 / Stage P / v8 Phase 2: the door to the Launch-Generalprobe before «So läuft es ab», by page (s.door).
       door: {
-        check: ['Noch nicht sicher, was fehlt?', 'In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix, bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet (60 Tage auf Empfehlung).'],
+        check: ['Noch nicht sicher, was fehlt?', 'In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.{creditWinter}'],
         checkAsk: 'Launch-Generalprobe anfragen',
         quick: 'Ein klares Problem? Quick-Fix, 290 € fix.',
         several: 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.',
@@ -946,7 +952,7 @@ export default {
         moreLabel: 'Mehr zur Launch-Technik',
         h1: 'Launch-Technik für Online-Kurse',
         h1Accent: 'Launch-Technik für *Online-Kurse*',
-        description: 'Launch-Technik für Online-Kurse: Landingpages, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Festpreis nach Erstgespräch.',
+        description: 'Launch-Technik für Online-Kurse: Landingpages, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Ab 2.000 € als Festpreis.',
         promise: 'Ich verbinde Formulare, ActiveCampaign, Zapier, Checkout und Mitgliederbereich und teste alles, damit zum Verkaufsstart keine Anmeldung verloren geht.',
         packages: ['launch'],
         does: [
@@ -977,7 +983,7 @@ export default {
         ],
         example: 'case2',
         faq: [
-          ['Was kostet ein Launch-Setup?', 'Festpreis nach Erstgespräch. Sie kennen den genauen Betrag vor dem Start.'],
+          ['Was kostet ein Launch-Setup?', 'Ab 2.000 €. Festpreis nach Erstgespräch: Sie kennen den genauen Betrag vor dem Start.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
           ['Wie schnell können Sie starten?', 'Projekte nach Absprache, weil ich bewusst nur wenige gleichzeitig annehme.'],
           ['Was, wenn ein Ablauf nach dem Start nicht läuft?', 'Zusätzlich zur gesetzlichen Gewährleistung: Läuft ein von mir gebauter Ablauf in den ersten 30 Tagen nicht wie vereinbart, behebe ich das ohne Berechnung. Das gilt für meine Arbeit, nicht für Ausfälle der Tools selbst.'],
@@ -1039,7 +1045,7 @@ export default {
         ],
         example: 'case2',
         faq: [
-          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung. Bei Auftrag eines Launch-Setups innerhalb von 30 Tagen wird der Betrag voll angerechnet, auf Empfehlung einer Kundin 60 Tage.{creditWinter}'],
+          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.{creditWinter}'],
           ['Wie funktioniert die Begleitung nach dem Projekt?', 'Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an. Sie erfahren den Preis immer vorab.'],
           ['Arbeiten Sie auch remote?', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
@@ -1336,7 +1342,7 @@ export default {
     price: [
       'Ein bis zwei kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.',
       'Für einzelne abgeschlossene Punkte danach gilt der Quick-Fix für 290 € fix. Für größere Umbauten oder den kompletten Aufbau Ihrer Launch-Technik bekommen Sie ein Festpreis-Angebot nach Erstgespräch.',
-      'Die Launch-Generalprobe kostet 490 € fix und wird bei Auftrag eines Launch-Setups innerhalb von 30 Tagen voll angerechnet, auf Empfehlung einer Kundin 60 Tage.',
+      'Die Launch-Generalprobe kostet 490 € fix. Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.',
     ],
     notTitle: 'Was diese Generalprobe nicht ist',
     not: 'Keine Rechts- oder Steuerberatung (zum Beispiel Impressum, Datenschutzerklärung, Umsatzsteuer). Keine Bewertung von Inhalten, Preisen oder Werbeanzeigen. Ich prüfe, ob die Technik so funktioniert, wie eine Käuferin sie erlebt.',
