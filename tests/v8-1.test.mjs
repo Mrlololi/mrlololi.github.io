@@ -191,18 +191,20 @@ test('9. margin objects: none below 1440 px (not fetched), >= 32 px from text an
   });
 });
 
-test('11. phone: each scene plays once in view and keeps its end frame; no fade, no shift; a mascot answers a tap; pause and reduced motion: still', { timeout: 180000 }, async () => {
+test('11. phone: each scene plays once in view and keeps its end frame; no fade, no shift; a mascot answers a tap; pause and reduced motion: still', { timeout: 300000 }, async () => {
   await browse(async (open) => {
     const trace = (page) => page.evaluate(async () => {
-      const runs = {}, low = new Set(); let cls = 0;
+      const runs = {}, low = new Set(), two = new Set(); let cls = 0;
       document.addEventListener('demo:run', (e) => { const k = e.target.dataset.demo || e.target.className; if (k !== 'tools') runs[k] = (runs[k] || 0) + 1; }, true);
       new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) cls += e.value; })).observe({ type: 'layout-shift' });
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const tick = setInterval(() => { const on = [...document.querySelectorAll('[data-play="run"]')].filter((e) => !e.parentElement.closest('[data-play="run"]')); if (on.length > 1) two.add(on.map((e) => e.dataset.demo || e.className).join(' + ')); }, 50);
       const look = () => document.querySelectorAll('[data-play] :not(svg *)').forEach((el) => { const c = getComputedStyle(el); if (c.visibility === 'visible' && Number(c.opacity) < 0.9) low.add(el.className.baseVal ?? el.className); });
       for (let round = 0; round < 2; round += 1) for (let y = 0; y < document.documentElement.scrollHeight; y += 260) { scrollTo(0, y); await wait(260); look(); }
-      await wait(5500);
+      await wait(9000);
+      clearInterval(tick);
       const finite = [...document.querySelectorAll('[data-play]')].filter((e) => e.dataset.demo !== 'tools');
-      return { runs, cls, low: [...low], open: finite.filter((e) => e.dataset.play !== 'end').map((e) => e.className), n: finite.length };
+      return { runs, cls, two: [...two], low: [...low], open: finite.filter((e) => e.dataset.play !== 'end').map((e) => e.className), n: finite.length };
     });
     for (const url of ['/', '/en/']) {
       const page = await open(url, 390);
@@ -212,6 +214,7 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);
+      assert.deepEqual(r.two, [], `${url}: two scenes at once`);
       assert.ok(r.cls < 0.01, `${url}: CLS ${r.cls}`);
       await page.evaluate(() => document.querySelector('.footer-mascots').scrollIntoView({ block: 'center' }));
       await page.waitForTimeout(900);

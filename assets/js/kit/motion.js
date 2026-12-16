@@ -17,7 +17,8 @@ const FADE = 450;
 export const BEAT = 1800;
 // Phones: a scene takes its start frame while it is still outside the window, so nothing is seen to
 // vanish; it plays once when half of it stands above the lowest fifth of the window (near) and keeps its
-// end frame. Peeking in for PEEK ms without playing, it goes back to the end frame.
+// end frame. Peeking in for PEEK ms without playing, it goes back to the end frame. One at a time here
+// too (16.12.2026): the next scene waits for its turn, an ambient row holds where it is meanwhile.
 const PEEK = 2500;
 const restFor = (ms) => Math.min(4000, Math.max(MIN_REST, Math.round(0.6 * ms)));
 
@@ -79,6 +80,7 @@ function observer() {
       if (!d || !phoneStill(d)) continue;
       d.enough = e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= SHARE * innerHeight);
       if (d.enough && d.auto && !d.played && !still(d)) once(d);
+      else if (!d.enough && d.phase === 'start' && !d.looping) peek(d);
     }
   }, { rootMargin: '0px 0px -20% 0px', threshold: Array.from({ length: 11 }, (_, i) => i / 10) });
   document.addEventListener('visibilitychange', decide);
@@ -101,11 +103,25 @@ function phoneSee(d, inside) {
   if (!inside) { if (d.phase !== 'end') stop(d, 'end'); return; }
   if (!came || !d.auto || d.played || d.idle === 'end' || still(d)) return;
   stop(d, 'start');
-  d.timer = setTimeout(() => stop(d, 'end'), PEEK);
+  peek(d);
+}
+function peek(d) { clearTimeout(d.timer); d.timer = setTimeout(() => stop(d, 'end'), PEEK); }
+const ambient = (d) => !Number.isFinite(d.rounds);
+const playing = () => all.find((d) => phoneStill(d) && d.looping);
+// The scene that played is over: the nearest waiting one, else the ambient row goes on.
+function next() {
+  if (!narrow.matches || playing()) return;
+  const d = all.filter((x) => phoneStill(x) && x.enough && x.auto && !x.played && !still(x)).sort((a, b) => distance(a) - distance(b))[0];
+  if (d) once(d);
+  if (playing()) return;
+  for (const x of all) if (x.phase === 'hold') set(x, 'run');
+  decide();
 }
 // One round on a phone, then the end frame for good (until the visitor taps the picture again).
 function once(d) {
   if (d.hooks.held?.()) return;
+  if (playing()) { clearTimeout(d.timer); return; } // waits on its start frame, see next
+  for (const x of all) if (ambient(x) && x.looping) set(x, 'hold');
   d.played = true;
   d.looping = true;
   const ms = run(d);
@@ -152,6 +168,7 @@ function fadeOut(d) {
   clearTimeout(d.timer);
   d.hooks.finish();
   set(d, 'end');
+  queueMicrotask(next);
 }
 
 // The free demo nearest the centre loops; every other one holds its start frame (its end, when paused).
@@ -162,7 +179,7 @@ function decide() {
   const best = turn(free) || free.sort((a, b) => distance(a) - distance(b))[0];
   for (const d of all) {
     if (!d.auto || phoneStill(d)) continue; // phones: phoneSee
-    if (d === best) { if (!d.looping) { d.looping = true; begin(d); } continue; }
+    if (d === best) { if (!d.looping && !playing()) { d.looping = true; begin(d); } continue; }
     if (claimed() && !d.claimed) continue; // settled by the claim, it holds its end frame
     if (d.done && !d.looping) continue; // three rounds played: it stays on its end frame
     const rest = still(d) || d.idle === 'end';
@@ -242,6 +259,7 @@ function wait(d, ms, fn, hold = () => Boolean(d.hooks.held?.())) {
 }
 
 function stop(d, frame) {
+  if (d.looping) queueMicrotask(next);
   d.looping = false;
   clearTimeout(d.timer);
   if (frame === 'end') { d.hooks.finish(); set(d, 'end'); } else { d.hooks.reset(); set(d, 'start'); }
@@ -298,13 +316,13 @@ export function demo(el, { reset = () => {}, play = () => {}, finish = () => {},
     clearTimeout(d.timer);
     finish();
     set(d, 'end');
-    if (phoneStill(d)) { d.looping = false; paint(d); return; }
+    if (phoneStill(d)) { d.looping = false; paint(d); next(); return; }
     if (d.looping) d.timer = setTimeout(() => { if (d.looping) cycle(d); }, d.rest);
   };
   d.replay = () => {
     d.round = 0;
     d.done = false;
-    if (phoneStill(d) && !still(d)) { stop(d, 'end'); d.played = false; if (d.enough) once(d); return; }
+    if (phoneStill(d) && !still(d)) { const p = playing(); if (p) stop(p, 'end'); stop(d, 'end'); d.played = false; if (d.enough) once(d); return; }
     if (still(d)) { finish(); set(d, 'end'); } else if (d.looping) cycle(d); else decide();
   };
   all.push(d);

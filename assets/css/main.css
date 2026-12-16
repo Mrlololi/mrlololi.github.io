@@ -1222,10 +1222,11 @@ html:not(.js) .calc__fields { display: none; }
 .marquee { width: 100%; min-width: 0; contain: inline-size; }
 .marquee__track { display: flex; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .tools__in:is([data-play="start"], [data-play="run"]) .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
-  .js .tools__in:is([data-play="start"], [data-play="run"]) .marquee__track { width: max-content; }
+  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
+  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .marquee__track { width: max-content; }
   /* Stage 1 (ВЫБОР 7 A): slower ambient marquee, soft edge fade, pauses on hover, focus and global pause. */
-  .tools__in[data-play="run"] .marquee__track { animation: marquee calc(var(--marquee-s, 60s) * 1.5) linear infinite; }
+  .tools__in:is([data-play="run"], [data-play="hold"]) .marquee__track { animation: marquee calc(var(--marquee-s, 60s) * 1.5) linear infinite; }
+  .tools__in[data-play="hold"] .marquee__track { animation-play-state: paused; } /* a scene plays on a phone: the row waits where it is */
   .tools__in[data-play="run"] .marquee:is(:hover, :focus-within) .marquee__track { animation-play-state: paused; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -1624,8 +1625,8 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 .tools__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .tools__list.tools__copy { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__list { flex-wrap: nowrap; padding-inline-end: var(--space-4); }
-  .js .tools__in:is([data-play="start"], [data-play="run"]) .tools__list.tools__copy { display: flex; }
+  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .tools__list { flex-wrap: nowrap; padding-inline-end: var(--space-4); }
+  .js .tools__in:is([data-play="start"], [data-play="run"], [data-play="hold"]) .tools__list.tools__copy { display: flex; }
 }
 .tools__list li { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: var(--step--1); line-height: 1.5rem; white-space: nowrap; transition: color var(--t-ui) ease; }
 .tools__list li::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background-color: currentColor; -webkit-mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; mask: var(--tools-strip) 0 0 / 9rem 1.5rem no-repeat; }
