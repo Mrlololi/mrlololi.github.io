@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
   "measured": "2026-12-17",
-  "measuredAt": "2026-12-17T03:47:40.304Z",
-  "commit": "a7cbde3",
+  "measuredAt": "2026-12-17T16:07:30.126Z",
+  "commit": "b8f14a2",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -13,8 +13,8 @@
   },
   "lighthouseRuns": 3,
   "tests": {
-    "total": 368,
-    "pass": 368,
+    "total": 377,
+    "pass": 377,
     "fail": 0
   },
   "gates": {
@@ -25,7 +25,7 @@
   "summary": {
     "pages": 20,
     "perfLimit": 95,
-    "perfMin": 96,
+    "perfMin": 97,
     "perfMax": 100,
     "clsMax": 0,
     "keyboardPassed": 60,
@@ -33,7 +33,7 @@
     "axeSerious": 0,
     "cookies": 0,
     "external": 0,
-    "budget": "JS 97.5 KB gzip (limit 100)",
+    "budget": "JS 98.2 KB gzip (limit 100)",
     "budgetOk": true
   },
   "form_live": "2026-11-18",
@@ -52,7 +52,7 @@
           "pass": true
         },
         {
-          "name": "47 tab stops with a visible focus ring",
+          "name": "50 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -61,11 +61,11 @@
           "pass": true
         }
       ],
-      "perf": 96,
+      "perf": 97,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.7,
+      "lcp": 2.63,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -83,7 +83,7 @@
           "pass": true
         },
         {
-          "name": "46 tab stops with a visible focus ring",
+          "name": "50 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -406,7 +406,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
+      "lcp": 1.66,
       "tbt": 0,
       "clsLighthouse": 0
     },
