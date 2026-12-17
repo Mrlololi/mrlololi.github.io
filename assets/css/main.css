@@ -1720,7 +1720,7 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 .thread__badge { padding: 0.05rem 0.4rem; border-radius: var(--radius-tag); background: var(--done); color: var(--card); font-size: 0.8125rem; font-weight: 700; transition: background-color 0.3s ease; }
 .viz--thread[data-play="start"] .thread__stem { transform: scaleY(0.15); background: var(--wire); }
 .viz--thread[data-play="start"] .thread__out { border-color: var(--wire); color: var(--ink-soft); }
-.viz--thread[data-play="start"] .thread__badge { background: var(--field); }
+.viz--thread[data-play="start"] .thread__badge { background: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .viz--thread[data-play="run"] .thread__stem { animation: thread-grow 0.8s var(--ease-soft) 1 both; }
 }
