@@ -58,12 +58,7 @@
   size-adjust: 99.21%; ascent-override: 98.78%; descent-override: 32.26%; line-gap-override: 0%;
 }
 
-/* Accent face (Stage 2): EB Garamond italic, Latin subset, not preloaded. "optional": if it misses the first ~100 ms the matched fallback stays, so headings never reflow. */
-@font-face {
-  font-family: "EB Garamond";
-  src: url("/assets/fonts/eb-garamond-italic-400.woff2") format("woff2");
-  font-weight: 400; font-style: italic; font-display: optional;
-}
+/* Accent face (Stage 2): EB Garamond italic 500, Latin subset, preloaded, the only weight (v9.4: the quotes use it too). "optional": if it misses the first ~100 ms the matched fallback stays, so headings never reflow. */
 @font-face {
   font-family: "EB Garamond";
   src: url("/assets/fonts/eb-garamond-italic-500.woff2") format("woff2");
@@ -580,7 +575,7 @@ html:not(.js) .brief__preview { display: none; }
 .contact__who { display: flex; align-items: flex-end; gap: var(--space-3); }
 .contact__who picture { flex: none; width: 4rem; height: 4rem; display: block; }
 .contact__who img { width: 4rem; height: 4rem; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; border: 2px solid var(--pink); display: block; }
-.contact__bubble { position: relative; padding: var(--space-3) var(--space-4); border-radius: 18px 18px 18px 4px; background: #fff; color: var(--ink); font-family: var(--font-accent); font-style: italic; font-size: var(--step-1); min-height: 2.6em; }
+.contact__bubble { position: relative; padding: var(--space-3) var(--space-4); border-radius: 18px 18px 18px 4px; background: #fff; color: var(--ink); font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: var(--step-1); min-height: 2.6em; }
 .contact__reply { font-weight: 700; }
 .contact__time-row { font-size: var(--step--1); color: #D8D3E6; }
 /* The time comes from the script: its line is kept free, so the block below does not jump (CLS 0). */
@@ -1009,7 +1004,7 @@ html:not(.js) .brief__preview { display: none; }
 .quote { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-radius: 16px; background: #fff; border-left: 4px solid var(--pist-ink); }
 .ref .quote { padding: var(--space-3) var(--space-4); }
 .quote blockquote { margin: 0; }
-.quote blockquote p { font-family: var(--font-accent); font-style: italic; font-weight: 400; font-size: var(--step-1); line-height: 1.4; text-indent: -0.4em; hyphens: manual; }
+.quote blockquote p { font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: var(--step-1); line-height: 1.4; text-indent: -0.4em; hyphens: manual; }
 .ref .quote blockquote p { font-size: var(--step-0); line-height: 1.4; }
 .quote__translation, .quote figcaption { font-size: var(--step--1); color: var(--ink-soft); }
 @media (min-width: 860px) {

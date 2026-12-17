@@ -75,7 +75,7 @@
 .ek-panel__rows dd { margin: 0; }
 .ek-mail { display: grid; gap: var(--space-2); padding: var(--space-4); --tint: var(--peach-tint); }
 .ek-mail figcaption { justify-self: start; }
-.ek-mail blockquote { margin: 0; font-family: var(--font-accent); font-style: italic; font-size: var(--step-1); }
+.ek-mail blockquote { margin: 0; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: var(--step-1); }
 .ek-panel--intact { display: none; }
 .js .ek-panel--intact { display: grid; }
 .ek-actions { margin: 0; }

@@ -33,13 +33,17 @@ test('headings carry exactly one accent each', () => {
   for (const html of [de, en]) assert.ok(!/\*[^*\s<][^*<]*\*/.test(body(html)), 'no raw asterisks left');
 });
 
-test('EB Garamond italic is self-hosted; only the 500 (h1 accent) is preloaded', () => {
-  for (const f of ['eb-garamond-italic-400.woff2', 'eb-garamond-italic-500.woff2']) {
-    assert.ok(existsSync(new URL(`../assets/fonts/${f}`, import.meta.url)), f);
-  }
+test('EB Garamond italic: one self-hosted weight (500), preloaded, used by headings and quotes alike', () => {
+  // v9.4 (Iva 17.12.2026): the quotes had their own 400 file, found too late for font-display: optional, so first visits saw Georgia.
+  assert.ok(existsSync(new URL('../assets/fonts/eb-garamond-italic-500.woff2', import.meta.url)));
   assert.equal(count(de, /<link rel="preload"[^>]*as="font"/g), 3);
-  assert.ok(!de.includes('eb-garamond-italic-400.woff2" as="font"'));
-  assert.match(de, /font-family:\s*"EB Garamond"/);
+  assert.match(de, /<link rel="preload" href="\/assets\/fonts\/eb-garamond-italic-500\.woff2"/);
+  for (const html of [de, en]) {
+    assert.ok(!html.includes('eb-garamond-italic-400'), 'no second weight');
+    const rules = html.match(/[^{}]+\{[^{}]*font-family:\s*var\(--font-accent\)[^{}]*\}/g) || [];
+    assert.ok(rules.length >= 4, `${rules.length} rules`);
+    for (const r of rules) assert.match(r, /font-weight:\s*500/, r.trim().slice(0, 80));
+  }
 });
 
 test('hero: proof line under the buttons', () => {
