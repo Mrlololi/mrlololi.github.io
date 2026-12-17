@@ -393,7 +393,6 @@ export default {
       photoAlt: 'Iva Tsatskrialashvili sitzt auf einem Geländer in Hallstatt',
       text: 'Ich bin Iva Tsatskrialashvili (er/ihm) und lebe in Graz. Ich habe Informationstechnologie studiert und studiere jetzt berufsbegleitend Marketing & Sales. Seit 2023 arbeite ich für Kund:innen in Deutschland, der Schweiz und Österreich, zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke. Mein Gewerbe ist in Österreich angemeldet: ordentliche Rechnungen, ein fester Ansprechpartner.',
       place: 'Graz · Österreich',
-      secondAlt: 'Porträt von Iva Tsatskrialashvili am See in Hallstatt',
     },
     steps: [
       { title: 'Kostenloses Erstgespräch, 30 Minuten.', text: 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.' },

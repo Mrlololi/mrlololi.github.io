@@ -387,7 +387,6 @@ export default {
       photoAlt: 'Iva Tsatskrialashvili sitting on a railing in Hallstatt',
       text: "I'm Iva Tsatskrialashvili (he/him) and I live in Graz, Austria. I studied information technology and now study marketing and sales part-time. Since 2023 I have worked for clients in Germany, Switzerland and Austria, first for online shops, in 2026 also for the online course creator Claudia Witticke. My business is registered in Austria: proper invoices and one person who is responsible.",
       place: 'Graz · Austria',
-      secondAlt: 'Portrait of Iva Tsatskrialashvili by the lake in Hallstatt',
     },
     steps: [
       { title: 'Free intro call, 30 minutes.', text: 'You tell me what is not working. I tell you honestly whether I can help.' },

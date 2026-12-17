@@ -66,20 +66,16 @@
 .a9__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
 .a9__text { display: grid; gap: var(--space-4); }
 .a9__text > p { max-width: 41rem; }
-.a9__second { display: none; }
-@media (min-width: 800px) { .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); column-gap: var(--space-8); } .a9--1 .a9__photo { grid-row: 1 / 3; } .a9--1 .a9__text { align-self: end; } .a9--1 .a9__rely { align-self: start; } }
-/* Wide: the content reaches the right edge. 1: the list stands beside the text in a quiet card; 2: a second, smaller photo. */
+@media (min-width: 800px) { .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); column-gap: var(--space-8); } .a9 .a9__photo { grid-row: 1 / 3; } .a9 .a9__text { align-self: end; } .a9 .a9__rely { align-self: start; } }
+/* Wide: the content reaches the right edge. the list stands beside the text in a quiet card. */
 @media (min-width: 80rem) {
-  .a9--1 { grid-template-columns: min(21rem, 30%) minmax(0, 1fr) min(17rem, 25%); column-gap: var(--space-7); }
-  .a9--1 .a9__photo { grid-row: auto; }
-  .a9--1 :is(.a9__photo, .a9__text) { align-self: center; }
-  .a9--1 .a9__rely { align-self: stretch; display: grid; align-content: center; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-big); background: var(--paper); }
-  .a9--1 .rely { grid-template-columns: minmax(0, 1fr); margin: 0; gap: var(--space-5); }
-  .a9--1 .rely__title { margin: 0; font-size: var(--step-1); }
-  .a9--1 .a9__rely li { font-size: var(--step-0); }
-  .a9--2 { grid-template-columns: min(21rem, 30%) minmax(0, 1fr) min(15rem, 22%); column-gap: var(--space-7); }
-  .a9__second { display: block; align-self: end; }
-  .a9__second img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
+  .a9 { grid-template-columns: min(21rem, 30%) minmax(0, 1fr) min(17rem, 25%); column-gap: var(--space-7); }
+  .a9 .a9__photo { grid-row: auto; }
+  .a9 :is(.a9__photo, .a9__text) { align-self: center; }
+  .a9 .a9__rely { align-self: stretch; display: grid; align-content: center; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-big); background: var(--paper); }
+  .a9 .rely { grid-template-columns: minmax(0, 1fr); margin: 0; gap: var(--space-5); }
+  .a9 .rely__title { margin: 0; font-size: var(--step-1); }
+  .a9 .a9__rely li { font-size: var(--step-0); }
 }
 /* heading and list keep a distance in every layout */
 .a9__rely { display: grid; gap: var(--space-4); }
@@ -116,8 +112,8 @@
 @media (min-width: 600px) { .tile { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: center; padding: var(--space-3); } }
 @media (min-width: 1100px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { grid-template-columns: minmax(0, 1fr); align-items: start; padding-bottom: var(--space-5); } }
 
-/* Questions: one card, one column, the heading on its left edge (Iva 17.12.2026). */
-.faq__wrap { max-width: 47.5rem; }
+/* Questions: one card, one column, both on the left edge of every other section (Iva 17.12.2026). */
+.faq__wrap { grid-template-columns: minmax(0, 47.5rem); }
 .faq9 .faq__a p { max-width: none; padding-right: var(--space-5); }
 .faq9__ask { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .faq9__ask .text-link { color: var(--lav-ink); text-decoration: underline; min-height: 0; }
@@ -149,7 +145,7 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
   main > .bg-hero { background-image: var(--sec-hero); }
 }
 
-/* «Formular, ActiveCampaign, Zahlung, Kurs offen» in the launch card: four stops on one line (two by two on phones), the
+/* «Formular, ActiveCampaign, Zahlung, Kurs offen» in the launch card: four stops, two by two, the
    mascots on theirs. The colour of a stop and its line come from the stop. */
 .fl9 { --m: 3.5rem; --n: 2.25rem; display: grid; grid-template-columns: auto minmax(0.375rem, 1fr) auto; align-items: end; margin: 0; padding: var(--space-3); border-radius: var(--radius-card); background: var(--sec-paper); }
 .fl9__stop { --c: var(--pink); --t: var(--pink-tint); --k: var(--pink-ink); --at: 0.2s; display: grid; }
@@ -158,7 +154,6 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
 .fl9__stop--4 { --c: var(--pist); --t: var(--pist-tint); --k: var(--pist-ink); --at: 3.5s; grid-area: 3 / 1; }
 .fl9 .mascot-spot { position: relative; inset: auto; justify-self: center; width: var(--m); margin-bottom: -0.2rem; }
 .fl9 .mascot-btn { bottom: 0.25rem; }
-.fl9__icon { display: none; }
 .fl9__node { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--n); padding-inline: var(--space-2); white-space: nowrap; border: 1.5px solid var(--k); border-radius: var(--radius-field); background: var(--c); font-size: var(--step--1); font-weight: 700; line-height: 1.2; }
 .fl9 .tick circle { fill: var(--k); }
 .fl9__wire { --at: 0.6s; height: 3px; margin-bottom: calc(var(--n) / 2 - 1.5px); background: var(--wire); }
@@ -173,18 +168,9 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
 [data-film="start"] .fl9__node circle { fill: var(--wire); }
 [data-film="start"] .fl9__wire > span { transform: scaleX(0); }
 [data-film="start"] .fl9__wire--2 > span { transform: scaleY(0); }
-@container (min-width: 600px) { /* the card, not the screen, says whether four stops fit on one line */
-  .fl9:not(.fl9--loop) { grid-template-columns: auto minmax(0.75rem, 1fr) auto minmax(0.75rem, 1fr) auto minmax(0.75rem, 1fr) auto; align-content: center; padding: var(--space-4) var(--space-5); }
-  .fl9:not(.fl9--loop) > * { grid-area: auto; }
-  .fl9:not(.fl9--loop) .fl9__node { padding-inline: var(--space-3); }
-  .fl9:not(.fl9--loop) .fl9__icon { display: grid; place-items: center; height: calc(var(--m) * 1.12); }
-  .fl9:not(.fl9--loop) :is(.fl9__wire--2, .fl9__wire--3) { justify-self: auto; align-self: end; width: auto; height: 3px; min-height: 0; margin-bottom: calc(var(--n) / 2 - 1.5px); }
-  .fl9:not(.fl9--loop) .fl9__wire > span { transform-origin: left; }
-  .fl9[data-film="start"]:not(.fl9--loop) .fl9__wire--2 > span { transform: scaleX(0); }
-}
 @media (min-width: 960px) {
-  .fl9--loop { --m: 5.5rem; --n: 2.75rem; grid-template-columns: auto minmax(0.375rem, 14rem) auto; grid-template-rows: auto 1fr auto; justify-content: center; } /* beside the counter there is room for the loop */
-  .fl9--loop .fl9__node { min-width: 8.5rem; padding-inline: var(--space-3); }
+  .fl9 { --m: 5.5rem; --n: 2.75rem; grid-template-columns: auto minmax(0.375rem, 14rem) auto; grid-template-rows: auto 1fr auto; justify-content: center; } /* beside the counter there is room for the loop */
+  .fl9 .fl9__node { min-width: 8.5rem; padding-inline: var(--space-3); }
 }
 @media (max-width: 599.98px) { .entry { padding: var(--space-5) var(--space-4); } .fl9 { padding-inline: var(--space-2); } }
 @media (max-width: 359.98px) { .fl9 .tick { display: none; } }

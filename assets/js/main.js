@@ -39,6 +39,7 @@ const mascots = document.querySelector('.mascot') ? import('./mascots.js').then(
 const motion = home ? loadMotion() : Promise.resolve(null);
 const ctx = { motion, reduceMotion, locale };
 lazy('.tiles, .entries', () => import('./films.js'));
+lazy('.svc-spam', () => import('./spam.js'));
 lazy('.pkgs-wrap', () => import('./scenes.js'));
 lazy('[data-video]', () => import('./video.js'));
 lazy('.wf16', () => import('./prices.js'));

@@ -2,18 +2,17 @@
 // picture; assets/js/films.js plays it (kit/film.js).
 import { esc, fill } from './util.mjs';
 import { heroMascots } from './mascots.mjs';
-import { icon } from '../../assets/js/kit/icons.mjs';
 
 const tick = '<svg class="tick" viewBox="0 0 16 16" focusable="false"><circle cx="8" cy="8" r="7.5"/><path d="M4.6 8.3l2.2 2.2 4.6-5"/></svg>';
 
 // «Formular, ActiveCampaign, Zahlung, Kurs offen»: the line runs on, each stop lights up; Logik, Lösung and Live stand
 // on their stops (they hop when theirs lights up and answer a tap).
-// loop: two by two on every width (beside the taller card with the counter).
-export function flowFilm(t, { loop = false } = {}) {
+// Two by two on every width (beside the taller card with the counter).
+export function flowFilm(t) {
   const { nodes, label } = t.hero.flow;
-  const stop = (name, i) => `<span class="fl9__stop fl9__stop--${i + 1}">${heroMascots(t, i + 1) || `<span class="fl9__icon">${icon('card', { size: 32 })}</span>`}<span class="fl9__node">${esc(name)}${tick}</span></span>`;
+  const stop = (name, i) => `<span class="fl9__stop fl9__stop--${i + 1}">${heroMascots(t, i + 1)}<span class="fl9__node">${esc(name)}${tick}</span></span>`;
   const wire = (i) => `<span class="fl9__wire fl9__wire--${i}"><span></span></span>`;
-  return `<figure class="fl9${loop ? ' fl9--loop' : ''}" aria-label="${esc(label)}">
+  return `<figure class="fl9" aria-label="${esc(label)}">
 ${nodes.map((name, i) => `${i ? `${wire(i)}\n` : ''}${stop(name, i)}`).join('\n')}
 </figure>`;
 }

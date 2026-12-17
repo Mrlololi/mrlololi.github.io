@@ -77,24 +77,24 @@ function crumbs(t, s) {
 const priceSub = (config, t, it) => (it.priceSub || it.when ? ` <span class="item__price-sub">${it.when ? when(config, it, t.lang) : esc(it.priceSub)}</span>` : '');
 const priceChip = (config, t) => (it) => `<p class="svc-price"><span class="label label--pist">${esc(it.name)}</span> <span class="svc-price__value">${esc(it.price)}</span>${priceSub(config, t, it)}</p>`;
 
-// Decorative copy of the problem-card mini-demo as one static picture: the mail sits in the inbox,
-// the three records are ticked. It carries its own text alternative.
+// «Spam -> Posteingang»: the drawing is the finished picture (the mail sits in the inbox, the three records are
+// ticked); assets/js/spam.js plays it once (v9.2). It carries its own text alternative.
 function spamSvg(t) {
   const d = t.s4.fixDemo.spam;
-  const tick = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#4E8A3E"/><path d="M${x - 4.5} ${y + 0.3}l3 3 5.6-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const tick = (x, y, at, cls = '') => `<g class="sp__tick${cls}" style="--at:${at}s"><circle cx="${x}" cy="${y}" r="9" fill="#4E8A3E"/><path d="M${x - 4.5} ${y + 0.3}l3 3 5.6-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   const badges = d.badges.map((b, i) => {
     const x = 6 + i * 104;
-    return `<rect x="${x}" y="124" width="96" height="36" rx="8" fill="#fff" stroke="#D6D3DC"/>${tick(x + 20, 142)}<text x="${x + 36}" y="147" font-size="15" font-weight="700" fill="#2B2A33">${esc(b)}</text>`;
+    return `<rect x="${x}" y="124" width="96" height="36" rx="8" fill="#fff" stroke="#D6D3DC"/>${tick(x + 20, 142, (0.5 + i * 0.5).toFixed(1))}<text x="${x + 36}" y="147" font-size="15" font-weight="700" fill="#2B2A33">${esc(b)}</text>`;
   }).join('');
   return `<svg class="svc-spam" viewBox="0 0 320 166" role="img" aria-label="${esc(t.services.ui.spamAlt)}" focusable="false">
 <rect x="1" y="1" width="156" height="108" rx="14" fill="#fff" stroke="#D6D3DC"/>
 <rect x="163" y="1" width="156" height="108" rx="14" fill="#FBE7EC" stroke="#D6D3DC"/>
 <text x="79" y="96" text-anchor="middle" font-size="14" fill="#4A4753">${esc(d.inbox)}</text>
 <text x="241" y="96" text-anchor="middle" font-size="14" fill="#8A2F45">${esc(d.spam)}</text>
-<path d="M226 52C206 26 168 24 128 38" fill="none" stroke="#8A2F45" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
-<path d="M136 31l-9 7 10 4" fill="none" stroke="#8A2F45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(54 24)"><rect x="1.5" y="1.5" width="48" height="34" rx="5" fill="#fff" stroke="#2B2A33" stroke-width="2.5"/><path d="M4 5l21.5 15L47 5" fill="none" stroke="#2B2A33" stroke-width="2.5" stroke-linejoin="round"/></g>
-${tick(106, 26)}
+<g class="sp__way"><path d="M226 52C206 26 168 24 128 38" fill="none" stroke="#8A2F45" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<path d="M136 31l-9 7 10 4" fill="none" stroke="#8A2F45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="sp__mail"><g transform="translate(54 24)"><rect x="1.5" y="1.5" width="48" height="34" rx="5" fill="#fff" stroke="#2B2A33" stroke-width="2.5"/><path d="M4 5l21.5 15L47 5" fill="none" stroke="#2B2A33" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+${tick(106, 26, 3.4, ' sp__tick--in')}
 ${badges}
 </svg>`;
 }

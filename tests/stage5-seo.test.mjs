@@ -377,7 +377,7 @@ test('sitemap contains exactly the live pages, with lastmod from page_dates', ()
   assert.equal(config.page_dates.launch, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // Referenz Claudia (27.11.2026)
   // Iva's corrections of 29.10.2026 changed these two pages; 27.11.2026: Referenz Claudia.
   assert.equal(config.page_dates.activecampaign, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // Referenz Claudia (27.11.2026)
-  assert.equal(config.page_dates.spam, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // R1 // 18.11.2026: the problem line (Wortfilter)
+  assert.equal(config.page_dates.spam, '2026-12-17'); // v9.2; v8.2 16.12.2026; v8 14.12.2026; // R1 // 18.11.2026: the problem line (Wortfilter)
   assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-16</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
 });
 

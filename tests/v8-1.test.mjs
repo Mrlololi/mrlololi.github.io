@@ -208,7 +208,7 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       const r = await trace(page);
       const names = Object.keys(r.runs);
       // v9.2: the counter, the flow and the three previews play too.
-      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9 fl9--loop', 'ki', 'musterbericht', 'process'], `${url}: ${names}`);
+      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9', 'ki', 'musterbericht', 'process'], `${url}: ${names}`);
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);

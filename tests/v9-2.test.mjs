@@ -97,3 +97,40 @@ test('phones 320 px with every fold open: no page scrolls sideways (found 17.12.
     await close();
   }
 });
+
+test('the questions start on the left edge of every other section (Iva 17.12.2026)', { timeout: 60000 }, async () => {
+  for (const path of ['/', '/en/']) {
+    for (const width of [390, 1280, 1536, 1920]) {
+      const { page, close } = await open({ width, path, reducedMotion: 'reduce' });
+      const x = await page.evaluate(() => ['#services-title', '#about .a9', '#faq-title', '#faq .faqs__card'].map((s) => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return r.left + (s.endsWith('.a9') ? parseFloat(getComputedStyle(e).paddingLeft) : 0); }));
+      assert.ok(Math.max(...x) - Math.min(...x) <= 1, `${path} ${width}: ${x}`);
+      await close();
+    }
+  }
+});
+
+test('«Spam -> Posteingang» plays once in view and rests; reduced motion and the pause show the finished picture', { timeout: 90000 }, async () => {
+  const P = '/e-mails-landen-im-spam/';
+  const show = (page) => page.locator('.svc-spam').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const phases = () => { window.phases = []; new MutationObserver((l) => { for (const m of l) if (m.target.matches?.('.svc-spam')) window.phases.push(m.target.dataset.film); }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-film'] }); };
+  for (const width of [390, 1440]) {
+    const { page, close } = await open({ path: P, width, init: phases });
+    await show(page);
+    await page.waitForFunction(() => document.querySelector('.svc-spam').dataset.film === 'run', null, { timeout: 8000 });
+    await page.waitForFunction(() => document.querySelector('.svc-spam').dataset.film === 'end', null, { timeout: 8000 });
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(500);
+    await show(page);
+    await page.waitForTimeout(1500);
+    assert.equal((await page.evaluate(() => window.phases)).filter((x, i, a) => x === 'run' && a[i - 1] !== 'run').length, 1, `${width}`);
+    assert.equal(await page.locator('.svc-spam').getAttribute('data-film'), 'end');
+    await close();
+  }
+  for (const o of [{ reducedMotion: 'reduce' }, { init: () => localStorage.setItem('motion-paused', '1') }]) {
+    const { page, close } = await open({ path: P, ...o });
+    await show(page);
+    await page.waitForTimeout(1500);
+    assert.ok(['end', null].includes(await page.locator('.svc-spam').getAttribute('data-film')), JSON.stringify(o));
+    await close();
+  }
+});

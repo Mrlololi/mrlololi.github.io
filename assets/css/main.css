@@ -649,6 +649,15 @@ html:not(.js) .brief__preview { display: none; }
 .svc-case .browser img { width: 100%; height: auto; }
 .svc-figure { padding: var(--space-4); background: var(--sec-paper); border: var(--surface-line); border-radius: var(--radius-card); justify-self: start; }
 .svc-spam { width: 100%; max-width: 26rem; height: auto; font-family: var(--font-body); }
+/* Its film (spam.js): first the mail lies in the spam folder; the records get their checks, then it moves over. */
+.svc-spam[data-film] :is(.sp__mail, .sp__way, .sp__tick, .sp__tick circle) { transition: transform 0.45s var(--ease-soft), opacity 0.45s ease, fill 0.45s ease; }
+.svc-spam[data-film] .sp__mail { transition-duration: 0.9s; }
+.svc-spam[data-film="run"] :is(.sp__mail, .sp__way, .sp__tick, .sp__tick circle) { transition-delay: var(--at); }
+.sp__mail { --at: 2.3s; }
+.sp__way { --at: 3s; }
+.svc-spam[data-film="start"] .sp__mail { transform: translateX(162px); }
+.svc-spam[data-film="start"] :is(.sp__way, .sp__tick--in) { opacity: 0; }
+.svc-spam[data-film="start"] .sp__tick circle { fill: var(--wire); }
 .svc-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .svc-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .svc-faq__group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

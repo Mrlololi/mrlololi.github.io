@@ -39,10 +39,8 @@ await variants(src('about-hallstatt.jpg'), 'about-m', [[400, 500], [640, 800]], 
 // both, the church of Hallstatt stays in. The source is 1440x1920, re-encoded without metadata.
 await variants(src('hero-hallstatt.jpg'), 'hero-iva', [[560, 700], [1080, 1350]], { crop: { left: 260, top: 400, width: 1080, height: 1350 } });
 await variants(src('hero-hallstatt.jpg'), 'hero-iva-m', [[400, 320], [800, 640]], { crop: { left: 270, top: 440, width: 1060, height: 848 } });
-// Stage 6g, section 1a (Iva, 5.11.2026): the portrait at the lake in Hallstatt (573x768) is the only new
-// photo: the contact block beside «Ich lese Ihre Anfrage selbst» (340 and 573 wide, never above the
-// source) and the round badge below. The other AI portraits stay in input/ (sources in src/_alt/stage6g/).
-await variants(src('iva-hallstatt-see.jpg'), 'contact-iva', [[340, 456], [573, 768]]);
+// Stage 6g (Iva, 5.11.2026): the portrait at the lake in Hallstatt is the round badge below. Its larger version
+// (contact-iva) left with v9.2, files in src/_alt/v9-2/variant-B2/.
 // Hero chip and FAQ chat avatar: the smiling face, square, shown round at 44 / 36 px.
 // Hero badge and FAQ: Iva's choice F1 (DSC01286, square face crop, 29.10.2026). Earlier ones:
 // src/_alt/stage5/img/ (smiling), src/_alt/stage6b/img/ (#140).

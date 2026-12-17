@@ -14,7 +14,7 @@ const root = (p) => new URL(`../${p}`, import.meta.url);
 test('photos (Stage 6g 1a, Iva 5.11.2026): badge and contact from the Hallstatt lake portrait, «Über mich» Hallstatt; earlier sources kept', () => {
   const images = readFileSync(root('src/tools/images.mjs'), 'utf8');
   assert.match(images, /src\('iva-hallstatt-see\.jpg'\), 'avatar'/);
-  assert.match(images, /src\('iva-hallstatt-see\.jpg'\), 'contact-iva'/);
+  assert.ok(!/'contact-iva'/.test(images), 'its larger version left with v9.2 (Iva 17.12.2026)');
   assert.match(images, /src\('about-hallstatt\.jpg'\), 'about'/);
   assert.ok(!/iva-(badge-31|about-graz|contact-kaffee|og-38)/.test(images.replace(/\/\/.*$/gm, '')), 'the other AI portraits are not used');
   for (const f of ['src/images/avatar-iva-badge-F1.jpg', 'src/images/about-hallstatt.jpg', 'src/_alt/stage5/img/avatar-laecheln.jpg', 'src/_alt/stage6b/img/about-iva-2026-10-29.jpg', 'src/_alt/stage6b/img/about-680.jpg', 'src/_alt/stage6b/img/avatar-iva-2026-10-29.jpg', 'src/_alt/stage6b/img/avatar-88.jpg']) assert.ok(existsSync(root(f)), f);

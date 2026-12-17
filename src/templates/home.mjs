@@ -73,7 +73,6 @@ ${link[0] ? `<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[
 
 function entries(t, config) {
   const v = t.v9.entries;
-  const film = config.v92?.film ?? 'A';
   const it = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((x) => [x.id, x]));
   const page = (key) => { const p = t.services.pages.find((x) => x.key === key); return [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`]; };
   const credit = [t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' ');
@@ -88,12 +87,12 @@ ${accents(['card', 'unlock', 'mail-star'])}
 <article class="entry entry--fix card">
 ${head(v.fix.title, 'entry-fix', [1, 'idle'])}
 <ul class="entry__cases" role="list">${v.fix.cases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${film === 'A' ? signupFilm(t) : ''}
+${signupFilm(t)}
 ${offer(t, config, it.quick, { line: v.fix.line, sub: when(config, it.quick, t.lang), link: page('spam') })}
 </article>
 <article class="entry entry--launch card">
 ${head(v.launch.title, 'entry-launch', [2, 'joy'])}
-${flowFilm(t, { loop: film === 'A' })}
+${flowFilm(t)}
 <div class="entry__offers">
 ${offer(t, config, it.check, { line: t.s6.pricing.cards.check.line, credit: t.s4.starter.creditShort, link: [config.check_report_url, t.s4.starter.checkReport] })}
 ${offer(t, config, it.launch, { line: it.launch.priceSub, link: page('launch') })}
@@ -135,15 +134,14 @@ ${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), 'ale
 
 // «Worauf Sie sich verlassen können»: a calm 2 x 2 grid, no buttons.
 const RELY_ICONS = ['tag', 'person', 'offer', 'speech'];
-function about(t, config) {
+function about(t) {
   const v = t.v9.about;
   const sizes = '21rem';
   const { aboutLabel: label, aboutRow: row } = t.s6.e;
-  const second = config.v92?.about === 2;
   const rely = `<div class="a9__rely"><h3 class="rely__title">${esc(label)}</h3>
 <ul class="rely" role="list">${row.map((x, i) => `<li>${icon(RELY_ICONS[i], { size: 24 })}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;
   return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
-<div class="wrap a9 a9--${second ? 2 : 1}">
+<div class="wrap a9">
 <div class="a9__photo" data-enter><picture>
 ${['avif', 'webp'].map((x) => `<source media="(max-width: 799.98px)" type="image/${x}" srcset="${set('about-m', [400, 640], x)}" sizes="calc(100vw - 2rem)">
 <source type="image/${x}" srcset="${set('about', [340, 680], x)}" sizes="${sizes}">`).join('\n')}
@@ -156,8 +154,8 @@ ${['avif', 'webp'].map((x) => `<source media="(max-width: 799.98px)" type="image
 ${accents(['receipt', 'tag'])}
 </div>
 <p>${esc(v.text)}</p>
-${second ? rely : ''}</div>
-${second ? `<picture class="a9__second" data-enter><source type="image/avif" srcset="${set('contact-iva', [340, 573], 'avif')}" sizes="15rem"><source type="image/webp" srcset="${set('contact-iva', [340, 573], 'webp')}" sizes="15rem"><img src="/assets/img/contact-iva-340.jpg" srcset="${set('contact-iva', [340, 573], 'jpg')}" sizes="15rem" width="340" height="456" loading="lazy" decoding="async" alt="${esc(v.secondAlt)}"></picture>` : rely}
+</div>
+${rely}
 </div>
 </section>`;
 }
@@ -236,7 +234,7 @@ export function home(t, config) {
     hero(t),
     entries(t, config),
     proof(t),
-    about(t, config),
+    about(t),
     steps(t),
     tryIt(t, config),
     faq(t),

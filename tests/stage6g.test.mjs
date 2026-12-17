@@ -16,7 +16,7 @@ const root = (f) => new URL(`../${f}`, import.meta.url);
 const js = (f) => readFileSync(root(`assets/js/${f}`), 'utf8');
 
 test('1a. photos (Iva 5.11): badge and contact from the Hallstatt lake portrait, «Über mich» unchanged, all with width/height', async () => {
-  for (const [f, w, h] of [['avatar-44', 44, 44], ['avatar-88', 88, 88], ['avatar-128', 128, 128], ['about-340', 340, 425], ['about-680', 680, 850], ['contact-iva-340', 340, 456], ['contact-iva-573', 573, 768]]) {
+  for (const [f, w, h] of [['avatar-44', 44, 44], ['avatar-88', 88, 88], ['avatar-128', 128, 128], ['about-340', 340, 425], ['about-680', 680, 850]]) {
     for (const ext of ['avif', 'webp', 'jpg']) assert.ok(existsSync(root(`assets/img/${f}.${ext}`)), `${f}.${ext}`);
     const m = await sharp(readFileSync(root(`assets/img/${f}.jpg`))).metadata();
     assert.deepEqual([m.width, m.height], [w, h], f);
