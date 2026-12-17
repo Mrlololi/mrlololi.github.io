@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
   "measured": "2026-12-17",
-  "measuredAt": "2026-12-17T16:07:30.126Z",
-  "commit": "b8f14a2",
+  "measuredAt": "2026-12-17T19:27:38.038Z",
+  "commit": "ae441d0",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -13,8 +13,8 @@
   },
   "lighthouseRuns": 3,
   "tests": {
-    "total": 377,
-    "pass": 377,
+    "total": 380,
+    "pass": 380,
     "fail": 0
   },
   "gates": {
@@ -52,7 +52,7 @@
           "pass": true
         },
         {
-          "name": "50 tab stops with a visible focus ring",
+          "name": "52 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -83,7 +83,7 @@
           "pass": true
         },
         {
-          "name": "50 tab stops with a visible focus ring",
+          "name": "51 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -406,8 +406,8 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.66,
-      "tbt": 0,
+      "lcp": 1.65,
+      "tbt": 2,
       "clsLighthouse": 0
     },
     {
