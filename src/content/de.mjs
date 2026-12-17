@@ -387,12 +387,13 @@ export default {
       launch: { title: 'Ihr Launch steht bevor' },
       talk: 'Kostenloses Erstgespräch',
     },
-    proof: { h2: 'Das sagen *Kundinnen*', more: 'Zum Projekt' },
+    proof: { h2: 'Das sagen *Kundinnen*', more: 'Zum Projekt', project: 'Projekt:' },
     about: {
       h2: 'Kurz über *mich*',
       photoAlt: 'Iva Tsatskrialashvili sitzt auf einem Geländer in Hallstatt',
       text: 'Ich bin Iva Tsatskrialashvili (er/ihm) und lebe in Graz. Ich habe Informationstechnologie studiert und studiere jetzt berufsbegleitend Marketing & Sales. Seit 2023 arbeite ich für Kund:innen in Deutschland, der Schweiz und Österreich, zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke. Mein Gewerbe ist in Österreich angemeldet: ordentliche Rechnungen, ein fester Ansprechpartner.',
       place: 'Graz · Österreich',
+      secondAlt: 'Porträt von Iva Tsatskrialashvili am See in Hallstatt',
     },
     steps: [
       { title: 'Kostenloses Erstgespräch, 30 Minuten.', text: 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.' },
@@ -422,6 +423,7 @@ export default {
       text: 'One-Pager mit Leadpages für eine Executive-Coachin in Bern: Startbereich mit Video (von 15 auf 3 MB verkleinert), Kundenstimmen-Slider mit Fotos, interaktive Szenen wie Wendekarten und eine Mikrofon-Szene, Terminbuchung über Calendly, Cookie-Hinweis, SEO-Grundeinstellungen, Rechtsseiten mit AGB, Domain und Übergabe-Gespräch.',
       // Iva 16.12.2026: one result line under the name, like Claudia's; `also` holds the other facts of the text above.
       result: 'One-Pager mit Leadpages: Video von 15 auf 3 MB verkleinert, Terminbuchung über Calendly, SEO-Grundeinstellungen, Rechtsseiten und Übergabe-Gespräch.',
+      project: 'Website als One-Pager mit Leadpages',
       also: 'Außerdem: Kundenstimmen-Slider mit Fotos, interaktive Szenen wie Wendekarten und eine Mikrofon-Szene, Cookie-Hinweis, AGB und Domain.',
       tools: ['Leadpages', 'Calendly', 'Animationen', 'Domain & DNS', 'SEO', 'Cookie-Hinweis', 'Recht'],
       honest: 'Abgeschlossenes Projekt.',
@@ -449,6 +451,9 @@ export default {
       honest: 'Zusammenarbeit 2026.',
       photoAlt: 'Claudia Witticke',
       quote: { lang: 'de', text: 'Er hat verstanden, wie mein Business funktioniert, wen wir ansprechen und worauf es in unserer Kommunikation ankommt. […] Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.', source: 'Claudia Witticke, Online-Nähkurse, claudiawitticke.com' },
+      // Iva 17.12.2026: the home card, the last two sentences of `quote`; the 70 to 80 % stay inside her words.
+      homeQuote: { lang: 'de', text: 'Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.', source: 'Claudia Witticke, Online-Nähkurse' },
+      project: 'Launch-Technik für Online-Nähkurse',
       heroQuote: { lang: 'de', text: 'Iva ist ein angenehmer und lösungsorientierter Partner. Wer technisches Know-how mit Mitdenken verbinden möchte, ist bei ihm gut aufgehoben.', source: 'Claudia Witticke, Online-Nähkurse' },
       acQuote: { lang: 'de', text: 'Außerdem hat er Automatisierungen gebaut, die uns im Alltag Arbeit abnehmen und Personalaufwand sparen.', source: 'Claudia Witticke, Online-Nähkurse, claudiawitticke.com' },
       changesTitle: 'Was sich verändert hat',

@@ -142,7 +142,9 @@ test('7. layout: about photo beside its text, FAQ columns level, «Gut zu wissen
       const page = await open(url, width);
       const m = await page.evaluate(() => {
         const r = (q) => document.querySelector(q).getBoundingClientRect();
-        const [p, t] = [r('.a9__photo'), r('.a9__text')];
+        const p = r('.a9__photo'), a = r('.a9__text'), b = r('.a9__rely');
+        // v9.2: text and list form one block (the list stands below the text, on wide screens beside it).
+        const t = { left: a.left, top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) }; t.height = t.bottom - t.top;
         return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, entries: [...document.querySelectorAll('.entry')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
       });
       assert.ok(m.gap >= 24 && m.mid <= 40 && m.tall < 2.2, `${url} @${width}: photo and text ${JSON.stringify(m)}`);
@@ -190,7 +192,7 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
   await browse(async (open) => {
     const trace = (page) => page.evaluate(async () => {
       const runs = {}, low = new Set(), two = new Set(); let cls = 0;
-      document.addEventListener('demo:run', (e) => { const k = e.target.dataset.demo || e.target.className; if (k !== 'tools') runs[k] = (runs[k] || 0) + 1; }, true);
+      document.addEventListener('demo:run', (e) => { const k = e.target.dataset.demo || e.target.dataset.pv || e.target.className; if (k !== 'tools') runs[k] = (runs[k] || 0) + 1; }, true);
       new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) cls += e.value; })).observe({ type: 'layout-shift' });
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const tick = setInterval(() => { const on = [...document.querySelectorAll('[data-play="run"]')].filter((e) => !e.parentElement.closest('[data-play="run"]')); if (on.length > 1) two.add(on.map((e) => e.dataset.demo || e.className).join(' + ')); }, 50);
@@ -205,7 +207,8 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       const page = await open(url, 390);
       const r = await trace(page);
       const names = Object.keys(r.runs);
-      assert.ok(names.includes('process') && names.length <= 2, `${url}: ${names}`);
+      // v9.2: the counter, the flow and the three previews play too.
+      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9 fl9--loop', 'ki', 'musterbericht', 'process'], `${url}: ${names}`);
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);

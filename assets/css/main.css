@@ -104,9 +104,10 @@ body {
   line-height: 1.6;
   font-optical-sizing: auto;
   overflow-wrap: break-word;
+  hyphens: manual;
   text-rendering: optimizeLegibility;
 }
-/* No automatic hyphenation (it splits brand names like ActiveCampaign);
+/* No automatic hyphenation anywhere (Iva 17.12.2026: «ar-beiten» looks cut off);
    overflow-wrap on body is the safety net for long compounds at 360 px. */
 .nowrap { white-space: nowrap; }
 /* One italic serif accent per heading (Stage 2). Slightly larger: Garamond runs small. */
@@ -224,7 +225,7 @@ html:not(.js) .site-nav__toggle { display: none; }
     flex-direction: column; justify-content: center; gap: var(--space-3); height: 100%; min-height: 7.25rem; padding: var(--space-3) var(--space-1);
     border: 1px solid var(--c); border-radius: var(--radius-card); background: var(--t);
     font-family: var(--font-display); font-size: 1.0625rem; font-weight: 750; line-height: 1.2; letter-spacing: -0.01em; text-align: center;
-    overflow-wrap: anywhere; hyphens: auto;
+    overflow-wrap: anywhere;
   }
   .js .site-nav__tile a:active { background: var(--c); }
   .js .site-nav__tile .i { display: block; box-sizing: content-box; padding: 0.75rem; border-radius: var(--radius-pill); background: var(--c); }
@@ -649,8 +650,8 @@ html:not(.js) .brief__preview { display: none; }
 .svc-figure { padding: var(--space-4); background: var(--sec-paper); border: var(--surface-line); border-radius: var(--radius-card); justify-self: start; }
 .svc-spam { width: 100%; max-width: 26rem; height: auto; font-family: var(--font-body); }
 .svc-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
-.svc-faq { display: grid; gap: var(--space-6); }
-.svc-faq__group { display: grid; gap: var(--space-3); }
+.svc-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.svc-faq__group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .svc-faq__title { font-size: var(--step-1); }
 /* Questions in one soft card, thin lines between them (home and service pages). */
 .faqs__card { background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--space-2) var(--space-5); }
@@ -658,6 +659,7 @@ html:not(.js) .brief__preview { display: none; }
 .faqs__card .faq__item + .faq__item:is(*, [open], :hover) { border-top: 1px solid var(--line); }
 .faqs__card .faq__item.faq__item:has(> summary:focus-visible) { border-radius: 16px; outline-offset: 2px; }
 .faqs__card .faq__item summary { min-height: 3.5rem; align-items: center; }
+.faqs__card, .svc-faq__title { overflow-wrap: anywhere; } /* no hyphens (Iva 17.12.2026): only a word longer than the card breaks */
 .faqs__card .faq__item > p { padding-bottom: var(--space-4); max-width: var(--measure); color: var(--ink-soft); }
 .svc-rels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .svc-rel { display: flex; align-items: center; min-height: 3.5rem; height: 100%; padding: var(--space-4) var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); font-weight: 700; color: var(--ink); text-decoration: none; }
@@ -1258,9 +1260,9 @@ html:not(.js) .calc__fields { display: none; }
   .steps-wrap[data-play="run"] .step:nth-child(3) .step__n { animation-delay: 1.7s; }
   .steps-wrap[data-play="run"] .step:nth-child(4) .step__n { animation-delay: 2.55s; }
   /* Stage 7b: the moving parts of the icon module (class m, design system 3.1 rule 6). */
-  .steps-wrap[data-play="run"] [data-icon="calendar"] .m, .steps-wrap[data-play="run"] [data-icon="offer"] .m > * { stroke-dasharray: 1; animation: draw-path 0.45s ease both; }
+  .steps-wrap[data-play="run"] [data-icon="calendar"] .m { stroke-dasharray: 1; animation: draw-path 0.45s ease both; }
   .steps-wrap[data-play="run"] .step:nth-child(1) [data-icon="calendar"] .m { animation-delay: 0.15s; }
-  .steps-wrap[data-play="run"] [data-icon="offer"] .m > :nth-child(1) { animation-delay: 0.95s; } .steps-wrap[data-play="run"] [data-icon="offer"] .m > :nth-child(2) { animation-delay: 1.07s; } .steps-wrap[data-play="run"] [data-icon="offer"] .m > :nth-child(3) { animation-delay: 1.19s; }
+  .steps-wrap[data-play="run"] [data-icon="price-offer"] .m { transform-box: fill-box; animation: hand-over 0.7s var(--ease-soft) 0.95s both; }
   .steps-wrap[data-play="run"] [data-icon="blocks"] .m { animation: pi-drop 0.5s cubic-bezier(0.3, 1.12, 0.6, 1) 1.8s both; }
   .steps-wrap[data-play="run"] [data-icon="key"] .m { transform-box: fill-box; animation: hand-over 0.7s var(--ease-soft) 2.6s both; }
 }
@@ -1360,7 +1362,7 @@ html:not(.js) .calc__fields { display: none; }
 
 /* Stage 6f: /danke/ and /en/thanks/. */
 .thanks-page { display: grid; place-items: center; min-height: 60vh; padding: var(--section) var(--gutter) calc(var(--section) + var(--dock-r)); }
-.thanks-page__in { display: grid; justify-items: center; gap: var(--space-4); max-width: var(--measure); text-align: center; padding: var(--space-7) var(--space-6); border-radius: 28px; background: var(--pist-tint); border: 1px solid var(--line); }
+.thanks-page__in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-4); max-width: var(--measure); text-align: center; padding: var(--space-7) var(--space-6); border-radius: 28px; background: var(--pist-tint); border: 1px solid var(--line); }
 .thanks-page .mscene .mascot { width: 5rem; height: auto; overflow: visible; }
 .thanks-page h1 { font-size: var(--step-3); line-height: 1.1; }
 
@@ -1577,7 +1579,7 @@ html:not(.js) .motion-toggle { display: none !important; }
 @media (max-width: 799.98px) { .path { display: none; } }
 /* Stage 6h: long German words (Auftragsverarbeitungsvertrag) wrap in the FAQ at 320 px. */
 .faq__side, .faq__list { min-width: 0; }
-.faq summary, .faq__a { overflow-wrap: anywhere; hyphens: auto; }
+.faq summary, .faq__a { overflow-wrap: anywhere; }
 
 /* ---------- Stage 6i: steady counter; one focus ring on FAQ questions ---------- */
 /* The sign-up counter: «0» to «47» never changes the width of the line. */
@@ -1882,12 +1884,11 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 
 /* ---------- v8.1 point 3: large system font on a phone ----------
    em in a media query is the browser's own font size: 390 px are 24.4em at 100 %, 16.3em at 150 % and 12.2em at
-   200 %, so nothing here touches a phone with the usual size (320 px = 20em). Long words break with a hyphen, what
+   200 %, so nothing here touches a phone with the usual size (320 px = 20em). Long words break where they must, what
    was held on one line may wrap, every box may become as narrow as the window. */
 @media (max-width: 19em) {
   :root { --gutter: 4.5vw; --step-4: min(2.5rem, 12.5vw); --step-3: min(2rem, 10.5vw); --step-2: min(1.5rem, 8.5vw); }
-  body { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 8 3 3; }
-  h1, h2, h3, h4, .quote blockquote p { hyphens: auto; }
+  body { overflow-wrap: anywhere; }
   .nowrap, .label, .mb-tag, .mb-effort, .motion-toggle__text, .site-footer__links { white-space: normal; }
   .contact__submit, .contact__submit > *, .kidemo, .kidemo > *, .kidemo__grid > *, .kisteps, .calc > * { min-width: 0; max-width: 100%; }
   .contact__submit, .kidemo, .kidemo__head, .kidemo__grid, .calc, .calc__grid, .calc__fields, .calc__field { grid-template-columns: minmax(0, 1fr); }

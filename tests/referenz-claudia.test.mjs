@@ -27,7 +27,7 @@ const c = de.refs.case2;
 
 test('every quote is made of her nine sentences only, in her order, «[…]» between non-adjacent ones', () => {
   for (const t of [de, en]) {
-    for (const k of ['quote', 'heroQuote', 'acQuote', 'longQuote']) {
+    for (const k of ['quote', 'homeQuote', 'heroQuote', 'acQuote', 'longQuote']) {
       const parts = t.refs.case2[k].text.split(' […] ').flatMap((g) => g.match(/[^.]+\./g).map((x) => x.trim()));
       const idx = parts.map((p) => S.indexOf(p));
       assert.ok(idx.every((i) => i >= 0), `${t.lang} ${k}: ${parts.join(' | ')}`);
@@ -40,11 +40,11 @@ test('every quote is made of her nine sentences only, in her order, «[…]» be
   assert.equal(c.longQuote.text, `${S[0]} ${S[1]} ${S[2]} […] ${S[4]} […] ${S[6]}`);
 });
 
-test('the home card (v9): logo, her quote with photo and name, one approved result line, link to the full case; no 70 to 80 % outside a quote', () => {
+test('the home card (v9.2): logo, her quote with photo and name, one project line, link to the full case; no 70 to 80 % outside a quote', () => {
   const card = by['index.html'].match(/<li class="voice card voice--claudia">[\s\S]*?<\/li>/)[0];
   assert.ok(card.includes('<picture class="ref__logo">') && card.includes('class="quote__photo"'));
-  assert.ok(text(card).includes(de.refs.case2.heroQuote.text ?? 'Iva ist ein angenehmer und lösungsorientierter Partner.'));
-  assert.ok(card.includes(`<span>${c.changes[4]}</span></p>`), 'word for word from her approved list');
+  assert.ok(text(card).includes(`${S[4]} ${S[5]}`));
+  assert.ok(card.includes('<span>Projekt: Launch-Technik für Online-Nähkurse</span>') && !/voice__result|<svg/.test(card), 'one quiet line, no icon');
   assert.ok(card.includes('<a class="text-link voice__more" href="/launch-technik/">Zum Projekt'));
   for (const f of SHOWS) assert.ok(!/\b70\b[^<]{0,12}\b80\b/.test(text(by[f].replace(/<blockquote[\s\S]*?<\/blockquote>|<p class="quote__translation">[\s\S]*?<\/p>/g, ''))), f);
 });
@@ -59,7 +59,7 @@ test('Claudia once on home (v9), the /launch-technik/ case (list, long quote, tw
   const a = by['activecampaign-einrichten/index.html'];
   assert.ok(a.includes('<article class="svc-case svc-case--short card">') && text(a).includes(S[6]));
   assert.ok(text(h).includes('2026 auch für die Online-Kursanbieterin Claudia Witticke.'));
-  for (const f of ['en/index.html', 'en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.ok(by[f].includes('<p class="quote__translation">Translation:'), f);
+  for (const f of ['en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.ok(by[f].includes('<p class="quote__translation">Translation:'), f);
 });
 
 test('nothing she did not select: forbidden words absent on every page that shows her (and inside her blocks)', () => {

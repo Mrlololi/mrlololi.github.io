@@ -15,7 +15,7 @@
 
 /* Two entries: something is broken / a launch is coming. */
 .entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-.entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--blue-ink); }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--blue-ink); container-type: inline-size; }
 .entry--launch { border-top-color: var(--pink-ink); }
 .entry__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .entry__title { font-size: var(--step-2); }
@@ -31,38 +31,58 @@
 .offer__price { font-family: var(--font-display); font-size: var(--step-2); font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
 .offer__sub { display: block; margin-top: var(--space-1); font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; line-height: 1.35; color: var(--ink-soft); }
 .offer__line { color: var(--ink-soft); }
-.offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-top: auto; padding-top: var(--space-1); }
+.offer__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); margin-top: auto; padding-top: var(--space-1); }
 .offer__more { font-size: var(--step--1); }
 .offer:target { outline: 3px solid var(--ink); outline-offset: 3px; }
 .offer__credit { font-size: var(--step--1); color: var(--ink-soft); }
 .entries__else { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin-top: var(--space-5); }
 .entries__fine { margin-top: var(--space-3); }
 @media (min-width: 960px) {
-  .entries { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: start; }
+  .entries { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
   .entry { grid-template-rows: auto auto 1fr; padding: var(--space-6); }
+  .entry--fix:has(.sig9) { grid-template-rows: auto auto auto 1fr; gap: var(--space-4); }
   .entry__offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .entry--launch { grid-template-rows: auto 1fr; }
-  .offer { align-content: stretch; grid-template-rows: auto auto 1fr auto; }
+  .entry--launch { grid-template-rows: auto 1fr auto; }
+  .offer { display: flex; flex-direction: column; }
+  .offer__more { min-height: 3rem; } /* a link on two lines is as tall as one on one line */
 }
 
-/* Proof: two quotes with their logos. */
+/* Proof: logo, the quote as the main thing, photo and name, one quiet line with the link (Iva 17.12.2026). */
 .voices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } /* wide: the rows of both cards line up (subgrid) */
 .voice { display: grid; gap: var(--space-4); align-content: start; justify-items: start; padding: var(--space-5); background: var(--card); }
 .voice .ref__logo, .voice .ref__logo img { display: block; height: 3.75rem; width: auto; }
 .voice--claudia .ref__logo, .voice--claudia .ref__logo img { height: 3rem; }
 .voice--claudia .ref__logo { margin-block: 0.375rem; }
-.voice .quote { padding: 0; border: 0; background: none; }
-.voice__result { padding-top: var(--space-3); border-top: 1px solid var(--line); }
-.voice__more { align-self: end; }
-@media (min-width: 800px) { .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; } .voice { padding: var(--space-6); grid-row: span 4; grid-template-rows: subgrid; } }
+.voice .quote { display: grid; gap: var(--space-5); align-content: space-between; padding: 0; border: 0; background: none; }
+.voice .quote blockquote p { font-size: var(--step-2); line-height: 1.3; text-wrap: balance; }
+@media (min-width: 80rem) { .voice .quote blockquote p { max-width: 33rem; } :lang(de) .voice--claudia .quote blockquote p { max-width: 26rem; } } /* four lines each, EN three */
+.voice__project { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); font-size: var(--step--1); color: var(--ink-soft); }
+@media (min-width: 800px) { .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; } .voice { padding: var(--space-6); grid-row: span 3; grid-template-rows: subgrid; } }
 
 /* About: photo and one paragraph. */
 .a9 { display: grid; gap: var(--space-5); align-items: center; }
 .a9__photo { position: relative; }
 .a9__place { position: absolute; left: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-3); border-radius: var(--radius-tag); background: var(--card); color: var(--ink); font-size: var(--step--1); font-weight: 700; }
 .a9__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
-.a9__text { display: grid; gap: var(--space-4); max-width: var(--measure); }
-@media (min-width: 800px) { .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); gap: var(--space-8); } }
+.a9__text { display: grid; gap: var(--space-4); }
+.a9__text > p { max-width: 41rem; }
+.a9__second { display: none; }
+@media (min-width: 800px) { .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); column-gap: var(--space-8); } .a9--1 .a9__photo { grid-row: 1 / 3; } .a9--1 .a9__text { align-self: end; } .a9--1 .a9__rely { align-self: start; } }
+/* Wide: the content reaches the right edge. 1: the list stands beside the text in a quiet card; 2: a second, smaller photo. */
+@media (min-width: 80rem) {
+  .a9--1 { grid-template-columns: min(21rem, 30%) minmax(0, 1fr) min(17rem, 25%); column-gap: var(--space-7); }
+  .a9--1 .a9__photo { grid-row: auto; }
+  .a9--1 :is(.a9__photo, .a9__text) { align-self: center; }
+  .a9--1 .a9__rely { align-self: stretch; display: grid; align-content: center; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-big); background: var(--paper); }
+  .a9--1 .rely { grid-template-columns: minmax(0, 1fr); margin: 0; gap: var(--space-5); }
+  .a9--1 .rely__title { margin: 0; font-size: var(--step-1); }
+  .a9--1 .a9__rely li { font-size: var(--step-0); }
+  .a9--2 { grid-template-columns: min(21rem, 30%) minmax(0, 1fr) min(15rem, 22%); column-gap: var(--space-7); }
+  .a9__second { display: block; align-self: end; }
+  .a9__second img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
+}
+/* heading and list keep a distance in every layout */
+.a9__rely { display: grid; gap: var(--space-4); }
 .rely__title { font-size: var(--step-0); margin-top: var(--space-2); }
 .rely { margin-bottom: var(--space-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .rely li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; font-size: var(--step--1); line-height: 1.35; }
@@ -78,27 +98,37 @@
 .tile__name { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: 1.25; }
 .tile__line { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.45; }
 .tile:hover .tile__name { text-decoration: underline; }
+
+/* The films (kit/film.js): the drawing is the last frame; data-film="start" holds the first one, "run" moves each part
+   at its time (--at). Only colour, opacity and transforms, nothing changes its size. */
+.fx { transform-box: fill-box; transform-origin: center; }
+.fx--gone { opacity: 0; }
+.fx--draw { transform-origin: left; }
+[data-film] :is(.fx, .fx--tick circle, .fx--turn text) { transition: opacity 0.45s ease, transform 0.45s var(--ease-soft), fill 0.45s ease; }
+[data-film="run"] :is(.fx, .fx--tick circle, .fx--turn text) { transition-delay: var(--at); }
+[data-film="start"] :is(.fx--in, .fx--pop, .fx--slide) { opacity: 0; }
+[data-film="start"] .fx--pop { transform: scale(0.92); }
+[data-film="start"] .fx--slide { transform: translateX(24px); }
+[data-film="start"] .fx--draw { transform: scaleX(0); }
+[data-film="start"] .fx--gone { opacity: 1; }
+[data-film="start"] .fx--turn text { fill: var(--ink); }
+[data-film="start"] .fx--tick circle { fill: var(--wire); }
 @media (min-width: 600px) { .tile { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: center; padding: var(--space-3); } }
 @media (min-width: 1100px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { grid-template-columns: minmax(0, 1fr); align-items: start; padding-bottom: var(--space-5); } }
 
-/* Questions: one card on phones (two columns, each its own card, on wide screens). */
-.faq9 { display: grid; align-items: start; }
-@media (max-width: 899.98px) { .faq9 { background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--space-2) var(--space-5); } .faq9 .faqs__card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; } .faq9 .faqs__card + .faqs__card { border-top: 1px solid var(--line); } }
-@media (min-width: 900px) { .faq9 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
+/* Questions: one card, one column, the heading on its left edge (Iva 17.12.2026). */
+.faq__wrap { max-width: 47.5rem; }
+.faq9 .faq__a p { max-width: none; padding-right: var(--space-5); }
 .faq9__ask { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .faq9__ask .text-link { color: var(--lav-ink); text-decoration: underline; min-height: 0; }
 .faq9__ask picture { flex: none; }
 .faq9__ask img { display: block; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); object-fit: cover; }
-.voice .quote { align-content: start; }
-.voice .quote figcaption { margin-top: var(--space-1); }
-.entry--launch .offer__actions { flex-direction: column; align-items: flex-start; }
 
 /* Small figures inside the content: beside a heading or a line, in the free corner of a card. Static, no clicks. */
 .services .section__head, .projects .section__head, .a9__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
 .acc { display: inline-flex; flex: none; gap: var(--space-3); pointer-events: none; }
 .acc .i { opacity: 0.8; }
 .acc .i:nth-child(even) { transform: translateY(0.3rem); }
-.voice__result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; }
 .contact9__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); }
 .contact9__head .acc { margin-bottom: 0.5rem; }
 .contact9__head .i { width: 2.5rem; height: 2.5rem; --i-stroke: 1.4; }
@@ -117,4 +147,55 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
   /* The strong clouds of v8.1 go: calm section colours. */
   main > .section.edge { background-image: none; }
   main > .bg-hero { background-image: var(--sec-hero); }
+}
+
+/* «Formular, ActiveCampaign, Zahlung, Kurs offen» in the launch card: four stops on one line (two by two on phones), the
+   mascots on theirs. The colour of a stop and its line come from the stop. */
+.fl9 { --m: 3.5rem; --n: 2.25rem; display: grid; grid-template-columns: auto minmax(0.375rem, 1fr) auto; align-items: end; margin: 0; padding: var(--space-3); border-radius: var(--radius-card); background: var(--sec-paper); }
+.fl9__stop { --c: var(--pink); --t: var(--pink-tint); --k: var(--pink-ink); --at: 0.2s; display: grid; }
+.fl9__stop--2 { --c: var(--blue); --t: var(--blue-tint); --k: var(--blue-ink); --at: 1.3s; }
+.fl9__stop--3 { --c: var(--lav); --t: var(--lav-tint); --k: var(--lav-ink); --at: 2.4s; grid-area: 3 / 3; }
+.fl9__stop--4 { --c: var(--pist); --t: var(--pist-tint); --k: var(--pist-ink); --at: 3.5s; grid-area: 3 / 1; }
+.fl9 .mascot-spot { position: relative; inset: auto; justify-self: center; width: var(--m); margin-bottom: -0.2rem; }
+.fl9 .mascot-btn { bottom: 0.25rem; }
+.fl9__icon { display: none; }
+.fl9__node { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--n); padding-inline: var(--space-2); white-space: nowrap; border: 1.5px solid var(--k); border-radius: var(--radius-field); background: var(--c); font-size: var(--step--1); font-weight: 700; line-height: 1.2; }
+.fl9 .tick circle { fill: var(--k); }
+.fl9__wire { --at: 0.6s; height: 3px; margin-bottom: calc(var(--n) / 2 - 1.5px); background: var(--wire); }
+.fl9__wire > span { display: block; height: 100%; background: var(--blue-ink); transform-origin: left; }
+.fl9__wire--2 { --at: 1.7s; grid-area: 2 / 3 / 4; justify-self: center; align-self: stretch; width: 3px; height: auto; min-height: 3.25rem; margin-bottom: var(--n); }
+.fl9__wire--2 > span { background: var(--lav-ink); transform-origin: top; }
+.fl9__wire--3 { --at: 2.8s; grid-area: 3 / 2; }
+.fl9__wire--3 > span { background: var(--done); transform-origin: right; }
+[data-film] :is(.fl9__node, .fl9__wire > span, .tick circle) { transition: background-color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, transform 0.7s var(--ease-io); }
+[data-film="run"] :is(.fl9__node, .fl9__wire > span, .fl9__node circle) { transition-delay: var(--at); }
+[data-film="start"] .fl9__node { background: var(--t); border-color: var(--c); }
+[data-film="start"] .fl9__node circle { fill: var(--wire); }
+[data-film="start"] .fl9__wire > span { transform: scaleX(0); }
+[data-film="start"] .fl9__wire--2 > span { transform: scaleY(0); }
+@container (min-width: 600px) { /* the card, not the screen, says whether four stops fit on one line */
+  .fl9:not(.fl9--loop) { grid-template-columns: auto minmax(0.75rem, 1fr) auto minmax(0.75rem, 1fr) auto minmax(0.75rem, 1fr) auto; align-content: center; padding: var(--space-4) var(--space-5); }
+  .fl9:not(.fl9--loop) > * { grid-area: auto; }
+  .fl9:not(.fl9--loop) .fl9__node { padding-inline: var(--space-3); }
+  .fl9:not(.fl9--loop) .fl9__icon { display: grid; place-items: center; height: calc(var(--m) * 1.12); }
+  .fl9:not(.fl9--loop) :is(.fl9__wire--2, .fl9__wire--3) { justify-self: auto; align-self: end; width: auto; height: 3px; min-height: 0; margin-bottom: calc(var(--n) / 2 - 1.5px); }
+  .fl9:not(.fl9--loop) .fl9__wire > span { transform-origin: left; }
+  .fl9[data-film="start"]:not(.fl9--loop) .fl9__wire--2 > span { transform: scaleX(0); }
+}
+@media (min-width: 960px) {
+  .fl9--loop { --m: 5.5rem; --n: 2.75rem; grid-template-columns: auto minmax(0.375rem, 14rem) auto; grid-template-rows: auto 1fr auto; justify-content: center; } /* beside the counter there is room for the loop */
+  .fl9--loop .fl9__node { min-width: 8.5rem; padding-inline: var(--space-3); }
+}
+@media (max-width: 599.98px) { .entry { padding: var(--space-5) var(--space-4); } .fl9 { padding-inline: var(--space-2); } }
+@media (max-width: 359.98px) { .fl9 .tick { display: none; } }
+/* «0/47 -> 47/47 angekommen» in the card «Etwas funktioniert nicht». */
+.sig9 { padding: 0; border: 0; gap: var(--space-2); font-size: 0.8125rem; font-weight: 700; }
+.sig9 .sig__count { margin-top: var(--space-2); }
+/* Very large text: the stops stand in one column, without the lines. */
+@container (max-width: 15rem) {
+  .fl9, .sig9 .sig { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .fl9 > * { grid-area: auto; }
+  .fl9__wire, .sig9 .sig__pipe { display: none; }
+  .fl9__node, .sig9 .sig__retry { white-space: normal; }
+  .sig9 .sig__count { flex-wrap: wrap; }
 }

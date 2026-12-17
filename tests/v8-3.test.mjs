@@ -22,7 +22,7 @@ test('1) Launch-Setup: «ab 2.000 €» and what it covers, never «nach Erstges
     ['en/index.html', 'from €2,000', 'Complete setup: emails, automations, payment, course access.', null],
     ['en/course-launch-tech/index.html', 'from €2,000', 'Complete setup: emails, automations, payment, course access.', 'From €2,000. You get the exact fixed price after the free intro call.'],
   ]) {
-    assert.ok(by[f].includes(price) && by[f].includes(sub), f);
+    assert.ok(by[f].includes(price) && by[f].replace(/<span class="nowrap">([^<]+)<\/span>/g, '$1').includes(sub), f);
     assert.ok(!/Festpreis nach Erstgespräch|fixed price after an intro call/i.test(by[f]), f);
     if (faq) assert.ok(by[f].includes(`<p>${faq}</p>`), f);
   }

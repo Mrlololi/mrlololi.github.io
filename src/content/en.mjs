@@ -381,12 +381,13 @@ export default {
       launch: { title: 'Your launch is coming up' },
       talk: 'Free intro call',
     },
-    proof: { h2: 'What *clients* say', more: 'See the project' },
+    proof: { h2: 'What *clients* say', more: 'See the project', project: 'Project:', translated: 'translated from German' },
     about: {
       h2: 'Briefly about *me*',
       photoAlt: 'Iva Tsatskrialashvili sitting on a railing in Hallstatt',
       text: "I'm Iva Tsatskrialashvili (he/him) and I live in Graz, Austria. I studied information technology and now study marketing and sales part-time. Since 2023 I have worked for clients in Germany, Switzerland and Austria, first for online shops, in 2026 also for the online course creator Claudia Witticke. My business is registered in Austria: proper invoices and one person who is responsible.",
       place: 'Graz · Austria',
+      secondAlt: 'Portrait of Iva Tsatskrialashvili by the lake in Hallstatt',
     },
     steps: [
       { title: 'Free intro call, 30 minutes.', text: 'You tell me what is not working. I tell you honestly whether I can help.' },
@@ -415,6 +416,7 @@ export default {
       text: 'One-pager with Leadpages for an executive coach in Bern: hero section with video (reduced from 15 to 3 MB), client testimonial slider with photos, interactive scenes such as flip cards and a microphone scene, booking via Calendly, cookie notice, SEO basics, legal pages with terms and conditions, domain and handover call.',
       // Iva 16.12.2026: one result line under the name, like Claudia's; `also` holds the other facts of the text above.
       result: 'One-page site in Leadpages: video reduced from 15 to 3 MB, booking via Calendly, basic SEO, legal pages and a handover call.',
+      project: 'one-page website with Leadpages',
       also: 'Also: client testimonial slider with photos, interactive scenes such as flip cards and a microphone scene, cookie notice, terms and conditions and domain.',
       tools: ['Leadpages', 'Calendly', 'Animations', 'Domain & DNS', 'SEO', 'Cookie notice', 'Legal pages'],
       honest: 'Completed project.',
@@ -443,6 +445,9 @@ export default {
       honest: 'Collaboration in 2026.',
       photoAlt: 'Claudia Witticke',
       quote: { lang: 'de', text: 'Er hat verstanden, wie mein Business funktioniert, wen wir ansprechen und worauf es in unserer Kommunikation ankommt. […] Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.', translation: 'He understood how my business works, who we address and what matters in our communication. […] Iva revised and optimised our landing pages. As a result, the conversion rate rose by 70 to 80 per cent.', source: 'Claudia Witticke, online sewing courses, claudiawitticke.com' },
+      // Iva 17.12.2026: the home card, the last two sentences of `quote` (see de.mjs).
+      homeQuote: { lang: 'de', text: 'Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.', translation: 'Iva revised and optimised our landing pages. As a result, the conversion rate rose by 70 to 80 per cent.', source: 'Claudia Witticke, online sewing courses' },
+      project: 'launch tech for online sewing courses',
       heroQuote: { lang: 'de', text: 'Iva ist ein angenehmer und lösungsorientierter Partner. Wer technisches Know-how mit Mitdenken verbinden möchte, ist bei ihm gut aufgehoben.', translation: 'Iva is a pleasant and solution-oriented partner. Anyone who wants technical know-how combined with thinking along is in good hands with him.', source: 'Claudia Witticke, online sewing courses' },
       acQuote: { lang: 'de', text: 'Außerdem hat er Automatisierungen gebaut, die uns im Alltag Arbeit abnehmen und Personalaufwand sparen.', translation: 'He also built automations that take work off our hands day to day and save staff time.', source: 'Claudia Witticke, online sewing courses, claudiawitticke.com' },
       changesTitle: 'What changed',

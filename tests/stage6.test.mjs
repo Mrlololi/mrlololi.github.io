@@ -107,7 +107,7 @@ test('offers on home (v9): Quick-Fix in the first entry, Generalprobe and Launch
   assert.deepEqual([...launch.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['check', 'launch']);
   assert.equal((s.match(/class="btn btn--sm btn--primary" href="\/\?paket=(quick|check|launch)#contact">Anfragen<span class="sr-only">: /g) || []).length, 3);
   assert.ok(!/item__bullets|access-line|Eigener Zugang|Passwor|30-Tage-Zusage|in den ersten 30 Tagen|more__fold/.test(s));
-  assert.match(launch, /<p class="offer__price">ab 2\.000 €<\/p>\n<p class="offer__line">Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang\.<\/p>/);
+  assert.match(launch, /<p class="offer__price">ab 2\.000 €<\/p>\n<p class="offer__line">Komplettes Setup: <span class="nowrap">E-Mails<\/span>, Automationen, Zahlung, Kurszugang\.<\/p>/);
   assert.ok(!/id="pkg-(website|ki|support)"/.test(s), 'no One-Pager, KI or Betreuung on home');
   assert.match(s, /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG/);
   assert.ok(!/Garantie/.test(text(s)));

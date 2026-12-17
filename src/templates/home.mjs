@@ -6,6 +6,7 @@ import { mascotScene } from './mascots.mjs';
 import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
 import { preview } from './previews.mjs';
+import { flowFilm, signupFilm } from './flow.mjs';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
 // Small figures (Iva 16.12.2026): a few hand-placed details from our own icons, never a pattern, no clicks, static.
@@ -62,7 +63,7 @@ function offer(t, config, it, { line, sub = '', credit = '', link }) {
   return `<div class="offer" id="pkg-${it.id}">
 <h4 class="offer__name">${esc(it.name)}</h4>
 <p class="offer__price">${esc(it.price)}${sub ? ` <span class="offer__sub">${sub}</span>` : ''}</p>
-<p class="offer__line">${esc(line)}</p>${credit ? `
+<p class="offer__line">${esc(line).replace(/E-Mails/g, '<span class="nowrap">E-Mails</span>')}</p>${credit ? `
 <p class="offer__credit">${esc(credit)}</p>` : ''}
 <div class="offer__actions">
 <a class="btn btn--sm btn--primary" href="${esc(`${t.paths.home}?paket=${it.id}#contact`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
@@ -72,6 +73,7 @@ ${link[0] ? `<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[
 
 function entries(t, config) {
   const v = t.v9.entries;
+  const film = config.v92?.film ?? 'A';
   const it = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((x) => [x.id, x]));
   const page = (key) => { const p = t.services.pages.find((x) => x.key === key); return [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`]; };
   const credit = [t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' ');
@@ -86,10 +88,12 @@ ${accents(['card', 'unlock', 'mail-star'])}
 <article class="entry entry--fix card">
 ${head(v.fix.title, 'entry-fix', [1, 'idle'])}
 <ul class="entry__cases" role="list">${v.fix.cases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${film === 'A' ? signupFilm(t) : ''}
 ${offer(t, config, it.quick, { line: v.fix.line, sub: when(config, it.quick, t.lang), link: page('spam') })}
 </article>
 <article class="entry entry--launch card">
 ${head(v.launch.title, 'entry-launch', [2, 'joy'])}
+${flowFilm(t, { loop: film === 'A' })}
 <div class="entry__offers">
 ${offer(t, config, it.check, { line: t.s6.pricing.cards.check.line, credit: t.s4.starter.creditShort, link: [config.check_report_url, t.s4.starter.checkReport] })}
 ${offer(t, config, it.launch, { line: it.launch.priceSub, link: page('launch') })}
@@ -109,11 +113,12 @@ function proof(t) {
   const v = t.v9.proof;
   const r = t.refs;
   const path = (key) => t.services.pages.find((x) => x.key === key).path;
-  const card = (cls, logo, quote, fig, extra, href) => `<li class="voice card ${cls}">
+  // Iva 17.12.2026: the quote is the main thing. On the English page it stands in English (the approved translation).
+  const said = (q) => (q.translation ? { ...q, lang: t.lang, text: q.translation, translation: '', source: `${q.source} (${v.translated})` } : q);
+  const card = (cls, logo, photo, q, project, href, name) => `<li class="voice card ${cls}">
 ${logo}
-${quote}
-<p class="voice__result">${accents([fig])}<span>${esc(extra)}</span></p>
-<a class="text-link voice__more" href="${href}">${esc(v.more)}<span class="sr-only">: ${esc(cls === 'voice--claudia' ? 'Claudia Witticke' : 'Alexandra Fry')}</span></a>
+${clientQuote(t, photo, said(q))}
+<p class="voice__project"><span>${esc(v.project)} ${esc(project)}</span> <a class="text-link voice__more" href="${href}">${esc(v.more)}<span class="sr-only">: ${esc(name)}</span></a></p>
 </li>`;
   return `<section class="section refs bg-pist edge" id="references" aria-labelledby="refs-title">
 <div class="wrap">
@@ -121,8 +126,8 @@ ${quote}
 <h2 id="refs-title" data-enter="lines">${accent(v.h2)}</h2>
 </div>
 <ul class="voices" role="list" data-enter="stagger">
-${card('voice--claudia', caseLogo('claudia-logo', 135, 48, r.case2.logoAlt), clientQuote(t, 'claudia-photo', r.case2.heroQuote), 'form', r.case2.changes[4], path('launch'))}
-${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), clientQuote(t, 'alexandra-photo', r.case1.heroQuote), 'blocks', r.case1.result, path('website'))}
+${card('voice--claudia', caseLogo('claudia-logo', 135, 48, r.case2.logoAlt), 'claudia-photo', r.case2.homeQuote, r.case2.project, path('launch'), 'Claudia Witticke')}
+${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), 'alexandra-photo', r.case1.quote, r.case1.project, path('website'), 'Alexandra Fry')}
 </ul>
 </div>
 </section>`;
@@ -130,12 +135,15 @@ ${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), clie
 
 // «Worauf Sie sich verlassen können»: a calm 2 x 2 grid, no buttons.
 const RELY_ICONS = ['tag', 'person', 'offer', 'speech'];
-function about(t) {
+function about(t, config) {
   const v = t.v9.about;
   const sizes = '21rem';
   const { aboutLabel: label, aboutRow: row } = t.s6.e;
+  const second = config.v92?.about === 2;
+  const rely = `<div class="a9__rely"><h3 class="rely__title">${esc(label)}</h3>
+<ul class="rely" role="list">${row.map((x, i) => `<li>${icon(RELY_ICONS[i], { size: 24 })}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;
   return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
-<div class="wrap a9">
+<div class="wrap a9 a9--${second ? 2 : 1}">
 <div class="a9__photo" data-enter><picture>
 ${['avif', 'webp'].map((x) => `<source media="(max-width: 799.98px)" type="image/${x}" srcset="${set('about-m', [400, 640], x)}" sizes="calc(100vw - 2rem)">
 <source type="image/${x}" srcset="${set('about', [340, 680], x)}" sizes="${sizes}">`).join('\n')}
@@ -148,14 +156,13 @@ ${['avif', 'webp'].map((x) => `<source media="(max-width: 799.98px)" type="image
 ${accents(['receipt', 'tag'])}
 </div>
 <p>${esc(v.text)}</p>
-<h3 class="rely__title">${esc(label)}</h3>
-<ul class="rely" role="list">${row.map((x, i) => `<li>${icon(RELY_ICONS[i], { size: 24 })}<span>${esc(x)}</span></li>`).join('')}</ul>
-</div>
+${second ? rely : ''}</div>
+${second ? `<picture class="a9__second" data-enter><source type="image/avif" srcset="${set('contact-iva', [340, 573], 'avif')}" sizes="15rem"><source type="image/webp" srcset="${set('contact-iva', [340, 573], 'webp')}" sizes="15rem"><img src="/assets/img/contact-iva-340.jpg" srcset="${set('contact-iva', [340, 573], 'jpg')}" sizes="15rem" width="340" height="456" loading="lazy" decoding="async" alt="${esc(v.secondAlt)}"></picture>` : rely}
 </div>
 </section>`;
 }
 
-const STEP_ICONS = ['calendar', 'offer', 'key'];
+const STEP_ICONS = ['calendar', 'price-offer', 'key'];
 function steps(t) {
   return `<section class="section process bg-blue edge" id="process" aria-labelledby="process-title">
 <div class="wrap">
@@ -201,7 +208,7 @@ ${p.tryItems.map(tile).join('\n')}
 // The six questions of the home page (indexes into t.faq.items); the others are on the service pages.
 export const HOME_FAQ = [4, 2, 0, 8, 6, 7];
 function faq(t) {
-  // One soft card (two on wide screens), the first question open, at the end the way to ask.
+  // One soft card, one column (Iva 17.12.2026), the first question open, at the end the way to ask.
   const item = (i, n) => `<details class="faq__item" id="faq-${i + 1}"${n === 0 ? ' open' : ''}>
 <summary>${esc(t.faq.items[i].q)}</summary>
 <div class="faq__a"><p>${esc(t.faq.items[i].a)}</p></div>
@@ -216,10 +223,7 @@ function faq(t) {
 </div>
 <div class="faqs faq9">
 <div class="faqs__card">
-${items.slice(0, 3).join('\n')}
-</div>
-<div class="faqs__card">
-${items.slice(3).join('\n')}
+${items.join('\n')}
 <a class="faq9__ask" href="#contact"><picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture><span>${esc(q)} <span class="text-link">${esc(link)}</span></span></a>
 </div>
 </div>
@@ -232,7 +236,7 @@ export function home(t, config) {
     hero(t),
     entries(t, config),
     proof(t),
-    about(t),
+    about(t, config),
     steps(t),
     tryIt(t, config),
     faq(t),

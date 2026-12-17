@@ -38,7 +38,7 @@ const mascots = document.querySelector('.mascot') ? import('./mascots.js').then(
 // Resolves to { gsap, ScrollTrigger, refresh } once the animation code is there, or null.
 const motion = home ? loadMotion() : Promise.resolve(null);
 const ctx = { motion, reduceMotion, locale };
-lazy('#problems', () => import('./fixdemos.js'));
+lazy('.tiles, .entries', () => import('./films.js'));
 lazy('.pkgs-wrap', () => import('./scenes.js'));
 lazy('[data-video]', () => import('./video.js'));
 lazy('.wf16', () => import('./prices.js'));
@@ -81,7 +81,6 @@ async function loadMotion() {
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) { enter.adopt([...document.querySelectorAll('[data-enter="lines"]')].filter(splitLines)); return null; }
   gsap.registerPlugin(ScrollTrigger);
-  mascots?.then((m) => m?.startMascotMotion(gsap));
   const { initMotion } = await import('./motion.js');
   return initMotion(gsap, ScrollTrigger, loadScript);
 }

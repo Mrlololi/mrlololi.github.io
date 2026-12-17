@@ -59,6 +59,9 @@ function measure() {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const el = n.parentElement;
     if (!n.textContent.trim() || seen.has(el) || !visible(el)) continue;
+    // v9.2 (Iva 17.12.2026): the parts of a drawn film (an image with its own description) arrive one by one; its finished
+    // frame counts like everything else.
+    if (el.closest('svg[role="img"]:is([data-film="start"], [data-film="run"])')) continue;
     seen.add(el);
     const o = opacity(el);
     // Design v7 Stage 0: never skip elements with running animations (nothing ever fades out).
@@ -331,10 +334,10 @@ export async function checkStage6(browser, base) {
         if (a.w < 14 || a.w > 48) bad.push(`size ${Math.round(a.w)}`);
         if (getComputedStyle(f).animationName !== 'none' || f.getAnimations().length) bad.push('moves');
       }
-      return { n: figs.length, edges: figs.filter((f) => f.matches('.rim__fig')).length, bad: [...new Set(bad)], old: document.querySelectorAll('main video, .marquee, .viz, .fixdemo, .hf-wrap, main img.rand').length };
+      return { n: figs.length, edges: figs.filter((f) => f.matches('.rim__fig')).length, bad: [...new Set(bad)], old: document.querySelectorAll('main video, .marquee, .viz, .fixdemo:not(.sig9), .hf-wrap, main img.rand').length };
     });
     check(`figures ${p} @${w}: few (${r.n}, at the edges ${r.edges}), static, never on a text, a button, a field or a picture`, r.n >= 8 && r.n <= 60 && (w < 1440 ? r.edges === 0 : r.edges >= 16) && r.bad.length === 0, r.bad.slice(0, 8).join('; '));
-    check(`home ${p} @${w}: no strip, no playing pictures, no video`, r.old === 0, String(r.old));
+    check(`home ${p} @${w}: no strip, no playing picture but the counter and the flow (v9.2), no video`, r.old === 0, String(r.old));
     await page.close();
   }
   // Design v7 polish (03.12.2026): Variant B header (pill from y=0, never hides, transparent nav list on desktop),

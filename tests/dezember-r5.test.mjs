@@ -18,7 +18,7 @@ test('R5 in v9: «Zum Ausprobieren» on home DE/EN, three tiles in order with dr
     assert.ok(tiles[1].includes('href="/musterbericht/technik-check/"') && tiles[1].includes(report), f);
     assert.ok(tiles[2].includes(`href="${config.projects_url}ki-kundenservice/" target="_blank" rel="noopener"`), f);
     // Drawn, in one frame, described, no screenshot, «Beispiel» on each.
-    for (const t of tiles) assert.ok(/<svg class="pv" viewBox="0 0 320 200" role="img" aria-label="[^"]{40,}"/.test(t) && !t.includes('<img') && />(Fiktives )?Beispiel<|>(Fictional e|E)xample</.test(t), f);
+    for (const t of tiles) assert.ok(/<svg class="pv" data-pv="(ein-kauf|musterbericht|ki)" viewBox="0 0 320 200" role="img" aria-label="[^"]{40,}"/.test(t) && !t.includes('<img') && />(Fiktives )?Beispiel<|>(Fictional e|E)xample</.test(t), f);
     // Style B (Iva 16.12.2026): the result in a light pill with a coloured line, never a solid dark bar.
     assert.ok(/rx="22" fill="var\(--pink-tint\)" stroke="var\(--error\)"/.test(tiles[0]) && /rx="22" fill="var\(--pist-tint\)" stroke="var\(--pist-ink\)"/.test(tiles[2]), f);
     assert.ok(!/<rect[^>]*fill="var\(--(ink|error)\)"/.test(p), f);

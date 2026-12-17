@@ -19,13 +19,13 @@ test('process: numbered list of three steps (v9)', () => {
   for (const h of [de, en]) assert.equal(count(h, /<li class="step">/g), 3);
 });
 
-test('references: quotes typographic, in German with a translation on the English page; the case site link on its service page', () => {
+test('references: quotes typographic, on the English page in English and marked as translated (v9.2); the case site link on its service page', () => {
   const site = all.find((p) => p.file === 'website-one-pager/index.html').html;
   assert.match(site, /<a class="ext[^"]*" href="https:\/\/alexandrafry\.ch"[^>]*target="_blank" rel="noopener">/);
-  assert.match(de, /„Sehr gerne bestätige ich/);
-  assert.match(de, /übertroffen hat\.“/);
-  assert.equal(count(en, /<blockquote lang="de">/g), 2);
-  assert.equal(count(en, /<p class="quote__translation">Translation:/g), 2);
+  assert.match(de, /„Iva hat unsere Landing Pages/);
+  assert.match(de, /Prozent gestiegen\.“/);
+  assert.equal(count(en, /<blockquote lang="de">/g), 0);
+  assert.equal(count(en, /\(translated from German\)/g), 2);
 });
 
 test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: no second photo; phones get a closer crop), four plain labels, no timeline (v9)', () => {

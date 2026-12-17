@@ -63,11 +63,7 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
   assert.ok(!readdirSync(new URL('../assets/img/', import.meta.url)).includes('edges'));
 });
 
-test('v9 polish (Iva 16.12.2026): Alexandra has a result line, packages share one structure, case cards one order', () => {
-  for (const [f, t] of HOMES) {
-    const alex = by[f].match(/<li class="voice card voice--alex">[\s\S]*?<\/li>/)[0];
-    assert.ok(text(alex).includes(t.refs.case1.result) && alex.includes('class="text-link voice__more"'), f);
-  }
+test('v9 polish (Iva 16.12.2026): packages share one structure, case cards one order', () => {
   for (const [f, label] of [['launch-technik/index.html', 'Ihr Launch steht bevor'], ['activecampaign-einrichten/index.html', 'Vor dem nächsten Launch'], ['e-mails-landen-im-spam/index.html', 'Etwas funktioniert nicht'], ['en/course-launch-tech/index.html', 'Your launch is coming up']]) {
     const c = by[f].match(/<li class="svc-pkg">[\s\S]*?<\/div>\n<\/li>/)[0];
     const order = ['svc-pkg__label', 'svc-pkg__name', 'svc-pkg__price', 'svc-pkg__line', 'class="svc-list"', 'svc-pkg__actions'].map((x) => c.indexOf(x));

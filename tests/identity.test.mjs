@@ -114,7 +114,7 @@ test('tagline: Lo / Lö / Li (DE) and Lo / Lo / Li (EN) coloured, the rest ink',
 test('v9: one small mascot per entry (Lösung repairs, Live starts), all three in the footer, with every part', () => {
   for (const h of [de, en]) {
     assert.deepEqual([...h.matchAll(/<span class="mscene mscene--(entry-\w+) entry__mascot" data-scene="\1" aria-hidden="true"><svg [^>]*data-mascot="(\d)"/g)].map((m) => [m[1], m[2]]), [['entry-fix', '1'], ['entry-launch', '2']]);
-    assert.ok(!h.slice(h.indexOf('<main')).includes('class="mascot-btn"'), 'the hero line and its buttons left home');
+    assert.equal((h.match(/class="mascot-btn"/g) || []).length, 3, 'v9.2: the three stand on the launch flow and answer a tap');
     for (const n of [0, 1, 2]) assert.ok(h.slice(h.indexOf('<footer')).includes(`data-mascot="${n}"`), `footer ${n}`);
   }
   for (const part of ['shadow', 'rig', 'legs', 'body', 'belly', 'eyes', 'mouth', 'accessory', 'arms']) assert.ok(de.includes(`data-part="${part}"`), part);

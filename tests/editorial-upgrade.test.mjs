@@ -23,8 +23,12 @@ test('disappearing-block bug fixed (Stage 0): .is-fading never sets opacity:0 an
 test('home quotes (v9): Claudia and Alexandra once each, with photo and logo; the quotes word for word; no CMX logo', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     const refs = html.slice(html.indexOf('id="references"'), html.indexOf('id="about"'));
-    assert.ok(refs.includes('Iva ist ein angenehmer und lösungsorientierter Partner.'), `${label}: Claudia quote`);
-    assert.ok(refs.includes('Sehr gerne bestätige ich, dass Iva Tsatskrialashvili diese Aufgabe hervorragend erfüllt und die Erwartungen übertroffen hat.'), `${label}: Alexandra quote`);
+    // v9.2 (Iva 17.12.2026): the stronger approved quotes; on the English page their approved translations.
+    const [claudia, alexandra] = label === 'DE'
+      ? ['Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.', 'Sollte ich wieder Unterstützung in Zusammenhang mit einer Website benötigen, werde ich auf jeden Fall wieder mit Iva Tsatskrialashvili arbeiten.']
+      : ['Iva revised and optimised our landing pages. As a result, the conversion rate rose by 70 to 80 per cent.', 'Should I need support with a website again, I will definitely work with Iva Tsatskrialashvili again.'];
+    assert.ok(refs.includes(claudia), `${label}: Claudia quote`);
+    assert.ok(refs.includes(alexandra), `${label}: Alexandra quote`);
     for (const x of ['claudia-photo-56.jpg', 'alexandra-photo-56.jpg', 'claudia-logo-135.png', 'alexandra-logo-107.png']) assert.equal(html.split(x).length - 1, 1, `${label}: ${x} once`);
     assert.ok(!/cmx[^"]*logo/i.test(html), `${label}: no CMX logo`);
   }
