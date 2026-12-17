@@ -44,14 +44,14 @@ test('1 and 2 in the browser: arrow on hover and focus, card from 1100 px up to 
       assert.ok(r.over <= 0 && r.card === width >= 1100 && r.row === width < 1100, at);
       if (r.card) assert.ok(Math.abs(r.top) <= 1 && Math.abs(r.right) <= 1, at);
       if (width === 1280) {
-        const shown = (i) => page.locator('.voice__logo').nth(i).evaluate((e) => new Promise((ok) => { setTimeout(() => ok(getComputedStyle(e, '::after').opacity), 400); }));
-        assert.equal(await shown(0), '0');
+        const shown = (i) => page.locator('.voice__logo').nth(i).evaluate((e) => new Promise((ok) => { setTimeout(() => ok(getComputedStyle(e, '::after').display), 200); }));
+        assert.equal(await shown(0), 'none');
         await page.locator('.voice__logo').first().hover();
-        assert.equal(await shown(0), '1', 'hover');
+        assert.equal(await shown(0), 'block', 'hover');
         await page.locator('.voice__more').first().focus();
         await page.keyboard.press('Tab');
         assert.equal(await page.evaluate(() => document.activeElement.className), 'ext voice__logo');
-        assert.equal(await shown(1), '1', 'focus');
+        assert.equal(await shown(1), 'block', 'focus');
         assert.notEqual(await page.locator('.voice__logo').nth(1).evaluate((e) => getComputedStyle(e).outlineStyle), 'none');
       }
       await page.close();
