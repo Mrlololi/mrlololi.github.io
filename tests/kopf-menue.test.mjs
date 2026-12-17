@@ -56,3 +56,7 @@ test('digits of the body text: from the heading font (no slashed zero), same fil
 test('CLS 0: the label in the Launch-Generalprobe picture keeps one width («Check»/«checked»)', () => {
   assert.match(read('assets/css/main.css'), /\.scan-pill \{ min-width: 4\.5rem;[^}]*text-align: center;/);
 });
+
+test('CLS 0: the line for the local time is kept free before the script fills it', () => {
+  assert.match(read('assets/css/main.css'), /\.js \.contact__time-row \{ min-height: 1\.5rem; min-height: 1lh; \}/);
+});

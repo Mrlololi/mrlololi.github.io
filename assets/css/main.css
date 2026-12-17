@@ -582,6 +582,8 @@ html:not(.js) .brief__preview { display: none; }
 .contact__bubble { position: relative; padding: var(--space-3) var(--space-4); border-radius: 18px 18px 18px 4px; background: #fff; color: var(--ink); font-family: var(--font-accent); font-style: italic; font-size: var(--step-1); min-height: 2.6em; }
 .contact__reply { font-weight: 700; }
 .contact__time-row { font-size: var(--step--1); color: #D8D3E6; }
+/* The time comes from the script: its line is kept free, so the block below does not jump (CLS 0). */
+.js .contact__time-row { min-height: 1.5rem; min-height: 1lh; }
 .contact__card .contact__links { gap: var(--space-2); margin-top: 0; }
 .contact__card .contact__links a { padding: 0 var(--space-3); border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.35); text-decoration: none; }
 .contact__card .contact__links a:hover { border-color: #fff; color: #fff; }
