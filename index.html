@@ -87,7 +87,10 @@
 .voice { display: grid; gap: var(--space-4); align-content: start; justify-items: start; padding: var(--space-5); background: var(--card); }
 .voice .ref__logo, .voice .ref__logo img { display: block; height: 3.75rem; width: auto; }
 .voice--claudia .ref__logo, .voice--claudia .ref__logo img { height: 3rem; }
-.voice--claudia .ref__logo { margin-block: 0.375rem; }
+.voice--claudia .voice__logo { margin-block: 0.375rem; }
+.voice__logo { position: relative; display: block; }
+.voice__logo::after { --up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M4 2h6v6' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E"); position: absolute; top: 0; left: calc(100% + var(--space-1)); width: 0.875rem; height: 0.875rem; margin: 0; background: var(--ink); -webkit-mask-image: var(--up); mask-image: var(--up); opacity: 0; transition: opacity 0.2s ease; }
+.voice__logo:is(:hover, :focus-visible)::after { opacity: 1; }
 .voice .quote { display: grid; gap: var(--space-5); align-content: space-between; padding: 0; border: 0; background: none; }
 .voice .quote blockquote p { font-size: var(--step-2); line-height: 1.3; text-wrap: balance; }
 @media (min-width: 80rem) { .voice .quote blockquote p { max-width: 33rem; } :lang(de) .voice--claudia .quote blockquote p { max-width: 26rem; } } /* four lines each, EN three */
@@ -154,6 +157,16 @@
 .faq9__ask .text-link { color: var(--lav-ink); text-decoration: underline; min-height: 0; }
 .faq9__ask picture { flex: none; }
 .faq9__ask img { display: block; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); object-fit: cover; }
+.faq9__card { display: none; }
+@media (min-width: 1100px) { /* beside the questions: the way to ask, up to the right edge */
+  .faq__wrap { grid-template-columns: minmax(0, 47.5rem) minmax(18rem, 1fr); column-gap: var(--space-7); align-items: start; }
+  .faq__head { grid-column: 1 / -1; }
+  .faq9__ask { display: none; }
+  .faq9__card { display: grid; gap: var(--space-3); justify-items: start; position: sticky; top: calc(var(--header-h) + var(--space-7)); padding: var(--space-6); background: var(--card); }
+  .faq9__card img { display: block; width: 4.5rem; height: 4.5rem; border-radius: var(--radius-pill); object-fit: cover; }
+  .faq9__q { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
+  .faq9__card .btn { margin-top: var(--space-2); }
+}
 
 /* Small figures inside the content: beside a heading or a line, in the free corner of a card. Static, no clicks. */
 .services .section__head, .projects .section__head, .a9__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
@@ -358,7 +371,7 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
 </div>
 <ul class="voices" role="list" data-enter="stagger">
 <li class="voice card voice--claudia">
-<picture class="ref__logo"><source type="image/avif" srcset="/assets/img/claudia-logo-135.avif 1x, /assets/img/claudia-logo-270.avif 2x"><source type="image/webp" srcset="/assets/img/claudia-logo-135.webp 1x, /assets/img/claudia-logo-270.webp 2x"><img src="/assets/img/claudia-logo-135.png" srcset="/assets/img/claudia-logo-270.png 2x" width="135" height="48" loading="lazy" decoding="async" alt="Logo Claudia Witticke"></picture>
+<a class="ext voice__logo" href="https://claudiawitticke.com/" target="_blank" rel="noopener"><picture class="ref__logo"><source type="image/avif" srcset="/assets/img/claudia-logo-135.avif 1x, /assets/img/claudia-logo-270.avif 2x"><source type="image/webp" srcset="/assets/img/claudia-logo-135.webp 1x, /assets/img/claudia-logo-270.webp 2x"><img src="/assets/img/claudia-logo-135.png" srcset="/assets/img/claudia-logo-270.png 2x" width="135" height="48" loading="lazy" decoding="async" alt="Logo Claudia Witticke"></picture><span class="sr-only"> (öffnet in neuem Tab)</span></a>
 <figure class="quote quote--claudia">
 <blockquote><p>„Iva hat unsere Landing Pages überarbeitet und optimiert. Die Conversion Rate ist dadurch um 70 bis 80 Prozent gestiegen.“</p></blockquote>
 <figcaption><picture><source type="image/avif" srcset="/assets/img/claudia-photo-56.avif 1x, /assets/img/claudia-photo-112.avif 2x"><source type="image/webp" srcset="/assets/img/claudia-photo-56.webp 1x, /assets/img/claudia-photo-112.webp 2x"><img class="quote__photo" src="/assets/img/claudia-photo-56.jpg" srcset="/assets/img/claudia-photo-112.jpg 2x" width="56" height="56" loading="lazy" decoding="async" alt=""></picture><span>Claudia Witticke, Online-Nähkurse</span></figcaption>
@@ -366,7 +379,7 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
 <p class="voice__project"><span>Projekt: Launch-Technik für Online-Nähkurse</span> <a class="text-link voice__more" href="/launch-technik/">Zum Projekt<span class="sr-only">: Claudia Witticke</span></a></p>
 </li>
 <li class="voice card voice--alex">
-<picture class="ref__logo"><source type="image/avif" srcset="/assets/img/alexandra-logo-107.avif 1x, /assets/img/alexandra-logo-214.avif 2x"><source type="image/webp" srcset="/assets/img/alexandra-logo-107.webp 1x, /assets/img/alexandra-logo-214.webp 2x"><img src="/assets/img/alexandra-logo-107.png" srcset="/assets/img/alexandra-logo-214.png 2x" width="107" height="60" loading="lazy" decoding="async" alt="Logo Capture The Audience by Alexandra Fry"></picture>
+<a class="ext voice__logo" href="https://alexandrafry.ch" target="_blank" rel="noopener"><picture class="ref__logo"><source type="image/avif" srcset="/assets/img/alexandra-logo-107.avif 1x, /assets/img/alexandra-logo-214.avif 2x"><source type="image/webp" srcset="/assets/img/alexandra-logo-107.webp 1x, /assets/img/alexandra-logo-214.webp 2x"><img src="/assets/img/alexandra-logo-107.png" srcset="/assets/img/alexandra-logo-214.png 2x" width="107" height="60" loading="lazy" decoding="async" alt="Logo Capture The Audience by Alexandra Fry"></picture><span class="sr-only"> (öffnet in neuem Tab)</span></a>
 <figure class="quote quote--claudia">
 <blockquote><p>„Sollte ich wieder Unterstützung in Zusammenhang mit einer Website benötigen, werde ich auf jeden Fall wieder mit Iva Tsatskrialashvili arbeiten.“</p></blockquote>
 <figcaption><picture><source type="image/avif" srcset="/assets/img/alexandra-photo-56.avif 1x, /assets/img/alexandra-photo-112.avif 2x"><source type="image/webp" srcset="/assets/img/alexandra-photo-56.webp 1x, /assets/img/alexandra-photo-112.webp 2x"><img class="quote__photo" src="/assets/img/alexandra-photo-56.jpg" srcset="/assets/img/alexandra-photo-112.jpg 2x" width="56" height="56" loading="lazy" decoding="async" alt=""></picture><span>Alexandra Fry, Geschäftsführerin FRY-CPC GmbH, Bern</span></figcaption>
@@ -502,6 +515,12 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
 </details>
 <a class="faq9__ask" href="#contact"><picture><source type="image/avif" srcset="/assets/img/avatar-44.avif 1x, /assets/img/avatar-88.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-44.webp 1x, /assets/img/avatar-88.webp 2x"><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture><span>Frage nicht dabei? <span class="text-link">Schreiben Sie mir.</span></span></a>
 </div>
+</div>
+<div class="faq9__card card">
+<picture><source type="image/avif" srcset="/assets/img/avatar-88.avif 1x, /assets/img/avatar-128.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-88.webp 1x, /assets/img/avatar-128.webp 2x"><img src="/assets/img/avatar-88.jpg" srcset="/assets/img/avatar-128.jpg 2x" width="72" height="72" loading="lazy" decoding="async" alt=""></picture>
+<p class="faq9__q">Frage nicht dabei?</p>
+<p>Schreiben Sie mir, ich antworte innerhalb von zwei Werktagen. <span class="hol">Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.</span></p>
+<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch</a>
 </div>
 </div>
 </section>

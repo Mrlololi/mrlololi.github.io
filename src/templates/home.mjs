@@ -1,7 +1,7 @@
 // v9 «Einfach» (Iva 16.12.2026 after Claudia's feedback): a simple home page with two entries. Order: photo and one
 // sentence, «Wobei brauchen Sie Hilfe?» (something is broken / a launch is coming), the two quotes, about, three steps,
 // two things to try, six questions, the form. The details stay on the service pages. The page before: src/_alt/v8-3/.
-import { esc, accent, headline, when, note } from './util.mjs';
+import { esc, accent, headline, extLink, holiday, when, note } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
@@ -108,12 +108,14 @@ ${offer(t, config, it.launch, { line: it.launch.priceSub, link: page('launch') }
 </section>`;
 }
 
-function proof(t) {
+function proof(t, config) {
   const v = t.v9.proof;
   const r = t.refs;
   const path = (key) => t.services.pages.find((x) => x.key === key).path;
   // Iva 17.12.2026: the quote is the main thing. On the English page it stands in English (the approved translation).
   const said = (q) => (q.translation ? { ...q, lang: t.lang, text: q.translation, translation: '', source: `${q.source} (${v.translated})` } : q);
+  // The logo leads to the client's own website (Iva 17.12.2026), «Zum Projekt» to the case on this site.
+  const site = (url, logo) => extLink(url, logo, t, { cls: 'voice__logo' });
   const card = (cls, logo, photo, q, project, href, name) => `<li class="voice card ${cls}">
 ${logo}
 ${clientQuote(t, photo, said(q))}
@@ -125,8 +127,8 @@ ${clientQuote(t, photo, said(q))}
 <h2 id="refs-title" data-enter="lines">${accent(v.h2)}</h2>
 </div>
 <ul class="voices" role="list" data-enter="stagger">
-${card('voice--claudia', caseLogo('claudia-logo', 135, 48, r.case2.logoAlt), 'claudia-photo', r.case2.homeQuote, r.case2.project, path('launch'), 'Claudia Witticke')}
-${card('voice--alex', caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt), 'alexandra-photo', r.case1.quote, r.case1.project, path('website'), 'Alexandra Fry')}
+${card('voice--claudia', site(config.case2_url, caseLogo('claudia-logo', 135, 48, r.case2.logoAlt)), 'claudia-photo', r.case2.homeQuote, r.case2.project, path('launch'), 'Claudia Witticke')}
+${card('voice--alex', site(config.case1_url, caseLogo('alexandra-logo', 107, 60, r.case1.logoAlt)), 'alexandra-photo', r.case1.quote, r.case1.project, path('website'), 'Alexandra Fry')}
 </ul>
 </div>
 </section>`;
@@ -205,14 +207,18 @@ ${p.tryItems.map(tile).join('\n')}
 
 // The six questions of the home page (indexes into t.faq.items); the others are on the service pages.
 export const HOME_FAQ = [4, 2, 0, 8, 6, 7];
-function faq(t) {
-  // One soft card, one column (Iva 17.12.2026), the first question open, at the end the way to ask.
+function faq(t, config) {
+  // One soft card, one column (Iva 17.12.2026), the first question open, at the end the way to ask. From 1100 px the
+  // way to ask is a small card beside the questions instead (Iva 17.12.2026, v9.3).
   const item = (i, n) => `<details class="faq__item" id="faq-${i + 1}"${n === 0 ? ' open' : ''}>
 <summary>${esc(t.faq.items[i].q)}</summary>
 <div class="faq__a"><p>${esc(t.faq.items[i].a)}</p></div>
 </details>`;
   const [q, link] = t.s4.faq.ask;
-  const pic = (x) => `srcset="/assets/img/avatar-44.${x} 1x, /assets/img/avatar-88.${x} 2x"`;
+  const face = (a, b, size) => {
+    const pic = (x) => `srcset="/assets/img/avatar-${a}.${x} 1x, /assets/img/avatar-${b}.${x} 2x"`;
+    return `<picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-${a}.jpg" srcset="/assets/img/avatar-${b}.jpg 2x" width="${size}" height="${size}" loading="lazy" decoding="async" alt=""></picture>`;
+  };
   const items = HOME_FAQ.map(item);
   return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
 <div class="wrap faq__wrap">
@@ -222,8 +228,14 @@ function faq(t) {
 <div class="faqs faq9">
 <div class="faqs__card">
 ${items.join('\n')}
-<a class="faq9__ask" href="#contact"><picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture><span>${esc(q)} <span class="text-link">${esc(link)}</span></span></a>
+<a class="faq9__ask" href="#contact">${face(44, 88, 44)}<span>${esc(q)} <span class="text-link">${esc(link)}</span></span></a>
 </div>
+</div>
+<div class="faq9__card card">
+${face(88, 128, 72)}
+<p class="faq9__q">${esc(q)}</p>
+<p>${esc(t.s4.faq.askLine)}${holiday(config, t.lang)}</p>
+<a class="btn btn--primary" href="#contact">${esc(t.v9.entries.talk)}</a>
 </div>
 </div>
 </section>`;
@@ -233,11 +245,11 @@ export function home(t, config) {
   return withEdges([
     hero(t),
     entries(t, config),
-    proof(t),
+    proof(t, config),
     about(t),
     steps(t),
     tryIt(t, config),
-    faq(t),
+    faq(t, config),
     contact(t, config).replace(/<h2 class="contact__title"[\s\S]*?<\/h2>/, (h2) => `<div class="contact9__head">${h2}\n${accents(['mail-star'])}</div>`),
     `<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>${esc(t.hero.floatCta || t.hero.primary)}</a>`,
   ].join('\n'));
