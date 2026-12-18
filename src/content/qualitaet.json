@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
-  "measured": "2026-12-17",
-  "measuredAt": "2026-12-17T19:27:38.038Z",
-  "commit": "ae441d0",
+  "measured": "2026-12-18",
+  "measuredAt": "2026-12-17T23:16:04.937Z",
+  "commit": "88838dc",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -65,8 +65,8 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.63,
-      "tbt": 0,
+      "lcp": 2.55,
+      "tbt": 10,
       "clsLighthouse": 0
     },
     {
@@ -83,7 +83,7 @@
           "pass": true
         },
         {
-          "name": "51 tab stops with a visible focus ring",
+          "name": "52 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -96,7 +96,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.63,
+      "lcp": 2.55,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -220,7 +220,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.73,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -251,7 +251,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.73,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -371,12 +371,12 @@
           "pass": true
         }
       ],
-      "perf": 99,
+      "perf": 100,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.95,
-      "tbt": 0,
+      "lcp": 1.8,
+      "tbt": 53,
       "clsLighthouse": 0
     },
     {
@@ -407,7 +407,7 @@
       "best": 100,
       "seo": 100,
       "lcp": 1.65,
-      "tbt": 2,
+      "tbt": 0,
       "clsLighthouse": 0
     },
     {
@@ -468,7 +468,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.73,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -530,7 +530,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -592,7 +592,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.73,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -654,7 +654,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.88,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     }
