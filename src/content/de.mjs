@@ -409,7 +409,7 @@ export default {
     back: 'Zurück',
     sum: 'Ihre Buchung',
     pay: 'Zahlungspflichtig buchen',
-    doneT: 'Ihr Platz ist fix, {name}.',
+    doneT: 'Ihr Platz ist gebucht, {name}.',
     doneP: 'Die Bestätigung ist in Ihrem Postfach. Am Abend vor dem Kurs erinnern wir Sie.',
     again: 'Nochmal buchen',
     listT: 'Wer kommt am {date}?',
