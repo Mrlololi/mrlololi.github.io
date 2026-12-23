@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import config from './config.json' with { type: 'json' };
 import de from './content/de.mjs';
 import en from './content/en.mjs';
-import { layout } from './templates/layout.mjs';
+import { layout, minifyCss } from './templates/layout.mjs';
 import { home, homeFaq } from './templates/home.mjs';
 import { impressum, privacy, notFound, thanksPage } from './templates/legal.mjs';
 import { robots, sitemap, cname, manifest, faqLd, llmsTxt } from './templates/seo.mjs';
@@ -22,9 +22,9 @@ import { musterberichtPage, musterberichtLd, musterberichtCss } from './template
 export { sitemap, cname, llmsTxt };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// v10.1: the services in detail stand on the home pages and on /launch-technik/ (assets/css/launch.css, comments stripped).
-const launchCss = readFileSync(path.join(root, 'assets/css/launch.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
-const homeCss = `${launchCss}\n${readFileSync(path.join(root, 'assets/css/home.css'), 'utf8')}`; // v9: rules of the home page alone
+// v10.1: the services in detail stand on the home pages and on /launch-technik/ (assets/css/launch.css).
+const launchCss = minifyCss(readFileSync(path.join(root, 'assets/css/launch.css'), 'utf8'));
+const homeCss = `${launchCss}${minifyCss(readFileSync(path.join(root, 'assets/css/home.css'), 'utf8'))}`; // v9: rules of the home page alone
 const fileFor = (p) => (p.endsWith('/') ? `${p.slice(1)}index.html` : p.slice(1));
 
 // Dates come from config.page_dates (change them only with the page's content), never from the build day.

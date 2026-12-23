@@ -45,7 +45,7 @@ test('references on home: no long cards, no support-teams line; the header never
 test('floating CTA present on both homes; one quiet footnote under the offers (v9)', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     assert.match(html, /<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>/, `${label}: floating sticky CTA`);
-    const fine = html.match(/<div class="fine entries__fine">[\s\S]*?<\/div>/g) || [];
+    const fine = html.match(/<div class="fine svs__fine">[\s\S]*?<\/div>/g) || [];
     assert.ok(fine.length === 1 && !/<strong|<b>/.test(fine[0]), label);
     assert.ok(!/Reverse Charge|reverse charge|Was ich nicht mache|Begleitung für Bestandskund/.test(html.slice(html.indexOf('id="services"'), html.indexOf('id="contact"'))), `${label}: only on the service pages and in the Impressum`);
   }

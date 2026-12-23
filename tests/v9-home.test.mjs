@@ -15,39 +15,36 @@ const text = (h) => h.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, '
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
-test('short: at most 1065 words (DE) and 1175 (EN), closed answers and form labels included', () => {
-  // 1000 -> 1020 (EN 1150 -> 1175) with Iva's polish round of 16.12.2026: the third tile (12 words), the result line of Alexandra (19), two more
-  // labels with their heading (12); the shorter tax line gave some back.
-  // 1020 -> 1050 (DE only) with v9.3 (Iva 17.12.2026), 34 words more: the hint of two logo links for screen readers (8), the contact card beside
-  // the questions (14, hidden where the row in the card stands) and its holiday line (12, gone after 3 January).
-  // 1050 -> 1065 (DE only) with v10 (Iva 23.12.2026), 16 words more: the phone with its hours beside the e-mail (3 of them gone after 3 January).
+test('length: at most 1640 words (DE) and 1760 (EN), closed answers and form labels included', () => {
+  // v9 (Claudia: simple) stood at 1065 and 1175. v10.1 (Iva 23.12.2026: «больше фокус на тех услугах сверху, что делается, что я
+  // использую в лончах») takes the services in detail onto the page: five lists, six stops of a launch, six steps, seven answers.
+  // The number is a ceiling for the next changes, not a goal.
   for (const [f] of HOMES) {
     const n = text(main(by[f])).split(' ').filter((x) => /[\p{L}\d]/u.test(x)).length;
-    assert.ok(n <= (f === 'index.html' ? 1065 : 1175), `${f}: ${n} words`);
+    assert.ok(n <= (f === 'index.html' ? 1640 : 1760), `${f}: ${n} words`);
   }
 });
 
-test('three entries with Iva\'s words, three plain sentences without check marks', () => {
+test('v10.1: the services in the order of a launch, each with time, name, price or sentence, result, list and one button; the picture of a booking says that it is an example', () => {
   for (const [f, t] of HOMES) {
     const s = section(by[f], 'services');
-    assert.deepEqual([...s.matchAll(/<h3 class="entry__title">([^<]+)<\/h3>/g)].map((m) => m[1]), [t.v9.entries.fix.title, t.v9.entries.launch.title, t.v9.entries.local.title]);
-    assert.equal((s.match(/<ul class="entry__cases"/g) || []).length, 1);
-    assert.equal((s.match(/<ul class="entry__cases"[\s\S]*?<\/ul>/)[0].match(/<li>/g) || []).length, 3);
-    assert.ok(!/data-icon="check"|#i-check/.test(s));
-    assert.equal((s.match(/class="mascots? [^"]*entry__mascot|entry__mascot/g) || []).length, 3, 'one small mascot per entry');
+    const v = t.v10.services;
+    assert.deepEqual([...s.matchAll(/<h3 class="sv__name">([^<]+)<\/h3>/g)].map((m) => m[1]), ['launch', 'check', 'quick'].map((id) => t.pricing.groups[0].items.find((x) => x.id === id).name));
+    assert.deepEqual([...s.matchAll(/<p class="sv__time">([^<]+)<\/p>/g)].map((m) => m[1]), [v.launch.time, v.check.time, v.quick.time]);
+    assert.equal((s.match(/sv__mascot/g) || []).length, 3, 'one small mascot per service');
+    assert.equal((s.match(/class="btn btn--primary"/g) || []).length, 3);
+    assert.match(s, /<svg class="sv__bridge"[^>]*aria-hidden="true"/);
+    assert.match(s, new RegExp(`<a class="text-link" href="#pkg-quick">${v.jumps[0][1]}</a>`));
+    const L = t.v10.local.ticket;
+    assert.match(by[f], new RegExp(`<figure class="tk9" role="img" aria-label="${L.tag}: [\\s\\S]*?<figcaption class="fd-note">${L.tag}</figcaption>\\n</figure>`), f);
   }
-  assert.equal(de.v9.entries.fix.title, 'Etwas funktioniert nicht');
-  assert.equal(de.v9.entries.launch.title, 'Ihr Launch steht bevor');
-  assert.equal(de.v9.entries.local.title, 'Ihre Kurse sollen online buchbar sein'); // 23.12.2026
-  // Its picture is a made-up booking and says so, to eyes and screen readers.
-  for (const [f, t] of HOMES) assert.match(by[f], new RegExp(`<figure class="tk9" role="img" aria-label="${t.v9.entries.local.tag}: [\\s\\S]*?<figcaption class="fd-note">${t.v9.entries.local.tag}</figcaption>\\n</figure>`), f);
 });
 
 test('small figures: hand-placed, few, never a pattern, hidden from screen readers, never a link or button', () => {
   for (const [f] of HOMES) {
     const m = main(by[f]);
     const parts = m.split(/(?=<section class=")/).slice(1);
-    assert.equal(parts.length, 8);
+    assert.equal(parts.length, 9);
     let edges = 0; let inside = 0;
     for (const p of parts) {
       const e = (p.match(/class="rim__fig /g) || []).length;
@@ -59,7 +56,7 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
     assert.ok(edges + inside <= 60, `${f}: ${edges} + ${inside}`);
     assert.ok(!/img\/edges|img\/breit|rim--[abc]/.test(m), 'no variants, no large objects');
     for (const x of m.match(/<(a|button)\b[\s\S]*?<\/\1>/g)) assert.ok(!/rim__fig|class="acc/.test(x));
-    assert.equal((m.match(/<span class="rim" aria-hidden="true">/g) || []).length, 8);
+    assert.equal((m.match(/<span class="rim" aria-hidden="true">/g) || []).length, 9);
     const hero = parts[0];
     assert.ok(!hero.includes('rim__fig--r'), 'none beside the photo');
   }
@@ -70,7 +67,7 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
 });
 
 test('v9 polish (Iva 16.12.2026): packages share one structure, case cards one order', () => {
-  for (const [f, label] of [['launch-technik/index.html', 'Ihr Launch steht bevor'], ['activecampaign-einrichten/index.html', 'Vor dem nächsten Launch'], ['e-mails-landen-im-spam/index.html', 'Etwas funktioniert nicht'], ['en/course-launch-tech/index.html', 'Your launch is coming up']]) {
+  for (const [f, label] of [['activecampaign-einrichten/index.html', 'Vor dem nächsten Launch'], ['en/activecampaign-setup/index.html', 'Before your next launch']]) {
     const c = by[f].match(/<li class="svc-pkg">[\s\S]*?<\/div>\n<\/li>/)[0];
     const order = ['svc-pkg__label', 'svc-pkg__name', 'svc-pkg__price', 'svc-pkg__line', 'class="svc-list"', 'svc-pkg__actions'].map((x) => c.indexOf(x));
     assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), `${f}: ${order}`);
@@ -89,8 +86,8 @@ test('moved, not lost: the questions that left home are on a service page in bot
   }
 });
 
-test('home: title for all courses (23.12.2026), the first picture is loaded first, home.css only on home', () => {
-  assert.match(by['index.html'], /<title>Technik für Kurse: Anmeldung, Zahlung, E-Mails/);
+test('home: title with launch, booking and the name (v10.1), the first picture is loaded first, home.css only on home', () => {
+  assert.match(by['index.html'], /<title>Technik für Kurs-Launches und Kursbuchung \| Iva Tsatskrialashvili<\/title>/);
   for (const [f] of HOMES) assert.equal((by[f].match(/fetchpriority="high"/g) || []).length, 1, f);
-  for (const [f, h] of Object.entries(by)) assert.equal(h.includes('.entry__cases'), HOMES.some(([x]) => x === f), f);
+  for (const [f, h] of Object.entries(by)) assert.equal(h.includes('.faq10__ask{'), HOMES.some(([x]) => x === f), f);
 });

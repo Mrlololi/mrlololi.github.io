@@ -63,5 +63,5 @@ export const phoneLine = (t, config) => {
 // v10.1: the hours inside a sentence («Rufen Sie an, …»), with the same holiday note as the phone line.
 export const hoursText = (t, config) => {
   const late = note(config, 'holiday', t.lang) && config.notes.holiday.phone[t.lang];
-  return `${esc(t.contact.phone.hours)}${late ? `<span class="hol"> <span class="nowrap">(${esc(late)})</span></span>` : ''}`;
+  return `${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}`;
 };

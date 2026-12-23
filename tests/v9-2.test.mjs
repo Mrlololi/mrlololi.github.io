@@ -40,10 +40,9 @@ test('1: proof cards without icon or divider, one project line each', () => {
   }
 });
 
-test('4: no automatic hyphens anywhere, one FAQ column, the first question open', () => {
+test('4: no automatic hyphens anywhere, the first question open', () => {
   for (const f of ['main', 'home', 'components']) assert.ok(!/hyphens: auto/.test(read(`assets/css/${f}.css`)), f);
   for (const f of HOMES) {
-    assert.equal((by[f].match(/class="faqs__card/g) || []).length, 1, f);
     const faq = by[f].slice(by[f].indexOf('id="faq"'));
     assert.equal((faq.slice(0, faq.indexOf('</section>')).match(/<details[^>]* open/g) || []).length, 1, f);
   }
@@ -54,29 +53,33 @@ test('5: the offer step has its own line icon, drawn from the first moment', () 
   for (const f of HOMES) assert.ok(by[f].includes('data-icon="price-offer"'), f);
 });
 
-test('3 and 1: equal cards, buttons and links on one line per row, the third entry over the full width (23.12.2026), nothing wider than the window (320 to 1920)', { timeout: 120000 }, async () => {
+test('3 and 1 (v10.1): three equal service cards, their parts and buttons on one line, the two local ones alike, nothing wider than the window (320 to 1920)', { timeout: 120000 }, async () => {
   for (const path of ['/', '/en/']) {
-    for (const width of [320, 390, 960, 1280, 1920]) {
+    for (const width of [320, 390, 800, 960, 1100, 1280, 1920]) {
       const { page, close } = await open({ width, path, reducedMotion: 'reduce' });
       const r = await page.evaluate(() => {
-        const of = (s, k) => [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect()[k]);
+        const of = (s, k) => [...document.querySelectorAll(s)].map((e) => Math.round(e.getBoundingClientRect()[k]));
         const spread = (a) => Math.max(...a) - Math.min(...a);
-        // Two rows: repair and launch side by side, below them the entry for courses on site.
-        const row = (s) => Math.max(...[['.entry--fix', '.entry--launch'], ['.entry--local']].map((r) => spread(of(r.map((e) => `${e} ${s}`).join(', '), 'top'))));
-        return { over: document.documentElement.scrollWidth - innerWidth, entry: spread(of('.entry--fix, .entry--launch', 'height')), btn: row('.offer__actions .btn'), more: row('.offer__more'), wide: of('.entries', 'width')[0] - of('.entry--local', 'width')[0], voice: spread(of('.voice', 'height')), faq: of('.faqs__card', 'width')[0], hyphens: getComputedStyle(document.querySelector('.faq__a p')).hyphens };
+        const S = '#services .sv', L = '#vor-ort .sv';
+        const b = document.querySelector('.sv__bridge').getBoundingClientRect();
+        const head = document.querySelector('.svs__head p:last-child'); const range = document.createRange(); range.selectNodeContents(head);
+        return { over: document.documentElement.scrollWidth - innerWidth, card: spread(of(S, 'height')), top: spread(of(S, 'top')), parts: Math.max(...['.sv__name', '.sv__result', '.sv__does', '.sv__extra', '.btn'].map((x) => spread(of(`${S} ${x}`, 'top')))), local: spread(of(L, 'height')) + spread(of(`${L} .btn`, 'top')), voice: spread(of('.voice', 'height')),
+          bridge: b.height > 0, foot: Math.round(b.bottom - document.querySelector(S).getBoundingClientRect().top), text: range.getBoundingClientRect().right <= b.left + b.width * 0.215, hyphens: getComputedStyle(document.querySelector('.faq10__a p')).hyphens };
       });
       const at = `${path} ${width}: ${JSON.stringify(r)}`;
-      assert.ok(r.over <= 0 && r.faq <= 760.5 && r.hyphens === 'manual', at);
-      if (width >= 960) assert.ok(r.entry <= 1 && r.btn <= 1 && r.more <= 1 && r.voice <= 1 && Math.abs(r.wide) <= 1, at);
+      assert.ok(r.over <= 0 && r.hyphens === 'manual' && r.bridge === width >= 1100, at);
+      // The red and the blue line stand on the upper edge of the cards and rise beside the text, never through it.
+      if (width >= 1100) assert.ok(r.card <= 1 && r.top <= 1 && r.parts <= 1 && r.local <= 1 && Math.abs(r.foot) <= 4 && r.text, at);
+      if (width >= 960) assert.ok(r.voice <= 1, at);
       await close();
     }
   }
 });
 
-test('6: the films play in view and rest on the finished picture, nothing shifts', { timeout: 60000 }, async () => {
+test('6: the red and the blue line draw themselves in view and rest, nothing shifts', { timeout: 60000 }, async () => {
   const { page, close } = await open({});
   await page.evaluate(() => { window.cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
-  for (const [sel, film] of [['.entries', '.fl9'], ['.tiles', '.tiles .pv']]) {
+  for (const [sel, film] of [['.svs__head', '.sv__bridge']]) {
     await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForFunction((s) => document.querySelector(s).dataset.film === 'run', film, { timeout: 8000 });
     await page.waitForFunction((s) => [...document.querySelectorAll(s)].every((e) => e.dataset.film === 'end'), film, { timeout: 12000 });
@@ -88,10 +91,10 @@ test('6: the films play in view and rest on the finished picture, nothing shifts
 test('6: reduced motion and «Bewegung pausieren» show the finished pictures only', { timeout: 60000 }, async () => {
   for (const o of [{ reducedMotion: 'reduce' }, { init: () => localStorage.setItem('motion-paused', '1') }]) {
     const { page, close } = await open(o);
-    for (const sel of ['.entries', '.tiles']) {
+    for (const sel of ['.svs']) {
       await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.waitForTimeout(1200);
-      const bad = await page.locator(sel).evaluate((e) => [...e.querySelectorAll('.pv, .fl9, .sig9')].filter((x) => x.dataset.film && x.dataset.film !== 'end').length);
+      const bad = await page.locator(sel).evaluate((e) => [...e.querySelectorAll('.sv__bridge')].filter((x) => x.dataset.film && x.dataset.film !== 'end').length);
       assert.equal(bad, 0, `${sel} ${JSON.stringify(o)}`);
     }
     await close();
@@ -111,7 +114,7 @@ test('the questions start on the left edge of every other section (Iva 17.12.202
   for (const path of ['/', '/en/']) {
     for (const width of [390, 1280, 1536, 1920]) {
       const { page, close } = await open({ width, path, reducedMotion: 'reduce' });
-      const x = await page.evaluate(() => ['#services-title', '#about .a9', '#faq-title', '#faq .faqs__card'].map((s) => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return r.left + (s.endsWith('.a9') ? parseFloat(getComputedStyle(e).paddingLeft) : 0); }));
+      const x = await page.evaluate(() => ['#services-title', '#line-title', '#local-title', '#about .a9', '#faq-title', '.faq10'].map((s) => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return r.left + (s.endsWith('.a9') ? parseFloat(getComputedStyle(e).paddingLeft) : 0); }));
       assert.ok(Math.max(...x) - Math.min(...x) <= 1, `${path} ${width}: ${x}`);
       await close();
     }

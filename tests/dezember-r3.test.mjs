@@ -11,12 +11,11 @@ import { scan, RULES } from '../src/qa/wortfilter.mjs';
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 const home = by['index.html'];
 
-test('1. home: no run-log, no Language Starter, no GeoAPP; tool and report as two tiles (v9); the KI demo stays on its page', () => {
+test('1. home: no run-log, no Language Starter, no GeoAPP, no «Zum Ausprobieren» (v10.1); the KI demo stays on its page', () => {
   for (const h of [home, by['en/index.html']].map((x) => x.slice(x.indexOf('<main')))) {
     assert.ok(!h.includes('<li class="rl__step') && !h.includes('class="vtabs') && !h.includes('rl-teaser'));
-    const p = h.slice(h.indexOf('id="projects"'), h.indexOf('id="faq"'));
-    assert.ok(!/Language Starter|GeoAPP/.test(p));
-    assert.ok(p.includes('href="/werkzeuge/ein-kauf/"') && p.includes('href="/musterbericht/technik-check/"'));
+    assert.ok(!/Language Starter|GeoAPP|class="tile|Ausprobieren|Try it/.test(h));
+    assert.ok(!h.includes('href="/werkzeuge/ein-kauf/"'), 'Ein Kauf is reached from /launch-technik/');
   }
   assert.ok(by['ki-antwortentwuerfe/index.html'].includes('id="ki-demo"'), 'the KI demo stays');
 });

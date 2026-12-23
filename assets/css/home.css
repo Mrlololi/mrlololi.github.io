@@ -80,21 +80,6 @@
   .steps-wrap[data-play="run"] .stepsrow--2 .step:nth-child(3) .step__n { animation-delay: 3.6s; }
 }
 
-/* The films (kit/film.js): the drawing is the last frame; data-film="start" holds the first one, "run" moves each part
-   at its time (--at). Only colour, opacity and transforms, nothing changes its size. */
-.fx { transform-box: fill-box; transform-origin: center; }
-.fx--gone { opacity: 0; }
-.fx--draw { transform-origin: left; }
-[data-film] :is(.fx, .fx--tick circle, .fx--turn text) { transition: opacity 0.45s ease, transform 0.45s var(--ease-soft), fill 0.45s ease; }
-[data-film="run"] :is(.fx, .fx--tick circle, .fx--turn text) { transition-delay: var(--at); }
-[data-film="start"] :is(.fx--in, .fx--pop, .fx--slide) { opacity: 0; }
-[data-film="start"] .fx--pop { transform: scale(0.92); }
-[data-film="start"] .fx--slide { transform: translateX(24px); }
-[data-film="start"] .fx--draw { transform: scaleX(0); }
-[data-film="start"] .fx--gone { opacity: 1; }
-[data-film="start"] .fx--turn text { fill: var(--ink); }
-[data-film="start"] .fx--tick circle { fill: var(--wire); }
-
 /* Questions: one card each instead of one long white sheet (Iva 23.12.2026). Wide: two columns, every answer open, the way to
    ask is the eighth card. Phones: the cards fold, the first one is open. */
 .faq10 { display: grid; gap: var(--space-3); }
@@ -132,6 +117,8 @@
 .contact9__head .i { width: 2.5rem; height: 2.5rem; --i-stroke: 1.4; }
 @media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } .contact9__head .i { width: 2rem; height: 2rem; } }
 
+/* Large system font: one column, narrower buttons, so no word pushes the page wide. */
+@media (max-width: 19em) { .faq10__ask { grid-template-columns: minmax(0, 1fr); } .sv .btn, .faq10__ask .btn { max-width: 100%; padding-inline: var(--space-3); overflow-wrap: anywhere; } }
 /* Large text (200 %): long words break instead of pushing the page wide; the figures go when the margin is gone. */
 main h2, .a9__text, .step, .voice, .contact9__head, .contact__main, .contact__main > *, .contact__card, .contact__after { min-width: 0; overflow-wrap: anywhere; }
 

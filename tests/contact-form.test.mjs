@@ -21,7 +21,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
   assert.match(c, /<label for="cf-name">Ihr Name<\/label><input id="cf-name" name="name" type="text" autocomplete="name"[^>]* required aria-describedby="cf-name-err">/);
   assert.match(c, /<label for="cf-email">Ihre E-Mail-Adresse<\/label><input id="cf-email" name="email" type="email" autocomplete="email"[^>]* required aria-describedby="cf-email-err">/);
   // R4 (December release): the one required sentence; the consent box became an information line (lit. b).
-  assert.match(c, /<label for="cf-text">Worum geht es\? Ein Satz reicht\.<\/label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"><\/textarea>/);
+  assert.match(c, /<label for="cf-text">Worum geht es\?<\/label>\n<div class="field__hint" id="cf-text-hint"><p>Damit ich Ihnen gleich etwas Brauchbares antworten kann:<\/p><ul>(<li>[^<]+<\/li>){3}<\/ul><\/div>\n<textarea id="cf-text" name="text" rows="5" maxlength="3000" required placeholder="z\. B\. [^"]+" aria-describedby="cf-text-hint cf-text-err"><\/textarea>/);
   assert.match(c, /<input type="hidden" name="consent" value="true">/);
   assert.ok(!c.includes('type="checkbox"'), 'no consent box');
   // v8 Phase 3 (Sichtprüfung 14): one honest line under the submit button matching Datenschutz.
@@ -33,7 +33,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
 test('form (EN): the same fields and lines in English, privacy link to /en/privacy/', () => {
   const c = contact('en/index.html');
   assert.match(c, /data-lang="en"/);
-  for (const s of ['Your name', 'Your email address', 'What is it about? One sentence is enough.', 'More details (optional)', 'Send request', 'You get two or three suggestions for a call by email: Zoom, phone or in person in Graz. Your enquiry reaches me by email via Make and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
+  for (const s of ['Your name', 'Your email address', 'What is it about?', 'Which tools do you use?', 'More details (optional)', 'Send request', 'You get two or three suggestions for a call by email: Zoom, phone or in person in Graz. Your enquiry reaches me by email via Make and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
   assert.match(c, /<a class="contact__privacy" href="\/en\/privacy\/#form">privacy policy<\/a>/);
   assert.ok(!/sent or stored/.test(c));
 });
@@ -46,7 +46,7 @@ test('honeypot «website»: off-screen, tabindex -1, autocomplete off, aria-hidd
 
 test('success and error: the panel with Live (joy), the error line with the address, mail fallback only on error', () => {
   const c = contact('index.html');
-  assert.match(c, /<div class="contact__done" role="status" tabindex="-1" hidden data-text="Danke, \{name\}! Sie bekommen gleich eine Bestätigung per E-Mail\. Ich melde mich innerhalb von zwei Werktagen\."(?: data-holiday="Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.")?>/);
+  assert.match(c, /<div class="contact__done" role="status" tabindex="-1" hidden data-text="Danke, \{name\}! Sie bekommen gleich eine Bestätigung per E-Mail\. Meine Antwort kommt in der Regel innerhalb von 48 Stunden \(Montag bis Freitag\)\."(?: data-holiday="Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.")?>/);
   assert.match(c, /data-scene="contact-done"[\s\S]*data-base="joy"/);
   assert.match(c, /<p class="contact__failed" role="alert" tabindex="-1" hidden>Das hat leider nicht geklappt\. Schreiben Sie mir direkt an <a href="mailto:hello@mrlololi\.com[^"]*">hello@mrlololi\.com<\/a><\/p>/);
   assert.match(css, /\.js \.contact__alt:not\(\.is-open\) \{ display: none; \}/);

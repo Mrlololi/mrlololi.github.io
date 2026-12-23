@@ -530,6 +530,7 @@ export default {
       risk: 'Was passieren kann',
       test: 'Was ich vorher prüfe',
       tools: 'Womit',
+      more: 'Mehr dazu:',
       stops: [
         { icon: 'form', day: 'Wochen vorher', name: 'Anmeldung', risk: 'Die Anmeldung kommt nicht in der Liste an.', test: 'Testanmeldung am Handy und am Computer', tools: 'Leadpages, WordPress, Wix, ActiveCampaign' },
         { icon: 'mail', day: 'Sekunden später', name: 'Bestätigung', risk: 'Die E-Mail landet im Spam.', test: 'Drei Postfächer: Gmail, GMX, Outlook', tools: 'ActiveCampaign, Domain-Einträge (SPF, DKIM, DMARC)' },
@@ -576,7 +577,7 @@ export default {
           ['Angebot mit Ablaufplan', 'Was ich mache, was es kostet und was ich bis wann von Ihnen brauche. Erst dann entscheiden Sie.'],
         ] },
         { label: 'Nach Ihrer Zusage', steps: [
-          ['Umsetzung', 'Ich arbeite in Ihren Konten, mit eigenem Zugang und ohne Ihre Passwörter.'],
+          ['Umsetzung', 'Ich arbeite in Ihren eigenen Konten, mit einem eigenen Zugang. So bleibt alles bei Ihnen.'],
           ['Test', 'Anmelden, kaufen, in den Kurs kommen. In der letzten Woche vor dem Launch ändern wir an Formularen und Abläufen nichts mehr.'],
           ['Übergabe', 'Sie bekommen eine schriftliche Anleitung und wissen, wo Sie selbst nachsehen können.'],
         ] },

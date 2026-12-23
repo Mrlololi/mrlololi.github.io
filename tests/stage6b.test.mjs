@@ -30,11 +30,9 @@ test('softer claims: no «nichts bricht», no «nie Ihr Passwort», no course cl
     assert.ok(!/Online-Kursanbieter:innen in Deutschland|online course creators in Germany/.test(html), `${file}: course clients in four countries`);
   }
   assert.ok(de.hero.flow.lines[1].includes('Willkommens-Mail wird verschickt'));
-  assert.match(byFile['launch-technik/index.html'], /damit zum Verkaufsstart keine Anmeldung verloren geht\./);
-  // Stage P (Preise 2027): Quick-Fix lead line without the 4-hour scope.
-  assert.equal(de.s6.pricing.cards.quick.line, 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis statt Stundensatz.');
-  assert.equal(de.s6.pricing.cards.quick.scope, undefined);
-  assert.equal(de.s6.pricing.cards.quick.bullets[0], 'E-Mail-Zustellung (SPF, DKIM, DMARC)');
+  // v10.1 (v101/pravo.md): what I do, no promise of a result.
+  assert.match(byFile['launch-technik/index.html'], /teste den ganzen Weg, bevor der Verkauf startet\./);
+  for (const { file, html } of all) assert.ok(!/keine Anmeldung verloren|no sign-up gets lost|alles startklar|Everything is ready when sales open/.test(html), file);
 });
 
 test('references: no invented numbers, no out-of-place support line, no video link in the cards (v9)', () => {

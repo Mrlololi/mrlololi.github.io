@@ -16,7 +16,7 @@ ${points(items)}</div>`;
 // The two local services have their own pages, so on phones their list folds (FOLD opens it on wider windows, before paint).
 const fold = (title, items) => `<details class="sv__does sv__fold"><summary class="sv__k">${esc(title)}</summary>
 ${points(items)}</details>`;
-const FOLD = `<script>(()=>{const m=matchMedia('(min-width: 700px)'),d=[...document.querySelectorAll('.sv__fold')],s=()=>d.forEach(x=>{const h=x.firstElementChild;x.open=m.matches;if(m.matches){h.tabIndex=-1;h.setAttribute('aria-disabled','true')}else{h.removeAttribute('tabindex');h.removeAttribute('aria-disabled')}});s();m.addEventListener('change',s)})()</script>`;
+const FOLD = `<script>(()=>{const m=matchMedia('(min-width: 768px)'),d=[...document.querySelectorAll('.sv__fold')],s=()=>d.forEach(x=>{const h=x.firstElementChild;x.open=m.matches;if(m.matches){h.tabIndex=-1;h.setAttribute('aria-disabled','true')}else{h.removeAttribute('tabindex');h.removeAttribute('aria-disabled')}});s();m.addEventListener('change',s)})()</script>`;
 // The finished flow, drawn: four parts, one line. A picture in the free place of the first card (wide windows only).
 const flow = (names) => `<div class="svf" aria-hidden="true">${names.map((x, i) => `<span class="svf__n svf__n--${i + 1}">${esc(x)}${TICK}</span>`).join('')}</div>`;
 const gets = (title, text) => `<p class="sv__gets"><strong class="sv__k">${esc(title)}</strong> ${prose(text)}</p>`;

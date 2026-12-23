@@ -33,8 +33,7 @@ test('1. Somba is gone everywhere (content, pages, tests, scripts)', () => {
   walk(root);
   assert.deepEqual(hits, []);
   assert.deepEqual(de.s4.contact.fields.via[1], ['Leadpages', 'WordPress', 'Wix', 'Digistore24', 'CopeCart', 'ablefy', 'Kajabi', 'Memberspot', 'Skool', 'eine eigene Website', 'ein anderes Tool', 'noch offen']);
-  assert.ok(de.faq.items.some((x) => x.q === 'Ich nutze ein anderes Tool. Geht das?' && x.a.includes('z. B. Digistore24, CopeCart, ablefy, Kajabi oder Memberspot')));
-  assert.ok(de.faq.items.some((x) => x.q === 'Mein Setup ist schon da, aber unübersichtlich. Räumen Sie auch auf?'));
+  assert.ok(de.v10.faq.some(([q, a]) => q === 'Ich arbeite mit anderen Programmen. Geht das auch?' && a.includes('zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot')));
   assert.ok(!/Circle|Skool/.test(JSON.stringify(de.s6.pricing.cards) + JSON.stringify(de.pricing.groups)), 'no platform names in the package bullets');
 });
 
@@ -67,11 +66,11 @@ test('3. «Anfragen» links to /?paket=<id>#contact everywhere; no package mailt
     assert.ok(deHome.includes(`href="/?paket=${id}#contact"`), id);
     assert.ok(enHome.includes(`href="/en/?paket=${id}#contact"`), id);
   }
-  for (const id of ['quick', 'check', 'launch', 'website', 'ki', 'support']) {
+  for (const id of ['quick', 'klein', 'check', 'launch', 'kurse', 'website', 'ki', 'support']) {
     assert.ok(deHome.includes(`<option value="${id}">`), `DE select option ${id}`);
     assert.ok(enHome.includes(`<option value="${id}">`), `EN select option ${id}`);
   }
-  assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="quick">Quick-Fix<\/option><option value="check">Launch-Generalprobe<\/option>/);
+  assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="launch">Launch-Setup<\/option><option value="check">Launch-Generalprobe<\/option><option value="quick">Quick-Fix: Launch-Tag reservieren<\/option><option value="klein">Kleine Reparatur, eilt nicht<\/option>/);
   assert.match(deHome, /<option value="support">Begleitung nach dem Projekt<\/option>/);
   assert.match(enHome, /<option value="check">Launch rehearsal<\/option>/);
   assert.match(js('contact.js'), /new URLSearchParams\(location\.search\)\.get\('paket'\)/);

@@ -178,8 +178,8 @@ function door(t, config, s) {
   const launch = t.services.pages.find((x) => x.key === 'launch').path;
   return `<div class="svc-door">
 ${s.door === 'quickcheck' ? `<p>${esc(D.small)}</p>\n` : ''}<p>${esc(D.several)}</p>
-<p>${esc(D.hurry[0])} <a class="text-link" href="${launch}#pkg-quick">${esc(D.hurry[1])}</a></p>
-<p class="svc-door__links"><a class="text-link" href="${esc(report)}">${esc(D.report)}</a></p>
+<p>${esc(D.hurry[0])} <a class="text-link" href="${launch}#pkg-quick">${esc(D.hurry[1])}</a></p>${s.door === 'quickcheck' ? '' : `
+<p class="svc-door__links"><a class="text-link" href="${esc(report)}">${esc(D.report)}</a></p>`}
 </div>`;
 }
 

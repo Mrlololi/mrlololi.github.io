@@ -22,7 +22,7 @@ test('b) every page with «zwei Werktagen» beside a form or on Danke has the ho
   }
 });
 
-test('a) c) e) in the browser: payload, «Ihre Anfrage», the line about the date, holiday switch, descenders', async () => {
+test('a) c) e) in the browser: payload, «Ihre Anfrage», the note for a running launch, holiday switch, descenders', async () => {
   const srv = await startServer({ root });
   const br = await chromium.launch();
   const open = async (url, { width = 390, clock } = {}) => {
@@ -38,10 +38,11 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», the line about the dat
   };
   const state = (page) => page.evaluate(() => ({
     line: document.querySelector('.contact__for').hidden ? '' : document.querySelector('.contact__for').textContent.trim(),
-    when: [...document.querySelectorAll('.contact__when')].filter((x) => x.getClientRects().length).map((x) => x.textContent),
+    hints: [...document.querySelectorAll('.field__hint li')].filter((x) => x.getClientRects().length).length,
+    call: document.querySelector('.contact__running').getClientRects().length > 0,
   }));
-  // 23.12.2026: one line for every package, whatever is preselected.
-  const DE = [de.contact.when]; const EN = [en.contact.when];
+  // v10.1: three hints above the field, whatever is preselected; the note to call only when the launch is running.
+  const quiet = { hints: 3, call: false };
   const send = async ({ page, posts }) => {
     await page.fill('#cf-name', 'Anna');
     await page.fill('#cf-email', 'anna@example.com');
@@ -53,32 +54,35 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», the line about the dat
   try {
     // Nothing touched, although «Mehr Details» is open: the four keys go, empty.
     const a = await open('/?paket=check#contact');
-    assert.deepEqual(await state(a.page), { line: 'Ihre Anfrage: Launch-Generalprobe', when: DE });
+    assert.deepEqual(await state(a.page), { line: 'Ihre Anfrage: Launch-Generalprobe', ...quiet });
     const p = await send(a);
     for (const k of ['was', 'plattform', 'problem', 'start']) assert.equal(p[k], '', k);
     assert.ok(p.text.includes('Launch-Generalprobe') && p.text.includes('Testtext'), p.text);
     await a.ctx.close();
 
     const b = await open('/en/?paket=launch#contact');
-    assert.deepEqual(await state(b.page), { line: 'Your enquiry: Launch setup', when: EN });
-    await b.page.selectOption('#brief-start', { index: 1 });
+    assert.deepEqual(await state(b.page), { line: 'Your enquiry: Launch setup', ...quiet });
+    await b.page.selectOption('#brief-start', { index: 1 }); // «running now»
+    assert.equal((await state(b.page)).call, true);
+    await b.page.selectOption('#brief-start', { index: 2 });
+    assert.equal((await state(b.page)).call, false);
     const q = await send(b);
     assert.deepEqual([q.was, q.plattform, q.problem], ['', '', '']);
     assert.ok(q.start.length > 2);
     await b.ctx.close();
 
     const c = await open('/');
-    assert.deepEqual(await state(c.page), { line: '', when: DE });
+    assert.deepEqual(await state(c.page), { line: '', ...quiet });
     await c.ctx.close();
 
     const d = await open('/launch-technik/?paket=check#svc-form');
-    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', when: DE });
+    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', ...quiet });
     await d.ctx.close();
 
     // The two new packages arrive in the form too, from home and from their own page.
     for (const [url, line] of [['/?paket=kurse#contact', 'Ihre Anfrage: Kursanmeldung online'], ['/website-one-pager/?paket=website#svc-form', 'Ihre Anfrage: Kleine Website mit Buchung']]) {
       const k = await open(url);
-      assert.deepEqual(await state(k.page), { line, when: DE });
+      assert.deepEqual(await state(k.page), { line, ...quiet });
       assert.ok((await send(k)).text.includes(line.split(': ')[1]), url);
       await k.ctx.close();
     }

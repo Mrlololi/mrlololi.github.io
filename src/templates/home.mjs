@@ -104,6 +104,7 @@ function launchStops(t) {
 <p class="lead">${esc(L.line)}</p>
 </div>
 ${launchLine(t)}
+<p class="ll__more">${esc(L.more)} ${['spam', 'activecampaign'].map((k) => `<a class="text-link" href="${pageOf(t, k)}">${esc(t.services.pages.find((x) => x.key === k).short)}</a>`).join(' ')}</p>
 <div class="kib card" id="ki">
 <div class="kib__pic">${preview({ key: 'ki', alt: K.alt, draw: K.draw })}</div>
 <div class="kib__text">

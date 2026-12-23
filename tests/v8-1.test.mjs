@@ -145,14 +145,14 @@ test('7. layout: about photo beside its text, FAQ columns level, «Gut zu wissen
         const p = r('.a9__photo'), a = r('.a9__text'), b = r('.a9__rely');
         // v9.2: text and list form one block (the list stands below the text, on wide screens beside it).
         const t = { left: a.left, top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) }; t.height = t.bottom - t.top;
-        return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, entries: [...document.querySelectorAll('.entry')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
+        return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, entries: [...document.querySelectorAll('#services .sv')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
       });
       assert.ok(m.gap >= 24 && m.mid <= 40 && m.tall < 2.2, `${url} @${width}: photo and text ${JSON.stringify(m)}`);
-      // 23.12.2026: the third entry stands below the first two.
-      assert.ok(m.entries.length === 3 && m.entries[0] === m.entries[1] && m.entries[2] > m.entries[1] && new Set(m.voices).size === 1, `${url} @${width}: entries ${m.entries}, quotes ${m.voices}`);
+      // v10.1: the three services side by side from 1100 px on, below each other before.
+      assert.ok(m.entries.length === 3 && (width >= 1100 ? new Set(m.entries).size === 1 : m.entries[0] < m.entries[1] && m.entries[1] < m.entries[2]) && new Set(m.voices).size === 1, `${url} @${width}: entries ${m.entries}, quotes ${m.voices}`);
       await page.context().close();
     }
-    for (const [url, sel, max] of [['/', '.entry--launch', 1.6], ['/', '.entry--local', 1.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
+    for (const [url, sel, max] of [['/', '#pkg-launch', 1.3], ['/', '#pkg-check', 1.3], ['/', '#pkg-quick', 1.4], ['/', '#pkg-kurse', 0.85], ['/', '#pkg-website', 0.85], ['/', '.ll', 1.75], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
       const page = await open(url, 390);
       const h = await page.evaluate((q) => document.querySelector(q).offsetHeight / 844, sel);
       assert.ok(h <= max, `${url} ${sel}: ${h.toFixed(2)} screens`);
@@ -208,8 +208,8 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       const page = await open(url, 390);
       const r = await trace(page);
       const names = Object.keys(r.runs);
-      // v9.2: the counter, the flow and the three previews play too.
-      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9', 'kurs', 'musterbericht', 'process'], `${url}: ${names}`);
+      // v10.1: only the line of the steps plays on phones.
+      assert.deepEqual([...names].sort(), ['process'], `${url}: ${names}`);
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);

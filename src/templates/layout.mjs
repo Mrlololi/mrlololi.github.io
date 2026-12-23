@@ -7,7 +7,7 @@ import { icon, iconSymbols } from '../../assets/js/kit/icons.mjs';
 
 // Sources of truth: assets/css/components.css (tokens and shared components, Stage 6), kit.css (card
 // kinds and icons, Stage 7b) and main.css, inlined in this order; comments and safe whitespace stripped.
-const minifyCss = (s) => {
+export const minifyCss = (s) => {
   const strings = [];
   return s
     .replace(/\/\*[\s\S]*?\*\//g, '')

@@ -11,12 +11,12 @@ const count = (html, re) => (html.match(re) || []).length;
 test('hero: H1, CTAs to contact and to the offers (v9)', () => {
   assert.match(de, /<h1[^>]*>Sie geben Kurse\. <br>Ich mache die <em class="accent">Technik\.<\/em><\/h1>/);
   assert.match(de, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch, 30 Minuten<\/a>/);
-  assert.match(de, /<a class="text-link" href="#services">Preise ansehen<\/a>/);
+  assert.match(de, /<a class="text-link" href="#services">Leistungen ansehen<\/a>/);
   assert.match(en, /<h1[^>]*>You run courses\. <br>I take care of the <em class="accent">tech\.<\/em><\/h1>/);
 });
 
-test('process: numbered list of three steps (v9)', () => {
-  for (const h of [de, en]) assert.equal(count(h, /<li class="step">/g), 3);
+test('process: two numbered lists of three steps (v10.1)', () => {
+  for (const h of [de, en]) { assert.equal(count(h, /<li class="step">/g), 6); assert.match(h, /<ol class="steps" role="list" start="4">/); }
 });
 
 test('references: quotes typographic, on the English page in English and marked as translated (v9.2); the case site link on its service page', () => {
@@ -37,11 +37,6 @@ test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: no second photo; phones get
   assert.equal((de.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].match(/<li><svg class="i i--24"/g) || []).length, 4);
   assert.equal(count(de, /Graz · Österreich/g), 1);
   assert.ok(!/DE &amp; EN|class="trust"/.test(de));
-});
-
-test('faq: six questions on home, the passwords first and open (v9)', () => {
-  for (const h of [de, en]) assert.equal(count(h, /<details class="faq__item" id="faq-\d+"( open)?>/g), 6);
-  assert.match(de, /<div class="faqs faq9">\n<div class="faqs__card">\n<details class="faq__item" id="faq-5" open>\n<summary>Brauchen Sie meine Passwörter\?<\/summary>/);
 });
 
 test('contact: mailto with prefilled subject, LinkedIn and Malt', () => {
