@@ -41,7 +41,7 @@ test('2) 3) 4) 7) no 20 minutes, no 30-day promise, the password in one question
   }
   assert.ok(by['index.html'].includes('Ihre Passwörter brauche ich nicht.') && by['en/index.html'].includes("I don't need your passwords."));
   assert.ok(by['index.html'].includes('Gespräch, 30 Minuten</h4>') && by['index.html'].includes('Das Erstgespräch dauert 30 Minuten und ist kostenlos.'));
-  for (const f of ['launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html', 'ki-antwortentwuerfe/index.html', 'website-one-pager/index.html']) assert.ok(by[f].includes('Kostenloses Erstgespräch, 30 Minuten.'), f);
+  for (const f of ['launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html', 'ki-antwortentwuerfe/index.html', 'website-one-pager/index.html']) assert.ok(by[f].includes('Kostenloses Erstgespräch, 30 Minuten</h3>'), f);
 });
 
 test('5) 6) in the browser: a click on a picture, a card, the steps or a small figure does nothing, the arrow stays, the mascots jump', async () => {
@@ -52,7 +52,7 @@ test('5) 6) in the browser: a click on a picture, a card, the steps or a small f
       const page = await br.newPage({ viewport: { width, height: 864 } });
       await page.goto(srv.url + url, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
-      for (const sel of url === '/' ? ['.h9__photo', '.sv__list', '.ll__list', '.kib__pic', '.voice', '.steps', '.rely', '.acc'] : ['.kidemo__grid']) {
+      for (const sel of url === '/' ? ['.h9__photo', '.sv__result', '.ll__list', '.kib__text', '.voice', '.steps', '.rely', '.acc'] : ['.kidemo__grid']) {
         const el = page.locator(sel).first();
         await el.scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);

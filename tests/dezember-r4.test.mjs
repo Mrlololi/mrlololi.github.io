@@ -11,7 +11,7 @@ import { pages } from '../src/build.mjs';
 import { briefMail } from '../assets/js/pure.js';
 
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
-const form = (f) => { const h = by[f]; return h.slice(h.indexOf('<form class="contact__form'), h.indexOf('</form>')); };
+const form = (f) => { const h = by[f]; const i = h.indexOf('<form class="contact__form'); return h.slice(i, h.indexOf('</form>', i)); };
 const js = readFileSync(new URL('../assets/js/contact.js', import.meta.url), 'utf8');
 const frame = (t) => ({ ...t.s4.contact, subject: 's' });
 const sentence = (t, choices) => briefMail(frame(t), choices).body.split('\n\n')[1];
@@ -25,9 +25,9 @@ test('required are only name, e-mail and one sentence; everything else folds int
     assert.ok(more.includes('<summary class="cf-more__sum">Mehr Details (freiwillig)</summary>'), f);
     for (const id of ['brief-what', 'brief-via', 'brief-issue', 'brief-start', 'cf-paket', 'cf-termin', 'cf-gefunden']) assert.ok(more.includes(`id="${id}"`), `${f} ${id}`);
   }
-  // 23.12.2026: the pages about courses and small websites ask their own question, with the same field.
+  // 23.12.2026: the pages about spam, KI, courses and small websites ask their own question, with the same field.
   for (const [f, ask] of [['index.html', de.s4.contact.form.text], ['launch-technik/index.html', de.s4.contact.form.text], ...de.services.pages.filter((p) => p.formText).map((p) => [`${p.path.slice(1)}index.html`, p.formText])]) assert.ok(form(f).includes(`<label for="cf-text">${ask}</label>`), f);
-  assert.deepEqual(de.services.pages.filter((p) => p.formText).map((p) => p.key), ['kurse', 'website']);
+  assert.deepEqual(de.services.pages.filter((p) => p.formText).map((p) => p.key), ['spam', 'ki', 'kurse', 'website']);
   // Design v7 Stage 4 (UX-07): the preview sits cleanly inside «Mehr Details (freiwillig)».
   assert.ok(form('index.html').includes('<div class="brief__preview">\n<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an</p>'));
   assert.ok(js.includes("if (key === 'text') return v ? '' : f.dataset.errText;"));

@@ -92,3 +92,23 @@ test('cards that are no links do not look like links: no pointer, no hover on se
     for (const m of css.matchAll(/([^{}]+)\{[^}]*cursor: pointer/g)) assert.match(m[1], /summary/, `${f}: ${m[1].trim()}`);
   }
 });
+
+test('second reading (23.12.2026): five services stay short on phones, the tools are named, words do not look like buttons', () => {
+  for (const [f, t] of [['index.html', de], ['en/index.html', en]]) {
+    const h = by[f];
+    // The five lists are open in the HTML (no JS, computers) and fold on phones by the small script right after the cards.
+    assert.equal((h.match(/<details class="sv__does sv__fold" open><summary class="sv__k">/g) || []).length, 5, f);
+    assert.equal((h.match(/querySelectorAll\('\.sv__fold'\)/g) || []).length, 2, f);
+    const box = h.slice(h.indexOf('<div class="svt">'), h.indexOf('</dl>', h.indexOf('<div class="svt">')));
+    for (const x of ['Leadpages', 'ActiveCampaign', 'Zapier', 'Make', 'Stripe', 'Quaderno', 'GoHighLevel', 'Zoom']) assert.ok(box.includes(x), `${f}: ${x}`);
+    // The number can be read beside Quick-Fix and in the first answer; the structured data has it as text.
+    assert.ok(h.includes(`<span>${t.v10.services.quick.call} <span class="tel__n">${config.phone}</span></span></a>`), f);
+    assert.ok(JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity[0].acceptedAnswer.text.includes(config.phone), f);
+    // KI: words and one link, no drawn buttons.
+    assert.ok(!h.slice(h.indexOf('id="ki"'), h.indexOf('id="vor-ort"')).includes('<svg class="pv"'), f);
+  }
+  const main = readFileSync(new URL('../assets/css/main.css', import.meta.url), 'utf8');
+  for (const [css, sel] of [[main, '.ref__tools'], [readFileSync(new URL('../assets/css/musterbericht.css', import.meta.url), 'utf8'), '.mb-chip']]) assert.ok(!new RegExp(`\\${sel} \\{[^}]*border`).test(css), sel);
+  // Austrian quotation marks on the German pages, no «…».
+  for (const [f, x] of files) assert.ok(!/[«»]/.test(x), f);
+});

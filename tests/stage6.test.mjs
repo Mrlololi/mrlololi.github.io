@@ -116,7 +116,7 @@ test('services on home (v10.1): Launch-Setup, Generalprobe, Quick-Fix in the ord
 });
 
 test('«Nicht sicher, was passt?» once, under the offers; two quotes with their names (v9)', () => {
-  assert.equal(deHome.split('Nicht sicher, was passt? Erzählen Sie es mir in 30 Minuten, kostenlos.').length - 1, 1);
+  assert.equal(deHome.split('Nicht sicher, was passt?').length - 1, 1);
   assert.ok(!deHome.includes('class="ctastrip"'));
   const refs = deHome.slice(deHome.indexOf('id="references"'), deHome.indexOf('id="about"'));
   assert.deepEqual([...refs.matchAll(/<li class="voice card voice--(\w+)">/g)].map((m) => m[1]), ['claudia', 'alex']);

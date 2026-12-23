@@ -130,8 +130,8 @@ export function llmsTxt(config) {
 ## Leistungen und Preise
 - [Launch-Setup (ab 2.000 €)](${u('/launch-technik/')}): Die Technik für einen Kurs-Launch, eingerichtet und einmal komplett durchgetestet: Anmeldeseite, Formular, E-Mails, Zahlung, Rechnung und Kurszugang. Ab 2.000 € für einen Kurs mit einem Preis; Raten und Webinar kommen dazu.
 - [Launch-Generalprobe (ab 490 €)](${u('/launch-technik/')}): Kompletter Testkauf vor dem Kurs-Launch mit schriftlichem Protokoll nach Priorität und 45 Minuten Gespräch. ${de.s4.starter.checkCredit} Beispiel: [Beispiel-Protokoll öffnen](${u('/musterbericht/technik-check/')}).
-- [Quick-Fix (Preis vor dem Start)](${u('/launch-technik/#launch-tag')}): Hilfe, während der Launch läuft. Launch-Tag nach Reservierung, sonst am selben Tag, wenn frei.
-- [Kleine Reparatur: E-Mails landen im Spam? SPF, DKIM und DMARC einrichten (Preis vor dem Start)](${u('/e-mails-landen-im-spam/')}): Ein klar umrissener Fehler in den E-Mail-Einstellungen, behoben und getestet.
+- [Quick-Fix (Preis auf Anfrage)](${u('/launch-technik/#launch-tag')}): Hilfe, während der Launch läuft. Launch-Tag nach Reservierung, sonst am selben Tag, wenn frei.
+- [Kleine Reparatur: E-Mails landen im Spam? SPF, DKIM und DMARC einrichten (Preis auf Anfrage)](${u('/e-mails-landen-im-spam/')}): Ein klar umrissener Fehler in den E-Mail-Einstellungen, behoben und getestet.
 - [ActiveCampaign einrichten und betreuen](${u('/activecampaign-einrichten/')}): Automationen, Listen, Tags und Übergaben für Online-Kurse.
 - [KI-Antwortentwürfe für den Kundenservice (Preis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Antwortentwürfe für wiederkehrende Fragen, das Team prüft und sendet jede Mail selbst.
 - [Kursanmeldung online (ab 990 €)](${u('/kursanmeldung/')}): Für Kurse vor Ort (Werkstatt, Yoga, Hundeschule, Kochkurs): Termin und Platz wählen, zahlen, Bestätigung bekommen, eingerichtet in der bestehenden Website. Bis zu fünf Kurse.

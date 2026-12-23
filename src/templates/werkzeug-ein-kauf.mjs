@@ -24,7 +24,7 @@ function panel(E, k) {
   const link = k.testLink ? ` ${esc(k.testLink.lead)} <a href="${k.testLink.href}">${esc(k.testLink.text)}</a>.` : '';
   return `<section class="ek-panel" id="${k.id}" data-entry="${k.id}" aria-labelledby="ek-${k.id}-h">
 <p class="ek-panel__step"><span class="ek-panel__nr">${k.nr}</span> ${esc(k.titel)}</p>
-<h3 id="ek-${k.id}-h">«${esc(k.kaeuferinSatz)}»</h3>
+<h3 id="ek-${k.id}-h">„${esc(k.kaeuferinSatz)}“</h3>
 <p class="ek-panel__label"><span class="label label--lav">${esc(E.tag)}</span></p>
 <dl class="ek-panel__rows">
 <dt>${esc(R.sieht)}</dt><dd>${esc(k.kaeuferinSieht)}</dd>

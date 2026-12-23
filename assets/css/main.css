@@ -506,7 +506,7 @@ html:not(.js) .mascot-btn { display: none; }
 .step { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-4); align-items: start; background: none; border: 0; padding: 0; }
 .step__n {
   position: relative; z-index: 1; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin-bottom: var(--space-2);
-  border-radius: 14px; background: var(--pink); border: 2px solid var(--ink);
+  border-radius: var(--radius-pill); background: var(--pink);
   font-family: var(--font-display); font-weight: 750; font-size: 1.25rem; line-height: 1; transition: background-color 0.35s ease;
 }
 .step:nth-child(2) .step__n { background: var(--blue); }
@@ -1117,7 +1117,9 @@ html:not(.js) .kisteps, html:not(.js) .kidemo__controls, html:not(.js) .kidemo__
 .kidemo__approve.is-done { background: #3F7531; border-color: #3F7531; }
 .kidemo__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .kidemo__controls .loopctl { margin: 0; }
-.kidemo__bg summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; cursor: pointer; }
+.kidemo__bg summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-weight: 700; cursor: pointer; }
+.kidemo__bg summary::after { content: "+"; color: var(--lav-ink); font-size: 1.5em; line-height: 1; }
+.kidemo__bg[open] summary::after { content: "\2212"; }
 .kidemo__system { color: var(--ink-soft); max-width: var(--measure); }
 .kidemo__all a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
 /* Frames: 0 = the mail alone, 1 = the marks, 2 = the draft. Hidden parts keep their space. */
@@ -1220,8 +1222,7 @@ html:not(.js) .calc__fields { display: none; }
 /* Prices: «Vor dem nächsten Launch» sits on the top border, so names and prices share one line. */
 .item--check .item__badge { position: absolute; top: 0; left: var(--space-5); transform: translateY(-50%); z-index: 2; margin: 0; background: var(--pink-tint); color: var(--pink-ink); border: 1px solid var(--pink-ink); }
 .notdo-line { max-width: var(--content); font-size: var(--step--1); color: var(--ink); }
-.ref__tools { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.ref__tools li { padding: 0.1rem 0.6rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: var(--step--1); font-weight: 700; }
+.ref__tools { font-size: var(--step--1); line-height: 1.5; } /* 23.12.2026: words, not pills: nothing here can be pressed */
 .ref__honest, .ref__line { font-size: var(--step--1); color: var(--ink-soft); }
 .projects__also { margin-top: var(--space-4); }
 .projects__also a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
@@ -1374,6 +1375,7 @@ html:not(.js) .calc__fields { display: none; }
 .contact__done:focus { outline: none; }
 .contact__done:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .contact__done .mscene { flex: none; }
+@media (max-width: 599.98px) { .contact__done { flex-direction: column; align-items: flex-start; gap: var(--space-2); font-size: var(--step-0); } }
 .contact__done .mscene .mascot { width: 4.5rem; height: auto; overflow: visible; }
 @media (prefers-reduced-motion: no-preference) {
   .contact__done:not([hidden]) { animation: fade-in 0.4s ease-out both; }
@@ -1674,7 +1676,6 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
 
 /* 5. Reference tool marquee (Claudia & Alexandra subgrid layout consolidated above) */
 .ref:not(.ref--scroll) .ref__head { min-height: 2.25rem; }
-.ref__tools { flex-wrap: wrap; } /* Iva 14.12.2026: static tags, no marquee */
 
 /* 6. Below tariffs: plain small print (v8.3: no access line, no promise) */
 .tariff__foot { width: 100%; max-width: none; margin-inline: 0; padding: var(--space-2) 0 0; border-radius: 0; background: transparent; border: 0; display: grid; gap: var(--space-2); justify-items: start; text-align: left; }

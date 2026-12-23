@@ -39,7 +39,7 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
     const ctx = { t, other, config: cfg, ratgeber, qualitaet };
     out.push({
       file: fileFor(t.paths.home),
-      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, css: homeCss, ld: [faqLd(homeFaq(t), t.lang)] }, main: home(t, cfg) }),
+      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, css: homeCss, ld: [faqLd(homeFaq(t, cfg), t.lang)] }, main: home(t, cfg) }),
     });
     out.push({
       file: fileFor(t.paths.legal),

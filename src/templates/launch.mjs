@@ -13,12 +13,15 @@ const PHONE = icon('phone', { size: 20 });
 const points = (items) => `<ul class="sv__list" role="list">${items.map((x) => `<li>${prose(x)}</li>`).join('')}</ul>`;
 const list = (title, items) => `<div class="sv__does"><h4 class="sv__k">${esc(title)}</h4>
 ${points(items)}</div>`;
-// The two local services have their own pages, so on phones their list folds (FOLD opens it on wider windows, before paint).
-const fold = (title, items) => `<details class="sv__does sv__fold"><summary class="sv__k">${esc(title)}</summary>
+// On the home page the list folds on phones, so five services stay easy to compare there; from tablets on it is open. The HTML
+// is open (also without JS), FOLD closes it on phones right after the cards, before they are painted.
+const fold = (title, items) => `<details class="sv__does sv__fold" open><summary class="sv__k">${esc(title)}</summary>
 ${points(items)}</details>`;
 const FOLD = `<script>(()=>{const m=matchMedia('(min-width: 768px)'),d=[...document.querySelectorAll('.sv__fold')],s=()=>d.forEach(x=>{const h=x.firstElementChild;x.open=m.matches;if(m.matches){h.tabIndex=-1;h.setAttribute('aria-disabled','true')}else{h.removeAttribute('tabindex');h.removeAttribute('aria-disabled')}});s();m.addEventListener('change',s)})()</script>`;
-// The finished flow, drawn: four parts done, one line down. A picture in the free place of the first card (three cards side by side only).
-const flow = (names) => `<div class="svf" aria-hidden="true">${names.map((x) => `<span class="svf__n">${TICK}${esc(x)}</span>`).join('')}</div>`;
+// «Womit ich arbeite» (Iva 23.12.2026: «что я использую в лончах»): part by part, in the free place of the first card. Three cards
+// side by side only; on phones and tablets the line of days right below names the tools.
+const tools = (title, rows) => `<div class="svt"><p class="sv__k">${esc(title)}</p>
+<dl>${rows.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl></div>`;
 const gets = (title, text) => `<p class="sv__gets"><strong class="sv__k">${esc(title)}</strong> ${prose(text)}</p>`;
 // An amount in the display font with what it covers under it; Quick-Fix has no amount, only the sentence.
 // full: from tablets on the third column says it («Preis»); on phones that column is folded, so the line stays under the amount.
@@ -53,14 +56,12 @@ export function launchCards(t, config, { full = false, href, more = '' } = {}) {
   const card = (id) => {
     const c = v[id];
     const it = pk[id];
-    const extra = id === 'launch' ? `${gets(v.gets, c.gets)}${full ? '' : `\n${flow(t.hero.flow.nodes)}`}`
+    const extra = id === 'launch' ? `${gets(v.gets, c.gets)}${full ? '' : `\n${tools(v.tools, c.tools)}`}`
       : id === 'check' ? `${gets(v.gets, c.gets)}\n${reportTile(config, c)}`
         : `<dl class="sv__ways">${c.ways.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${fill(esc(x), { hours })}</dd></div>`).join('')}</dl>`;
     const links = id !== 'quick' ? (more && !full ? `<a class="text-link" href="${esc(more)}${id === 'check' ? '#pkg-check' : ''}">${esc(c.more)}</a>` : '')
-      : `<a class="text-link sv__call" href="${telHref(config)}">${PHONE}${esc(c.call)}</a>`;
-    // Launch-Setup: the last fact of the page /launch-technik/ («Danach») leads to the third card.
-    const text = id === 'launch' && !full ? c.full.at(-1)[1] : c.small;
-    const small = !text ? '' : `<p class="sv__small">${prose(text)}${c.smallLink ? ` <a href="${esc(`${href.path}?paket=klein${href.hash}`)}">${esc(c.smallLink)}</a>` : ''}</p>`;
+      : `<a class="text-link sv__call" href="${telHref(config)}">${PHONE}<span>${esc(c.call)} <span class="tel__n">${esc(config.phone)}</span></span></a>`;
+    const small = `<p class="sv__small">${prose(c.small)}${c.smallLink ? ` <a href="${esc(`${href.path}?paket=klein${href.hash}`)}">${esc(c.smallLink)}</a>` : ''}</p>`;
     const actions = `<div class="sv__actions">${ask(href, id, c.button)}${links}</div>`;
     // full: three columns that do not know each other's heights; home: rows that line up over the three cards (subgrid).
     const col = full ? ['<div class="sv__col">', '</div>\n<div class="sv__col">', '</div>'] : ['', '', ''];
@@ -70,7 +71,7 @@ ${col[0]}<div class="sv__head"><p class="sv__time">${esc(c.time)}</p>${full ? ''
 <p class="sv__line2">${esc(c.sub)}</p></div>
 <div class="sv__cost">${price(it, full)}</div>
 <p class="sv__result">${prose(c.result)}</p>
-${full ? `${actions}\n${small}` : ''}${full ? col[1] : '<div class="sv__body">'}${list(v.does, c.does)}
+${full ? `${actions}\n${small}` : ''}${full ? `${col[1]}${list(v.does, c.does)}` : `<div class="sv__body">${fold(v.does, c.does)}`}
 <div class="sv__extra">${extra}</div>
 ${full ? '' : '</div>\n'}${full ? `${col[2]}\n${facts(v.facts, c.full)}` : `${actions}\n${small}`}
 </li>`;
@@ -78,7 +79,8 @@ ${full ? '' : '</div>\n'}${full ? `${col[2]}\n${facts(v.facts, c.full)}` : `${ac
   return `<div class="svs${full ? ' svs--full' : ''}">${full ? '' : `\n${BRIDGE}`}
 <ul class="svs__list" role="list">
 ${['launch', 'check', 'quick'].map(card).join('\n')}
-</ul>${full ? `\n${FOLD}` : ''}
+</ul>
+${FOLD}
 </div>`;
 }
 

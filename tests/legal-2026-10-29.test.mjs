@@ -27,12 +27,16 @@ test('phone directly under the e-mail on both legal pages, as a tel: link', () =
 // stands in every contact block too, always as the same link; the hours and the structured data: tests/v10.test.mjs.
 test('phone: in the Impressum and in the contact blocks, the same link everywhere, never as plain text', () => {
   for (const { file, html: h } of all) {
-    // v10.1: once more in the hidden note of the form («läuft gerade»), and «Jetzt anrufen» beside Quick-Fix (words, no number).
-    const links = h.match(/<a href="tel:[^>]*>[^<]*<\/a>/g) || [];
-    assert.equal(links.length, h.includes('id="contact-form"') ? 2 : LEGAL.includes(file) ? 1 : 0, file);
-    assert.equal((h.match(/<a class="text-link sv__call" href="tel:\+4367763461404">/g) || []).length, h.includes('id="pkg-quick"') ? 1 : 0, file);
+    // v10.1: once more in the hidden note of the form («läuft gerade»), in the first answer of the home page and beside Quick-Fix
+    // (with the number, so it can be read on a computer too).
+    const page = h.replace(/<script[\s\S]*?<\/script>/g, '');
+    const links = (page.match(/<a (?:class="tel__n" )?href="tel:[^>]*>[^<]*<\/a>/g) || []).map((a) => a.replace('class="tel__n" ', ''));
+    const faq = h.includes('class="faq10"') ? 1 : 0;
+    const quick = h.includes('id="pkg-quick"') ? 1 : 0;
+    assert.equal(links.length, h.includes('id="contact-form"') ? 2 + faq : LEGAL.includes(file) ? 1 : 0, file);
+    assert.equal((h.match(/<a class="text-link sv__call" href="tel:\+4367763461404">/g) || []).length, quick, file);
     for (const a of links) assert.equal(a, '<a href="tel:+4367763461404">+43 677 634 614 04</a>', file);
-    assert.equal((h.match(/677 634/g) || []).length, links.length, file);
+    assert.equal((page.match(/677 634/g) || []).length, links.length + quick, file);
   }
 });
 

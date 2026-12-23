@@ -23,7 +23,7 @@ test('1. /launch-technik/ (v10.1): the three services in full, each with its but
 
 test('1. ActiveCampaign: small repair + Generalprobe; spam: Generalprobe only (no self-sell); KI, course booking and website: one link, to the example on the page', () => {
   const ac = door(by['activecampaign-einrichten/index.html']);
-  assert.ok(before(ac, 'Ein klares Problem? Kleine Reparatur, den Preis erfahren Sie vorher.', 'Hakt es an mehreren Stellen? Launch-Generalprobe, ab 490 €.'));
+  assert.ok(before(ac, 'Ein klares Problem? Den Preis erfahren Sie vorher. <a class="text-link" href="/activecampaign-einrichten/?paket=klein#svc-form">Kleine Reparatur anfragen</a>', 'Hakt es an mehreren Stellen? Launch-Generalprobe, ab 490 €.'));
   const pkg = (f) => by[f].slice(by[f].indexOf('<ul class="svc-pkgs"'), by[f].indexOf('<div class="fine svc-fine">'));
   assert.equal(pkg('activecampaign-einrichten/index.html').split(`href="${R}"`).length - 1, 1, 'the report once, in the package card (v9 polish)');
   const sp = door(by['e-mails-landen-im-spam/index.html']);

@@ -101,7 +101,7 @@ ${badges}
 
 // One case card for every page (Iva 16.12.2026): label + logo, title, link, screenshot, quote with the name and one result
 // line, then the text, the tools and the year. The parts are grid areas (main.css), so nothing variable pushes them.
-const caseCard = ({ cls, label, logo, title, link, shots = '', quote: q, result = '', info = '', tools, honest }) => `<article class="svc-case ${cls} card">
+const caseCard = ({ cls, label, logo, title, link, shots = '', quote: q, result = '', info = '', tools, toolsLabel, honest }) => `<article class="svc-case ${cls} card">
 <div class="svc-case__head">
 <div class="ref__head"><span class="label label--lav">${esc(label)}</span>${logo}</div>
 <h3>${esc(title)}</h3>
@@ -116,7 +116,7 @@ ${q}${result ? `
 </div>
 <div class="svc-case__info">
 ${info}
-<ul class="ref__tools" role="list">${tools.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<p class="ref__tools"><strong>${esc(toolsLabel)}:</strong> ${esc(tools.join(', '))}</p>
 <p class="ref__honest">${esc(honest)}</p>
 </div>
 </article>`;
@@ -125,7 +125,7 @@ function example(t, config, s, live) {
   if (s.example === 'case2') {
     // Referenz Claudia (25.11.2026): the full case on /launch-technik/, the short card on /activecampaign-einrichten/.
     const c = t.refs.case2;
-    const base = { label: c.tag, logo: claudiaLogo(c), title: c.title, link: extLink(config.case2_url, esc(c.domain), t, { cls: 'ref__site' }), tools: c.tools, honest: c.honest };
+    const base = { label: c.tag, logo: claudiaLogo(c), title: c.title, link: extLink(config.case2_url, esc(c.domain), t, { cls: 'ref__site' }), tools: c.tools, toolsLabel: t.v10.line.tools, honest: c.honest };
     if (s.key !== 'launch') return caseCard({ ...base, cls: 'svc-case--short', quote: claudiaQuote(t, c, c.acQuote) });
     return caseCard({
       ...base,
@@ -150,6 +150,7 @@ function example(t, config, s, live) {
       result: c.result,
       info: `<p>${esc(c.also)}</p>`,
       tools: c.tools,
+      toolsLabel: t.v10.day.extra[0].replace(':', ''),
       honest: c.honest,
     });
   }
@@ -177,7 +178,7 @@ function door(t, config, s) {
   if (!s.door || s.door === 'example' || !report) return '';
   const launch = t.services.pages.find((x) => x.key === 'launch').path;
   return `<div class="svc-door">
-${s.door === 'quickcheck' ? `<p>${esc(D.small)}</p>\n` : ''}<p>${esc(D.several)}</p>
+${s.door === 'quickcheck' ? `<p>${esc(D.small[0])} <a class="text-link" href="${esc(s.path)}?paket=klein#svc-form">${esc(D.small[1])}</a></p>\n` : ''}<p>${esc(D.several)}</p>
 <p>${esc(D.hurry[0])} <a class="text-link" href="${launch}#pkg-quick">${esc(D.hurry[1])}</a></p>${s.door === 'quickcheck' ? '' : `
 <p class="svc-door__links"><a class="text-link" href="${esc(report)}">${esc(D.report)}</a></p>`}
 </div>`;
@@ -245,7 +246,7 @@ ${li(bullets)}` : ''}${one ? extra : ''}${it.id === 'check' ? `
 <p>${esc(t.pricing.smallPrint)} ${esc(t.pricing.reverse)}</p>${s.key === 'launch' ? `
 <p>${esc(t.s6.b.notDo)}</p>` : ''}
 </div>`;
-  const steps = s.steps.map(([title, line], i) => `<li class="svc-step card card--row"><span class="svc-step__n" aria-hidden="true">${i + 1}</span><div class="svc-step__body"><h3>${esc(title)}</h3><p>${esc(line)}</p></div></li>`).join('\n');
+  const steps = s.steps.map(([title, line], i) => `<li class="svc-step card card--row"><span class="svc-step__n" aria-hidden="true">${i + 1}</span><div class="svc-step__body"><h3>${esc(title.replace(/\.$/, ''))}</h3><p>${esc(line)}</p></div></li>`).join('\n');
   // The questions: one card per group with its own heading (pages with six questions), else one card.
   const ask = ([q, a]) => `<details class="faq__item svc-faq__item">
 <summary>${esc(q)}</summary>

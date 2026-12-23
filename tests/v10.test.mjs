@@ -52,7 +52,7 @@ test('headings: widths in em, never in ch (the «0» of the fallback is narrower
 });
 
 test('EN says what DE says: working day, someone else, first the mail and then the draft', () => {
-  assert.ok(by['launch-technik/index.html'].includes('Außerhalb des Zeitfensters antworte ich am nächsten Werktag.') && by['en/course-launch-tech/index.html'].includes('Outside the slot I reply on the next working day.'));
+  assert.ok(by['launch-technik/index.html'].includes('Außerhalb des Zeitfensters antworte ich in der Regel am nächsten Werktag.') && by['en/course-launch-tech/index.html'].includes('Outside the slot I usually reply on the next working day.'));
   assert.ok(by['en/course-launch-tech/index.html'].includes('Someone else can carry on with it too.'));
   assert.ok(by['ki-antwortentwuerfe/index.html'].includes('Zuerst die Kundenmail, dann der Entwurf.') && by['en/ai-reply-drafts/index.html'].includes('First the customer email, then the draft.'));
 });

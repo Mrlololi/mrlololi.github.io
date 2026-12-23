@@ -16,9 +16,9 @@ const all = Object.values(by).map(text).join('\n');
 const HOLIDAY = 'Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.';
 
 test('1. frequency words: the brief\'s new sentences in, the old ones out (DE, EN twins)', () => {
-  for (const s of ['Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.', 'Und niemand weiß genau, wo das Problem liegt.', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.', 'Jeder dieser Fehler fällt erst auf, wenn sich jemand bei Ihnen meldet.', 'Solche Stolpersteine findet eine Launch-Generalprobe.', 'für die erwartbaren Fragen']) assert.ok(all.includes(s), s);
+  for (const s of ['Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.', 'und niemand weiß genau, wo.', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.', 'Sie merken es erst, wenn sich jemand bei Ihnen meldet.', 'Solche Stolpersteine findet eine Launch-Generalprobe.', 'für die erwartbaren Fragen']) assert.ok(all.includes(s), s);
   for (const s of ['oft hakt', 'am häufigsten gefragt', 'Quick-Fixes oft', 'Oft weiß niemand', 'Fast alle Projekte', 'kostet Anmeldungen, Umsatz oder Nerven', 'typische Stolpersteine', 'häufigsten Fragen', 'kommt sie im Posteingang an']) assert.ok(!all.includes(s), s);
-  for (const s of ['Tell me when it needs to be ready. You get the date before you agree.', 'And nobody knows exactly where the problem is.', 'Yes. I work remotely for clients in Austria, Germany and Switzerland.', 'Each of these failures only shows up when a customer writes to you.']) assert.ok(all.includes(s), s);
+  for (const s of ['Tell me when it needs to be ready. You get the date before you agree.', 'and nobody knows exactly where.', 'Yes. I work remotely for clients in Austria, Germany and Switzerland.', 'You only notice when a customer writes to you.']) assert.ok(all.includes(s), s);
 });
 
 test('1. Wortfilter: frequency words on every page, inflected forms listed; the allow-list holds at most 2 phrases', () => {
@@ -92,7 +92,7 @@ test('5. Musterbericht: fixed-price block without hours or 45 €, «nur zwei Be
 });
 
 test('8. Datenschutz #post «Empfänger»: Google named as the tool for mailbox and files (DE, EN)', () => {
-  assert.ok(by['datenschutz/index.html'].includes('<strong>Empfänger:</strong> Google für mein Postfach und meine Dateiablage (Gmail, Google Drive; Google Ireland Ltd.), GitHub für einen Entwurf (siehe «Hosting») und die Post für die Zustellung. Sonst gebe ich nichts weiter.'));
+  assert.ok(by['datenschutz/index.html'].includes('<strong>Empfänger:</strong> Google für mein Postfach und meine Dateiablage (Gmail, Google Drive; Google Ireland Ltd.), GitHub für einen Entwurf (siehe „Hosting“) und die Post für die Zustellung. Sonst gebe ich nichts weiter.'));
   assert.ok(by['en/privacy/index.html'].includes('<strong>Recipients:</strong> Google for my mailbox and file storage (Gmail, Google Drive; Google Ireland Ltd.), GitHub for a draft (see “Hosting”) and the postal service for delivery. I pass on nothing else.'));
   assert.ok(!all.includes('die als Auftragsverarbeiter für mich tätig sind: Google'));
 });

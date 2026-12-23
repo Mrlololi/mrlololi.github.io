@@ -2,11 +2,10 @@
 // the three launch services in the order of a launch, the launch as a line of days with the tools, KI, courses on site, the
 // two quotes, about, six steps, seven questions, the form. No section «Zum Ausprobieren» any more: one example stands in
 // the card it belongs to. The page before: src/_alt/v10/.
-import { esc, prose, accent, fill, headline, extLink, holiday, hoursText } from './util.mjs';
+import { esc, prose, accent, fill, headline, extLink, holiday, hoursText, telHref } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
-import { preview } from './previews.mjs';
 import { launchCards, launchLine, localCards } from './launch.mjs';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
@@ -106,9 +105,8 @@ function launchStops(t) {
 ${launchLine(t)}
 <p class="ll__more">${esc(L.more)} ${['spam', 'activecampaign'].map((k) => `<a class="text-link" href="${pageOf(t, k)}">${esc(t.services.pages.find((x) => x.key === k).short)}</a>`).join(' ')}</p>
 <div class="kib card" id="ki">
-<div class="kib__pic">${preview({ key: 'ki', alt: K.alt, draw: K.draw })}</div>
-<div class="kib__text">
 <h3 class="kib__title">${accent(K.h3)}</h3>
+<div class="kib__text">
 <p>${esc(K.text)}</p>
 <p><a class="text-link" href="${pageOf(t, 'ki')}">${esc(K.link)}</a></p>
 </div>
@@ -217,7 +215,6 @@ ${icon(STEP_ICONS[k][i], { size: 40, inline: true }).replace('class="i ', 'class
 </ol></div>
 </div>`).join('\n')}
 </div>
-<p class="svs__else">${esc(P.hurry[0])} <a class="text-link" href="#pkg-quick">${esc(P.hurry[1])}</a></p>
 </div>
 </section>`;
 }
@@ -228,9 +225,10 @@ ${icon(STEP_ICONS[k][i], { size: 40, inline: true }).replace('class="i ', 'class
 const FAQ_WIDE = `<script>(()=>{const m=matchMedia('(min-width: 900px)'),d=[...document.querySelectorAll('.faq10 details')],s=()=>d.forEach((x,i)=>{const h=x.firstElementChild;x.open=m.matches||i===0;if(m.matches){h.tabIndex=-1;h.setAttribute('aria-disabled','true')}else{h.removeAttribute('tabindex');h.removeAttribute('aria-disabled')}});s();m.addEventListener('change',s)})()</script>`;
 function faq(t, config) {
   const hours = hoursText(t, config);
+  const phone = `<a class="tel__n" href="${telHref(config)}">${esc(config.phone)}</a>`;
   const item = ([q, a, ico], n) => `<details class="faq10__item" id="faq-${n + 1}"${n === 0 ? ' open' : ''}>
 <summary>${icon(ico, { size: 32 })}<span>${esc(q)}</span></summary>
-<div class="faq10__a"><p>${fill(prose(a), { hours })}</p></div>
+<div class="faq10__a"><p>${fill(prose(a), { hours, phone })}</p></div>
 </details>`;
   const pic = (x) => `srcset="/assets/img/avatar-88.${x} 1x, /assets/img/avatar-128.${x} 2x"`;
   return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
@@ -253,7 +251,7 @@ ${FAQ_WIDE}
 }
 
 // The questions as plain text for the structured data (the same words as on the page).
-export const homeFaq = (t) => t.v10.faq.map(([q, a]) => [q, fill(a, { hours: t.contact.phone.hours })]);
+export const homeFaq = (t, config) => t.v10.faq.map(([q, a]) => [q, fill(a, { hours: t.contact.phone.hours, phone: config.phone })]);
 
 export function home(t, config) {
   return withEdges([

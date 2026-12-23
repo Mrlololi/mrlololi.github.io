@@ -35,7 +35,7 @@ test('every panel: the label line, the buyer sentence as title, the invented mai
     const s = html.split(`<section class="ek-panel" id="${k.id}"`)[1].split('</section>')[0];
     // R3 (December release): the short tag per panel; the full label once on top and once at the end.
     assert.ok(s.includes('<p class="ek-panel__label"><span class="label label--lav">Beispiel</span></p>') && !s.includes(de.einKauf.label), k.id);
-    assert.ok(s.includes(`«${k.kaeuferinSatz}»`), k.id);
+    assert.ok(s.includes(`„${k.kaeuferinSatz}“`), k.id);
     assert.ok(s.includes('<figcaption class="label label--peach">erfundene Nachricht</figcaption>'), k.id);
     assert.ok(!s.includes(de.einKauf.rows.notfall), `${k.id}: «Was Sie in dem Moment tun» hidden until notfallId is set`);
     assert.deepEqual(k.flags, ['beispiel']);
