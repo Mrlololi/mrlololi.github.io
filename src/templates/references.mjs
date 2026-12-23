@@ -120,33 +120,3 @@ ${config.case_study ? study(t, config.case_study) : ''}
 </div>
 </section>`;
 }
-
-// R5 «Zum Ausprobieren» (docs/PROMPT_R5_Zum_Ausprobieren_2026-11-25.md): three clickable cards in a row on desktop
-// (stacked on phones), each with a static preview in the existing CSS browser frame. «Weitere Projekte» below.
-export function projects(t, config) {
-  const p = t.s6.projects;
-  const sizes = '(min-width: 900px) 22rem, 92vw';
-  const card = (it) => {
-    const href = it.external ? `${config.projects_url}${it.path}` : it.href;
-    const ext = it.external ? ` target="_blank" rel="noopener"` : '';
-    const sr = it.external ? `<span class="sr-only"> ${esc(t.ui.newTab)}</span>` : '';
-    const pic = `<div class="browser"><div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(it.bar)}</span></div><div class="browser__view"><picture><source type="image/avif" srcset="/assets/img/${it.img}-400.avif 400w, /assets/img/${it.img}-800.avif 800w" sizes="${sizes}"><source type="image/webp" srcset="/assets/img/${it.img}-400.webp 400w, /assets/img/${it.img}-800.webp 800w" sizes="${sizes}"><img src="/assets/img/${it.img}-400.jpg" srcset="/assets/img/${it.img}-400.jpg 400w, /assets/img/${it.img}-800.jpg 800w" sizes="${sizes}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async" alt="${esc(it.alt)}"></picture></div></div>`;
-    return `<li class="proj proj--try"><a class="proj__link proj__link--try card" href="${esc(href)}"${ext}>
-${pic}
-<span class="proj__name">${esc(it.name)}</span>
-<span class="proj__shows">${esc(it.text)}</span>${sr}
-</a></li>`;
-  };
-  return `<section class="section projects bg-lav edge" id="projects" aria-labelledby="projects-title">
-<div class="wrap">
-<div class="projects__head">
-<div><h2 id="projects-title" data-enter="lines">${accent(p.h2)}</h2>
-<p class="projects__line">${esc(p.line)}</p></div>
-</div>
-<ul class="projs projs--try" role="list" data-enter="stagger">
-${p.tryItems.map(card).join('\n')}
-</ul>
-<p class="projects__all projects__all--below">${extLink(config.projects_url, esc(p.all), t)}</p>
-</div>
-</section>`;
-}

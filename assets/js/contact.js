@@ -25,6 +25,7 @@ export function init() {
   f.querySelector('input[name="nojs"]')?.remove();
   f.noValidate = true;
   builder(section);
+  running(section);
   form(section);
   forPackage(section);
   preselect(section);
@@ -49,6 +50,14 @@ function preselect(section) {
   // v8.1: to the heading, just below the header (the form starts right under it).
   (section.querySelector('#svc-form') || section).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   section.querySelector('#cf-name').focus({ preventScroll: true });
+}
+
+// v10.1: «Start: läuft gerade» shows the note to call as well (the form is answered within 48 hours, too slow for that).
+function running(section) {
+  const note = section.querySelector('.contact__running');
+  const start = section.querySelector('#brief-start');
+  if (!note || !start) return;
+  start.addEventListener('change', () => { note.hidden = start.value !== note.dataset.running; });
 }
 
 // v8.2: after «Anfragen» on a package the form says what is asked («Ihre Anfrage: …»); it

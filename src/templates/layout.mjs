@@ -127,7 +127,7 @@ const navScript = '<script>(()=>{const h=document.querySelector("[data-header]")
 
 // v8.1 point 10 (Iva 15.12.2026, variant B): below 800 px the menu is a card under the header with one tile
 // per link, in the order of t.nav; from 800 px on the icons are not shown.
-const NAV_ICONS = ['sliders', 'tap', 'person', 'mail'];
+const NAV_ICONS = ['sliders', 'calendar', 'person', 'mail'];
 
 // Stage 4: variant «light» (warm white bar with blur) or «halo» (pink bar, white ring around each ball).
 function header({ t, page, isHome, variant }) {

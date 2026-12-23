@@ -13,7 +13,7 @@ export default {
 
   meta: {
     // Stage 7b-S (13.11.2026): the full name in title and description (Entwurf).
-    title: 'Technik für Kurse: Anmeldung, Zahlung, E-Mails | mrlololi',
+    title: 'Technik für Kurs-Launches und Kursbuchung | Iva Tsatskrialashvili',
     description: 'Sie geben Kurse, online oder vor Ort. Ich richte Anmeldung, Zahlung und Bestätigung ein und teste alles, bevor es losgeht. Iva Tsatskrialashvili, Graz.',
   },
   legalMeta: {
@@ -55,10 +55,10 @@ export default {
     example: 'Beispiel',
   },
 
-  // R7 (25.11.2026): «Ausprobieren», short for the R5 section «Zum Ausprobieren» (Iva 16.12.2026).
+  // v10.1 (Iva 23.12.2026): «Ablauf» instead of «Ausprobieren», the section «Zum Ausprobieren» is gone.
   nav: [
     { label: 'Leistungen', href: '#services' },
-    { label: 'Ausprobieren', href: '#projects' },
+    { label: 'Ablauf', href: '#process' },
     { label: 'Über mich', href: '#about' },
     { label: 'Kontakt', href: '#contact' },
   ],
@@ -67,14 +67,14 @@ export default {
     eyebrow: 'Für alle, die Online-Kurse anbieten, im DACH-Raum',
     h1: 'Die Technik hinter Ihrem *Kurs-Launch.*',
     // Stage 6h / Stage P (02.12.2026): the one positioning line first.
-    lead: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Ich verbinde Formular, E-Mail-Tool, Zahlung und Kursplattform, damit beim Verkaufsstart keine Anmeldung verloren geht. Feste Preise statt Stundensatz.',
+    lead: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Ich verbinde Formular, E-Mail-Tool, Zahlung und Kursplattform und teste den ganzen Weg, bevor der Verkauf startet.',
     primary: 'Kostenloses Erstgespräch anfragen',
     floatCta: 'Kostenloses Erstgespräch',
-    secondary: 'Preise ansehen',
-    micro: '30 Minuten · Antwort innerhalb von zwei Werktagen',
+    secondary: 'Leistungen ansehen',
+    micro: '30 Minuten · Antwort meist innerhalb von 48 Stunden (Mo-Fr)',
     trust: 'Aus Graz, remote im DACH-Raum · Online-Marketing seit 2023 · Gewerbe in Österreich',
     // R2 / v8 Phase 3: next to «Preise ansehen» under the primary CTA.
-    report: 'Beispiel-Protokoll ansehen',
+    report: 'Beispiel-Protokoll öffnen',
     ribbon: 'Anmeldung eingegangen · E-Mail bestätigt · Tag gesetzt · Zahlung erhalten · Zugang frei · Willkommens-Mail angekommen ·',
     flow: {"label":"Ablauf: Formular, ActiveCampaign, Zahlung, Kurs offen","nodes":["Formular","ActiveCampaign","Zahlung","Kurs offen"],"lines":["Die Anmeldung kommt herein und wird geprüft.","Kontakt und Tag werden gesetzt, die Willkommens-Mail wird verschickt.","Zahlung oder Rate wird erkannt, die Rechnung geht raus.","Der Zugang wird freigeschaltet, ohne Handarbeit."],"chip":"Hallo, ich bin Iva"},
   },
@@ -157,80 +157,90 @@ export default {
 
   pricing: {
     h2: 'Leistungen und *Preise*',
-    intro: 'Feste Preise, klarer Umfang. Ich betreue nur wenige Projekte gleichzeitig, an ein bis zwei Tagen pro Woche, und dafür mit voller Aufmerksamkeit.',
+    // v10.1 (Iva 23.12.2026): every price says «ab»; Quick-Fix is help while a launch is running and has no price on the
+    // page; what is not urgent is the «Kleine Reparatur». formName: how the package is called in the form.
     groups: [
       {
-        "title": "Zum Einstieg",
-        "items": [
+        title: 'Ihr Online-Launch',
+        items: [
           {
-            "id": "quick",
-            "name": "Quick-Fix",
-            "price": "290 € fix",
-            "when": "Den Termin nenne ich Ihnen mit dem Angebot",
-            "summary": "Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis statt Stundensatz."
+            id: 'launch',
+            name: 'Launch-Setup',
+            price: 'ab 2.000 €',
+            priceSub: 'Für einen Kurs mit einem Preis. Raten und Webinar kommen dazu.',
+            summary: 'Vor dem Verkaufsstart ist die Technik eingerichtet und einmal komplett durchgetestet: Anmeldung, E-Mails, Zahlung, Rechnung und Kurszugang.',
           },
           {
-            "id": "check",
-            "name": "Launch-Generalprobe",
-            "price": "490 € fix",
-            "summary": "Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen.",
-            "details": "Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen."
-          }
-        ]
+            id: 'check',
+            name: 'Launch-Generalprobe',
+            price: 'ab 490 €',
+            priceSub: 'Für einen Kurs und einen Weg von der Anmeldung bis in den Kurs.',
+            summary: 'Ich kaufe Ihren Kurs zur Probe, bevor es Ihre Kundschaft tut: Anmeldung, E-Mails, Zahlung, Rechnung und Kurszugang.',
+          },
+          {
+            id: 'quick',
+            name: 'Quick-Fix',
+            formName: 'Quick-Fix: Launch-Tag reservieren',
+            price: 'Den Preis nenne ich Ihnen, bevor ich anfange.',
+            priceShort: 'Preis vor dem Start',
+            summary: 'Hilfe, während Ihr Launch läuft: Zuerst suche ich einen Weg, damit Anmeldungen und Käufe weiterlaufen. Dann behebe ich die Ursache.',
+          },
+          {
+            id: 'klein',
+            name: 'Kleine Reparatur',
+            formName: 'Kleine Reparatur, eilt nicht',
+            price: 'Den Preis nenne ich Ihnen, bevor ich anfange.',
+            priceShort: 'Preis vor dem Start',
+            summary: 'Ein klar umrissener Fehler in Ihren E-Mail-Einstellungen: behoben, getestet und aufgeschrieben.',
+          },
+        ],
       },
       {
-        "title": "Projekte",
-        "items": [
+        title: 'Ihre Kurse vor Ort',
+        items: [
           {
-            "id": "launch",
-            "name": "Launch-Setup",
-            "price": "ab 2.000 €",
-            "priceSub": "Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang.",
-            "bullets": ["Landingpages und Checkout", "ActiveCampaign-Abläufe für Anmeldung, Erinnerung, Start, Onboarding und Zahlungsausfall", "Formulare mit Double-Opt-In und Tags", "Verbindungen über Zapier, Make oder Google Apps Script zu CRM und Mitgliederbereich", "Kurs-Einrichtung in Ihrem Mitgliederbereich, Zoom und Kalender"],
-            "summary": "Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert."
+            id: 'kurse',
+            name: 'Kursanmeldung online',
+            price: 'ab 990 €',
+            priceSub: 'Für bis zu fünf Kurse.',
+            summary: 'Ihre Kundschaft wählt den Termin, zahlt und bekommt sofort eine Bestätigung. Sie sehen, wer kommt.',
           },
           {
-            "id": "kurse",
-            "name": "Kursanmeldung online",
-            "price": "990 € fix",
-            "line": "Auf Ihrer jetzigen Website: Platz wählen, zahlen, Bestätigung bekommen.",
-            "summary": "Ihre Kundschaft wählt den Termin, zahlt und bekommt sofort eine Bestätigung. Sie sehen, wer kommt."
+            id: 'website',
+            name: 'Kleine Website mit Buchung',
+            price: 'ab 990 €',
+            priceSub: 'Für eine Seite mit bis zu fünf Abschnitten.',
+            summary: 'Eine Seite mit Ihrem Angebot, Ihren Bildern, Ihren Preisen und einem Buchungsknopf. Am Handy gut lesbar und auf Ihrer eigenen Domain.',
           },
-          {
-            "id": "website",
-            "name": "Kleine Website mit Buchung",
-            "price": "990 € fix",
-            "line": "Eine Seite mit Angebot, Bildern, Preisen und Buchungsknopf, auf Ihrer Domain.",
-            "summary": "Eine Seite mit Ihrem Angebot, Ihren Bildern, Ihren Preisen und einem Buchungsknopf. Am Handy gut lesbar und auf Ihrer eigenen Domain."
-          },
-          {
-            "id": "ki",
-            "name": "KI im Kundenservice",
-            "price": "Festpreis nach kurzem Gespräch",
-            "summary": "Wissensbasis aus Ihren FAQ und Kursregeln, Ablauf in Make oder Zapier, Antwortentwürfe mit Thema und Dringlichkeit in GrooveHQ, Gmail oder Help Scout, Test mit 50 anonymisierten Beispiel-E-Mails und Übergabe.",
-            "calc": true
-          }
-        ]
+        ],
       },
       {
-        "title": "Laufende Betreuung",
-        "items": [
+        title: 'Außerdem',
+        items: [
           {
-            "id": "support",
-            "name": "Begleitung nach dem Projekt",
-            "price": "Auf Anfrage",
-            "summary": "Begleitung nach dem Projekt auf Anfrage: Pflege Ihrer Automationen, kleine Anpassungen und Fehlerbehebung."
-          }
-        ]
-      }
+            id: 'ki',
+            name: 'KI im Kundenservice',
+            price: 'Preis nach kurzem Gespräch',
+            summary: 'Wissensbasis aus Ihren FAQ und Kursregeln, Ablauf in Make oder Zapier, Antwortentwürfe mit Thema und Dringlichkeit in GrooveHQ, Gmail oder Help Scout, Test mit 50 anonymisierten Beispiel-E-Mails und Übergabe.',
+            calc: true,
+          },
+          {
+            id: 'support',
+            name: 'Begleitung nach dem Projekt',
+            price: 'Auf Anfrage',
+            summary: 'Begleitung nach dem Projekt auf Anfrage: Pflege Ihrer Automationen, kleine Anpassungen und Fehlerbehebung.',
+          },
+        ],
+      },
     ],
     cta: "Anfragen",
     ask: "Unverbindlich anfragen",
     subjectPrefix: "Anfrage: ",
     hourly: "Begleitung nach dem Projekt auf Anfrage.",
     // Iva 16.12.2026: tax and B2B in one line; the reverse charge only on the service pages and in the Impressum.
-    smallPrint: 'Alle Preise sind Endpreise. Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG, keine Umsatzsteuer. Für Unternehmen und Selbstständige.',
-    reverse: 'Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über (Reverse Charge).',
+    smallPrint: 'Den genauen Preis bekommen Sie schriftlich, bevor ich anfange. Keine Umsatzsteuer, weil ich Kleinunternehmer bin (§ 6 Abs. 1 Z 27 UStG). Für Unternehmen und Selbstständige.',
+    smallShort: 'Den genauen Preis bekommen Sie schriftlich, bevor ich anfange. Keine Umsatzsteuer (Kleinunternehmer).',
+    reverse: 'Sitzt Ihr Unternehmen in einem anderen EU-Land, führen Sie die Umsatzsteuer dort selbst ab (Reverse Charge).',
   },
 
   ki: {
@@ -432,45 +442,179 @@ export default {
       primary: 'Kostenloses Erstgespräch, 30 Minuten',
       photoAlt: 'Iva Tsatskrialashvili in Hallstatt, im Hintergrund die Kirche am See',
     },
-    entries: {
-      h2: 'Wobei brauchen Sie *Hilfe?*',
-      fix: {
-        title: 'Etwas funktioniert nicht',
-        cases: ['Die Bestätigungsmail landet im Spam.', 'Nach dem Kauf fehlt der Kurszugang.', 'Anmeldungen kommen nicht in der Liste an.'],
-        line: 'Ein klar umrissener Fehler: behoben, getestet und dokumentiert.',
-      },
-      launch: { title: 'Ihr Launch steht bevor' },
-      // 23.12.2026: the third entry, for courses on site and small businesses (the letters lead here).
-      local: {
-        title: 'Ihre Kurse sollen online buchbar sein',
-        alt: 'Beispiel: Töpferkurs am Samstag, 13. März. Platz gewählt, bezahlt, Bestätigung geschickt.',
-        tag: 'Beispiel', course: 'Töpferkurs', date: 'Sa, 13. März, 10 Uhr', left: 'noch 2 Plätze', steps: ['Platz gewählt', 'Bezahlt', 'Bestätigung da'],
-        tryIt: 'Selbst ausprobieren', more: 'Mehr zur kleinen Website',
-      },
-      talk: 'Kostenloses Erstgespräch',
-    },
+    talk: 'Kostenloses Erstgespräch',
     proof: { h2: 'Stimmen zur *Zusammenarbeit*', more: 'Zum Projekt', project: 'Projekt:' },
     about: {
       h2: 'Kurz über *mich*',
       photoAlt: 'Iva Tsatskrialashvili sitzt auf einem Geländer in Hallstatt',
       text: 'Ich bin Iva Tsatskrialashvili (er/ihm) und lebe in Graz. Ich habe Informationstechnologie studiert und studiere jetzt berufsbegleitend Marketing & Sales. Seit 2023 arbeite ich für Unternehmen in Deutschland, der Schweiz und Österreich, zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke. Mein Gewerbe ist in Österreich angemeldet: ordentliche Rechnungen, ein fester Ansprechpartner.',
+      // v10.1: what used to be «Worauf Sie sich verlassen können». Four things he does anyway, no promise of a result.
+      workLabel: 'So arbeite ich',
+      work: ['Den genauen Preis bekommen Sie schriftlich, bevor ich anfange.', 'Ich probiere alles mit Testadressen aus, bevor echte Anmeldungen kommen.', 'Zum Schluss bekommen Sie eine schriftliche Anleitung.', 'Wir können Deutsch, Englisch, Russisch oder Georgisch sprechen.'],
       place: 'Graz · Österreich',
     },
-    steps: [
-      { title: 'Kostenloses Erstgespräch, 30 Minuten.', text: 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.' },
-      { title: 'Festpreis-Angebot.', text: 'Sie bekommen einen Festpreis, bevor die Arbeit beginnt.' },
-      { title: 'Umsetzung und Test.', text: 'Ich arbeite in Ihren Konten, teste alles und übergebe Ihnen eine schriftliche Anleitung.' },
-    ],
   },
 
-  process: {
-    h2: 'So können wir *zusammenarbeiten*',
-    steps: [
-      { title: 'Kostenloses Erstgespräch, 30 Minuten.', text: 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.' },
-      { title: 'Quick-Fix oder Angebot.', text: 'Kleine Dinge löse ich direkt, für größere bekommen Sie einen Festpreis.' },
-      { title: 'Umsetzung.', text: 'Ich arbeite in Ihren Konten, dokumentiere jeden Schritt und teste mit Testkontakten, bevor echte Anmeldungen durchlaufen.' },
-      { title: 'Übergabe.', text: 'Eine schriftliche Anleitung, auf Wunsch ein kurzes Video, damit Ihr Team alles selbst pflegen kann.' },
+  // v10.1 (Iva 23.12.2026, after the talk with Claudia): the services on top and in detail, in the order of a launch.
+  // «full» holds what stands only on /launch-technik/. Texts: v101/uslugi.md.
+  v10: {
+    services: {
+      h2: 'Wobei brauchen Sie *Hilfe?*',
+      jumps: [
+        ['Ihr Launch läuft gerade und etwas geht nicht?', 'Direkt zum Quick-Fix', '#pkg-quick'],
+        ['Sie geben Kurse vor Ort?', 'Zur Kursanmeldung', '#vor-ort'],
+      ],
+      h3: 'Ihr Online-Launch',
+      line: 'Drei Wege, je nachdem, wie viel Zeit noch ist.',
+      does: 'Das mache ich',
+      gets: 'Sie bekommen',
+      facts: 'Für wen, womit, danach', // the folded facts on phones (/launch-technik/)
+      launch: {
+        time: '4 bis 6 Wochen vorher',
+        sub: 'Ich baue die Technik auf',
+        result: 'Vor dem Verkaufsstart ist die Technik eingerichtet und einmal komplett durchgetestet.',
+        does: ['Anmeldeseite, Formular und Danke-Seite', 'E-Mails von der Bestätigung bis zur letzten Erinnerung', 'Falls geplant: Webinar oder Challenge mit Links und Erinnerungen', 'Zahlung und Rechnung', 'Kurszugang, der nach dem Kauf von selbst kommt', 'Testkauf, von der Anmeldung bis in den Kurs'],
+        gets: 'Einen fertigen Ablauf in Ihren eigenen Konten und eine schriftliche Anleitung.',
+        button: 'Launch-Setup anfragen',
+        more: 'Alles zum Launch-Setup',
+        full: [
+          ['Für wen', 'Für alle, die einen Launch mit festem Datum planen und die Technik nicht selbst zusammenbauen wollen.'],
+          ['Womit', 'Leadpages, WordPress oder Wix · ActiveCampaign · Zapier, Make und Google Apps Script · Stripe und Quaderno · GoHighLevel · Zoom'],
+          ['Preis', 'Ab 2.000 € für einen Kurs mit einer Anmeldeseite und einem Preis. Raten, mehrere Preise, ein Webinar oder der Umzug von einem anderen Programm kommen dazu.'],
+          ['Danach', 'Sie wollen am Verkaufsstart nicht allein sein? Dann reservieren Sie mich für ein Zeitfenster.'],
+        ],
+      },
+      check: {
+        time: '2 bis 3 Wochen vorher',
+        sub: 'Ich teste, was schon steht',
+        result: 'Ich kaufe Ihren Kurs zur Probe, bevor es Ihre Kundschaft tut.',
+        does: ['Anmelden mit drei Testadressen, am Handy und am Computer', 'Nachsehen, wo jede E-Mail landet und wohin jeder Link führt', 'Kaufen im Testmodus, auch mit Umlaut im Namen und mit abgelehnter Karte', 'Rechnung und Kurszugang prüfen', 'Ein bis zwei kleine Fehler gleich beheben'],
+        gets: 'Ein Protokoll: was vor dem Launch zu tun ist, mit Aufwand und Preis. Dazu 45 Minuten Gespräch.',
+        example: ['Beispiel-Protokoll öffnen', 'Eine erfundene Online-Schule, 12 Befunde'],
+        exampleAlt: 'Zeichnung: Protokoll mit drei Befunden, Priorität hoch, mittel und niedrig, gekennzeichnet als fiktives Beispiel',
+        exampleDraw: { tag: 'Fiktives Beispiel', risk: ['hoch', 'mittel', 'niedrig'], found: ['Bestätigung im Spam', 'Danke-Seite fehlt', 'Antwortvorlage fehlt'] },
+        button: 'Generalprobe anfragen',
+        small: 'Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.',
+        full: [
+          ['Für wen', 'Für alle, deren Technik schon steht und die es vor dem Verkaufsstart genau wissen wollen.'],
+          ['Womit', 'Testadressen bei Gmail, GMX und Outlook, der Testmodus Ihrer Zahlung oder ein Gutschein für den Testkauf, Ihre Abläufe in ActiveCampaign, Zapier oder Make.'],
+          ['Preis', 'Ab 490 € für einen Kurs und einen Weg von der Anmeldung bis in den Kurs. Bei mehreren Kursen oder Preisen nenne ich Ihnen den Betrag vorher.'],
+          ['Danach', 'Sie beheben die Punkte selbst nach der Liste, oder ich übernehme sie und teste danach noch einmal.'],
+        ],
+      },
+      quick: {
+        time: 'Während des Launches',
+        sub: 'Hilfe, während Ihr Launch läuft',
+        result: 'Zuerst suche ich einen Weg, damit Anmeldungen und Käufe weiterlaufen. Dann behebe ich die Ursache.',
+        does: ['Eingrenzen: was steht, seit wann, wen es betrifft', 'Zwischenlösung, damit es weitergeht', 'Ursache beheben und testen', 'Nachholen: alle finden, die keine E-Mail oder keinen Zugang bekommen haben', 'Kurze Notiz, was war und was ich geändert habe'],
+        ways: [
+          ['Launch-Tag reserviert', 'Im vereinbarten Zeitfenster bin ich online und schaue sofort nach. Bitte zwei Wochen vorher reservieren.'],
+          ['Nicht reserviert', 'Rufen Sie an, {hours}. Wenn ich frei bin, helfe ich am selben Tag. Wenn nicht, sage ich es Ihnen gleich.'],
+        ],
+        button: 'Launch-Tag reservieren',
+        call: 'Jetzt anrufen',
+        small: 'Eine Kleinigkeit ohne Eile? Die mache ich auch: Sie beschreiben sie, ich nenne Ihnen Preis und Termin.',
+        smallLink: 'Kleine Reparatur anfragen',
+        full: [
+          ['Für wen', 'Für alle, deren Verkauf, Webinar oder Challenge gerade läuft oder in den nächsten Tagen beginnt.'],
+          ['Womit', 'Dort, wo Ihr Ablauf steht: ActiveCampaign, Zapier, Make, Leadpages, Stripe, Quaderno, GoHighLevel, Zoom.'],
+          ['Danach', 'Nach dem Launch sehen wir uns die Ursache in Ruhe an, damit sie beim nächsten Mal nicht wiederkommt.'],
+        ],
+      },
+      unsure: ['Nicht sicher, was passt? Erzählen Sie es mir in 30 Minuten, kostenlos.', 'Erstgespräch vereinbaren'],
+    },
+    // The launch as a line of days: what can go wrong at each stop, what is checked before, and with which tools.
+    line: {
+      h2: 'Wo ein Launch *hängen bleiben kann*',
+      line: 'Sechs Stellen, die ich einrichte, teste und bei Bedarf repariere. Und womit.',
+      risk: 'Was passieren kann',
+      test: 'Was ich vorher prüfe',
+      tools: 'Womit',
+      stops: [
+        { icon: 'form', day: 'Wochen vorher', name: 'Anmeldung', risk: 'Die Anmeldung kommt nicht in der Liste an.', test: 'Testanmeldung am Handy und am Computer', tools: 'Leadpages, WordPress, Wix, ActiveCampaign' },
+        { icon: 'mail', day: 'Sekunden später', name: 'Bestätigung', risk: 'Die E-Mail landet im Spam.', test: 'Drei Postfächer: Gmail, GMX, Outlook', tools: 'ActiveCampaign, Domain-Einträge (SPF, DKIM, DMARC)' },
+        { icon: 'calendar', day: 'Tage vorher', name: 'Webinar oder Challenge', risk: 'Die Erinnerung kommt zu spät oder führt zum falschen Link.', test: 'Jede Erinnerung, jede Uhrzeit, jeder Link', tools: 'Zoom, ActiveCampaign' },
+        { icon: 'card', day: 'Tag 1', name: 'Verkaufsstart', risk: 'Viele kaufen gleichzeitig, und eine Verbindung bleibt stehen.', test: 'Testkauf, auch mit abgelehnter Karte', tools: 'Stripe, Zapier, Make' },
+        { icon: 'unlock', day: 'Gleich nach dem Kauf', name: 'Rechnung und Kurszugang', risk: 'Bezahlt, aber kein Zugang.', test: 'Rechnung da, Zugang offen, auch mit Umlaut im Namen', tools: 'Quaderno, GoHighLevel, Google Apps Script' },
+        { icon: 'receipt', day: 'Letzter Tag und danach', name: 'Verkaufsende und Raten', risk: 'Der Kaufknopf bleibt offen, oder eine Rate platzt unbemerkt.', test: 'Kaufknopf zu, Erinnerung bei geplatzter Rate', tools: 'Stripe, ActiveCampaign' },
+      ],
+    },
+    // Iva 23.12.2026: «писать, что работаю с КИ и хорошо разбираюсь в нём». With a proof beside it, never «Experte».
+    ki: {
+      h3: 'Und *KI?*',
+      text: 'Ich arbeite viel mit KI und kenne mich gut damit aus: Sie hilft mir beim Programmieren und beim Suchen von Fehlern, und für Ihren Kundenservice richte ich auf Wunsch Antwortentwürfe ein. Ergebnisse prüfe ich selbst, und was an Ihre Kundschaft geht, gibt ein Mensch frei.',
+      link: 'KI-Antwortentwürfe ansehen',
+      alt: 'Zeichnung: Eine Frage kommt an, ein Entwurf entsteht, ein Mensch gibt ihn frei',
+      draw: { tag: 'Beispiel', question: 'Wo ist mein Zugang?', draft: 'Entwurf', approve: 'Freigabe durch einen Menschen' },
+    },
+    local: {
+      h2: 'Ihre Kurse *vor Ort*',
+      line: 'Weniger E-Mails hin und her, und Sie sehen gleich, wer kommt.',
+      ticket: { alt: 'Beispiel: Töpferkurs am Samstag, 13. März. Platz gewählt, bezahlt, Bestätigung geschickt.', tag: 'Beispiel', course: 'Töpferkurs', date: 'Sa, 13. März, 10 Uhr', left: 'noch 2 Plätze', steps: ['Platz gewählt', 'Bezahlt', 'Bestätigung da'] },
+      kurse: {
+        result: 'Ihre Kundschaft bucht selbst: Platz wählen, zahlen, Bestätigung bekommen.',
+        does: ['Bis zu fünf Kurse mit Terminen und freien Plätzen eintragen', 'Zahlung oder Anzahlung auf Ihr eigenes Konto', 'Bestätigung sofort, Erinnerung vor dem Kurs', 'Einbau in Ihre jetzige Website', 'Testbuchung am Handy und am Computer'],
+        gets: 'Eine fertige Anmeldung, eine Liste, wer kommt, und eine schriftliche Anleitung.',
+        button: 'Kursanmeldung anfragen',
+        more: 'Beispiel-Buchung ansehen',
+      },
+      website: {
+        result: 'Eine Seite mit Ihrem Angebot, Ihren Bildern und Preisen und einem Buchungsknopf.',
+        does: ['Ihre Texte und Bilder kürzen und ordnen', 'Eine Seite mit bis zu fünf Abschnitten, für Handy und Computer', 'Ein Buchungsknopf, der zu Ihrem Kalender führt', 'Ihre Domain, Impressum, Datenschutz und Cookie-Hinweis', 'Eine Korrekturrunde'],
+        gets: 'Eine fertige Seite auf Ihrer Domain und ein Gespräch, in dem ich Ihnen zeige, wie Sie Texte und Preise selbst ändern.',
+        button: 'Website anfragen',
+        more: 'Mehr zur kleinen Website',
+      },
+      agencies: ['Für Agenturen und Webdesign-Büros:', 'Sie gestalten, ich richte Buchung, Zahlung und E-Mails ein. Ihre Kundschaft bleibt Ihre Kundschaft.'],
+    },
+    process: {
+      h2: 'So läuft es *ab*',
+      parts: [
+        { label: 'Kostenlos und unverbindlich', steps: [
+          ['Antwort innerhalb von 48 Stunden', 'Samstag, Sonntag und Feiertage zählen nicht mit. Sie bekommen eine erste Einschätzung und zwei, drei Termine zur Auswahl.'],
+          ['Gespräch, 30 Minuten', 'Über Zoom, am Telefon oder in Graz. Ich sage Ihnen ehrlich, ob ich helfen kann.'],
+          ['Angebot mit Ablaufplan', 'Was ich mache, was es kostet und was ich bis wann von Ihnen brauche. Erst dann entscheiden Sie.'],
+        ] },
+        { label: 'Nach Ihrer Zusage', steps: [
+          ['Umsetzung', 'Ich arbeite in Ihren Konten, mit eigenem Zugang und ohne Ihre Passwörter.'],
+          ['Test', 'Anmelden, kaufen, in den Kurs kommen. In der letzten Woche vor dem Launch ändern wir an Formularen und Abläufen nichts mehr.'],
+          ['Übergabe', 'Sie bekommen eine schriftliche Anleitung und wissen, wo Sie selbst nachsehen können.'],
+        ] },
+      ],
+      hurry: ['Ihr Launch läuft schon? Dann gilt der kurze Weg:', 'Zum Quick-Fix'],
+    },
+    faq: [
+      ['Mein Launch läuft schon, und etwas geht nicht. Was jetzt?', 'Rufen Sie an, statt das Formular zu schicken: {hours}. Wenn ich frei bin, helfe ich am selben Tag. Fest eingeplant ist meine Zeit nur, wenn Sie den Launch-Tag vorher reserviert haben.', 'phone'],
+      ['Wann soll ich mich vor dem Launch melden?', 'Für ein Launch-Setup vier bis sechs Wochen vorher, mindestens drei. Für eine Generalprobe zwei bis drei Wochen, damit Zeit zum Beheben bleibt. Ist es knapper, fragen Sie trotzdem: Ich sage Ihnen gleich, ob es zu schaffen ist.', 'calendar'],
+      ['Was heißt «ab»? Was zahle ich am Ende?', 'Der Preis hängt davon ab, wie viele Seiten, Preise und Programme dazugehören. Im Angebot steht ein genauer Betrag, und der gilt. Kommt später etwas Neues dazu, erfahren Sie den Preis, bevor ich es mache.', 'price-offer'],
+      ['Was brauchen Sie von mir?', 'Texte, Preise und Termine, dazu einen eigenen Zugang zu Ihren Programmen. Ihre Passwörter brauche ich nicht. Erlaubt ein Programm keinen zweiten Zugang, arbeiten wir gemeinsam per Bildschirmfreigabe. Nach dem Projekt entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.', 'key'],
+      ['Ich arbeite mit anderen Programmen. Geht das auch?', 'Viele lassen sich über ActiveCampaign, Zapier oder Make anbinden, zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. Ich sehe mir Ihr Programm zuerst an und sage Ihnen ehrlich, ob ich helfen kann.', 'blocks'],
+      // Entwurf: the stronger sentence («nur, wenn Sie das vorher schriftlich erlauben») only after Iva has checked it.
+      ['Sie arbeiten mit KI. Was ist mit den Daten meiner Kundschaft?', 'Was davon in ein KI-Programm darf, legen wir vor dem Start schriftlich fest. Zum Testen nehme ich erfundene Namen und Testadressen. Was die KI vorschlägt, prüfe ich, bevor es zu Ihnen kommt.', 'sliders'],
+      ['Sie arbeiten allein. Was ist, wenn Sie ausfallen?', 'Alles liegt in Ihren eigenen Konten und ist schriftlich festgehalten. So kann auch jemand anderer weitermachen. Damit ich Zeit für Sie habe, begleite ich höchstens einen Launch pro Woche.', 'person'],
     ],
+    // /launch-technik/: the launch day as a booking, prepared before.
+    day: {
+      h2: 'Den Launch-Tag *reservieren*',
+      line: 'Schnelle Hilfe klappt nur, wenn der Zugang schon da ist. Deshalb bereiten wir den Tag vorher vor.',
+      steps: [
+        ['Datum schicken', 'Am besten zwei Wochen vorher. Ich begleite höchstens einen Launch pro Woche.'],
+        ['Zugänge anlegen', 'Sie geben mir einen eigenen Zugang, und wir gehen den Ablauf einmal gemeinsam durch.'],
+        ['Zeitfenster festlegen', 'Zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende.'],
+        ['Launch-Tag', 'Im Zeitfenster bin ich online und am Telefon und schaue sofort nach, wenn etwas hakt.'],
+        ['Danach', 'Sie bekommen eine kurze Notiz, was war und was ich geändert habe.'],
+      ],
+      extra: ['Dabei:', 'eine Notfallkarte mit fertigen Antworten auf Fragen wie «Wo ist mein Zugang?»'],
+      know: 'Gut zu wissen',
+      facts: [
+        'Zeitfenster gibt es Montag bis Donnerstag, auch am Abend. Freitag bis Sonntag nach Absprache.',
+        'Den Preis für das Zeitfenster kennen Sie vorher.',
+        'Wie lange eine Reparatur dauert, kann ich nicht versprechen. Nach der ersten Prüfung erfahren Sie, woran es liegt und was bis dahin hilft.',
+        'Fällt ein Programm selbst aus, zum Beispiel Zoom oder Stripe, kann ich es nicht reparieren. Dann suche ich mit Ihnen einen Ersatzweg.',
+        'Außerhalb des Zeitfensters antworte ich am nächsten Werktag.',
+      ],
+      button: 'Launch-Tag reservieren',
+    },
   },
 
   refs: {
@@ -563,32 +707,13 @@ export default {
   notdo: {"label":"Was ich nicht mache:","text":"Werbetexte schreiben, Werbeanzeigen schalten oder Ihren Kundensupport übernehmen. Dafür empfehle ich Ihnen gern jemanden."},
 
   faq: {
-    typing: "tippt…",
-    h2: 'Häufige *Fragen*',
-    items: [
-      { q: 'Muss ich mich mit Technik auskennen?', a: 'Nein. Sie sagen mir, was passieren soll, ich kümmere mich um den Rest und erkläre alles in einfachen Worten.' },
-      { q: 'Arbeiten Sie auch remote?', a: 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.' },
-      { q: 'Wie schnell können Sie starten?', a: 'Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.' },
-      { q: 'Brauche ich bestimmte Tools?', a: 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.' },
-      { q: 'Brauchen Sie meine Passwörter?', a: 'Nein. Ich bekomme einen eigenen Zugang, wo ein Tool das kennt. Sonst arbeiten wir gemeinsam per Bildschirmfreigabe. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.' },
-      { q: 'Übernehmen Sie auch den Kundensupport?', a: 'Nein. Ich baue die Technik, die Ihren Support entlastet, zum Beispiel Antwortentwürfe für wiederkehrende Fragen.' },
-      // Stage 6h / Stage P / v8 Phase 3: unified launch-day wording, «Verkaufsende» instead of «Cart Close».
-      { q: 'Sind Sie am Launch-Tag erreichbar?', a: 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Werktag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundschaft.' },
-      { q: 'Was, wenn mein Problem in kein Paket passt?', a: 'Schreiben Sie mir kurz, was nicht funktioniert. Sie erfahren den Preis, bevor ich anfange.' },
-      // Stage 6f (4.11.2026): two new questions.
-      { q: 'Ich nutze ein anderes Tool. Geht das?', a: 'Viele Kursplattformen lassen sich über ActiveCampaign, Zapier oder Make anbinden, z. B. Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. In der Launch-Generalprobe schaue ich mir Ihr Tool zuerst an und sage Ihnen ehrlich, ob ich helfen kann.' },
-      { q: 'Gibt es einen Auftragsverarbeitungsvertrag?', a: 'Ja. Vor Projektstart schließen wir einen AVV nach Art. 28 DSGVO (Muster der WKO), inklusive der Unterauftragsverarbeiter.' },
-      { q: 'Und wenn Sie ausfallen?', a: 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Damit kann auch jemand anderer weiterarbeiten.' },
-      { q: 'Mein Setup ist schon da, aber unübersichtlich. Räumen Sie auch auf?', a: 'Ja. Ich prüfe Tags, Automationen und Zaps, räume auf und dokumentiere, was wo passiert. Am besten starten wir mit der Launch-Generalprobe.' },
-      { q: 'Arbeiten Sie auch für Agenturen und Webdesign-Büros?', a: 'Ja. Sie gestalten, ich richte Buchung, Zahlung und E-Mails ein. Ihre Kundschaft bleibt Ihre Kundschaft.' },
-    ],
+    h2: 'Häufige *Fragen*', // the seven questions of the home page: v10.faq
   },
 
   contact: {
-    h2: 'Erzählen Sie mir, *was hakt.*',
-    text: 'Ich antworte innerhalb von zwei Werktagen.',
-    free: 'Kostenloses Erstgespräch, 30 Minuten.',
-    when: 'Soll es bis zu einem bestimmten Tag fertig sein? Schreiben Sie das Datum dazu.',
+    h2: 'Erzählen Sie mir, was *ansteht.*',
+    text: 'Ich antworte in der Regel innerhalb von 48 Stunden (Montag bis Freitag).',
+    free: 'Das Erstgespräch dauert 30 Minuten und ist kostenlos.',
     mail: 'E-Mail schreiben',
     subject: 'Anfrage%20%C3%BCber%20mrlololi.com',
     booking: 'Termin buchen',
@@ -650,7 +775,7 @@ export default {
       lines: {
         quick: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup.',
         check: 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.',
-        launch: 'Zum Verkaufsstart ist alles startklar.',
+        launch: 'Vor dem Verkaufsstart ist alles eingerichtet und getestet.',
         website: 'Ein One-Pager, fertig veröffentlicht.',
         ki: 'Antwortentwürfe, die Ihr Team nur noch prüft.',
       },
@@ -682,7 +807,7 @@ export default {
       also: 'Auch gefragt:',
       missing: 'Frage nicht dabei? → Schreiben Sie mir',
       ask: ['Frage nicht dabei?', 'Schreiben Sie mir.'],
-      askLine: 'Schreiben Sie mir, ich antworte innerhalb von zwei Werktagen.',
+      askLine: 'Schreiben Sie mir, ich antworte in der Regel innerhalb von 48 Stunden (Montag bis Freitag).',
       related: [[3, 7], [2, 6], [6, 1], [8, 11], [3, 9], [7, 0], [10, 2], [2, 0], [3, 11], [4, 5], [6, 4], [8, 0]],
       // Design v7 Stage 4 (CHOICE 9 A + C): 12 questions in three themes, all collapsed to one line each.
       cats: { label: 'Fragen nach Thema', all: 'Alle', groups: [['Zugang und Sicherheit', [4, 9, 10, 6]], ['Ablauf und Preis', [1, 2, 5, 7, 12]], ['Technik', [0, 3, 8, 11]]] },
@@ -701,7 +826,7 @@ export default {
         what: ['Was', ['einen Online-Kurs', 'ein Coaching-Programm', 'eine Mitgliedschaft', 'einen Workshop', 'Kurse vor Ort', 'Termine vor Ort', 'digitale Produkte', 'Ich frage für ein Kundenprojekt an (Agentur, OBM)']],
         via: ['Über', ['Leadpages', 'WordPress', 'Wix', 'Digistore24', 'CopeCart', 'ablefy', 'Kajabi', 'Memberspot', 'Skool', 'eine eigene Website', 'ein anderes Tool', 'noch offen']],
         issue: ['Es hakt bei', ['Zahlungen', 'Anmeldungen', 'E-Mails im Spam', 'Automationen', 'Ratenzahlungen', 'der Website', 'dem Kurszugang nach dem Kauf', 'weiß ich noch nicht']],
-        start: ['Start', ['in 4 Wochen', 'in 2 Wochen', 'sofort', 'in 2 bis 3 Monaten', 'noch offen']],
+        start: ['Start', ['läuft gerade', 'in den nächsten 2 Wochen', 'in 3 bis 6 Wochen', 'später', 'noch offen']],
       },
       // R4 (December release): the new options, each with its own sentence ([option, part of the sentence, its own wording]).
       special: [
@@ -723,7 +848,13 @@ export default {
         name: 'Ihr Name',
         email: 'Ihre E-Mail-Adresse',
         // R4 (December release): the one required sentence; the rest folds into «Mehr Details (freiwillig)».
-        text: 'Worum geht es? Ein Satz reicht.',
+        // v10.1 (Iva 23.12.2026): three hints instead of «Ein Satz reicht», so the first answer can already help.
+        text: 'Worum geht es?',
+        hintLead: 'Damit ich Ihnen gleich etwas Brauchbares antworten kann:',
+        hints: ['Was verkaufen Sie, und wann ist der Launch oder Kurs?', 'Welche Programme verwenden Sie?', 'Was soll fertig werden, oder was funktioniert nicht?'],
+        placeholder: 'z. B. Online-Kurs, Webinar am 18. März, danach fünf Tage Verkauf. Leadpages, ActiveCampaign, Stripe. Den Kurszugang schicken wir noch von Hand.',
+        // shown above the button when the start is «läuft gerade» (the first option)
+        running: 'Ihr Launch läuft? Bitte rufen Sie zusätzlich an, {hours}.',
         more: 'Mehr Details (freiwillig)',
         // R4 / v8 Phase 3+4: single honest line under submit matching Datenschutz (Make, Gmail; Iva 14.12: without «EU-Region»).
         info: 'Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der {link}.',
@@ -752,21 +883,21 @@ export default {
           name: 'Bitte geben Sie Ihren Namen ein.',
           email: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
           emailBad: 'Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@beispiel.at.',
-          text: 'Bitte schreiben Sie hier einen Satz.',
+          text: 'Bitte schreiben Sie hier kurz, worum es geht.',
         },
-        done: 'Danke, {name}! Sie bekommen gleich eine Bestätigung per E-Mail. Ich melde mich innerhalb von zwei Werktagen.',
+        done: 'Danke, {name}! Sie bekommen gleich eine Bestätigung per E-Mail. Meine Antwort kommt in der Regel innerhalb von 48 Stunden (Montag bis Freitag).',
         failed: 'Das hat leider nicht geklappt. Schreiben Sie mir direkt an {email}',
       },
-      bubble: 'Erzählen Sie mir, was hakt.',
-      reply: 'Antwort innerhalb von zwei Werktagen',
+      bubble: 'Worum geht es bei Ihnen?',
+      reply: 'Antwort meist innerhalb von 48 Stunden (Mo-Fr)',
       time: 'Ortszeit Graz: {time}',
-      thanks: 'Danke! Sobald Ihre Mail da ist, melde ich mich innerhalb von zwei Werktagen.',
+      thanks: 'Danke! Sobald Ihre Mail da ist, antworte ich in der Regel innerhalb von 48 Stunden (Montag bis Freitag).',
       fallback: 'Öffnet sich nichts? Schreiben Sie an {email}',
       copy: 'Kopieren',
       copied: 'Kopiert',
       photoAlt: 'Iva Tsatskrialashvili',
       // Stage 6f / Design v7 Stage 4 (UX-07): the right column under the card.
-      after: { title: 'So geht es weiter', steps: ['Ich lese Ihre Anfrage selbst.', 'Ich schlage Ihnen zwei, drei Termine vor.', 'Im Gespräch klären wir alles, den Preis erfahren Sie vor dem Start.'] },
+      after: { title: 'So geht es weiter', steps: ['Antwort innerhalb von 48 Stunden (Montag bis Freitag), mit zwei, drei Terminvorschlägen.', 'Gespräch, 30 Minuten, kostenlos: Zoom, Telefon oder in Graz.', 'Angebot mit Preis und Ablaufplan. Erst dann entscheiden Sie.'] },
     },
     projects: {
       hub: { centre: 'Ihr Launch', parts: ['Checkout', 'E-Mail-Tool', 'Kursplattform', 'Zahlungsanbieter'] },
@@ -781,9 +912,9 @@ export default {
       // Stage 6h / Stage P: the Launch-Generalprobe card's own button and its small line.
       checkAsk: 'Launch-Generalprobe anfragen',
       // R1 / Stage P: the referral line merged into the crediting bullet (РЕШЕНИЕ 02.12.2026).
-      checkCredit: 'Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.',
-      creditShort: 'Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.',
-      checkReport: 'Beispiel-Protokoll ansehen',
+      checkCredit: 'Den Betrag der Generalprobe rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.',
+      creditShort: 'Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.',
+      checkReport: 'Beispiel-Protokoll öffnen',
     },
   },
 
@@ -798,9 +929,6 @@ export default {
       again: 'Nochmal von vorn',
       slow: 'Zeitlupe. In Wirklichkeit dauert das nach der Zahlung nur Sekunden.',
       short: ['Anmeldung', 'Automation', 'Drin'],
-      aboutLabel: 'Worauf Sie sich verlassen können',
-      // Stage 6f: five static chips (no marquee), a soft highlight moves from chip to chip.
-      aboutRow: ['Festpreise', 'Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch, Englisch, Russisch und Georgisch'],
     },
     // Stage 6f (4.11.2026): the run-log as the second tab of the video frame. One purchase, six steps,
     // forward only; the name comes from the visitor (prefilled «Anna»), nothing is sent.
@@ -829,8 +957,9 @@ export default {
       again: 'Nochmal abspielen',
       // Werkzeug «Ein Kauf»: one text link under the run-log section (Entwurf).
       toolLink: 'Was passiert, wenn ein Schritt fehlt? Selbst ausprobieren',
+      kaufLink: 'Einen Kauf Schritt für Schritt ansehen',
       // R3 / v8 Phase 3: unified sample report link label.
-      reportLink: 'Beispiel-Protokoll ansehen',
+      reportLink: 'Beispiel-Protokoll öffnen',
     },
     // Stage 6c (29.10.2026): every looping demo has one pause button; its name says which demo.
     c: {
@@ -901,7 +1030,6 @@ export default {
       description: 'Was zwischen Anmeldung und Kurszugang passiert: Warteschlange mit Wiederholung, SPF, DKIM und DMARC, Erinnerung bei fehlgeschlagener Rate und Zugang ohne Handarbeit. 50 Sekunden, ohne Ton.',
     },
     pricing: {
-      intro: 'Feste Preise, klarer Umfang. Ich betreue nur wenige Projekte gleichzeitig.',
       // R1.4: under the price section.
       b2b: 'Meine Leistungen richten sich an Unternehmen und Selbstständige.',
       chooser: 'Welches Paket passt?',
@@ -917,10 +1045,10 @@ export default {
         ],
       },
       moreHint: 'Website, KI, Betreuung',
+      // v10.1: the short lines of the package cards on the service pages (home and /launch-technik/: v10.services)
       cards: {
-        quick: { line: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis statt Stundensatz.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
-        check: { line: 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.', bullets: ['Kompletter Testkauf im Testmodus, bis in den Kurs hinein.', 'Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'] },
-        launch: { line: 'Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
+        klein: { line: 'Ein klar umrissener Fehler in Ihren E-Mail-Einstellungen: behoben, getestet und aufgeschrieben.', bullets: [] },
+        check: { line: 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.', bullets: ['Kompletter Testkauf im Testmodus, bis in den Kurs hinein.', 'Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.'] },
       },
       ongoing: 'Begleitung nach dem Projekt auf Anfrage.',
       // Stage 6f: the Launch-Setup picture, four steps that light one after another.
@@ -942,17 +1070,9 @@ export default {
       ditomaLogoAlt: 'Logo Ditoma GmbH',
     },
     projects: {
-      // R5 «Zum Ausprobieren» (docs/PROMPT_R5_Zum_Ausprobieren_2026-11-25.md)
-      h2: 'Zum *Ausprobieren*',
-      line: 'Drei Dinge, die Sie selbst ansehen können. Alle mit Beispieldaten.',
       shows: 'Was es zeigt:',
       play: 'Spielwiese und Lernprojekte',
       all: 'Weitere Projekte', // R3: Language Starter and GeoAPP are reached from there
-      tryItems: [
-        { key: 'ein-kauf', img: 'preview-ein-kauf', w: 400, h: 250, bar: 'mrlololi.com/werkzeuge/ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Kundschaft erlebt.', alt: 'Zeichnung: sechs Schritte eines Kaufs, der Schritt Zugang ist ausgeschaltet, darunter «Zugang fehlt»', draw: { tag: 'Beispiel', missing: 'Zugang fehlt', steps: ['Bestellung', 'Zahlung', 'Rechnung', 'Tag', 'Zugang', 'Mail'] } },
-        { key: 'musterbericht', img: 'preview-musterbericht', w: 400, h: 250, bar: 'mrlololi.com/musterbericht/technik-check', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Zeichnung: Protokoll mit drei Befunden, Priorität hoch, mittel und niedrig, gekennzeichnet als fiktives Beispiel', draw: { tag: 'Fiktives Beispiel', risk: ['hoch', 'mittel', 'niedrig'], found: ['Bestätigung im Spam', 'Danke-Seite fehlt', 'Antwortvorlage fehlt'] } },
-        { key: 'kurs', img: 'project-ki', w: 400, h: 250, bar: 'mrlololi.com/kursanmeldung', href: '/kursanmeldung/#svc-example', name: 'Buchen Sie einen Töpferkurs', text: 'Eine Anmeldung von beiden Seiten: beim Buchen am Handy und in Ihrer Liste.', alt: 'Zeichnung: Ein Kurstermin wird gewählt, bezahlt und bestätigt', draw: { tag: 'Beispiel', date: 'Sa, 13. März', left: 'noch 2 Plätze', pay: 'Bezahlt', ok: 'Ihr Platz ist fix' } },
-      ],
       // Shortened from the «Was es zeigt» lines on mrlololi.com/Webprojekte/.
       items: [
         { key: 'ki', name: 'KI im Kundenservice', path: 'ki-kundenservice/', shows: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.' },
@@ -980,7 +1100,7 @@ export default {
       h1: 'Hier ist die Leitung unterbrochen.',
       lead: 'Diese Seite gibt es nicht (mehr). Kein Problem, hier geht es weiter:',
       home: 'Startseite',
-      projects: 'Ausprobieren',
+      process: 'Ablauf',
       contact: 'Kontakt',
       label: 'Weiter zu',
       nodes: ['Ihre Seite', 'Ziel'],
@@ -1021,12 +1141,10 @@ export default {
       steps: 'So läuft es ab',
       // R2 / Stage P / v8 Phase 2: the door to the Launch-Generalprobe before «So läuft es ab», by page (s.door).
       door: {
-        check: ['Noch nicht sicher, was fehlt?', 'In der Launch-Generalprobe spiele ich den ganzen Kauf einen Tag lang durch, im Testmodus bis in den Kurs. 490 € fix. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'],
-        checkAsk: 'Launch-Generalprobe anfragen',
-        quick: 'Ein klares Problem? Quick-Fix, 290 € fix.',
-        several: 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.',
-        report: 'Beispiel-Protokoll ansehen',
-        reportShort: 'Beispiel-Protokoll ansehen',
+        small: 'Ein klares Problem? Kleine Reparatur, den Preis erfahren Sie vorher.',
+        several: 'Hakt es an mehreren Stellen? Launch-Generalprobe, ab 490 €.',
+        hurry: ['Ihr Launch läuft gerade?', 'Zum Quick-Fix'],
+        report: 'Beispiel-Protokoll öffnen',
         example: 'Beispiel ansehen',
       },
       example: 'Beispiel',
@@ -1040,49 +1158,41 @@ export default {
       notFound: 'Leistungen',
     },
     // Home page package card -> service page (the «Mehr zu …» link).
-    byPackage: { quick: 'spam', check: 'activecampaign', launch: 'launch', website: 'website', kurse: 'kurse', ki: 'ki', support: 'activecampaign' },
+    byPackage: { quick: 'launch', klein: 'spam', check: 'launch', launch: 'launch', website: 'website', kurse: 'kurse', ki: 'ki', support: 'activecampaign' },
     pages: [
       {
         key: 'launch',
-        door: 'check',
         path: '/launch-technik/',
         short: 'Launch-Technik',
         moreLabel: 'Mehr zur Launch-Technik',
         h1: 'Launch-Technik für Online-Kurse',
         h1Accent: 'Launch-Technik für *Online-Kurse*',
-        description: 'Launch-Technik für Online-Kurse: Landingpages, ActiveCampaign, Double-Opt-In und Kurszugang, startklar zum Verkaufsstart. Ab 2.000 € als Festpreis.',
-        promise: 'Ich verbinde Formulare, ActiveCampaign, Zapier, Checkout und Mitgliederbereich und teste alles, damit zum Verkaufsstart keine Anmeldung verloren geht.',
-        packages: ['launch'],
-        does: [
-          'Landingpages und Checkout',
-          'ActiveCampaign-Abläufe für Anmeldung, Erinnerung, Start, Onboarding und Zahlungsausfall',
-          'Formulare mit Double-Opt-In und Tags',
-          'Verbindungen über Zapier, Make oder Google Apps Script zu CRM und Mitgliederbereich',
-          'Kurs-Einrichtung in Ihrem Mitgliederbereich, Zoom und Kalender',
-        ],
+        description: 'Technik für Ihren Kurs-Launch: einrichten, zur Probe kaufen und am Launch-Tag erreichbar sein. ActiveCampaign, Zapier, Stripe, Zoom. Ab 490 €.',
+        promise: 'Ich verbinde Formulare, ActiveCampaign, Zapier, Checkout und Mitgliederbereich und teste den ganzen Weg, bevor der Verkauf startet.',
+        packages: ['launch', 'check', 'quick'],
+        summaryNote: 'Welcher Weg passt, hängt davon ab, wie viel Zeit noch ist.',
         problem: ['Anmeldungen verschwinden zwischen Formular und CRM.', 'Die Ratenzahlung ist fehlgeschlagen, der Zugang bleibt trotzdem offen.', 'Jeder dieser Fehler fällt erst auf, wenn sich jemand bei Ihnen meldet.'],
         // Stage 6h / Stage P / v8 Phase 2: concise facts without duplicating the bullets above or availability.
         explain: {
-          title: 'Gut zu wissen',
+          title: 'Gut zu wissen zum Launch-Setup',
           place: 'does',
           parts: [
-            ['Enthalten', 'Tests mit Testkontakten bis in den Kurs, schriftliche Dokumentation und Übergabe.'],
-            ['Nicht enthalten', 'Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Tools.'],
+            ['Enthalten', 'Tests mit Testadressen bis in den Kurs, schriftliche Anleitung und Übergabe.'],
+            ['Nicht enthalten', 'Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Programme.'],
             ['Zeitplan', 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
             ['Zahlung', '50 % bei Auftrag, 50 % nach dem Livegang. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen.'],
-            ['Launch-Tag', 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Werktag. Ich begleite höchstens einen Launch pro Woche.'],
           ],
         },
         steps: [
           ['Kostenloses Erstgespräch, 30 Minuten.', 'Sie erzählen, was für Ihren Launch geplant ist. Ich sage ehrlich, ob ich helfen kann.'],
-          ['Angebot.', 'Sie bekommen einen Festpreis, bevor die Arbeit beginnt.'],
-          ['Umsetzung.', 'Ich arbeite in Ihren Konten und teste mit Testkontakten, bevor echte Anmeldungen durchlaufen.'],
+          ['Angebot mit Ablaufplan.', 'Was ich mache, was es kostet und was ich bis wann von Ihnen brauche. Erst dann entscheiden Sie.'],
+          ['Umsetzung und Test.', 'Ich arbeite in Ihren Konten und teste mit Testadressen, bevor echte Anmeldungen durchlaufen.'],
           ['Übergabe.', 'Eine schriftliche Anleitung, auf Wunsch ein kurzes Video, damit Ihr Team alles selbst pflegen kann.'],
         ],
         example: 'case2',
         faqGroups: [[1, [0, 2, 4]], [0, [5, 3]], [2, [1]]],
         faq: [
-          ['Was kostet ein Launch-Setup?', 'Ab 2.000 €. Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch.'],
+          ['Was kostet ein Launch-Setup?', 'Ab 2.000 € für einen Kurs mit einer Anmeldeseite und einem Preis. Raten, mehrere Preise oder ein Webinar kommen dazu. Den genauen Preis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich.'],
           ['Brauche ich bestimmte Tools?', 'Nein. Ich arbeite mit dem, was Sie schon haben, und schlage einen Wechsel nur vor, wenn er sich rechnet.'],
           ['Wie schnell können Sie starten?', 'Nennen Sie mir Ihren Starttermin. Ich sage Ihnen ehrlich, ob das zu schaffen ist.'],
           ['Gibt es einen Auftragsverarbeitungsvertrag?', 'Ja. Vor Projektstart schließen wir einen AVV nach Art. 28 DSGVO (Muster der WKO), inklusive der Unterauftragsverarbeiter.'],
@@ -1098,16 +1208,16 @@ export default {
         short: 'E-Mails im Spam',
         h1: 'E-Mails landen im Spam? SPF, DKIM und DMARC einrichten',
         h1Accent: 'E-Mails landen im *Spam?* SPF, DKIM und DMARC einrichten',
-        description: 'Launch-Mails landen im Spam? Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung. Quick-Fix, 290 € fix.',
+        description: 'Launch-Mails landen im Spam? Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung. Den Preis kennen Sie, bevor ich anfange.',
         promise: 'Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung.',
-        packages: ['quick'],
+        packages: ['klein'],
         problem: ['Launch-Mails landen im Spam.', 'Dieser Fehler kostet bei einem Launch Anmeldungen, Umsatz oder Nerven.'],
         // Iva 29.10.2026, wörtlich.
         explain: { title: 'Kurz erklärt', text: 'SPF legt fest, welche Server im Namen Ihrer Domain senden dürfen. DKIM signiert jede Mail, damit der Empfänger sieht, dass sie unterwegs nicht verändert wurde. DMARC sagt dem Empfänger, was mit Mails passieren soll, die die Prüfung nicht bestehen, und schickt Ihnen Berichte. Seit 2024 verlangen Gmail und Yahoo von Absendern mit vielen Mails alle drei Einträge, seit 2025 auch Microsoft für Outlook und Hotmail.' },
         does: ['SPF, DKIM und DMARC richtig einrichten', 'Die Zustellung mit mehreren Testadressen testen'],
         steps: [
           ['Kostenloses Erstgespräch, 30 Minuten.', 'Sie erzählen, welche Mails im Spam landen. Ich sage ehrlich, ob ich helfen kann.'],
-          ['Quick-Fix.', 'Kleine Dinge löse ich direkt, zum festen Preis.'],
+          ['Angebot.', 'Sie erfahren Preis und Termin, bevor ich anfange.'],
           ['Umsetzung.', 'Ich setze die Einträge in Ihren Konten, dokumentiere jeden Schritt und teste die Zustellung.'],
           ['Übergabe.', 'Eine schriftliche Anleitung, damit Ihr Team weiß, was eingerichtet ist.'],
         ],
@@ -1117,7 +1227,7 @@ export default {
         need: ['Was ich von Ihnen brauche:', 'Zugang zu Ihrem Domain-Anbieter und die Absenderadresse.'],
         faq: [
           ['Wie schnell können Sie starten?', 'Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.'],
-          ['Was, wenn es mehr als ein Fehler ist?', 'Dann sprechen wir kurz darüber und Sie bekommen einen Festpreis, bevor ich anfange.'],
+          ['Was, wenn es mehr als ein Fehler ist?', 'Dann sprechen wir kurz darüber, und Sie erfahren den Preis, bevor ich weitermache.'],
           ['Brauchen Sie meine Passwörter?', 'Nein. Ich bekomme einen eigenen Zugang, wo ein Tool das kennt. Sonst arbeiten wir gemeinsam per Bildschirmfreigabe. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.'],
           ['Muss ich mich mit Technik auskennen?', 'Nein. Sie sagen mir, was passieren soll, ich kümmere mich um den Rest und erkläre alles in einfachen Worten.'],
         ],
@@ -1130,7 +1240,7 @@ export default {
         short: 'ActiveCampaign einrichten',
         h1: 'ActiveCampaign einrichten und betreuen',
         h1Accent: 'ActiveCampaign *einrichten* und betreuen',
-        description: 'ActiveCampaign einrichten und betreuen: Launch-Generalprobe für 490 € fix, danach Begleitung auf Anfrage. Aus Graz, remote.',
+        description: 'ActiveCampaign einrichten und betreuen: Launch-Generalprobe ab 490 €, danach Begleitung auf Anfrage. Aus Graz, remote.',
         promise: 'Ich prüfe Ihr ActiveCampaign-Konto, richte Abläufe ein und begleite Sie auf Wunsch danach, remote für Unternehmen in Österreich, Deutschland und der Schweiz.',
         // Iva 14.12: back to the text of main (no «stabile Automationen»).
         summaryNote: 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht: ActiveCampaign, Zapier oder Make, Zahlung, Landingpages, Double-Opt-In und Einwilligungen.',
@@ -1146,7 +1256,7 @@ export default {
         example: 'case2',
         faqGroups: [[1, [0, 1, 3]], [2, [2, 4]], [0, [5]]],
         faq: [
-          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung. Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'],
+          ['Was bekomme ich bei der Launch-Generalprobe?', 'Sie bekommen eine Liste mit Prioritäten, Aufwand und Preisen und ein 45-Minuten-Auswertungsgespräch. Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung. Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'],
           ['Wie funktioniert die Begleitung nach dem Projekt?', 'Nach dem Projekt biete ich laufende Pflege und Anpassungen auf Anfrage an. Sie erfahren den Preis immer vorab.'],
           ['Mein Setup ist schon da, aber unübersichtlich. Räumen Sie auch auf?', 'Ja. Ich prüfe Tags, Automationen und Zaps, räume auf und dokumentiere, was wo passiert. Am besten starten wir mit der Launch-Generalprobe.'],
           ['Arbeiten Sie auch remote?', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.'],
@@ -1163,15 +1273,17 @@ export default {
         moreLabel: 'Mehr zu KI-Antwortentwürfen',
         h1: 'KI-Antwortentwürfe für Ihren Kundenservice',
         h1Accent: 'KI-Antwortentwürfe für Ihren *Kundenservice*',
-        description: 'KI-Antwortentwürfe für Ihren Kundenservice: Wissensbasis aus Ihren FAQ, Entwürfe in GrooveHQ, Gmail oder Help Scout. Festpreis nach kurzem Gespräch.',
+        description: 'KI-Antwortentwürfe für Ihren Kundenservice: Wissensbasis aus Ihren FAQ, Entwürfe in GrooveHQ, Gmail oder Help Scout. Preis nach kurzem Gespräch.',
         promise: 'Antwortentwürfe für wiederkehrende Fragen, die Ihr Team nur noch prüft und selbst versendet.',
+        // Iva 23.12.2026: he works with KI and knows it well; said with what follows from it.
+        promise2: 'Ich arbeite viel mit KI und kenne mich gut damit aus. Deshalb weiß ich auch, wo sie danebenliegt: Beschwerden, Rückzahlungen und alles, was nicht in Ihren Unterlagen steht, lasse ich markieren, damit ein Mensch antwortet.',
         packages: ['ki'],
         problem: ['Ihr Postfach ist zu voll.', 'Viele Anfragen sind Standardfragen, und jede Antwort von Hand kostet Ihr Team Zeit.'],
         does: ['Wissensbasis aus Ihren FAQ und Kursregeln', 'Ablauf in Make oder Zapier', 'Antwortentwürfe mit Thema und Dringlichkeit in GrooveHQ, Gmail oder Help Scout', 'Test mit 50 Beispiel-E-Mails aus Ihrem Postfach, anonymisiert', 'Übergabe'],
         doesText: ['Es entstehen nur Entwürfe: Ihr Team prüft und versendet jede Antwort selbst.'],
         steps: [
           ['Kostenloses Erstgespräch, 30 Minuten.', 'Sie erzählen, welche Fragen oft kommen. Ich sage ehrlich, ob ich helfen kann.'],
-          ['Angebot.', 'Sie bekommen einen Festpreis, bevor die Arbeit beginnt.'],
+          ['Angebot.', 'Den genauen Preis kennen Sie, bevor die Arbeit beginnt.'],
           ['Umsetzung.', 'Ich baue Wissensbasis und Ablauf und teste mit 50 anonymisierten Beispiel-E-Mails.'],
           ['Übergabe.', 'Eine schriftliche Anleitung, auf Wunsch ein kurzes Video, damit Ihr Team alles selbst pflegen kann.'],
         ],
@@ -1193,7 +1305,7 @@ export default {
         title: 'Kursanmeldung online: Platz wählen, zahlen | mrlololi',
         h1: 'Kursanmeldung online: Platz wählen, zahlen, fertig',
         h1Accent: 'Kursanmeldung online: Platz wählen, zahlen,\u00a0\u2009*fertig*',
-        description: 'Ihre Kundschaft bucht den Kurs selbst, zahlt und bekommt sofort eine Bestätigung. Ich baue das in Ihre jetzige Website ein. 990 € fix. Aus Graz.',
+        description: 'Ihre Kundschaft bucht den Kurs selbst, zahlt und bekommt sofort eine Bestätigung. Ich baue das in Ihre jetzige Website ein. Ab 990 €. Aus Graz.',
         promise: 'Wer bei Ihnen einen Kurs machen will, bucht ihn selbst, auch um elf am Abend. Sie öffnen in der Früh die Liste und sehen, wer kommt.',
         packages: ['kurse'],
         exampleTitle: 'Buchen Sie einmal *selbst*',
@@ -1204,7 +1316,7 @@ export default {
         need: ['Was ich von Ihnen brauche:', 'Ihre Kurse mit Preisen und Terminen, Ihre Stornoregeln und einen Zugang zur Website.'],
         steps: [
           ['Kostenloses Erstgespräch, 30 Minuten.', 'Sie zeigen mir, wie Anmeldungen heute laufen. In Graz komme ich gern vorbei.'],
-          ['Festpreis.', '990 € für alles, was in der Liste steht. Brauchen Sie mehr, erfahren Sie den Preis vorher.'],
+          ['Angebot.', 'Ab 990 € für das, was in der Liste steht. Den genauen Preis kennen Sie, bevor ich anfange.'],
           ['Einrichtung und Test.', 'Ich buche selbst zur Probe, zahle, storniere und prüfe jede Mail.'],
           ['Übergabe.', 'Wir gehen alles einmal gemeinsam durch, die Anleitung bekommen Sie schriftlich.'],
         ],
@@ -1215,11 +1327,13 @@ export default {
           ['Ich habe schon ein Buchungstool.', 'Dann sehe ich es mir im Erstgespräch an und sage Ihnen ehrlich, ob Sie dabei bleiben sollten.'],
           ['Wohin geht das Geld?', 'Auf Ihr Konto. Die Zahlung läuft über Ihren eigenen Vertrag, zum Beispiel mit Stripe. Ich habe mit dem Geld nichts zu tun.'],
           ['Kann man bei mir weiter anrufen?', 'Natürlich. Wer anruft, den tragen Sie selbst in die Liste ein. Dann stimmt auch die Zahl der freien Plätze.'],
-          ['Was ist mit Gutscheinen und 10er-Blöcken?', 'Die sind im Festpreis nicht enthalten. Sagen Sie mir im Erstgespräch, was Sie brauchen, dann bekommen Sie einen eigenen Preis.'],
+          ['Was ist mit Gutscheinen und 10er-Blöcken?', 'Die kommen extra dazu. Sagen Sie mir im Erstgespräch, was Sie brauchen, dann steht der Preis im Angebot.'],
           ['Und die Rechtstexte?', 'AGB, Stornoregeln und Datenschutztext kommen von Ihnen, ich binde sie ein. Auf dem Bestellknopf steht «Zahlungspflichtig buchen». Ob Sie auch den Knopf «Vertrag widerrufen» brauchen, klären Sie bitte mit der WKO oder Ihrer Kanzlei.'],
-          ['Und wenn später etwas nicht geht?', 'Schreiben Sie mir. Einen Fehler in dem, was ich eingerichtet habe, behebe ich ohne Aufpreis. Bei neuen Wünschen erfahren Sie vorher den Preis.'],
+          ['Und wenn später etwas nicht geht?', 'Schreiben Sie mir. Einen Fehler in dem, was ich eingerichtet habe, behebe ich ohne Aufpreis. Haben Sie selbst etwas geändert oder der Anbieter sein Programm, nenne ich Ihnen vorher den Preis. Bei neuen Wünschen auch.'],
         ],
-        formText: 'Welche Kurse geben Sie? Ein Satz reicht.',
+        formText: 'Welche Kurse geben Sie?',
+        formHints: ['Wie viele Kurse und Termine?', 'Wie melden sich die Leute heute an?', 'Womit ist Ihre Website gebaut?'],
+        formExample: 'z. B. Töpferkurse, vier Termine im Monat mit je acht Plätzen. Anmeldung per E-Mail, Website mit Wix.',
         related: ['website', 'launch'],
       },
       {
@@ -1232,7 +1346,7 @@ export default {
         title: 'Kleine Website mit Buchung für Betriebe in Graz | mrlololi',
         h1: 'Ihre kleine Website mit Buchungsknopf',
         h1Accent: 'Ihre kleine Website mit *Buchungsknopf*',
-        description: 'Eine Seite mit Ihrem Angebot, Ihren Bildern, Ihren Preisen und einem Buchungsknopf, gut lesbar am Handy und auf Ihrer Domain. 990 € fix. Aus Graz.',
+        description: 'Eine Seite mit Ihrem Angebot, Ihren Bildern, Ihren Preisen und einem Buchungsknopf, gut lesbar am Handy und auf Ihrer Domain. Ab 990 €. Aus Graz.',
         promise: 'Eine Seite mit Ihrem Angebot, Ihren Bildern, Ihren Preisen und einem Buchungsknopf. Am Handy gut lesbar und auf Ihrer eigenen Domain.',
         packages: ['website'],
         problem: ['Wer Sie im Internet sucht, findet nichts. Oder die Seite ist am Handy kaum zu lesen.', 'Und wer buchen will, muss anrufen oder eine E-Mail schreiben.'],
@@ -1240,7 +1354,7 @@ export default {
         need: ['Was ich von Ihnen brauche:', 'fünf bis zehn gute Fotos, Ihre Preise und eine halbe Stunde für Fragen.'],
         steps: [
           ['Kostenloses Erstgespräch, 30 Minuten.', 'Sie erzählen, was Ihre Seite können soll. Ich sage ehrlich, ob ich helfen kann.'],
-          ['Festpreis.', '990 € für alles, was in der Liste steht. Brauchen Sie mehr, erfahren Sie den Preis vorher.'],
+          ['Angebot.', 'Ab 990 € für das, was in der Liste steht. Den genauen Preis kennen Sie, bevor ich anfange.'],
           ['Entwurf und Korrektur.', 'Sie sehen die Seite, bevor sie online geht, und sagen mir, was anders sein soll.'],
           ['Übergabe.', 'Die Seite geht auf Ihrer Domain online, und ich zeige Ihnen, wie Sie Preise und Texte selbst ändern.'],
         ],
@@ -1248,13 +1362,15 @@ export default {
         faq: [
           ['Womit bauen Sie die Seite?', 'Mit Leadpages, Wix, WordPress oder eigenem HTML. Ich nehme, was Sie schon haben oder später selbst bedienen können.'],
           ['Was kostet die Seite im Monat?', 'Domain und Baukasten zahlen Sie direkt beim Anbieter. Ich nenne Ihnen den Betrag, bevor Sie zusagen.'],
-          ['Sind Impressum und Datenschutz dabei?', 'Ich lege beide Seiten an und binde sie ein, die Texte kommen von Ihnen. Haben Sie noch keine, zeige ich Ihnen, wo Sie sie bekommen, zum Beispiel bei der WKO.'],
-          ['Kann man dort auch gleich zahlen?', 'Im Festpreis ist der Buchungsknopf dabei. Zahlung, freie Plätze und Erinnerung gehören zur Kursanmeldung online. Brauchen Sie beides, nenne ich Ihnen den Preis im Erstgespräch.'],
+          ['Sind Impressum und Datenschutz dabei?', 'Ich lege beide Seiten an und binde sie ein, die Texte kommen von Ihnen. Haben Sie noch keine, zeige ich Ihnen, wo Sie sie bekommen, zum Beispiel bei der WKO (Österreich) oder bei der IT-Recht Kanzlei (Deutschland).'],
+          ['Kann man dort auch gleich zahlen?', 'Der Buchungsknopf ist dabei. Zahlung, freie Plätze und Erinnerung gehören zur Kursanmeldung online. Brauchen Sie beides, nenne ich Ihnen den Preis im Erstgespräch.'],
           ['Wie viele Korrekturen sind enthalten?', 'Eine Korrekturrunde: Sie sammeln alles, was anders sein soll, und ich setze es in einem Zug um.'],
-          ['Und wenn später etwas nicht geht?', 'Schreiben Sie mir. Einen Fehler in dem, was ich eingerichtet habe, behebe ich ohne Aufpreis. Bei neuen Wünschen erfahren Sie vorher den Preis.'],
+          ['Und wenn später etwas nicht geht?', 'Schreiben Sie mir. Einen Fehler in dem, was ich eingerichtet habe, behebe ich ohne Aufpreis. Haben Sie selbst etwas geändert oder der Anbieter sein Programm, nenne ich Ihnen vorher den Preis. Bei neuen Wünschen auch.'],
         ],
         contactH2: 'Erzählen Sie mir von Ihrem *Betrieb.*',
-        formText: 'Was machen Sie, und was soll die Seite können? Ein Satz reicht.',
+        formText: 'Was machen Sie, und was soll die Seite können?',
+        formHints: ['Gibt es schon eine Seite oder eine Domain?', 'Was soll man buchen können?', 'Haben Sie Fotos?'],
+        formExample: 'z. B. Yogastudio, noch keine Website, Domain vorhanden. Probestunden sollen online buchbar sein. Fotos gibt es.',
         related: ['kurse', 'launch'],
       },
     ],
@@ -1426,7 +1542,7 @@ export default {
     title: 'Beispiel-Protokoll: Launch-Generalprobe | mrlololi',
     description: 'Beispiel-Protokoll einer Launch-Generalprobe für eine erfundene Online-Kurs-Schule: Befunde nach Risiko, Aufwand und die drei Punkte vor dem Launch.',
     pdfLink: 'Als PDF ansehen',
-    linkText: 'Beispiel-Protokoll ansehen',
+    linkText: 'Beispiel-Protokoll öffnen',
     head: {
       title: 'Beispiel für die Launch-Generalprobe',
       lines: ['für: Lichtwerk Fotoakademie (erfunden)', 'geprüft: an 1 Tag, eigener Zugang', 'Iva Tsatskrialashvili · Techniker für Marketing-Automation · Graz'],
@@ -1480,13 +1596,13 @@ export default {
       ['Bis 14 Tage vor dem Launch', 'Befunde 1 bis 4 beheben: Zustellung, Kurszugang, Ratenzahlung. Danach erneuter Testkauf mit allen 3 Testadressen.'],
       ['Bis 7 Tage vorher', 'Befunde 5 bis 9: Danke-Seite, Zeitzone, Links, Abmeldelink, Cookie-Hinweis am Handy. Danach Änderungsstopp: keine Änderungen mehr an Formularen und Automationen.'],
       ['Wenn Zeit bleibt', 'Befunde 10 bis 12: Absender der Rechnungsmail, Testkontakte trennen, Antwortvorlage «Zugang fehlt» (Teil der Notfallkarte).'],
-      ['Am Launch-Tag', 'Notfallkarte mit fertigen Antworten für die erwartbaren Fragen. Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar (gesondert nach Aufwand, den Preis kennen Sie vorher).'],
+      ['Am Launch-Tag', 'Notfallkarte mit fertigen Antworten für die erwartbaren Fragen. Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, den Preis kennen Sie vorher.'],
     ],
     priceTitle: 'Was das kosten würde',
     price: [
       'Ein bis zwei kleine Punkte aus der Liste behebe ich bereits im Rahmen der Launch-Generalprobe direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.',
-      'Für einzelne abgeschlossene Punkte danach gilt der Quick-Fix für 290 € fix. Für größere Umbauten oder den kompletten Aufbau Ihrer Launch-Technik bekommen Sie ein Festpreis-Angebot nach Erstgespräch.',
-      'Die Launch-Generalprobe kostet 490 € fix. Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.',
+      'Für jeden weiteren Punkt, den ich beheben soll, nenne ich Ihnen den Preis, bevor ich anfange. Für größere Umbauten oder den kompletten Aufbau Ihrer Launch-Technik bekommen Sie ein eigenes Angebot.',
+      'Die Launch-Generalprobe gibt es ab 490 €. Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.',
     ],
     notTitle: 'Was diese Generalprobe nicht ist',
     not: 'Keine Rechts- oder Steuerberatung (zum Beispiel Impressum, Datenschutzerklärung, Umsatzsteuer). Keine Bewertung von Inhalten, Preisen oder Werbeanzeigen. Ich prüfe, ob die Technik beim Kauf so funktioniert, wie sie soll.',
@@ -1498,7 +1614,7 @@ export default {
     pdfPage: 'Seite {page} von {pages}',
     exitLead: 'Ihren Launch so prüfen lassen:',
     // R2 / Stage P: the booking block on top and the quiet text link under the priced exit.
-    book: ['Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.', 'Launch-Generalprobe anfragen'],
+    book: ['Launch-Generalprobe, ab 490 €. Eigener Zugang, Protokoll und 45 Minuten Gespräch. Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.', 'Launch-Generalprobe anfragen'],
     bookHref: '/?paket=check&quelle=musterbericht#contact',
     talk: 'Lieber erst reden? 30 Minuten, kostenlos',
     talkHref: '/?quelle=musterbericht#contact',
@@ -1513,7 +1629,7 @@ export default {
     title: 'Danke für Ihre Anfrage | mrlololi',
     description: 'Ihre Anfrage ist angekommen.',
     h1: 'Danke für Ihre Anfrage!',
-    text: 'Sie bekommen gleich eine Bestätigung per E-Mail. Ich melde mich innerhalb von zwei Werktagen.',
+    text: 'Sie bekommen gleich eine Bestätigung per E-Mail. Meine Antwort kommt in der Regel innerhalb von 48 Stunden (Montag bis Freitag).',
     back: 'Zur Startseite',
   },
 
@@ -1527,10 +1643,12 @@ export default {
         text: 'Diese Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Browserinformationen, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden.',
         dpf: 'GitHub ist unter dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich darauf (Art. 45 DSGVO).',
       },
-      { key: 'cookies', title: 'Keine Cookies, keine Analyse', text: 'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Schriften und Skripte werden vom eigenen Server geladen.' },
+      { key: 'cookies', title: 'Keine Cookies, keine Analyse', text: 'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Schriften, Skripte und Videos kommen vom eigenen Server. Nur wenn Sie auf «Bewegung pausieren» klicken, merkt sich Ihr Browser diese Einstellung, damit sie auf der nächsten Seite noch gilt (localStorage). Pausieren Sie ein einzelnes Beispiel, gilt das, bis Sie den Tab schließen (sessionStorage). Diese Angaben bleiben auf Ihrem Gerät. Sie können sie jederzeit in Ihrem Browser löschen.' },
       { key: 'email', title: 'Kontakt per E-Mail', text: 'Wenn Sie mir schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO, bei allgemeinen Anfragen lit. f). E-Mails an hello@mrlololi.com werden über Cloudflare Email Routing (Cloudflare, Inc., USA) an mein Postfach bei Google (Gmail) weitergeleitet. Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework (Art. 45 DSGVO). Anfragen ohne Auftrag lösche ich nach spätestens 12 Monaten. Entsteht ein Auftrag, bewahre ich geschäftsrelevante Korrespondenz bis zum Ende der gesetzlichen Aufbewahrungsfrist auf (in der Regel 7 Jahre, § 132 BAO).' },
       // Kontaktformular 30.10.2026 (docs/PROMPT_Kontaktformular_2026-10-30.md).
-      { key: 'form', title: 'Kontaktformular', text: 'Wenn Sie das Kontaktformular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, Ihre kurze Beschreibung, was hakt, die optional ausgewählten Satzteile, Ihren optionalen Terminwunsch, Ihre optionale Angabe, wie Sie auf mich aufmerksam geworden sind, gegebenenfalls die Kennung aus einem Link (zum Beispiel dem QR-Code in einem Brief) und den Zeitpunkt des Absendens. Zweck ist die Beantwortung Ihrer Anfrage und gegebenenfalls vorvertragliche Schritte (Art. 6 Abs. 1 lit. b DSGVO). Die Anfrage wird über Make verarbeitet, einen Dienst von Celonis (Celonis Inc., New York, USA, und ihre Tochtergesellschaften), der als Auftragsverarbeiter für mich tätig ist. Das Szenario läuft in der EU-Region von Make. Soweit Daten in die USA übermittelt werden, stützt sich das auf das EU-US Data Privacy Framework (Art. 45 DSGVO); Celonis Inc. ist danach zertifiziert. Von Make aus wird die Anfrage per E-Mail über Google Gmail an mich geschickt, und Sie erhalten eine automatische Bestätigung (siehe {emailSection}). Make bewahrt Ausführungsprotokolle nur für begrenzte Zeit auf. Die E-Mails bewahre ich so lange auf, wie es für Ihre Anfrage nötig ist und gesetzliche Aufbewahrungspflichten es verlangen; danach lösche ich sie. Sie müssen das Formular nicht nutzen: Sie können mir jederzeit direkt an {email} schreiben.' },
+      { key: 'form', title: 'Kontaktformular', text: 'Wenn Sie das Kontaktformular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, Ihre Beschreibung, worum es geht, die optional ausgewählten Satzteile, Ihren optionalen Terminwunsch, Ihre optionale Angabe, wie Sie auf mich aufmerksam geworden sind, gegebenenfalls die Kennung aus einem Link (zum Beispiel dem QR-Code in einem Brief), das gewählte Paket, die Seite, von der Sie schreiben, ihre Sprache, den Zeitpunkt des Absendens und zum Schutz vor Spam, wie lange das Ausfüllen gedauert hat. Name, E-Mail-Adresse und Beschreibung brauche ich, um Ihnen zu antworten. Alles andere ist freiwillig. Zweck ist die Beantwortung Ihrer Anfrage und gegebenenfalls vorvertragliche Schritte (Art. 6 Abs. 1 lit. b DSGVO). Die Anfrage wird über Make verarbeitet, einen Dienst von Celonis (Celonis Inc., New York, USA, und ihre Tochtergesellschaften), der als Auftragsverarbeiter für mich tätig ist. Das Szenario läuft in der EU-Region von Make. Soweit Daten in die USA übermittelt werden, stützt sich das auf das EU-US Data Privacy Framework (Art. 45 DSGVO); Celonis Inc. ist danach zertifiziert. Von Make aus wird die Anfrage per E-Mail über Google Gmail an mich geschickt, und Sie erhalten eine automatische Bestätigung (siehe {emailSection}). Make bewahrt Ausführungsprotokolle nur für begrenzte Zeit auf. Für die Aufbewahrung gilt dasselbe wie unter {emailSection}: Anfragen ohne Auftrag lösche ich nach spätestens 12 Monaten. Sie müssen das Formular nicht nutzen: Sie können mir jederzeit direkt an {email} schreiben.' },
+      // v10.1 (23.12.2026): the phone stands beside every form, Zoom is offered for the first call.
+      { key: 'talk', title: 'Telefon und Videogespräch', text: 'Wenn Sie mich anrufen, sehe ich Ihre Nummer und notiere mir, worum es geht (Art. 6 Abs. 1 lit. b DSGVO, bei allgemeinen Anfragen lit. f). Es gelten dieselben Fristen wie bei E-Mails. Auf Wunsch sprechen wir über Zoom (Zoom Communications, Inc., USA). Dabei verarbeitet Zoom Ihren Namen, Ihre IP-Adresse sowie Bild und Ton während des Gesprächs. Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework (Art. 45 DSGVO). Ohne Zoom geht es auch: am Telefon oder in Graz.' },
       // Stage 6h (5.11.2026): letters to businesses (wording by Iva, word for word).
       {
         key: 'post',

@@ -5,19 +5,21 @@
 ## Kurzprofil
 - Inhaber: Iva Tsatskrialashvili (er/ihm), Graz, Österreich
 - Arbeitsweise: remote im DACH-Raum (Österreich, Deutschland, Schweiz); in Graz auch persönlich
+- KI: arbeitet viel mit KI, beim Programmieren, bei der Fehlersuche und für Antwortentwürfe im Kundenservice; Ergebnisse prüft er selbst
+- Antwort: in der Regel innerhalb von 48 Stunden (Montag bis Freitag)
 - E-Mail: hello@mrlololi.com
 - Website (Deutsch): https://mrlololi.com/
 - Website (Englisch): https://mrlololi.com/en/
 
 ## Leistungen und Preise
-- [Quick-Fix (290 € fix)](https://mrlololi.com/#services): Ein konkretes Technik-Problem (z. B. E-Mail-Zustellbarkeit mit SPF/DKIM/DMARC, eine Automation oder ein Fehler im Ablauf) sauber gelöst und getestet.
-- [Launch-Generalprobe (490 € fix)](https://mrlololi.com/#services): Kompletter Testkauf und Technik-Prüfung vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen. Beispiel: [Beispiel-Protokoll ansehen](https://mrlololi.com/musterbericht/technik-check/).
-- [Launch-Setup (ab 2.000 €)](https://mrlololi.com/launch-technik/): Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang. Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
-- [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](https://mrlololi.com/e-mails-landen-im-spam/): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
+- [Launch-Setup (ab 2.000 €)](https://mrlololi.com/launch-technik/): Die Technik für einen Kurs-Launch, eingerichtet und einmal komplett durchgetestet: Anmeldeseite, Formular, E-Mails, Zahlung, Rechnung und Kurszugang. Ab 2.000 € für einen Kurs mit einem Preis; Raten und Webinar kommen dazu.
+- [Launch-Generalprobe (ab 490 €)](https://mrlololi.com/launch-technik/): Kompletter Testkauf vor dem Kurs-Launch mit schriftlichem Protokoll nach Priorität und 45 Minuten Gespräch. Den Betrag der Generalprobe rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags. Beispiel: [Beispiel-Protokoll öffnen](https://mrlololi.com/musterbericht/technik-check/).
+- [Quick-Fix (Preis vor dem Start)](https://mrlololi.com/launch-technik/#launch-tag): Hilfe, während der Launch läuft. Launch-Tag nach Reservierung, sonst am selben Tag, wenn frei.
+- [Kleine Reparatur: E-Mails landen im Spam? SPF, DKIM und DMARC einrichten (Preis vor dem Start)](https://mrlololi.com/e-mails-landen-im-spam/): Ein klar umrissener Fehler in den E-Mail-Einstellungen, behoben und getestet.
 - [ActiveCampaign einrichten und betreuen](https://mrlololi.com/activecampaign-einrichten/): Automationen, Listen, Tags und Übergaben für Online-Kurse.
-- [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](https://mrlololi.com/ki-antwortentwuerfe/): Automatische Antwortentwürfe für wiederkehrende Fragen, Ihr Team prüft und sendet jede Mail selbst.
-- [Kursanmeldung online (990 € fix)](https://mrlololi.com/kursanmeldung/): Für Kurse vor Ort (Werkstatt, Yoga, Hundeschule, Kochkurs): Termin und Platz wählen, zahlen, Bestätigung bekommen, eingerichtet in der bestehenden Website. Bis zu fünf Kursarten.
-- [Kleine Website mit Buchung (990 € fix)](https://mrlololi.com/website-one-pager/): Eine Seite mit Angebot, Bildern, Preisen und Buchungsknopf auf der eigenen Domain, gebaut mit Leadpages, Wix, WordPress oder eigenem HTML, eine Korrekturrunde.
+- [KI-Antwortentwürfe für den Kundenservice (Preis nach kurzem Gespräch)](https://mrlololi.com/ki-antwortentwuerfe/): Antwortentwürfe für wiederkehrende Fragen, das Team prüft und sendet jede Mail selbst.
+- [Kursanmeldung online (ab 990 €)](https://mrlololi.com/kursanmeldung/): Für Kurse vor Ort (Werkstatt, Yoga, Hundeschule, Kochkurs): Termin und Platz wählen, zahlen, Bestätigung bekommen, eingerichtet in der bestehenden Website. Bis zu fünf Kurse.
+- [Kleine Website mit Buchung (ab 990 €)](https://mrlololi.com/website-one-pager/): Eine Seite mit Angebot, Bildern, Preisen und Buchungsknopf auf der eigenen Domain, gebaut mit Leadpages, Wix, WordPress oder eigenem HTML, eine Korrekturrunde.
 
 ## Tools
 - Aktiv im Einsatz: ActiveCampaign, Zapier, Make, Leadpages, Stripe, Quaderno, WordPress, Wix, Google Apps Script, Zoom, GrooveHQ, GoHighLevel, Calendly.

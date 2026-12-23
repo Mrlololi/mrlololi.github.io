@@ -1,4 +1,4 @@
-import { esc, accent, headline, absUrl, extLink, holiday, when, dates, phoneLine } from './util.mjs';
+import { esc, accent, headline, absUrl, extLink, holiday, phoneLine } from './util.mjs';
 import { faqLd } from './seo.mjs';
 import { toolRow } from './hero.mjs';
 import { shotFrame, alexandraLogo, claudiaLogo, claudiaQuote, clientQuote } from './references.mjs';
@@ -7,26 +7,23 @@ import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
 import { contactForm } from './sections.mjs';
 import { kursDemo } from './kursdemo.mjs';
+import { packagesOf, launchCards, launchLine, launchDay } from './launch.mjs';
 
 // Stage 5 / v8 Phase 2: unified two-column service page template (DE and EN).
 // Desktop (>= 960 px): sticky H2 left (4fr), structured content right (8fr); video, KI demo and
 // calculator full width. At most two pastel colour bands (bg-blue, bg-pink) plus neutral bg-paper.
 // No mascots on service pages so pages with prices stay fast (Lighthouse mobile >= 95).
 
-export const packagesOf = (t) => Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it]));
-
 // «Focus phrase | mrlololi», or explicit s.title when H1 would pass 60 characters.
 export const serviceTitle = (s) => (s.title || (`${s.h1} | mrlololi`.length <= 60 ? `${s.h1} | mrlololi` : s.h1));
 
 const amount = (price) => Number(price.replace(/[^\d]/g, ''));
 
-// Stage P (02.12.2026): fixed amounts («290 € fix», «490 € fix») emit numeric price + EUR;
-// custom fixed prices («Festpreis nach kurzem Gespräch», «Auf Anfrage») emit Offer.description without price 0.
+// v10.1 (23.12.2026): every amount on the site is an «ab» price, so it goes out as minPrice, never as the exact price;
+// packages without an amount («Den Preis nenne ich Ihnen, bevor ich anfange.», «Auf Anfrage») carry the words only.
 function offer(t, it, url) {
   if (!/\d/.test(it.price)) return { '@type': 'Offer', name: it.name, url, description: it.price };
-  const base = { '@type': 'Offer', name: it.name, url, priceCurrency: 'EUR' };
-  if (/^(ab|from) /.test(it.price)) return { ...base, description: [it.price, it.priceSub].filter(Boolean).join(', '), priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(it.price), priceCurrency: 'EUR' } };
-  return { ...base, price: amount(it.price) };
+  return { '@type': 'Offer', name: it.name, url, priceCurrency: 'EUR', description: [it.price, it.priceSub].filter(Boolean).join('. '), priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(it.price), priceCurrency: 'EUR' } };
 }
 
 export function serviceLd(t, config, s) {
@@ -74,9 +71,11 @@ function crumbs(t, s) {
 </nav>`;
 }
 
-// v8.2: small under a price: how it is fixed (Launch-Setup) or when the work starts (Quick-Fix).
-const priceSub = (config, t, it) => (it.priceSub || it.when ? ` <span class="item__price-sub">${it.when ? when(config, it) : esc(it.priceSub)}</span>` : '');
-const priceChip = (config, t) => (it) => `<p class="svc-price"><span class="label label--pist">${esc(it.name)}</span> <span class="svc-price__value">${esc(it.price)}</span>${priceSub(config, t, it)}</p>`;
+// Small under an amount: what it covers. A package without an amount shows its sentence in the size of a sentence.
+const priceSub = (it) => (it.priceSub ? ` <span class="item__price-sub">${esc(it.priceSub)}</span>` : '');
+const priceLine = (it) => (/\d/.test(it.price) ? `<p class="svc-pkg__price">${esc(it.price)}${priceSub(it)}</p>` : `<p class="sv__ask">${esc(it.price)}</p>`);
+// «Auf einen Blick»: name and price; what the price covers stands there only when the page has one package.
+const priceChip = (it, i, all) => `<p class="svc-price"><span class="label label--pist">${esc(it.name)}</span> <span class="${/\d/.test(it.price) ? 'svc-price__value' : 'svc-price__word'}">${esc(it.priceShort ?? it.price)}</span>${all.length === 1 ? priceSub(it) : ''}</p>`;
 
 // «Spam -> Posteingang»: the drawing is the finished picture (the mail sits in the inbox, the three records are
 // ticked); assets/js/spam.js plays it once (v9.2). It carries its own text alternative.
@@ -170,36 +169,58 @@ ${body}
 </div>
 </div>`;
 
-// R2 / v8 Phase 2: the door to the Launch-Generalprobe right at the end of Band 1 (before «So läuft es ab»).
-// launch: full check door; activecampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no self-sell);
-// ki, kurse and website: a link to the example further down stands in the package card.
+// v10.1: the doors at the end of Band 1. activecampaign: small repair or rehearsal; spam: rehearsal, and the short way when a
+// launch is running; ki, kurse and website: a link to the example further down stands in the package card.
 function door(t, config, s) {
   const D = t.services.ui.door;
   const report = config.check_report_url;
   if (!s.door || s.door === 'example' || !report) return '';
-  const link = (text) => `<a class="text-link" href="${esc(report)}">${esc(text)}</a>`;
-  const body = s.door === 'check'
-    ? `<p><strong>${esc(D.check[0])}</strong> ${esc(D.check[1])}</p>
-<p class="svc-door__links">${link(D.report)}<a class="text-link" href="${esc(`${s.path}?paket=check#svc-form`)}">${esc(D.checkAsk)}</a></p>`
-    : s.door === 'quickcheck'
-      ? `<p>${esc(D.quick)}</p>
-<p>${esc(D.several)}</p>`
-      : `<p>${esc(D.several)}</p>
-<p class="svc-door__links">${link(D.report)}</p>`;
+  const launch = t.services.pages.find((x) => x.key === 'launch').path;
   return `<div class="svc-door">
-${body}
+${s.door === 'quickcheck' ? `<p>${esc(D.small)}</p>\n` : ''}<p>${esc(D.several)}</p>
+<p>${esc(D.hurry[0])} <a class="text-link" href="${launch}#pkg-quick">${esc(D.hurry[1])}</a></p>
+<p class="svc-door__links"><a class="text-link" href="${esc(report)}">${esc(D.report)}</a></p>
 </div>`;
+}
+
+// /launch-technik/: the launch as a line of days, then the launch day as a booking.
+function launchBand(t, config, s) {
+  const L = t.v10.line;
+  const D = t.v10.day;
+  return `<section class="svc-sec bg-lav edge" aria-labelledby="svc-line">
+<div class="wrap svc-band">
+<div class="svc-row svc-row--full" aria-labelledby="svc-line">
+<div class="svc-row__head">
+<h2 id="svc-line" data-enter="lines">${accent(L.h2)}</h2>
+<p class="svc-text">${esc(L.line)}</p>
+</div>
+${launchLine(t)}${config.werkzeug_ein_kauf_path ? `
+<p><a class="text-link" href="${esc(config.werkzeug_ein_kauf_path)}">${esc(t.s6.r.kaufLink)}</a></p>` : ''}
+</div>
+<div class="svc-row svc-row--split" id="launch-tag" aria-labelledby="svc-day">
+<div class="svc-row__head svc-row__h">
+<h2 id="svc-day" data-enter="lines">${headline(D.h2)}</h2>
+<p class="svc-text">${esc(D.line)}</p>
+</div>
+<div class="svc-sec__body">
+${launchDay(t, { path: s.path, hash: '#svc-form' })}
+</div>
+</div>
+</div>
+</section>
+`;
 }
 
 export function servicePage(t, config, s, { live = {} } = {}) {
   const L = t.services.ui;
   const pk = packagesOf(t);
   const pkgs = s.packages.map((id) => pk[id]);
-  const list = s.does ?? pkgs[0].bullets;
+  const list = s.does ?? [];
   const text = [...(s.doesText ?? []), ...(!s.does || s.withSummary ? pkgs.map((it) => it.summary) : [])];
   // One structure for every package (Iva 16.12.2026): one label, name and price, one sentence, a short list, button and
   // link. A page with one package holds its whole «Was ich mache» list in the card.
-  const LABELS = { quick: t.v9.entries.fix.title, check: t.s4.starter.recommended, launch: t.v9.entries.launch.title };
+  const LABELS = { check: t.s4.starter.recommended };
+  const isLaunch = s.key === 'launch';
   const report = config.check_report_url;
   const one = pkgs.length === 1;
   const li = (items) => `<ul class="svc-list">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -212,7 +233,7 @@ export function servicePage(t, config, s, { live = {} } = {}) {
     return `<li class="svc-pkg">${LABELS[it.id] ? `
 <p class="label label--lav svc-pkg__label">${esc(LABELS[it.id])}</p>` : ''}
 <h3 class="svc-pkg__name">${esc(it.name)}</h3>
-<p class="svc-pkg__price">${esc(it.price)}${priceSub(config, t, it)}</p>${c || !one ? `
+${priceLine(it)}${c || !one ? `
 <p class="svc-pkg__line">${esc(c?.line ?? it.summary)}</p>` : ''}${bullets.length ? `
 ${li(bullets)}` : ''}${one ? extra : ''}${it.id === 'check' ? `
 <p class="svc-pkg__credit">${esc(t.s4.starter.creditShort)}</p>` : ''}
@@ -220,8 +241,7 @@ ${li(bullets)}` : ''}${one ? extra : ''}${it.id === 'check' ? `
 </li>`;
   }).join('\n');
   // The fine print under the prices: the crediting rule where the rehearsal is offered, tax and reverse charge.
-  const fine = `<div class="fine svc-fine">${s.door === 'check' || s.packages.includes('check') ? `
-<p>${esc(t.s4.starter.checkCredit)}</p>` : ''}
+  const fine = `<div class="fine svc-fine">
 <p>${esc(t.pricing.smallPrint)} ${esc(t.pricing.reverse)}</p>${s.key === 'launch' ? `
 <p>${esc(t.s6.b.notDo)}</p>` : ''}
 </div>`;
@@ -255,15 +275,18 @@ ${s.faq.map(ask).join('\n')}
 <p>${esc(s.explain.text)}${s.explain.note ? ` ${esc(note(config, s.explain.note, t.lang))}` : ''}</p>
 </aside>` : ''}`;
 
-  const doesBody = `${one ? '' : `<div class="card card--row svc-box"><div class="svc-box__body">${li(list)}${extra}</div></div>
-`}<ul class="svc-pkgs" role="list">
-${cards}
-</ul>${s.explain?.place === 'does' ? `
+  const facts = s.explain?.place === 'does' ? `
 <aside class="svc-explain svc-facts" aria-labelledby="svc-explain">
 <h3 id="svc-explain">${esc(s.explain.title)}</h3>
-<ul class="svc-facts__list" role="list">${s.explain.parts.map(([label, x]) => `<li class="svc-fact"><strong>${esc(label)}:</strong> <span>${esc(x)}</span></li>`).join('')}</ul>${s.explain.note && note(config, s.explain.note, t.lang) ? `
-<p class="svc-facts__note">${esc(note(config, s.explain.note, t.lang))}</p>` : ''}
-</aside>` : ''}
+<ul class="svc-facts__list" role="list">${s.explain.parts.map(([label, x]) => `<li class="svc-fact"><strong>${esc(label)}:</strong> <span>${esc(x)}</span></li>`).join('')}</ul>
+</aside>` : '';
+
+  // /launch-technik/: the three services in full, one below the other, then the facts; every other page: its package cards.
+  const doesBody = isLaunch ? `${launchCards(t, config, { full: true, href: { path: s.path, hash: '#svc-form' } })}${facts}
+${fine}` : `${one ? '' : `<div class="card card--row svc-box"><div class="svc-box__body">${li(list)}${extra}</div></div>
+`}<ul class="svc-pkgs" role="list">
+${cards}
+</ul>
 ${door(t, config, s)}
 ${fine}`;
 
@@ -287,13 +310,14 @@ ${steps}
 <div class="sub-hero__main">
 ${crumbs(t, s)}
 <h1>${headline(s.h1Accent || s.h1)}</h1>
-<p class="lead">${esc(s.promise)}</p>
+<p class="lead">${esc(s.promise)}</p>${s.promise2 ? `
+<p class="svc-text">${esc(s.promise2)}</p>` : ''}
 <p><a class="btn btn--primary" href="#svc-form">${esc(t.pricing.ask)}<span class="sr-only">: ${esc(pkgs[0].name)}</span></a></p>
 </div>
 <aside class="sub-summary card" aria-label="${esc(L.summaryTitle)}">
 <p class="sub-summary__k">${esc(L.summaryTitle)}</p>
-<div class="svc-prices">
-${pkgs.map(priceChip(config, t)).join('\n')}
+<div class="svc-prices${one ? '' : ' svc-prices--many'}">
+${pkgs.map(priceChip).join('\n')}
 </div>
 <p class="sub-summary__note">${esc(summaryNote)}</p>
 </aside>
@@ -312,10 +336,10 @@ ${ex}
 ` : ''}<section class="svc-sec bg-blue edge" aria-labelledby="${first ? 'svc-does' : 'svc-problem'}">
 <div class="wrap svc-band">
 ${first ? '' : row('problem', L.problem, problemBody)}
-${row('does', L.does, doesBody, { split: !first })}
+${row('does', L.does, doesBody, { split: !first, full: isLaunch })}
 </div>
 </section>
-<section class="svc-sec bg-paper edge" aria-labelledby="${videoRow ? 'svc-video' : 'svc-steps'}">
+${isLaunch ? launchBand(t, config, s) : ''}<section class="svc-sec bg-paper edge" aria-labelledby="${videoRow ? 'svc-video' : 'svc-steps'}">
 <div class="wrap svc-band">
 ${videoRow}
 ${row('steps', L.steps, stepsBody, { split: Boolean(videoRow) })}
@@ -329,7 +353,8 @@ ${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul
 <div class="svc-row svc-row--split svc-contact-row" aria-labelledby="svc-contact-title">
 <div class="svc-contact__intro">
 <h2 class="svc-contact__title" id="svc-contact-title">${accent(s.contactH2 ?? t.contact.h2)}</h2>
-<p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)} ${esc(t.contact.free)}</p>
+<p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)}</p>
+<p class="contact__free">${esc(t.contact.free)}</p>
 <ul class="svc-links" role="list">
 <li><a class="text-link" href="${esc(subjectOnly)}">${esc(config.contact_email)}</a></li>
 ${phoneLine(t, config)}
@@ -339,8 +364,7 @@ ${phoneLine(t, config)}
 </div>
 <div class="svc-sec__body">
 <div class="svc-form" id="svc-form">
-${dates(t)}
-${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true, ask: s.formText })}
+${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true, ask: s.formText, hints: s.formHints, example: s.formExample })}
 </div>
 </div>
 </div>
