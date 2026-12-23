@@ -25,7 +25,7 @@ import { chromium } from './browsers.mjs';
 import { startBoth } from './serve-both.mjs';
 import { glattGate } from './glatt.mjs';
 
-export const MAIN_PAGES = ['/', '/en/', '/impressum/', '/datenschutz/', '/en/legal-notice/', '/launch-technik/', '/en/course-launch-tech/', '/404.html', '/danke/', '/qualitaet/', '/werkzeuge/ein-kauf/', '/musterbericht/technik-check/'];
+export const MAIN_PAGES = ['/', '/en/', '/impressum/', '/datenschutz/', '/en/legal-notice/', '/launch-technik/', '/en/course-launch-tech/', '/kursanmeldung/', '/404.html', '/danke/', '/qualitaet/', '/werkzeuge/ein-kauf/', '/musterbericht/technik-check/'];
 export const WP_PAGES = ['/Webprojekte/?lang=de', '/Webprojekte/?lang=en', '/Webprojekte/404.html', '/Webprojekte/geoapp/?lang=de', '/Webprojekte/language-starter/?ui=de', '/Webprojekte/language-starter/trainer/', '/Webprojekte/ki-kundenservice/'];
 const SIZES = [{ w: 390, h: 800 }, { w: 1280, h: 900 }];
 const SCHEMES = ['light', 'dark'];
@@ -61,7 +61,8 @@ async function scrollAll(page) {
 }
 
 export async function runGates({ which = 'all', quick = false, log = console.log } = {}) {
-  const pages = which === 'main' ? MAIN_PAGES : which === 'wp' ? WP_PAGES : [...MAIN_PAGES, ...WP_PAGES];
+  // GATES_PAGES=/a/,/b/ looks at single pages while working; a full run never sets it.
+  const pages = process.env.GATES_PAGES?.split(',') || (which === 'main' ? MAIN_PAGES : which === 'wp' ? WP_PAGES : [...MAIN_PAGES, ...WP_PAGES]);
   const server = await startBoth(Number(process.env.GATES_PORT) || 8795);
   const browser = await chromium.launch();
   const results = [];

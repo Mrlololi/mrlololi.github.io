@@ -1,5 +1,7 @@
 // Stage 7a: both sites on one origin, like mrlololi.com: the main site at /, Webprojekte at
-// /Webprojekte/ (so «motion-paused» in localStorage is shared, as live). No cache.
+// /Webprojekte/ (so «motion-paused» in localStorage is shared, as live). No cache,
+// except fonts: max-age=600 as on the live server (23.12.2026). With no-store the second face of the same file
+// («Ziffern») was downloaded again and the digits jumped, which no visitor ever sees.
 //   node src/qa/serve-both.mjs [port]   (default 8790; Webprojekte from ../webprojekte/site or WEBPROJEKTE_SITE)
 // Used by the Stage 7a gates (src/qa/gates.mjs) and qa/both-server.mjs.
 import { createServer } from 'node:http';
@@ -31,7 +33,7 @@ export function startBoth(port = 8790) {
     const rel = wp ? path.replace(/^\/Webprojekte/, '') || '/' : path;
     try {
       const { p, body } = await file(root, rel);
-      res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'cache-control': extname(p) === '.woff2' ? 'max-age=600' : 'no-store' });
       res.end(body);
     } catch {
       try {
