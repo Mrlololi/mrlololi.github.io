@@ -85,8 +85,8 @@ test('5. the crediting rule under Launch-Generalprobe (home short, /activecampai
   assert.ok(by['activecampaign-einrichten/index.html'].includes('Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
   assert.ok(by['en/activecampaign-setup/index.html'].includes('I credit the €490 in full if you book the fixes or a launch setup with me before the launch.'));
   for (const [f, h] of Object.entries(by)) assert.ok(!/Auf Empfehlung einer Kundin|If a client referred you/.test(h), `${f}: no second rule for referrals`);
-  assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
-  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
+  assert.equal(de.pricing.hourly, 'Begleitung nach dem Projekt auf Anfrage.');
+  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Nach dem Projekt biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
 });
 
 test('6. IndexNow: key in config, key file at both roots, a server-to-server payload; robots.txt blocks no AI or search bot', () => {

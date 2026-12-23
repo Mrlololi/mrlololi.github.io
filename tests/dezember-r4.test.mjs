@@ -36,14 +36,14 @@ test('required are only name, e-mail and one sentence; everything else folds int
 test('the new options, each with its own sentence (DE and EN)', () => {
   assert.equal(sentence(de, { ...base, issue: 'dem Kurszugang nach dem Kauf' }), 'ich verkaufe einen Online-Kurs über Leadpages. Es hakt beim Kurszugang nach dem Kauf. Start: in 4 Wochen.');
   assert.equal(sentence(de, { ...base, issue: 'weiß ich noch nicht' }), 'ich verkaufe einen Online-Kurs über Leadpages. Wo es hakt, weiß ich noch nicht. Start: in 4 Wochen.');
-  assert.equal(sentence(de, { ...base, what: 'Ich frage für eine Kundin an (Agentur, OBM)' }), 'ich frage für eine Kundin an (Agentur, OBM). Sie verkauft über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.');
-  assert.equal(sentence(de, { ...base, what: 'Ich frage für eine Kundin an (Agentur, OBM)', via: 'noch offen' }), 'ich frage für eine Kundin an (Agentur, OBM). Die Plattform ist noch offen. Es hakt bei Zahlungen. Start: in 4 Wochen.');
+  assert.equal(sentence(de, { ...base, what: 'Ich frage für ein Kundenprojekt an (Agentur, OBM)' }), 'ich frage für ein Kundenprojekt an (Agentur, OBM). Verkauft wird über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.');
+  assert.equal(sentence(de, { ...base, what: 'Ich frage für ein Kundenprojekt an (Agentur, OBM)', via: 'noch offen' }), 'ich frage für ein Kundenprojekt an (Agentur, OBM). Die Plattform ist noch offen. Es hakt bei Zahlungen. Start: in 4 Wochen.');
   assert.equal(sentence(de, base), 'ich verkaufe einen Online-Kurs über Leadpages. Es hakt bei Zahlungen. Start: in 4 Wochen.', 'the old sentence is unchanged');
   const e = { what: 'an online course', via: 'Leadpages', issue: 'payments', start: 'in 4 weeks' };
   assert.equal(sentence(en, { ...e, issue: 'not sure yet' }), 'I sell an online course via Leadpages. I am not sure yet where the problem is. Start: in 4 weeks.');
   assert.equal(sentence(en, { ...e, issue: 'the course access after purchase' }), 'I sell an online course via Leadpages. The course access after purchase is not working. Start: in 4 weeks.');
   assert.equal(sentence(en, { ...e, what: 'I am asking for a client (agency, OBM)' }), 'I am asking for a client (agency, OBM). The client sells via Leadpages. The problem is payments. Start: in 4 weeks.');
-  for (const o of ['Ich frage für eine Kundin an (Agentur, OBM)', 'dem Kurszugang nach dem Kauf', 'weiß ich noch nicht', 'Kurse vor Ort', 'Termine vor Ort']) assert.ok(form('index.html').includes(`<option>${o}</option>`), o);
+  for (const o of ['Ich frage für ein Kundenprojekt an (Agentur, OBM)', 'dem Kurszugang nach dem Kauf', 'weiß ich noch nicht', 'Kurse vor Ort', 'Termine vor Ort']) assert.ok(form('index.html').includes(`<option>${o}</option>`), o);
 });
 
 test('the consent box became one honest information line under submit; the key goes on for the Make scenario; the Datenschutz text matches (v8 Phase 3)', () => {

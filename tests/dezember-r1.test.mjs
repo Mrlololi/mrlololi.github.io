@@ -17,7 +17,7 @@ const card = (h, id, next) => h.slice(h.indexOf(`id="pkg-${id}"`), h.indexOf(`id
 const HOLIDAY = 'Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.';
 
 test('1. frequency words: the brief\'s new sentences in, the old ones out (DE, EN twins)', () => {
-  for (const s of ['Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.', 'Und niemand weiß genau, wo das Problem liegt.', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.', 'Jeder dieser Fehler fällt erst auf, wenn eine Kundin schreibt.', 'Solche Stolpersteine findet eine Launch-Generalprobe.', 'für die erwartbaren Fragen']) assert.ok(all.includes(s), s);
+  for (const s of ['Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.', 'Und niemand weiß genau, wo das Problem liegt.', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.', 'Jeder dieser Fehler fällt erst auf, wenn sich jemand bei Ihnen meldet.', 'Solche Stolpersteine findet eine Launch-Generalprobe.', 'für die erwartbaren Fragen']) assert.ok(all.includes(s), s);
   for (const s of ['oft hakt', 'am häufigsten gefragt', 'Quick-Fixes oft', 'Oft weiß niemand', 'Fast alle Projekte', 'kostet Anmeldungen, Umsatz oder Nerven', 'typische Stolpersteine', 'häufigsten Fragen', 'kommt sie im Posteingang an']) assert.ok(!all.includes(s), s);
   for (const s of ['Tell me when it needs to be ready. You get the date before you agree.', 'And nobody knows exactly where the problem is.', 'Yes. I work remotely for clients in Austria, Germany and Switzerland.', 'Each of these failures only shows up when a customer writes to you.']) assert.ok(all.includes(s), s);
 });

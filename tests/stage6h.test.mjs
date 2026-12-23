@@ -75,7 +75,7 @@ test('4. Launch-Generalprobe on home: own button, report link only with a URL; t
 
 test('4. launch day: unified FAQ answer (DE/EN, no hourly rate, no «Cart Close») and «Gut zu wissen» on /launch-technik/', () => {
   const a = de.faq.items.find((x) => x.q === 'Sind Sie am Launch-Tag erreichbar?').a;
-  assert.equal(a, 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Werktag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen.');
+  assert.equal(a, 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Werktag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundschaft.');
   assert.ok(Object.values(byFile).every((h) => !h.includes('Cart Close')));
   assert.match(en.faq.items.find((x) => x.q === 'Are you available on launch day?').a, /On request, I am available on launch day in an agreed time window[\s\S]*you know the price beforehand/);
   assert.match(byFile['launch-technik/index.html'], /<strong>Launch-Tag:<\/strong> <span>Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar\.[^<]*bis 15 Uhr am nächsten Werktag\./);
@@ -102,7 +102,7 @@ test('6. one positioning line: hero, meta and OG description for everyone who ru
     assert.ok(t.v9.hero.lead.endsWith(does), `${t.lang}: the first screen says the same`);
     for (const x of ['name="description"', 'property="og:description"']) assert.ok(h.includes(`<meta ${x} content="${attr(t.meta.description)}">`), `${t.lang}: ${x}`);
   }
-  assert.equal(de.s6.pricing.cards.check.line, 'Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.');
+  assert.equal(de.s6.pricing.cards.check.line, 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.');
   assert.ok(deHome.slice(deHome.indexOf('<footer')).replace(/<[^>]+>/g, '').includes('Logik, Lösung, Live'), 'the brand slogan stays (footer)');
 });
 
@@ -129,7 +129,7 @@ test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, no h
   }
   assert.ok(d.includes('Und wenn Sie ausfallen?') && byFile['en/course-launch-tech/index.html'].includes('And if you are unavailable?') && !d.includes('krank'));
   for (const h of Object.values(byFile)) assert.ok(!/ab 5 Stunden|from 5 hours|45\s?€|€\s?45/i.test(h));
-  assert.equal(de.s6.pricing.ongoing, 'Begleitung für Bestandskund:innen auf Anfrage.');
+  assert.equal(de.s6.pricing.ongoing, 'Begleitung nach dem Projekt auf Anfrage.');
   assert.equal(en.s6.pricing.ongoing, 'Ongoing support for existing clients on request.');
-  assert.ok(d.includes('Begleitung für Bestandskund:innen</option>') && byFile['en/course-launch-tech/index.html'].includes('Ongoing support for existing clients</option>'), 'v9: still a choice in the form');
+  assert.ok(d.includes('Begleitung nach dem Projekt</option>') && byFile['en/course-launch-tech/index.html'].includes('Ongoing support for existing clients</option>'), 'v9: still a choice in the form');
 });

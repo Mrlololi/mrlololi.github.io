@@ -42,7 +42,7 @@ test('references: no invented numbers, no out-of-place support line, no video li
   const refs = h.slice(h.indexOf('id="references"'), h.indexOf('id="about"'));
   assert.ok(!/Ablauf im Video ansehen|href="#video"|Workflows, 0/.test(refs));
   assert.ok(!h.includes('Daher kenne ich Support-Teams von innen'), 'removed out-of-place support line');
-  assert.match(h, /<h2 id="refs-title" data-enter="lines">Das sagen <em class="accent">Kundinnen<\/em><\/h2>/);
+  assert.match(h, /<h2 id="refs-title" data-enter="lines">Stimmen zur <em class="accent">Zusammenarbeit<\/em><\/h2>/);
 });
 
 test('video: flat posters from the film, not on home (v9)', () => {

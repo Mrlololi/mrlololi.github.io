@@ -20,7 +20,7 @@ export const KI_EXAMPLES = {
       marks: [
         { text: "kein login bekommen", type: "anliegen", reason: "Das eigentliche Anliegen: Sie kommt nicht in den gekauften Kurs.", action: "Der Entwurf kündigt an, den Zugang neu zu schicken." },
         { text: "die rechnung fehlt", type: "fehlt", reason: "Zweites Problem: Die Rechnung ist nicht angekommen.", action: "Der Entwurf kündigt an, die Rechnung gleich mitzuschicken." },
-        { text: "echt ärgerlich", type: "stimmung", reason: "Die Kundin ist verärgert, das soll die Antwort ernst nehmen.", action: "Der Entwurf entschuldigt sich kurz und bleibt ruhig." },
+        { text: "echt ärgerlich", type: "stimmung", reason: "Anna ist verärgert, das soll die Antwort ernst nehmen.", action: "Der Entwurf entschuldigt sich kurz und bleibt ruhig." },
         { text: "bis morgen", type: "dringlichkeit", reason: "Klare Frist: Sie braucht beides bis morgen.", action: "Das Ticket wird als dringend markiert und kommt nach oben." },
       ],
       drafts: {

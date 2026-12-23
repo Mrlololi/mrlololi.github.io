@@ -41,7 +41,7 @@ test('2) 3) 4) 7) no 20 minutes, no 30-day promise, the password in one question
   }
   for (const f of ['index.html', 'en/index.html']) assert.equal((by[f].match(/<summary>(Brauchen Sie meine Passwörter\?|Do you need my passwords\?)<\/summary>/g) || []).length, 1, f);
   assert.ok(by['index.html'].includes('So können wir <em class="accent">zusammenarbeiten</em>') && by['en/index.html'].includes('How we can work <em class="accent">together</em>'));
-  assert.ok(by['index.html'].includes('Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.') && by['en/index.html'].includes('I test your launch like a buyer before it goes live.'));
+  assert.ok(by['index.html'].includes('Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.') && by['en/index.html'].includes('I test your launch like a buyer before it goes live.'));
   for (const f of ['index.html', 'launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html', 'ki-antwortentwuerfe/index.html', 'website-one-pager/index.html']) assert.ok(by[f].includes('Kostenloses Erstgespräch, 30 Minuten.'), f);
 });
 

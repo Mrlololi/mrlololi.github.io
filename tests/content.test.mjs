@@ -89,7 +89,7 @@ test('prices as decided by Iva (Stage P, Preise 2027, 02.12.2026)', () => {
   assert.equal(launch(de).priceSub, 'Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang.');
   assert.equal(launch(en).priceSub, 'Complete setup: emails, automations, payment, course access.');
   assert.equal(de.pricing.groups[1].note, undefined);
-  assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
+  assert.equal(de.pricing.hourly, 'Begleitung nach dem Projekt auf Anfrage.');
   assert.deepEqual(de.pricing.groups[1].items.map((i) => i.id), ['launch', 'kurse', 'website', 'ki']);
   assert.ok(de.pricing.groups[1].items.every((i) => i.extra === undefined));
   assert.equal(de.faq.items[0].q, 'Muss ich mich mit Technik auskennen?');

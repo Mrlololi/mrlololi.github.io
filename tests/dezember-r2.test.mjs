@@ -15,7 +15,7 @@ const before = (h, a, b) => h.indexOf(a) >= 0 && h.indexOf(a) < h.indexOf(b);
 test('1. /launch-technik/: the check door before «So läuft es ab», report and local request', () => {
   const h = by['launch-technik/index.html'];
   const d = door(h);
-  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.</p>'));
+  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe spiele ich den ganzen Kauf einen Tag lang durch, im Testmodus bis in den Kurs. 490 € fix. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.</p>'));
   assert.equal(h.split('Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.').length - 1, 1, 'the full rule once, in the fine print');
   assert.ok(d.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
   assert.ok(d.includes('<a class="text-link" href="/launch-technik/?paket=check#svc-form">Launch-Generalprobe anfragen</a>'));
@@ -56,7 +56,7 @@ test('2. home: «Preise ansehen» beside the button of the first screen, «Beisp
 test('3. Launch-Generalprobe on home: buyer sentence (v8.3), no access line, no «Lesezugriff»; 490 € fix and crediting', () => {
   const h = by['index.html'];
   const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
-  assert.ok(c.includes('Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.') && c.includes('490 € fix'));
+  assert.ok(c.includes('Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.') && c.includes('490 € fix'));
   assert.ok(!h.includes('access-line') && !h.includes('Ich bitte Sie nie um Ihr Passwort'));
   assert.ok(c.includes('<p class="offer__credit">Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.</p>'));
   assert.ok(by['musterbericht/technik-check/index.html'].includes('Sonst ändere ich nichts ohne Ihre Zustimmung.'), 'one or two small fixes, nothing else without approval');

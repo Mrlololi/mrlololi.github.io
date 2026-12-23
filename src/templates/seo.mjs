@@ -131,7 +131,7 @@ export function llmsTxt(config) {
 - [Launch-Setup (ab 2.000 €)](${u('/launch-technik/')}): Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang. Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
 - [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](${u('/e-mails-landen-im-spam/')}): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
 - [ActiveCampaign einrichten und betreuen](${u('/activecampaign-einrichten/')}): Automationen, Listen, Tags und Übergaben für Online-Kurse.
-- [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Automatische Antwortentwürfe für wiederkehrende Kundinnen-Fragen, Ihr Team prüft und sendet jede Mail selbst.
+- [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Automatische Antwortentwürfe für wiederkehrende Fragen, Ihr Team prüft und sendet jede Mail selbst.
 - [Kursanmeldung online (990 € fix)](${u('/kursanmeldung/')}): Für Kurse vor Ort (Werkstatt, Yoga, Hundeschule, Kochkurs): Termin und Platz wählen, zahlen, Bestätigung bekommen, eingerichtet in der bestehenden Website. Bis zu fünf Kursarten.
 - [Kleine Website mit Buchung (990 € fix)](${u('/website-one-pager/')}): Eine Seite mit Angebot, Bildern, Preisen und Buchungsknopf auf der eigenen Domain, gebaut mit Leadpages, Wix, WordPress oder eigenem HTML, eine Korrekturrunde.
 

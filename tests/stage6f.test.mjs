@@ -72,7 +72,7 @@ test('3. «Anfragen» links to /?paket=<id>#contact everywhere; no package mailt
     assert.ok(enHome.includes(`<option value="${id}">`), `EN select option ${id}`);
   }
   assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="quick">Quick-Fix<\/option><option value="check">Launch-Generalprobe<\/option>/);
-  assert.match(deHome, /<option value="support">Begleitung für Bestandskund:innen<\/option>/);
+  assert.match(deHome, /<option value="support">Begleitung nach dem Projekt<\/option>/);
   assert.match(enHome, /<option value="check">Launch rehearsal<\/option>/);
   assert.match(js('contact.js'), /new URLSearchParams\(location\.search\)\.get\('paket'\)/);
 });
