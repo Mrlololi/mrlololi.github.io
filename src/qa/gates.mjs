@@ -62,7 +62,7 @@ async function scrollAll(page) {
 
 export async function runGates({ which = 'all', quick = false, log = console.log } = {}) {
   const pages = which === 'main' ? MAIN_PAGES : which === 'wp' ? WP_PAGES : [...MAIN_PAGES, ...WP_PAGES];
-  const server = await startBoth(8795);
+  const server = await startBoth(Number(process.env.GATES_PORT) || 8795);
   const browser = await chromium.launch();
   const results = [];
   const check = (name, pass, details = '') => { results.push({ name, pass, details }); log(`${pass ? 'ok  ' : 'FAIL'} ${name}${details ? ` (${details})` : ''}`); };
@@ -443,7 +443,7 @@ export async function visualRegression(browser, base, { update = false, pages = 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (baselineMode && !['main', 'wp', 'all'].some((x) => process.argv.includes(x))) {
     // Only the baseline of gate 6: node src/qa/gates.mjs --visual-baseline
-    const server = await startBoth(8795);
+    const server = await startBoth(Number(process.env.GATES_PORT) || 8795);
     const browser = await chromium.launch();
     for (const r of await visualRegression(browser, server.url, { update: true })) console.log(r.name);
     await browser.close(); await server.close();

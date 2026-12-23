@@ -659,6 +659,7 @@ html:not(.js) .brief__preview { display: none; }
 .svc-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 /* 23.12.2026: phone and hours, a line of its own under the e-mail; the number never breaks. */
 .tel { flex: 1 0 100%; }
+.tel__h { display: inline-block; } /* the hours stay together: beside the number, or on the line below */
 .tel a { white-space: nowrap; font-weight: 700; }
 .contact__card .contact__links .tel a { padding: 0; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; }
 .svc-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }

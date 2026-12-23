@@ -55,7 +55,7 @@ export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
 export const telHref = (config) => `tel:${config.phone.replace(/[^+\d]/g, '')}`;
 export const phoneLine = (t, config) => {
   const late = note(config, 'holiday', t.lang) && config.notes.holiday.phone[t.lang];
-  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a>, <span>${esc(t.contact.phone.hours)}</span>${late ? `<span class="hol">, ${esc(late).replace(/(\d\.?) (?=[A-Z])/g, '$1\u00a0')}</span>` : ''}</li>`;
+  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a>, <span class="tel__h">${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}</span></li>`;
 };
 // When a package can start, next to its price (Quick-Fix).
 export const when = (config, it) => esc(it.when);
