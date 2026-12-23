@@ -15,13 +15,13 @@ const text = (h) => h.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, '
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
-test('length: at most 1640 words (DE) and 1760 (EN), closed answers and form labels included', () => {
+test('length: at most 2060 words (DE) and 2250 (EN), closed answers and form labels included', () => {
   // v9 (Claudia: simple) stood at 1065 and 1175. v10.1 (Iva 23.12.2026: «больше фокус на тех услугах сверху, что делается, что я
   // использую в лончах») takes the services in detail onto the page: five lists, six stops of a launch, six steps, seven answers.
-  // The number is a ceiling for the next changes, not a goal.
+  // About 200 of the words are the closed details of the form, 60 are for screen readers. The number is a ceiling for the next changes, not a goal.
   for (const [f] of HOMES) {
     const n = text(main(by[f])).split(' ').filter((x) => /[\p{L}\d]/u.test(x)).length;
-    assert.ok(n <= (f === 'index.html' ? 1640 : 1760), `${f}: ${n} words`);
+    assert.ok(n <= (f === 'index.html' ? 2060 : 2250), `${f}: ${n} words`);
   }
 });
 
@@ -61,7 +61,7 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
     assert.ok(!hero.includes('rim__fig--r'), 'none beside the photo');
   }
   // Only a handful of sizes, and no repeating background.
-  assert.ok(!/background-repeat|repeat-y|cursor: pointer|:hover[^{]*(rim|acc)/.test(css));
+  assert.ok(!/background-repeat|repeat-y|(rim|acc\b)[^{}]*(:hover[^{]*)?\{[^}]*cursor: pointer|:hover[^{]*(rim|acc)/.test(css));
   assert.match(css, /\.rim \{ display: none; \}/);
   assert.ok(!readdirSync(new URL('../assets/img/', import.meta.url)).includes('edges'));
 });

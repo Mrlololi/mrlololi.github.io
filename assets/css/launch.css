@@ -90,18 +90,20 @@
   .svs:not(.svs--full) .sv { grid-row: span 7; grid-template-rows: subgrid; padding: var(--space-6) var(--space-5) var(--space-5); border-top-color: transparent; }
   .svs__list--two .sv { grid-row: span 6; grid-template-rows: subgrid; }
   .svs:not(.svs--full) :is(.sv__actions), .svs__list--two .sv__actions { flex-direction: column; align-items: flex-start; align-self: start; }
-  .sv__bridge { display: block; position: absolute; z-index: 1; left: 0; top: calc(-5rem + 3px); width: 100%; height: 5rem; overflow: visible; pointer-events: none; }
-}
-@media (min-width: 80rem) {
-  .svf { position: relative; display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 1.5rem 1.25rem; padding: var(--space-3); border-radius: var(--radius-field); background: var(--sec-paper); isolation: isolate; overflow: hidden; }
-  .svf__n { --k: var(--pink-ink); position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2.25rem; padding-inline: var(--space-2); border: 1.5px solid var(--k); border-radius: var(--radius-field); background: var(--pink); font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
-  .svf__n--2 { --k: var(--blue-ink); background: var(--blue); }
-  .svf__n--3 { --k: var(--lav-ink); grid-area: 2 / 2; background: var(--lav); }
-  .svf__n--4 { --k: var(--pist-ink); grid-area: 2 / 1; background: var(--pist); }
-  .svf .tick { width: 0.95rem; height: 0.95rem; }
+  /* No empty stretch: the drawn flow and the sample report take the height that the two boxes of Quick-Fix give the row. */
+  .svs:not(.svs--full) :is(.sv--launch, .sv--check) .sv__extra { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  .svs:not(.svs--full) .sv__report { grid-template: minmax(8rem, 1fr) auto / minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-3); }
+  .svs:not(.svs--full) .sv__report .pv { height: 0; min-height: 100%; }
+  .svs:not(.svs--full) .sv__report-t { padding-inline: var(--space-2); }
+  .svf { display: grid; grid-template-rows: repeat(3, 1fr) auto; padding: var(--space-4); border-radius: var(--radius-field); background: var(--sec-paper); }
+  .svf__n { --k: var(--pink-ink); --n: var(--blue-ink); position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; min-height: 2.75rem; font-weight: 700; line-height: 1.5rem; }
+  .svf__n:nth-child(2) { --k: var(--blue-ink); --n: var(--lav-ink); }
+  .svf__n:nth-child(3) { --k: var(--lav-ink); --n: var(--pist-ink); }
+  .svf__n:nth-child(4) { --k: var(--pist-ink); min-height: 0; }
+  .svf .tick { position: relative; width: 1.5rem; height: 1.5rem; }
   .svf .tick circle { fill: var(--k); }
-  .svf__n:not(.svf__n--3)::after { content: ""; position: absolute; left: calc(100% + 1px); top: calc(50% - 1.5px); z-index: -1; width: 10rem; height: 3px; background: var(--k); }
-  .svf__n--2::after { left: calc(50% - 1.5px) !important; top: 100% !important; width: 3px !important; height: 1.75rem !important; }
+  .svf__n:not(:last-child)::before { content: ""; position: absolute; left: calc(0.75rem - 2px); top: 0.75rem; bottom: -0.75rem; width: 4px; background: linear-gradient(var(--k), var(--n)); }
+  .sv__bridge { display: block; position: absolute; z-index: 1; left: 0; top: calc(-5rem + 3px); width: 100%; height: 5rem; overflow: visible; pointer-events: none; }
 }
 .sv__line { fill: none; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .sv__line--a { stroke: var(--pink-ink); }
@@ -127,7 +129,7 @@
 .ll__legend .tick { margin-top: 0.15em; }
 .tick--no circle { fill: var(--error); }
 .ll__list { display: grid; grid-template-columns: minmax(0, 1fr); }
-.ll__stop { --c: var(--pink); --l: var(--pink-ink); --n: var(--pink-ink); position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: var(--space-1) var(--space-4); align-content: start; padding-bottom: var(--space-6); overflow-wrap: anywhere; }
+.ll__stop { --c: var(--pink); --l: var(--pink-ink); --n: var(--pink-ink); position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: var(--space-1) var(--space-4); align-content: start; padding-bottom: var(--space-5); overflow-wrap: anywhere; }
 .ll__stop:nth-child(2) { --c: var(--pink); --n: var(--lav-ink); }
 .ll__stop:nth-child(3) { --c: var(--lav); --l: var(--lav-ink); --n: var(--lav-ink); }
 .ll__stop:nth-child(4) { --c: var(--lav); --l: var(--lav-ink); --n: var(--blue-ink); }

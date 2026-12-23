@@ -17,8 +17,8 @@ ${points(items)}</div>`;
 const fold = (title, items) => `<details class="sv__does sv__fold"><summary class="sv__k">${esc(title)}</summary>
 ${points(items)}</details>`;
 const FOLD = `<script>(()=>{const m=matchMedia('(min-width: 768px)'),d=[...document.querySelectorAll('.sv__fold')],s=()=>d.forEach(x=>{const h=x.firstElementChild;x.open=m.matches;if(m.matches){h.tabIndex=-1;h.setAttribute('aria-disabled','true')}else{h.removeAttribute('tabindex');h.removeAttribute('aria-disabled')}});s();m.addEventListener('change',s)})()</script>`;
-// The finished flow, drawn: four parts, one line. A picture in the free place of the first card (wide windows only).
-const flow = (names) => `<div class="svf" aria-hidden="true">${names.map((x, i) => `<span class="svf__n svf__n--${i + 1}">${esc(x)}${TICK}</span>`).join('')}</div>`;
+// The finished flow, drawn: four parts done, one line down. A picture in the free place of the first card (three cards side by side only).
+const flow = (names) => `<div class="svf" aria-hidden="true">${names.map((x) => `<span class="svf__n">${TICK}${esc(x)}</span>`).join('')}</div>`;
 const gets = (title, text) => `<p class="sv__gets"><strong class="sv__k">${esc(title)}</strong> ${prose(text)}</p>`;
 // An amount in the display font with what it covers under it; Quick-Fix has no amount, only the sentence.
 const price = (it, sub = true) => (/\d/.test(it.price)
@@ -57,7 +57,9 @@ export function launchCards(t, config, { full = false, href, more = '' } = {}) {
         : `<dl class="sv__ways">${c.ways.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${fill(esc(x), { hours })}</dd></div>`).join('')}</dl>`;
     const links = id === 'launch' ? (more && !full ? `<a class="text-link" href="${esc(more)}">${esc(c.more)}</a>` : '')
       : id === 'quick' ? `<a class="text-link sv__call" href="${telHref(config)}">${PHONE}${esc(c.call)}</a>` : '';
-    const small = id === 'launch' ? '' : `<p class="sv__small">${prose(c.small)}${c.smallLink ? ` <a href="${esc(`${href.path}?paket=klein${href.hash}`)}">${esc(c.smallLink)}</a>` : ''}</p>`;
+    // Launch-Setup: the last fact of the page /launch-technik/ («Danach») leads to the third card.
+    const text = id === 'launch' && !full ? c.full.at(-1)[1] : c.small;
+    const small = !text ? '' : `<p class="sv__small">${prose(text)}${c.smallLink ? ` <a href="${esc(`${href.path}?paket=klein${href.hash}`)}">${esc(c.smallLink)}</a>` : ''}</p>`;
     const actions = `<div class="sv__actions">${ask(href, id, c.button)}${links}</div>`;
     // full: three columns that do not know each other's heights; home: rows that line up over the three cards (subgrid).
     const col = full ? ['<div class="sv__col">', '</div>\n<div class="sv__col">', '</div>'] : ['', '', ''];

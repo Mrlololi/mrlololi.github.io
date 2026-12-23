@@ -24,7 +24,7 @@ import { chromium } from './browsers.mjs';
 import { startServer } from './serve.mjs';
 
 const PAGES = ['/', '/en/', '/ki-antwortentwuerfe/', '/en/ai-reply-drafts/', '/launch-technik/', '/diese-seite-gibt-es-nicht/'];
-const SHOW_ALL = '#references,#projects,#about,#faq{content-visibility:visible!important}';
+const SHOW_ALL = '#references,#vor-ort,#about,#faq{content-visibility:visible!important}';
 
 async function walk(page) {
   const h = await page.evaluate(() => document.body.scrollHeight);
@@ -180,13 +180,14 @@ export async function checkStage6(browser, base) {
     // (no addStyleTag here: it waits for a load event that never comes without JS)
     const r = await page.evaluate(() => ({
       attrs: document.querySelectorAll('[data-play]').length,
-      offers: [...document.querySelectorAll('.offer')].filter((o) => o.getBoundingClientRect().height > 60).length,
+      cards: [...document.querySelectorAll('.sv')].filter((o) => o.getBoundingClientRect().height > 60).length,
+      days: [...document.querySelectorAll('.ll__stop')].filter((o) => o.getBoundingClientRect().height > 60 && getComputedStyle(o).opacity === '1').length,
       steps: [...document.querySelectorAll('.steps .step')].filter((o) => getComputedStyle(o).opacity === '1').length,
-      faq: [...document.querySelectorAll('#faq .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length,
+      faq: [...document.querySelectorAll('#faq .faq10__item')].filter((x) => x.getBoundingClientRect().height > 0).length,
       photo: document.querySelector('.hero img').getBoundingClientRect().width > 200,
     }));
     check('no JS: no demo state set', r.attrs === 0, String(r.attrs));
-    check('no JS (v9): photo, five offers, three steps and six questions are there', r.photo && r.offers === 5 && r.steps === 3 && r.faq === 6, JSON.stringify(r));
+    check('no JS (v10.1): photo, five service cards, six days of the launch line, six steps and seven answers are there', r.photo && r.cards === 5 && r.days === 6 && r.steps === 6 && r.faq === 7, JSON.stringify(r));
     await page.close();
     await ctx.close();
   }
@@ -377,7 +378,7 @@ export async function checkStage6(browser, base) {
     await page.waitForTimeout(400);
     const refAlign = await page.evaluate(() => {
       const b = [...document.querySelectorAll('.voices > .voice')].map((c) => c.getBoundingClientRect());
-      const slack = [...document.querySelectorAll('.voice, .entry, .offer, .tile, .steps .step')].map((c) => {
+      const slack = [...document.querySelectorAll('.voice, .sv, .steps .step, .faq10__item')].map((c) => {
         const inner = [...c.querySelectorAll('*')].filter((e) => !e.closest('.sr-only, .voice__corner') && (!e.children.length || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) && e.getBoundingClientRect().height);
         const gaps = inner.map((e) => e.getBoundingClientRect()).sort((x, y) => x.top - y.top);
         let y = c.getBoundingClientRect().top; let max = 0;
@@ -389,22 +390,21 @@ export async function checkStage6(browser, base) {
     check('quotes @1440: two cards side by side and level; no card or tile on home has an empty stretch over 64 px', refAlign.n === 2 && refAlign.top <= 2 && refAlign.apart >= 12 && Math.max(...refAlign.slack) <= 64, JSON.stringify(refAlign));
     await page.close();
   }
-  // v9: three tiles lead to /werkzeuge/ein-kauf/ (where the run-log lives, tested in
-  // tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.
+  // v10.1: no row of tiles any more; the sample report stands in the card of the rehearsal, inside the viewport.
   for (const w of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
     const files = [];
     page.on('request', (r) => { if (/runlog\.js/.test(r.url())) files.push(r.url()); });
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.evaluate(() => document.querySelector('.tiles').scrollIntoView({ block: 'center' }));
+    await page.evaluate(() => document.querySelector('.sv__report').scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(1200);
     const r = await page.evaluate(() => {
-      const t = document.querySelector('.tiles');
+      const t = document.querySelector('.sv--check .sv__report');
       const box = t.getBoundingClientRect();
-      return { links: [...t.querySelectorAll('a')].map((a) => a.getAttribute('href')), visible: box.height > 0 && getComputedStyle(t).visibility === 'visible', inside: box.right <= innerWidth + 1, tabs: !!document.querySelector('.vtabs, .rl') };
+      return { href: (t.closest('a') ?? t.querySelector('a')).getAttribute('href'), visible: box.height > 0 && getComputedStyle(t).visibility === 'visible', inside: box.right <= innerWidth + 1, old: !!document.querySelector('.tiles, .vtabs, .rl') };
     });
-    check(`tiles @${w}: the tool, the sample report and the booking demo, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/,/kursanmeldung/#svc-example', JSON.stringify(r));
-    check(`tiles @${w}: runlog.js is not loaded on home`, files.length === 0, files.join(' '));
+    check(`sample report @${w}: a link in the rehearsal card, inside the viewport`, r.visible && r.inside && !r.old && r.href === '/musterbericht/technik-check/', JSON.stringify(r));
+    check(`home @${w}: runlog.js is not loaded`, files.length === 0, files.join(' '));
     await page.close();
   }
   // Reduced motion: the tool page shows its run-log at rest (nothing plays) and the switches work.
@@ -420,20 +420,18 @@ export async function checkStage6(browser, base) {
     check('run-log (tool page), reduced motion: nothing plays, one step off, a switch moves it', r.running === 0 && r.pressed === 1 && after === 'zahlung', JSON.stringify({ ...r, after }));
     await ctx.close();
   }
-  // FAQ (v9): six questions, only the first open (Iva 16.12.2026), no mascot speech.
+  // FAQ (v10.1): seven questions; on wide windows every answer is open on its card, on phones the first; no mascot speech.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.locator('#faq').scrollIntoViewIfNeeded();
-    const faqInit = await page.evaluate(() => ({
-      items: document.querySelectorAll('#faq .faq__item').length,
-      open: document.querySelectorAll('#faq .faq__item[open]').length,
-      mascots: document.querySelectorAll('#faq .mascot, #faq .faq__chat').length,
+    const r = await page.evaluate(() => ({
+      items: document.querySelectorAll('#faq .faq10__item').length,
+      shown: [...document.querySelectorAll('#faq .faq10__a')].filter((x) => x.checkVisibility() && x.textContent.trim().length > 20).length,
+      mascots: document.querySelectorAll('#faq .faq10__item .mascot, #faq .faq__chat').length,
     }));
-    await page.locator('#faq summary').nth(3).click();
-    const opened = await page.evaluate(() => document.querySelectorAll('#faq .faq__item')[3].querySelector('.faq__a p').checkVisibility() && document.querySelectorAll('#faq .faq__item[open] .faq__a p')[1]?.textContent || '');
-    check('FAQ (v9): six questions, the first open, the others open natively, no mascot speech', faqInit.items === 6 && faqInit.open === 1 && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
-    const listFits = await page.evaluate(() => { const l = document.querySelector('.faq9'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
+    check('FAQ (v10.1): seven questions with the answer in the open, no mascot speech', r.items === 7 && r.shown === 7 && r.mascots === 0, JSON.stringify(r));
+    const listFits = await page.evaluate(() => { const l = document.querySelector('.faq10'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
     check('FAQ: every question visible (no inner scroll box)', listFits, String(listFits));
     await page.close();
   }
@@ -874,28 +872,29 @@ export async function checkStage6(browser, base) {
     check('video: opening and closing the transcript moves nothing above it', JSON.stringify(a) === JSON.stringify(b) && JSON.stringify(a) === JSON.stringify(c), JSON.stringify([a, b, c]));
     await page.close();
   }
-  // FAQ: one rounded focus ring, works on phones and without JS.
+  // FAQ on the service pages folds: one rounded focus ring. On home the questions fold on phones and are there without JS.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await page.locator('#faq').scrollIntoViewIfNeeded();
+    await page.goto(base + '/launch-technik/', { waitUntil: 'load' });
+    const it = page.locator('.faq__item:not(.cf-more)').nth(1);
+    await it.scrollIntoViewIfNeeded();
     // One focus ring: no outline on the summary, a 3 px ring on the rounded question.
-    await page.focus('#faq-3 > summary'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
-    const ring = await page.evaluate(() => { const sm = document.activeElement; const it = sm.closest('.faq__item'); return { id: it?.id, summary: getComputedStyle(sm).outlineStyle, item: getComputedStyle(it).outlineStyle + ' ' + getComputedStyle(it).outlineWidth, radius: getComputedStyle(it).borderTopLeftRadius }; });
-    check('FAQ: one rounded focus ring on the question (none on the summary)', ring.id === 'faq-3' && ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '16px', JSON.stringify(ring));
+    await it.locator('summary').focus(); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => { const sm = document.activeElement; const x = sm.closest('.faq__item'); return { summary: getComputedStyle(sm).outlineStyle, item: getComputedStyle(x).outlineStyle + ' ' + getComputedStyle(x).outlineWidth, radius: getComputedStyle(x).borderTopLeftRadius }; });
+    check('FAQ (service page): one rounded focus ring on the question (none on the summary)', ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '16px', JSON.stringify(ring));
     await page.close();
     const ph = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await ph.goto(base + '/', { waitUntil: 'load' });
     await ph.locator('#faq').scrollIntoViewIfNeeded();
-    await ph.click('#faq-3 > summary'); // #faq-5 is open from the start (Iva 16.12.2026)
-    const phone = await ph.evaluate(() => ({ open: document.querySelector('#faq-3').open, over: document.documentElement.scrollWidth - innerWidth }));
-    check('FAQ @390: question opens natively, nothing wider than the screen', phone.open && phone.over <= 0, JSON.stringify(phone));
+    await ph.click('#faq-3 > summary');
+    const phone = await ph.evaluate(() => ({ shown: [...document.querySelectorAll('#faq .faq10__a')].filter((x) => x.checkVisibility()).length, open: document.querySelector('#faq-3').open, over: document.documentElement.scrollWidth - innerWidth }));
+    check('FAQ @390: the first answer is open, a question opens natively, nothing wider than the screen', phone.shown === 2 && phone.open && phone.over <= 0, JSON.stringify(phone));
     await ph.close();
     const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const np = await nj.newPage();
     await np.goto(base + '/', { waitUntil: 'load' });
-    const nojs = await np.evaluate(() => ({ items: [...document.querySelectorAll('#faq .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
-    check('FAQ without JS: all six questions visible', nojs.items === 6, JSON.stringify(nojs));
+    const nojs = await np.evaluate(() => ({ items: [...document.querySelectorAll('#faq .faq10__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
+    check('FAQ without JS: all seven questions visible', nojs.items === 7, JSON.stringify(nojs));
     await nj.close();
   }
   // Design v7 Stage 0 (nothing ever disappears): at 360, 390 and 1280 px, sample every 100 ms for 15 s
