@@ -533,9 +533,9 @@ export default {
       more: 'Mehr dazu:',
       stops: [
         { icon: 'form', day: 'Wochen vorher', name: 'Anmeldung', risk: 'Die Anmeldung kommt nicht in der Liste an.', test: 'Testanmeldung am Handy und am Computer', tools: 'Leadpages, WordPress, Wix, ActiveCampaign' },
-        { icon: 'mail', day: 'Sekunden später', name: 'Bestätigung', risk: 'Die E-Mail landet im Spam.', test: 'Drei Postfächer: Gmail, GMX, Outlook', tools: 'ActiveCampaign, Domain-Einträge (SPF, DKIM, DMARC)' },
+        { icon: 'mail', day: 'Gleich danach', name: 'Bestätigung', risk: 'Die E-Mail landet im Spam.', test: 'Drei Postfächer: Gmail, GMX, Outlook', tools: 'ActiveCampaign, Domain-Einträge (SPF, DKIM, DMARC)' },
         { icon: 'calendar', day: 'Tage vorher', name: 'Webinar oder Challenge', risk: 'Die Erinnerung kommt zu spät oder führt zum falschen Link.', test: 'Jede Erinnerung, jede Uhrzeit, jeder Link', tools: 'Zoom, ActiveCampaign' },
-        { icon: 'card', day: 'Tag 1', name: 'Verkaufsstart', risk: 'Viele kaufen gleichzeitig, und eine Verbindung bleibt stehen.', test: 'Testkauf, auch mit abgelehnter Karte', tools: 'Stripe, Zapier, Make' },
+        { icon: 'card', day: 'Tag 1', name: 'Verkaufsstart', risk: 'Viele kaufen gleichzeitig, und eine Verbindung bleibt stehen.', test: 'Mehrere Testkäufe, auch mit abgelehnter Karte', tools: 'Stripe, Zapier, Make' },
         { icon: 'unlock', day: 'Gleich nach dem Kauf', name: 'Rechnung und Kurszugang', risk: 'Bezahlt, aber kein Zugang.', test: 'Rechnung da, Zugang offen, auch mit Umlaut im Namen', tools: 'Quaderno, GoHighLevel, Google Apps Script' },
         { icon: 'receipt', day: 'Letzter Tag und danach', name: 'Verkaufsende und Raten', risk: 'Der Kaufknopf bleibt offen, oder eine Rate platzt unbemerkt.', test: 'Kaufknopf zu, Erinnerung bei geplatzter Rate', tools: 'Stripe, ActiveCampaign' },
       ],
@@ -851,7 +851,7 @@ export default {
         // R4 (December release): the one required sentence; the rest folds into «Mehr Details (freiwillig)».
         // v10.1 (Iva 23.12.2026): three hints instead of «Ein Satz reicht», so the first answer can already help.
         text: 'Worum geht es?',
-        hintLead: 'Damit ich Ihnen gleich etwas Brauchbares antworten kann:',
+        hintLead: 'Damit Ihnen meine Antwort gleich weiterhilft:',
         hints: ['Was verkaufen Sie, und wann ist der Launch oder Kurs?', 'Welche Programme verwenden Sie?', 'Was soll fertig werden, oder was funktioniert nicht?'],
         placeholder: 'z. B. Online-Kurs, Webinar am 18. März, danach fünf Tage Verkauf. Leadpages, ActiveCampaign, Stripe. Den Kurszugang schicken wir noch von Hand.',
         // shown above the button when the start is «läuft gerade» (the first option)

@@ -21,7 +21,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
   assert.match(c, /<label for="cf-name">Ihr Name<\/label><input id="cf-name" name="name" type="text" autocomplete="name"[^>]* required aria-describedby="cf-name-err">/);
   assert.match(c, /<label for="cf-email">Ihre E-Mail-Adresse<\/label><input id="cf-email" name="email" type="email" autocomplete="email"[^>]* required aria-describedby="cf-email-err">/);
   // R4 (December release): the one required sentence; the consent box became an information line (lit. b).
-  assert.match(c, /<label for="cf-text">Worum geht es\?<\/label>\n<div class="field__hint" id="cf-text-hint"><p>Damit ich Ihnen gleich etwas Brauchbares antworten kann:<\/p><ul>(<li>[^<]+<\/li>){3}<\/ul><\/div>\n<textarea id="cf-text" name="text" rows="5" maxlength="3000" required placeholder="z\. B\. [^"]+" aria-describedby="cf-text-hint cf-text-err"><\/textarea>/);
+  assert.match(c, /<label for="cf-text">Worum geht es\?<\/label>\n<div class="field__hint" id="cf-text-hint"><p>Damit Ihnen meine Antwort gleich weiterhilft:<\/p><ul>(<li>[^<]+<\/li>){3}<\/ul><\/div>\n<textarea id="cf-text" name="text" rows="5" maxlength="3000" required placeholder="z\. B\. [^"]+" aria-describedby="cf-text-hint cf-text-err"><\/textarea>/);
   assert.match(c, /<input type="hidden" name="consent" value="true">/);
   assert.ok(!c.includes('type="checkbox"'), 'no consent box');
   // v8 Phase 3 (Sichtprüfung 14): one honest line under the submit button matching Datenschutz.

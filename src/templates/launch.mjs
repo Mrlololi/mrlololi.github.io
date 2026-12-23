@@ -21,8 +21,9 @@ const FOLD = `<script>(()=>{const m=matchMedia('(min-width: 768px)'),d=[...docum
 const flow = (names) => `<div class="svf" aria-hidden="true">${names.map((x) => `<span class="svf__n">${TICK}${esc(x)}</span>`).join('')}</div>`;
 const gets = (title, text) => `<p class="sv__gets"><strong class="sv__k">${esc(title)}</strong> ${prose(text)}</p>`;
 // An amount in the display font with what it covers under it; Quick-Fix has no amount, only the sentence.
-const price = (it, sub = true) => (/\d/.test(it.price)
-  ? `<p class="sv__price">${esc(it.price)}</p>${sub ? `\n<p class="sv__sub">${esc(it.priceSub)}</p>` : ''}`
+// full: from tablets on the third column says it («Preis»); on phones that column is folded, so the line stays under the amount.
+const price = (it, full = false) => (/\d/.test(it.price)
+  ? `<p class="sv__price">${esc(it.price)}</p>\n<p class="sv__sub${full ? ' sv__sub--m' : ''}">${esc(it.priceSub)}</p>`
   : `<p class="sv__ask">${esc(it.price)}</p>`);
 const ask = (href, id, label) => `<a class="btn btn--primary" href="${esc(`${href.path}?paket=${id}${href.hash}`)}">${esc(label)}</a>`;
 const facts = (label, rows) => `<details class="sv__fold sv__more"><summary class="sv__k">${esc(label)}</summary>
@@ -67,7 +68,7 @@ export function launchCards(t, config, { full = false, href, more = '' } = {}) {
 ${col[0]}<div class="sv__head"><p class="sv__time">${esc(c.time)}</p>${full ? '' : mascotScene(`sv-${id}`, [MASCOT[id]], 'sv__mascot')}
 <h3 class="sv__name">${esc(it.name)}</h3>
 <p class="sv__line2">${esc(c.sub)}</p></div>
-<div class="sv__cost">${price(it, !full)}</div>
+<div class="sv__cost">${price(it, full)}</div>
 <p class="sv__result">${prose(c.result)}</p>
 ${full ? `${actions}\n${small}` : ''}${col[1]}${list(v.does, c.does)}
 <div class="sv__extra">${extra}</div>

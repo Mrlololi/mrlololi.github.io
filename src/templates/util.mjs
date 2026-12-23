@@ -58,7 +58,7 @@ export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
 export const telHref = (config) => `tel:${config.phone.replace(/[^+\d]/g, '')}`;
 export const phoneLine = (t, config) => {
   const late = note(config, 'holiday', t.lang) && config.notes.holiday.phone[t.lang];
-  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a>, <span class="tel__h">${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}</span></li>`;
+  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a><span class="sr-only">,</span> <span class="tel__h">${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}</span></li>`;
 };
 // v10.1: the hours inside a sentence («Rufen Sie an, …»), with the same holiday note as the phone line.
 export const hoursText = (t, config) => {

@@ -70,25 +70,28 @@
   .sv__fold > summary::after { content: "+"; color: var(--lav-ink); font-size: 1.5em; line-height: 1; }
   .sv__fold[open] > summary::after { content: "\2212"; }
 }
-@media (min-width: 768px) { .js .sv__fold > summary { pointer-events: none; } }
+@media (min-width: 768px) { .js .sv__fold > summary { pointer-events: none; } .js .sv__sub--m { display: none; } }
 @media (max-width: 599.98px) { .sv { padding: var(--space-5) var(--space-4); } .jumps { display: grid; } .jumps li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); } }
 /* Tablets: one card per row, the text in two halves. */
 @media (min-width: 768px) and (max-width: 1099.98px) {
-  .svs:not(.svs--full) .sv { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto 1fr; column-gap: var(--space-6); padding: var(--space-6); }
+  .svs:not(.svs--full) .sv { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto; column-gap: var(--space-6); padding: var(--space-6); }
   .svs:not(.svs--full) :is(.sv__head, .sv__cost, .sv__result, .sv__actions, .sv__small) { grid-column: 1; }
   .svs:not(.svs--full) .sv__result { align-self: start; padding: 0; border: 0; }
+  .svs:not(.svs--full) .sv__actions { align-self: start; }
   .svs:not(.svs--full) .sv__does { grid-area: 1 / 2 / 4; }
   .svs:not(.svs--full) .sv__extra { grid-area: 4 / 2 / 6; }
-  .svs__list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The two cards for courses on site: side by side from tablets on, their rows line up. */
+@media (min-width: 768px) {
+  .svs__list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
+  .svs__list--two .sv { grid-row: span 6; grid-template-rows: subgrid; }
 }
 @media (min-width: 1100px) {
   .svs__head { max-width: 16.5rem; margin-bottom: 0; } /* left of the first arch */
   .svs__head p { text-wrap: balance; }
   .svs:not(.svs--full) { margin-top: var(--space-5); }
   .svs:not(.svs--full) > .svs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); }
-  .svs__list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
   .svs:not(.svs--full) .sv { grid-row: span 7; grid-template-rows: subgrid; padding: var(--space-6) var(--space-5) var(--space-5); border-top-color: transparent; }
-  .svs__list--two .sv { grid-row: span 6; grid-template-rows: subgrid; }
   .svs:not(.svs--full) :is(.sv__actions), .svs__list--two .sv__actions { flex-direction: column; align-items: flex-start; align-self: start; }
   /* No empty stretch: the drawn flow and the sample report take the height that the two boxes of Quick-Fix give the row. */
   .svs:not(.svs--full) :is(.sv--launch, .sv--check) .sv__extra { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }

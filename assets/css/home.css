@@ -60,7 +60,7 @@
 .steps-wrap { display: grid; gap: var(--space-6); }
 .stepsrow__label { margin-bottom: var(--space-3); font-size: var(--step-1); }
 .stepsrow__in { position: relative; }
-.stepsrow .step p { text-wrap: pretty; }
+.stepsrow .step p { font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
 .stepsrow .steps__line span { background: var(--pink-ink); }
 .stepsrow--2 .steps__line span { background: var(--blue-ink); }
 .stepsrow .step .step__n { background: var(--pink); }

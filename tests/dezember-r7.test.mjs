@@ -85,7 +85,7 @@ test('R7 browser: throttled phone menu opens at top on first tap (scrollY=0), fo
     assert.equal(open.jumpVisible, false, 'jump link never visible with JS on');
     assert.ok(open.listTop <= 75, `dropdown opens at top (${open.listTop}px)`);
     assert.equal(open.headerHidden, false);
-    assert.deepEqual(open.items.map((x) => x.text), ['Leistungen', 'Ausprobieren', 'Über mich', 'Kontakt', 'EN', 'Bewegung pausieren']);
+    assert.deepEqual(open.items.map((x) => x.text), ['Leistungen', 'Ablauf', 'Über mich', 'Kontakt', 'EN', 'Bewegung pausieren']);
     assert.ok(open.items.every((x) => x.h >= 48), `every menu row >= 48px: ${JSON.stringify(open.items)}`);
 
     // Focus stays inside the menu while open (Tab wraps back to toggle).
@@ -143,10 +143,10 @@ test('v9 browser: phone first screen shows photo, H1, sentence and button inside
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       await page.goto(server.url + p, { waitUntil: 'load' });
       await page.waitForTimeout(800);
-      const n = await page.locator('.entry__mascot').count();
-      assert.equal(n, 3); // one per entry, 23.12.2026: the third for courses on site
+      const n = await page.locator('.sv__mascot').count();
+      assert.equal(n, 3); // v10.1: one on each launch card
       for (let i = 0; i < n; i += 1) {
-        const m = page.locator('.entry__mascot').nth(i);
+        const m = page.locator('.sv__mascot').nth(i);
         await m.scrollIntoViewIfNeeded();
         await page.waitForTimeout(1200);
         const before = await m.evaluate((e) => ({ w: Math.round(e.querySelector('svg').getBoundingClientRect().width), anims: e.getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity).length }));
