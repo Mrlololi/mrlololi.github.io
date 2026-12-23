@@ -144,7 +144,7 @@ test('v9 browser: phone first screen shows photo, H1, sentence and button inside
       await page.goto(server.url + p, { waitUntil: 'load' });
       await page.waitForTimeout(800);
       const n = await page.locator('.entry__mascot').count();
-      assert.equal(n, 2);
+      assert.equal(n, 3); // one per entry, 23.12.2026: the third for courses on site
       for (let i = 0; i < n; i += 1) {
         const m = page.locator('.entry__mascot').nth(i);
         await m.scrollIntoViewIfNeeded();

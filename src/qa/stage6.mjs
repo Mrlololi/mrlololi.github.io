@@ -186,7 +186,7 @@ export async function checkStage6(browser, base) {
       photo: document.querySelector('.hero img').getBoundingClientRect().width > 200,
     }));
     check('no JS: no demo state set', r.attrs === 0, String(r.attrs));
-    check('no JS (v9): photo, three offers, three steps and six questions are there', r.photo && r.offers === 3 && r.steps === 3 && r.faq === 6, JSON.stringify(r));
+    check('no JS (v9): photo, five offers, three steps and six questions are there', r.photo && r.offers === 5 && r.steps === 3 && r.faq === 6, JSON.stringify(r));
     await page.close();
     await ctx.close();
   }
@@ -403,7 +403,7 @@ export async function checkStage6(browser, base) {
       const box = t.getBoundingClientRect();
       return { links: [...t.querySelectorAll('a')].map((a) => a.getAttribute('href')), visible: box.height > 0 && getComputedStyle(t).visibility === 'visible', inside: box.right <= innerWidth + 1, tabs: !!document.querySelector('.vtabs, .rl') };
     });
-    check(`tiles @${w}: the tool, the sample report and the KI demo, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/,https://mrlololi.com/Webprojekte/ki-kundenservice/', JSON.stringify(r));
+    check(`tiles @${w}: the tool, the sample report and the booking demo, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/,/kursanmeldung/#svc-example', JSON.stringify(r));
     check(`tiles @${w}: runlog.js is not loaded on home`, files.length === 0, files.join(' '));
     await page.close();
   }

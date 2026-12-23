@@ -13,9 +13,9 @@ import { startServer } from '../src/qa/serve.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 
-test('R6 #6 /website-one-pager/ DE & EN name Leadpages, Wix, WordPress or custom HTML', () => {
-  assert.ok(by['website-one-pager/index.html'].includes('Website als One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML'));
-  assert.ok(by['en/one-page-website/index.html'].includes('One-page website with Leadpages, Wix, WordPress or custom HTML'));
+test('R6 #6 /website-one-pager/ DE & EN name Leadpages, Wix, WordPress or custom HTML (since 23.12.2026 in the first question)', () => {
+  assert.ok(by['website-one-pager/index.html'].includes('<summary>Womit bauen Sie die Seite?</summary>\n<p>Mit Leadpages, Wix, WordPress oder eigenem HTML.'));
+  assert.ok(by['en/one-page-website/index.html'].includes('<summary>What do you build the page with?</summary>\n<p>Leadpages, Wix, WordPress or custom HTML.'));
 });
 
 test('R6 #7 /qualitaet/ exit button links to /?paket=check&quelle=qualitaet#contact', () => {

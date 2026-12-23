@@ -97,10 +97,11 @@ test('JSON-LD: a CreativeWork by the Person, about the Launch-Generalprobe, the 
   assert.ok(html.includes('<span aria-current="page">Launch-Generalprobe</span>'), 'breadcrumb shows Launch-Generalprobe');
 });
 
-// R2 (December release, «Eine Tür»): home hero and card, the five service pages in DE and EN, Ein Kauf.
-test('links to the report: home (DE, EN), the service pages (DE, EN) and /werkzeuge/ein-kauf/; no other page', () => {
+// R2 (December release, «Eine Tür»): home card, the three service pages about launches and emails in DE and EN, Ein Kauf.
+// 23.12.2026: KI, course booking and small website link to the example on their own page instead.
+test('links to the report: home (DE, EN), launch, spam and ActiveCampaign (DE, EN) and /werkzeuge/ein-kauf/; no other page', () => {
   const linking = Object.entries(by).filter(([f, h]) => f !== 'musterbericht/technik-check/index.html' && h.includes('href="/musterbericht/technik-check/"')).map(([f]) => f).sort();
-  assert.deepEqual(linking, ['activecampaign-einrichten/index.html', 'e-mails-landen-im-spam/index.html', 'en/activecampaign-setup/index.html', 'en/ai-reply-drafts/index.html', 'en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/index.html', 'en/one-page-website/index.html', 'index.html', 'ki-antwortentwuerfe/index.html', 'launch-technik/index.html', 'website-one-pager/index.html', 'werkzeuge/ein-kauf/index.html']);
+  assert.deepEqual(linking, ['activecampaign-einrichten/index.html', 'e-mails-landen-im-spam/index.html', 'en/activecampaign-setup/index.html', 'en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/index.html', 'index.html', 'launch-technik/index.html', 'werkzeuge/ein-kauf/index.html']);
   assert.ok(by['index.html'].includes('<a class="text-link offer__more" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   assert.ok(by['activecampaign-einrichten/index.html'].includes('<a class="text-link" href="/musterbericht/technik-check/">Beispiel-Protokoll ansehen</a>'));
   const ek = by['werkzeuge/ein-kauf/index.html'];

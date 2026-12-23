@@ -52,14 +52,18 @@ test('whole words only; allow-list by phrase', () => {
   assert.equal(hitsOf([page('/impressum/', '<p>GitHub ist unter dem EU-US Data Privacy Framework zertifiziert.</p>')]).length, 1, 'allowed on /datenschutz/ only');
 });
 
-test('prices (Stage P): only 290 €, 490 € and «ab 2.000 €» (v8.2) pass; all old and invented prices fail; calculator pages allowed', () => {
+test('prices (Stage P): only 290 €, 490 €, 990 € (23.12.2026) and «ab 2.000 €» (v8.2) pass; all old and invented prices fail; calculator pages allowed', () => {
   assert.equal(hitsOf([page('/', '<p>Nur 123 € statt 490 €.</p>')]).map((h) => h.word).join(), '123 €');
   assert.equal(hitsOf([page('/en/', '<p>€290 fixed or €490 fixed</p>')]).length, 0);
   assert.equal(hitsOf([page('/', '<p>290 € fix, 490 € fix, ab 2.000 €</p>')]).length, 0);
   assert.equal(hitsOf([page('/en/', '<p>from €2,000</p>')]).length, 0);
+  assert.equal(hitsOf([page('/', '<p>990 € fix</p>'), page('/en/', '<p>€990 fixed</p>')]).length, 0);
+  // The invented course of the booking demo costs 89 €: there and nowhere else, and no other amount there.
+  assert.equal(hitsOf([page('/kursanmeldung/', '<p>89 €</p>'), page('/en/course-booking/', '<p>€89</p>')]).length, 0);
+  assert.equal(hitsOf([page('/', '<p>89 €</p>'), page('/kursanmeldung/', '<p>79 €</p>')]).length, 2);
   assert.equal(hitsOf([page('/', '<p>2.500 €</p>')]).length, 1, 'no other launch price');
   // Every retired 2026 price must fail Wortfilter now:
-  for (const old of ['190 €', '45 €', '90 €', '590 €', '990 €', '1.190 €', '€190', '€45', '€90', '€590', '€990', '€1,190']) {
+  for (const old of ['190 €', '45 €', '90 €', '590 €', '1.190 €', '€190', '€45', '€90', '€590', '€1,190']) {
     assert.equal(hitsOf([page('/', `<p>${old}</p>`)]).length, 1, `old price must fail: ${old}`);
   }
   assert.equal(hitsOf([page('/ki-antwortentwuerfe/', '<p>Ersparnis: 546 € pro Monat</p>')]).length, 0);

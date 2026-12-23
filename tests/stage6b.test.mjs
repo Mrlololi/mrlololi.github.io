@@ -32,7 +32,7 @@ test('softer claims: no «nichts bricht», no «nie Ihr Passwort», no course cl
   assert.ok(de.hero.flow.lines[1].includes('Willkommens-Mail wird verschickt'));
   assert.match(byFile['launch-technik/index.html'], /damit zum Verkaufsstart keine Anmeldung verloren geht\./);
   // Stage P (Preise 2027): Quick-Fix lead line without the 4-hour scope.
-  assert.equal(de.s6.pricing.cards.quick.line, 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis, ohne laufende Uhr.');
+  assert.equal(de.s6.pricing.cards.quick.line, 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis statt Stundensatz.');
   assert.equal(de.s6.pricing.cards.quick.scope, undefined);
   assert.equal(de.s6.pricing.cards.quick.bullets[0], 'E-Mail-Zustellung (SPF, DKIM, DMARC)');
 });

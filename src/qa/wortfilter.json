@@ -193,9 +193,19 @@
     }
   ],
   "prices": {
-    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (290 € Quick-Fix, 490 € Launch-Generalprobe, from 16.12.2026 also «ab 2.000 €» Launch-Setup). Old prices (190, 45, 90, 590, 990, 1.190) fail.",
+    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (290 € Quick-Fix, 490 € Launch-Generalprobe, from 16.12.2026 also «ab 2.000 €» Launch-Setup, from 23.12.2026 990 € Kursanmeldung online and Kleine Website mit Buchung). Old prices (190, 45, 90, 590, 1.190) fail. An allow entry with «amounts» lets only these amounts pass on its pages, one without lets the whole page pass.",
     "hourly": null,
     "allow": [
+      {
+        "pages": [
+          "/kursanmeldung/",
+          "/en/course-booking/"
+        ],
+        "amounts": [
+          89
+        ],
+        "reason": "the invented pottery course in the booking demo («Erfundenes Beispiel», 23.12.2026)"
+      },
       {
         "pages": [
           "/ki-antwortentwuerfe/",

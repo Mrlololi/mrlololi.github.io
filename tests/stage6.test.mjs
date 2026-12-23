@@ -38,7 +38,8 @@ test('hero (v9): photo, H1, one sentence, one primary button, the prices link, o
     assert.match(hero, /<img src="\/assets\/img\/hero-iva-m-400\.jpg"[^>]*width="800" height="640" fetchpriority="high"/);
     assert.ok(!/data-magnet|data-wave|data-tilt/.test(h), 'no magnet, letter wave or tilt');
   }
-  assert.ok(deHome.includes('Für Online-Kursanbieter:innen im DACH-Raum: Ich richte alles ein, teste es vor dem Start und bin da, wenn etwas hakt.'));
+  // 23.12.2026: for everyone who runs courses, online or on site.
+  assert.ok(deHome.includes('<p class="lead">Für alle, die Kurse anbieten, online oder vor Ort: Ich richte Anmeldung, Zahlung und Bestätigung ein und teste alles, bevor es losgeht.</p>'));
 });
 
 test('nav: Leistungen, Ausprobieren, Über mich, Kontakt (EN alike, R7; short label Iva 16.12.2026)', () => {
@@ -100,15 +101,17 @@ test('VideoObject on the DE and EN launch pages, not on home (v9): every require
   for (const h of [deHome, enHome]) assert.ok(!ldOf(h)['@graph'].some((n) => n['@type'] === 'VideoObject'), 'no VideoObject without a video');
 });
 
-test('offers on home (v9): Quick-Fix in the first entry, Generalprobe and Launch-Setup in the second, one button each, no check marks, small print', () => {
+test('offers on home (v9): Quick-Fix in the first entry, Generalprobe and Launch-Setup in the second, course booking and small website in the third, one button each, no check marks, small print', () => {
   const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="references"'));
-  const [fix, launch] = [s.slice(s.indexOf('entry--fix'), s.indexOf('entry--launch')), s.slice(s.indexOf('entry--launch'))];
+  const [fix, launch, local] = ['entry--fix', 'entry--launch', 'entry--local'].map((x, i, a) => s.slice(s.indexOf(x), a[i + 1] ? s.indexOf(a[i + 1]) : undefined));
   assert.deepEqual([...fix.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['quick']);
   assert.deepEqual([...launch.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['check', 'launch']);
-  assert.equal((s.match(/class="btn btn--sm btn--primary" href="\/\?paket=(quick|check|launch)#contact">Anfragen<span class="sr-only">: /g) || []).length, 3);
+  assert.deepEqual([...local.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['kurse', 'website']);
+  assert.deepEqual([...local.matchAll(/<p class="offer__price">([^<]+)<\/p>/g)].map((m) => m[1].replace(/\u00a0/g, ' ')), ['990 € fix', '990 € fix']);
+  assert.equal((s.match(/class="btn btn--sm btn--primary" href="\/\?paket=(quick|check|launch|kurse|website)#contact">Anfragen<span class="sr-only">: /g) || []).length, 5);
   assert.ok(!/item__bullets|access-line|Eigener Zugang|Passwor|30-Tage-Zusage|in den ersten 30 Tagen|more__fold/.test(s));
   assert.match(launch, /<p class="offer__price">ab 2\.000 €<\/p>\n<p class="offer__line">Komplettes Setup: <span class="nowrap">E-Mails<\/span>, Automationen, Zahlung, Kurszugang\.<\/p>/);
-  assert.ok(!/id="pkg-(website|ki|support)"/.test(s), 'no One-Pager, KI or Betreuung on home');
+  assert.ok(!/id="pkg-(ki|support)"/.test(s), 'no KI or Betreuung on home');
   assert.match(s, /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG/);
   assert.ok(!/Garantie/.test(text(s)));
 });
@@ -143,7 +146,12 @@ test('FAQ on home (v9): six questions, only the first open, no groups, no mascot
     assert.ok(!/faq__group|faq-reader|faq__logik|faq__chat/.test(f));
     const rest = t.faq.items.map((x) => x.q).filter((q) => !shown.some((s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&') === q));
     const services = all.filter((p) => p.html.includes('class="svc-')).map((p) => p.html.replace(/&#39;/g, "'").replace(/&amp;/g, '&')).join('\n');
-    for (const q of rest) assert.ok(services.includes(`<summary>${q}</summary>`), `${t.lang}: ${q}`);
+    // 23.12.2026: the launch-day question gave its place to the agencies. Its answer stands as a fact on the launch page.
+    const launchDay = t.faq.items[6].q;
+    assert.ok(rest.includes(launchDay));
+    const fact = t.services.pages.find((p) => p.key === 'launch').explain.parts.find(([k]) => ['Launch-Tag', 'Launch day'].includes(k));
+    assert.ok(services.includes(`<strong>${fact[0]}:</strong> <span>${fact[1]}</span>`), `${t.lang}: launch day`);
+    for (const q of rest.filter((x) => x !== launchDay)) assert.ok(services.includes(`<summary>${q}</summary>`), `${t.lang}: ${q}`);
   }
   assert.ok(!/\.faq__list[^{]*\{[^}]*overflow/.test(css), 'no scroll container');
 });
@@ -158,7 +166,7 @@ test('contact: the address stays visible under «E-Mail öffnen», «Text kopier
   assert.match(c, /<textarea readonly rows="6"><\/textarea>/);
 });
 
-test('404: one page, noindex, both languages, link cards to home, five services, projects, contact', () => {
+test('404: one page, noindex, both languages, link cards to home, every service, projects, contact', () => {
   const h = byFile['404.html'];
   assert.match(h, /<meta name="robots" content="noindex">/);
   assert.match(h, /<h1>Hier ist die Leitung unterbrochen\.<\/h1>/);
@@ -176,7 +184,7 @@ test('KI page: three examples, steps as buttons, tone and approve, background co
   const h = byFile['ki-antwortentwuerfe/index.html'];
   const data = JSON.parse(h.match(/data-examples="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
   assert.equal(data.length, 3);
-  assert.match(h, /Links die Kundenmail, rechts der Entwurf\. Ihr Team prüft und gibt frei\./);
+  assert.match(h, /Zuerst die Kundenmail, dann der Entwurf\. Ihr Team prüft und gibt frei\./);
   assert.equal((h.match(/<button class="kisteps__btn chip" type="button" data-step="\d"/g) || []).length, 3);
   assert.match(h, /data-step="2" aria-current="step"/);
   assert.match(h, /<button class="kidemo__other btn btn--secondary btn--sm" type="button">Anderes Beispiel<\/button>/);

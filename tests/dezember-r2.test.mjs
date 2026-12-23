@@ -15,14 +15,14 @@ const before = (h, a, b) => h.indexOf(a) >= 0 && h.indexOf(a) < h.indexOf(b);
 test('1. /launch-technik/: the check door before «So läuft es ab», report and local request', () => {
   const h = by['launch-technik/index.html'];
   const d = door(h);
-  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Bei Auftrag eines Launch-Setups voll angerechnet.</p>'));
-  assert.equal(h.split('Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.').length - 1, 1, 'the full rule once, in the fine print');
+  assert.ok(d.includes('<p><strong>Noch nicht sicher, was fehlt?</strong> In der Launch-Generalprobe gehe ich Ihren Ablauf einen Tag lang wie eine Käuferin durch, im Testmodus bis in den Kurs. 490 € fix. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.</p>'));
+  assert.equal(h.split('Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.').length - 1, 1, 'the full rule once, in the fine print');
   assert.ok(d.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
   assert.ok(d.includes('<a class="text-link" href="/launch-technik/?paket=check#svc-form">Launch-Generalprobe anfragen</a>'));
   assert.ok(before(h, '<div class="svc-door', '>So läuft es ab</h2>'));
 });
 
-test('1. ActiveCampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no self-sell); KI and website: one link', () => {
+test('1. ActiveCampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no self-sell); KI, course booking and website: one link, to the example on the page', () => {
   const ac = door(by['activecampaign-einrichten/index.html']);
   assert.ok(before(ac, 'Ein klares Problem? Quick-Fix, 290 € fix.', 'Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.'));
   const pkg = (f) => by[f].slice(by[f].indexOf('<ul class="svc-pkgs"'), by[f].indexOf('<div class="fine svc-fine">'));
@@ -31,12 +31,14 @@ test('1. ActiveCampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no s
   assert.ok(!sp.includes('Quick-Fix, 290 € fix.'), 'spam page does not cross-sell Quick-Fix to itself');
   assert.ok(sp.includes('Hakt es an mehreren Stellen? Launch-Generalprobe, 490 € fix.'));
   assert.ok(sp.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`));
-  for (const f of ['website-one-pager/index.html', 'ki-antwortentwuerfe/index.html']) {
+  // 23.12.2026: these three lead to their own example instead of the rehearsal report.
+  for (const [f, words] of [['website-one-pager/index.html', 'Beispiel ansehen'], ['ki-antwortentwuerfe/index.html', 'Beispiel ansehen'], ['kursanmeldung/index.html', 'Beispiel ansehen'], ['en/one-page-website/index.html', 'See the example'], ['en/ai-reply-drafts/index.html', 'See the example'], ['en/course-booking/index.html', 'See the example']]) {
     const d = pkg(f);
-    assert.ok(d.includes(`<a class="text-link" href="${R}">Beispiel-Protokoll ansehen</a>`), f);
+    assert.ok(d.includes(`<a class="text-link" href="#svc-example">${words}</a>`), f);
     assert.equal((d.match(/class="text-link"/g) || []).length, 1, `${f}: one text link only`);
+    assert.equal((by[f].match(/ id="svc-example"/g) || []).length, 1, `${f}: the link has its target`);
   }
-  for (const f of ['en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/activecampaign-setup/index.html', 'en/ai-reply-drafts/index.html', 'en/one-page-website/index.html']) {
+  for (const f of ['en/course-launch-tech/index.html', 'en/emails-going-to-spam/index.html', 'en/activecampaign-setup/index.html']) {
     assert.ok(pkg(f).includes(`<a class="text-link" href="${R}">See a sample report (in German)</a>`), f);
   }
 });
@@ -56,7 +58,7 @@ test('3. Launch-Generalprobe on home: buyer sentence (v8.3), no access line, no 
   const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
   assert.ok(c.includes('Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.') && c.includes('490 € fix'));
   assert.ok(!h.includes('access-line') && !h.includes('Ich bitte Sie nie um Ihr Passwort'));
-  assert.ok(h.includes('Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.'));
+  assert.ok(c.includes('<p class="offer__credit">Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.</p>'));
   assert.ok(by['musterbericht/technik-check/index.html'].includes('Sonst ändere ich nichts ohne Ihre Zustimmung.'), 'one or two small fixes, nothing else without approval');
   for (const [f, x] of Object.entries(by)) assert.ok(!/Lesezugriff|read access/.test(x), f);
 });

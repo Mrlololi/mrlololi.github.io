@@ -16,7 +16,7 @@ const by = Object.fromEntries(built.map((p) => [p.file, p.html]));
 const WP = new URL('../../../webprojekte/site/', import.meta.url);
 const wp = (p) => readFileSync(new URL(p, WP), 'utf8');
 const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { const j = JSON.parse(m[1]); return j['@graph'] || [j]; });
-const ID_DE = 'Iva Tsatskrialashvili (er/ihm), online als mrlololi, ist selbstständiger Techniker für Marketing-Automation in Graz. Er richtet für Anbieterinnen und Anbieter von Online-Kursen im DACH-Raum die Technik hinter dem Launch ein und testet sie, bevor die Kundschaft kommt.';
+const ID_DE = 'Iva Tsatskrialashvili (er/ihm), online als mrlololi, ist selbstständiger Techniker für Marketing-Automation in Graz. Er richtet für alle, die Kurse geben, Anmeldung, Zahlung und E-Mails ein und testet alles, bevor die Kundschaft kommt.'; // 23.12.2026
 
 test('1. Webprojekte sitemap: five clean URLs, no «?» in any <loc> of either sitemap', () => {
   const x = wp('sitemap.xml');
@@ -54,15 +54,16 @@ test('2. one Person node: same @id on both sites, gender, pronouns, alternateNam
   for (const h of Object.values(by)) assert.ok(!/"@type":"(AggregateRating|Review)"/.test(h));
 });
 
-test('3. identity line in every footer, home title with the full name, Impressum owner line', () => {
+test('3. identity line in every footer, home title and description (23.12.2026: for all courses), Impressum owner line', () => {
   for (const [f, h] of Object.entries(by)) {
     const lang = h.match(/<html lang="([a-z]+)"/)[1];
     assert.ok(h.includes(`<p class="site-footer__who">${lang === 'en' ? en.identity : de.identity}</p>`), f);
   }
   assert.equal(de.identity, ID_DE);
-  assert.match(by['index.html'], /<title>Launch-Technik für Online-Kurse \| Iva Tsatskrialashvili, Graz<\/title>/);
-  assert.ok(de.meta.description.includes('Iva Tsatskrialashvili (er/ihm).') && de.meta.description.length <= 160, de.meta.description.length);
-  assert.ok(en.meta.description.includes('Iva Tsatskrialashvili (he/him).') && en.meta.description.length <= 160);
+  assert.match(by['index.html'], /<title>Technik für Kurse: Anmeldung, Zahlung, E-Mails \| mrlololi<\/title>/);
+  assert.match(by['en/index.html'], /<title>Tech for courses: registration, payment, emails \| mrlololi<\/title>/);
+  assert.ok(de.meta.description.endsWith('Iva Tsatskrialashvili, Graz.') && de.meta.description.length <= 160, de.meta.description.length);
+  assert.ok(en.meta.description.endsWith('Iva Tsatskrialashvili, Graz.') && en.meta.description.length <= 160);
   assert.match(by['impressum/index.html'], /<\/address>\n<p class="doc__owner">Inhaber: Iva Tsatskrialashvili \(er\/ihm\)<\/p>/);
   // «Werbeagentur» only on the Impressum page (trade-law lines and its meta description, see the report).
   const where = Object.entries(by).filter(([, h]) => h.includes('Werbeagentur')).map(([f]) => f);
@@ -78,10 +79,12 @@ test('4. form sources in the new order (DE and EN), the letter option still pres
   assert.ok(by['index.html'].includes("if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}"));
 });
 
-test('5. referral crediting under Launch-Generalprobe (home and /activecampaign-einrichten/), ongoing support on request (Stage P)', () => {
-  const ref = 'Beauftragen Sie innerhalb von 30 Tagen nach der Generalprobe ein Launch-Setup, rechne ich die 490 € voll an. Kommen Sie auf Empfehlung einer Kundin, haben Sie 60 Tage Zeit.';
-  for (const f of ['index.html', 'activecampaign-einrichten/index.html']) assert.ok(by[f].includes(ref) && !by[f].includes('Auf Empfehlung einer Kundin: Der Technik-Check'), f);
-  assert.ok(by['en/index.html'].includes('If you order a launch setup within 30 days of the rehearsal, I credit the €490 in full. If a client referred you, you have 60 days.'));
+test('5. the crediting rule under Launch-Generalprobe (home short, /activecampaign-einrichten/ in full, 23.12.2026), ongoing support on request (Stage P)', () => {
+  assert.ok(by['index.html'].includes('Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
+  assert.ok(by['en/index.html'].includes('Credited in full if you book the fixes or a launch setup with me before the launch.'));
+  assert.ok(by['activecampaign-einrichten/index.html'].includes('Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
+  assert.ok(by['en/activecampaign-setup/index.html'].includes('I credit the €490 in full if you book the fixes or a launch setup with me before the launch.'));
+  for (const [f, h] of Object.entries(by)) assert.ok(!/Auf Empfehlung einer Kundin|If a client referred you/.test(h), `${f}: no second rule for referrals`);
   assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
   assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
 });

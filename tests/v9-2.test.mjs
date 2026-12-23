@@ -1,5 +1,5 @@
 // v9.2 (Iva 17.12.2026): the six points on the home page, and the small films.
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import config from '../src/config.json' with { type: 'json' };
@@ -13,16 +13,23 @@ const HOMES = ['index.html', 'en/index.html'];
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const root = (await import('node:path')).resolve(import.meta.dirname, '..');
 
+// Every browser and server that is still open at the end is closed here: a check that fails before its own close()
+// left them running, and the file (and with it npm test) never ended (found 23.12.2026).
+const running = new Set();
+after(() => Promise.all([...running].map((close) => close())));
+
 async function open({ width = 1536, height = 900, path = '/', init, ...ctx } = {}) {
   const server = await startServer({ root });
   const browser = await chromium.launch();
+  const close = async () => { running.delete(close); await browser.close(); await server.close?.(); };
+  running.add(close);
   const context = await browser.newContext({ viewport: { width, height }, ...ctx });
   await context.route(/make\.com/, (r) => r.abort());
   if (init) await context.addInitScript(init);
   const page = await context.newPage();
   await page.goto(server.url.replace(/\/$/, '') + path);
   await page.evaluate(() => document.fonts.ready);
-  return { page, close: async () => { await browser.close(); await server.close?.(); } };
+  return { page, close };
 }
 
 test('1: proof cards without icon or divider, one project line each', () => {
@@ -47,18 +54,20 @@ test('5: the offer step has its own line icon, drawn from the first moment', () 
   for (const f of HOMES) assert.ok(by[f].includes('data-icon="price-offer"'), f);
 });
 
-test('3 and 1: equal cards, buttons and links on one line, nothing wider than the window (320 to 1920)', { timeout: 120000 }, async () => {
+test('3 and 1: equal cards, buttons and links on one line per row, the third entry over the full width (23.12.2026), nothing wider than the window (320 to 1920)', { timeout: 120000 }, async () => {
   for (const path of ['/', '/en/']) {
     for (const width of [320, 390, 960, 1280, 1920]) {
       const { page, close } = await open({ width, path, reducedMotion: 'reduce' });
       const r = await page.evaluate(() => {
         const of = (s, k) => [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect()[k]);
         const spread = (a) => Math.max(...a) - Math.min(...a);
-        return { over: document.documentElement.scrollWidth - innerWidth, entry: spread(of('.entry', 'height')), btn: spread(of('.offer__actions .btn', 'top')), more: spread(of('.offer__more', 'top')), voice: spread(of('.voice', 'height')), faq: of('.faqs__card', 'width')[0], hyphens: getComputedStyle(document.querySelector('.faq__a p')).hyphens };
+        // Two rows: repair and launch side by side, below them the entry for courses on site.
+        const row = (s) => Math.max(...[['.entry--fix', '.entry--launch'], ['.entry--local']].map((r) => spread(of(r.map((e) => `${e} ${s}`).join(', '), 'top'))));
+        return { over: document.documentElement.scrollWidth - innerWidth, entry: spread(of('.entry--fix, .entry--launch', 'height')), btn: row('.offer__actions .btn'), more: row('.offer__more'), wide: of('.entries', 'width')[0] - of('.entry--local', 'width')[0], voice: spread(of('.voice', 'height')), faq: of('.faqs__card', 'width')[0], hyphens: getComputedStyle(document.querySelector('.faq__a p')).hyphens };
       });
       const at = `${path} ${width}: ${JSON.stringify(r)}`;
       assert.ok(r.over <= 0 && r.faq <= 760.5 && r.hyphens === 'manual', at);
-      if (width >= 960) assert.ok(r.entry <= 1 && r.btn <= 1 && r.more <= 1 && r.voice <= 1, at);
+      if (width >= 960) assert.ok(r.entry <= 1 && r.btn <= 1 && r.more <= 1 && r.voice <= 1 && Math.abs(r.wide) <= 1, at);
       await close();
     }
   }
@@ -90,7 +99,7 @@ test('6: reduced motion and «Bewegung pausieren» show the finished pictures on
 });
 
 test('phones 320 px with every fold open: no page scrolls sideways (found 17.12.2026 on /launch-technik/ and the sample report)', { timeout: 120000 }, async () => {
-  for (const path of ['/', '/launch-technik/', '/en/course-launch-tech/', '/activecampaign-einrichten/', '/musterbericht/technik-check/', '/danke/']) {
+  for (const path of ['/', '/launch-technik/', '/en/course-launch-tech/', '/activecampaign-einrichten/', '/kursanmeldung/', '/en/course-booking/', '/website-one-pager/', '/musterbericht/technik-check/', '/danke/']) {
     const { page, close } = await open({ width: 320, path, reducedMotion: 'reduce' });
     const over = await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); return document.documentElement.scrollWidth - innerWidth; });
     assert.ok(over <= 0, `${path}: ${over} px`);

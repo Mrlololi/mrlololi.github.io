@@ -21,9 +21,9 @@ for (const [name, t] of [['de', de], ['en', en]]) {
   test(`${name}: section item counts match CONTENT.md`, () => {
     assert.equal(t.problems.items.length, 3);
     assert.equal(t.pricing.groups.length, 3);
-    assert.deepEqual(t.pricing.groups.map((g) => g.items.length), [2, 3, 1]);
+    assert.deepEqual(t.pricing.groups.map((g) => g.items.length), [2, 4, 1]); // 23.12.2026: «Kursanmeldung online»
     assert.equal(t.process.steps.length, 4);
-    assert.equal(t.faq.items.length, 12); // Stage 6f: «anderes Tool», «Setup aufräumen»; 6h: AVV, «krank»
+    assert.equal(t.faq.items.length, 13); // Stage 6f: «anderes Tool», «Setup aufräumen»; 6h: AVV, «krank»; 23.12.2026: agencies
     assert.equal(t.about.path.length, 4);
     assert.equal(t.hero.flow.nodes.length, 4);
     assert.equal(t.about.paragraphs.length, 2); // Stage 6: two short paragraphs
@@ -82,15 +82,16 @@ test('en: German quotes keep the original plus a translation', () => {
 
 test('prices as decided by Iva (Stage P, Preise 2027, 02.12.2026)', () => {
   const prices = (t) => t.pricing.groups.flatMap((g) => g.items.map((i) => i.price));
-  assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'ab 2.000 €', 'Festpreis nach kurzem Gespräch', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
-  assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'from €2,000', 'Fixed price after a short call', 'Fixed price after a short call', 'On request']);
+  assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'ab 2.000 €', '990 € fix', '990 € fix', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
+  assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'from €2,000', '€990 fixed', '€990 fixed', 'Fixed price after a short call', 'On request']);
   // v8.2 f (Iva 16.12.2026): the price anchor, v8.3 what it covers stands under it.
   const launch = (t) => t.pricing.groups.flatMap((g) => g.items).find((i) => i.id === 'launch');
   assert.equal(launch(de).priceSub, 'Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang.');
   assert.equal(launch(en).priceSub, 'Complete setup: emails, automations, payment, course access.');
   assert.equal(de.pricing.groups[1].note, undefined);
   assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
-  assert.equal(de.pricing.groups[1].items[2].extra, undefined);
+  assert.deepEqual(de.pricing.groups[1].items.map((i) => i.id), ['launch', 'kurse', 'website', 'ki']);
+  assert.ok(de.pricing.groups[1].items.every((i) => i.extra === undefined));
   assert.equal(de.faq.items[0].q, 'Muss ich mich mit Technik auskennen?');
   // v8.3 (Iva 16.12.2026): one password question, merged with the data question.
   assert.equal(de.faq.items[4].q, 'Brauchen Sie meine Passwörter?');

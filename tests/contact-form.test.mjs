@@ -21,11 +21,11 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
   assert.match(c, /<label for="cf-name">Ihr Name<\/label><input id="cf-name" name="name" type="text" autocomplete="name"[^>]* required aria-describedby="cf-name-err">/);
   assert.match(c, /<label for="cf-email">Ihre E-Mail-Adresse<\/label><input id="cf-email" name="email" type="email" autocomplete="email"[^>]* required aria-describedby="cf-email-err">/);
   // R4 (December release): the one required sentence; the consent box became an information line (lit. b).
-  assert.match(c, /<label for="cf-text">Was hakt\? Ein Satz reicht\.<\/label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"><\/textarea>/);
+  assert.match(c, /<label for="cf-text">Worum geht es\? Ein Satz reicht\.<\/label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"><\/textarea>/);
   assert.match(c, /<input type="hidden" name="consent" value="true">/);
   assert.ok(!c.includes('type="checkbox"'), 'no consent box');
   // v8 Phase 3 (Sichtprüfung 14): one honest line under the submit button matching Datenschutz.
-  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon\. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
+  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich\. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
   assert.ok(!/gesendet oder gespeichert/.test(c), 'the old note is gone (the run-log demo keeps its own «Nur eine Vorschau»)');
   assert.match(c, /data-sending="Wird gesendet…"/);
 });
@@ -33,7 +33,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
 test('form (EN): the same fields and lines in English, privacy link to /en/privacy/', () => {
   const c = contact('en/index.html');
   assert.match(c, /data-lang="en"/);
-  for (const s of ['Your name', 'Your email address', 'What is going wrong? One sentence is enough.', 'More details (optional)', 'Send request', 'You get two or three time slots via Zoom or phone. Your enquiry reaches me by email via Make and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
+  for (const s of ['Your name', 'Your email address', 'What is it about? One sentence is enough.', 'More details (optional)', 'Send request', 'You get two or three suggestions for a call by email: Zoom, phone or in person in Graz. Your enquiry reaches me by email via Make and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
   assert.match(c, /<a class="contact__privacy" href="\/en\/privacy\/#form">privacy policy<\/a>/);
   assert.ok(!/sent or stored/.test(c));
 });
@@ -77,12 +77,14 @@ test('Datenschutz: section «Kontaktformular» / «Contact form» before «Termi
   }
 });
 
-test('prices on home: no access line, no 30-day promise (v8.3), no «Weitere Leistungen», no chooser; prices.js keeps one conductor', () => {
+test('prices on home: no access line, no 30-day promise (v8.3), no «Weitere Leistungen», no chooser; their modules are gone', () => {
   const h = byFile['index.html'];
   assert.ok(!/tariff__trust|access-line|class="promise"/.test(h), 'v8.3 (Iva 16.12.2026): both blocks gone');
   const body = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-  assert.ok(!body.includes('more__fold') && !body.includes('Weitere Leistungen') && !body.includes('data-wf16') && !body.includes('pkgs-wrap'), 'v9: two entries, three offers, nothing else');
+  assert.ok(!body.includes('more__fold') && !body.includes('Weitere Leistungen') && !body.includes('data-wf16') && !body.includes('pkgs-wrap'), 'v9: the entries with their offers, nothing else');
   assert.ok(!/\.tariff__trust|\.access-line|\.promise|\.days/.test(css));
-  assert.ok(!/ambient: true/.test(readFileSync(new URL('../assets/js/prices.js', import.meta.url), 'utf8')), 'Stage 6f: one conductor, no exception');
+  // 23.12.2026: chooser and tariff scenes are on no page since v9, so prices.js and scenes.js left too (JS budget).
+  for (const { file, html } of all) assert.ok(!/class="(wf16|pkgs-wrap)\b/.test(html), `${file}: needs prices.js or scenes.js again`);
+  assert.ok(!/prices\.js|scenes\.js/.test(readFileSync(new URL('../assets/js/main.js', import.meta.url), 'utf8')));
 });
 

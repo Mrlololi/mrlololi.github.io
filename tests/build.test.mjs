@@ -42,9 +42,9 @@ const expected = {
   'musterbericht/technik-check/index.html': { lang: 'de', url: null },
 };
 
-// Stage 5 added the ten service pages (tests/stage5-seo.test.mjs checks them).
-test('builds the seven original pages, the two thank-you pages, the ten service pages and /qualitaet/', () => {
-  const SERVICE = /^(en\/)?(launch-technik|e-mails-landen-im-spam|activecampaign-einrichten|ki-antwortentwuerfe|website-one-pager|course-launch-tech|emails-going-to-spam|activecampaign-setup|ai-reply-drafts|one-page-website)\/index\.html$/;
+// Stage 5 added ten service pages, 23.12.2026 /kursanmeldung/ and /en/course-booking/ (tests/stage5-seo.test.mjs checks them).
+test('builds the seven original pages, the two thank-you pages, the twelve service pages and /qualitaet/', () => {
+  const SERVICE = /^(en\/)?(launch-technik|e-mails-landen-im-spam|activecampaign-einrichten|ki-antwortentwuerfe|kursanmeldung|website-one-pager|course-launch-tech|emails-going-to-spam|activecampaign-setup|ai-reply-drafts|course-booking|one-page-website)\/index\.html$/;
   assert.deepEqual(all.map((p) => p.file).filter((f) => !SERVICE.test(f)).sort(), Object.keys(expected).sort());
   // R0 (24.11.2026): the count comes from the one page manifest (tests/pages-manifest.mjs).
   assert.deepEqual(all.map((p) => p.file).sort(), FILES);
@@ -151,8 +151,8 @@ test('Impressum: facts from CONTENT.md, full address, no ODR link', () => {
 });
 
 test('privacy: page date as Stand / Last updated', () => {
-  assert.match(byFile['datenschutz/index.html'], /Stand: 25.11.2026/);
-  assert.match(byFile['en/privacy/index.html'], /Last updated: 25 November 2026/);
+  assert.match(byFile['datenschutz/index.html'], /Stand: 23.12.2026/);
+  assert.match(byFile['en/privacy/index.html'], /Last updated: 23 December 2026/);
 });
 
 test('privacy: DPF sentence only when verified', () => {
@@ -178,7 +178,7 @@ test('booking button, booking privacy section and UID line appear when set', () 
   assert.ok(html.includes('ATU12345678'));
 });
 
-test('sitemap lists the sixteen indexable pages with alternates (Stage 5: plus ten service pages)', () => {
+test('sitemap lists every indexable page of the manifest, the pairs with their alternates', () => {
   const xml = sitemap(config, fixedDate);
   assert.equal(count(xml, /<url>/g), INDEXABLE); // tests/pages-manifest.mjs
   assert.equal(count(xml, /<xhtml:link rel="alternate"/g), ALTERNATES);

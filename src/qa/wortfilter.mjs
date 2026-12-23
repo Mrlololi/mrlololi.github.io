@@ -87,11 +87,12 @@ export function packagePrices(de, rules = RULES) {
 }
 
 export function priceHits(page, text, prices, rules = RULES) {
-  if (rules.prices.allow.some((a) => pageMatches(a.pages, page))) return [];
+  const allow = rules.prices.allow.filter((a) => pageMatches(a.pages, page));
+  if (allow.some((a) => !a.amounts)) return [];
   const hits = [];
   for (const m of text.matchAll(PRICE_RE)) {
     const n = amount(m[1] || m[2]);
-    if (!prices.has(n)) hits.push({ page, kind: 'price', list: 'prices', word: m[0].trim(), context: context(text, m.index, m[0].length) });
+    if (!prices.has(n) && !allow.some((a) => a.amounts.includes(n))) hits.push({ page, kind: 'price', list: 'prices', word: m[0].trim(), context: context(text, m.index, m[0].length) });
   }
   return hits;
 }

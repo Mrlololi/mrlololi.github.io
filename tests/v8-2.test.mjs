@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from '../src/config.json' with { type: 'json' };
+import de from '../src/content/de.mjs';
+import en from '../src/content/en.mjs';
 import { pages } from '../src/build.mjs';
 import { chromium } from '../src/qa/browsers.mjs';
 import { startServer } from '../src/qa/serve.mjs';
@@ -20,7 +22,7 @@ test('b) every page with «zwei Werktagen» beside a form or on Danke has the ho
   }
 });
 
-test('a) c) e) in the browser: payload, «Ihre Anfrage», dates of the package, holiday switch, descenders', async () => {
+test('a) c) e) in the browser: payload, «Ihre Anfrage», the line about the date, holiday switch, descenders', async () => {
   const srv = await startServer({ root });
   const br = await chromium.launch();
   const open = async (url, { width = 390, clock } = {}) => {
@@ -36,8 +38,10 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», dates of the package, 
   };
   const state = (page) => page.evaluate(() => ({
     line: document.querySelector('.contact__for').hidden ? '' : document.querySelector('.contact__for').textContent.trim(),
-    dates: [...document.querySelectorAll('.contact__when [data-when]')].filter((x) => x.getClientRects().length).map((x) => x.dataset.when),
+    when: [...document.querySelectorAll('.contact__when')].filter((x) => x.getClientRects().length).map((x) => x.textContent),
   }));
+  // 23.12.2026: one line for every package, whatever is preselected.
+  const DE = [de.contact.when]; const EN = [en.contact.when];
   const send = async ({ page, posts }) => {
     await page.fill('#cf-name', 'Anna');
     await page.fill('#cf-email', 'anna@example.com');
@@ -49,14 +53,14 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», dates of the package, 
   try {
     // Nothing touched, although «Mehr Details» is open: the four keys go, empty.
     const a = await open('/?paket=check#contact');
-    assert.deepEqual(await state(a.page), { line: 'Ihre Anfrage: Launch-Generalprobe', dates: ['check'] });
+    assert.deepEqual(await state(a.page), { line: 'Ihre Anfrage: Launch-Generalprobe', when: DE });
     const p = await send(a);
     for (const k of ['was', 'plattform', 'problem', 'start']) assert.equal(p[k], '', k);
     assert.ok(p.text.includes('Launch-Generalprobe') && p.text.includes('Testtext'), p.text);
     await a.ctx.close();
 
     const b = await open('/en/?paket=launch#contact');
-    assert.deepEqual(await state(b.page), { line: 'Your enquiry: Launch setup', dates: ['launch'] });
+    assert.deepEqual(await state(b.page), { line: 'Your enquiry: Launch setup', when: EN });
     await b.page.selectOption('#brief-start', { index: 1 });
     const q = await send(b);
     assert.deepEqual([q.was, q.plattform, q.problem], ['', '', '']);
@@ -64,12 +68,20 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», dates of the package, 
     await b.ctx.close();
 
     const c = await open('/');
-    assert.deepEqual(await state(c.page), { line: '', dates: ['quick', 'check', 'launch'] });
+    assert.deepEqual(await state(c.page), { line: '', when: DE });
     await c.ctx.close();
 
     const d = await open('/launch-technik/?paket=check#svc-form');
-    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', dates: ['check'] });
+    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', when: DE });
     await d.ctx.close();
+
+    // The two new packages arrive in the form too, from home and from their own page.
+    for (const [url, line] of [['/?paket=kurse#contact', 'Ihre Anfrage: Kursanmeldung online'], ['/website-one-pager/?paket=website#svc-form', 'Ihre Anfrage: Kleine Website mit Buchung']]) {
+      const k = await open(url);
+      assert.deepEqual(await state(k.page), { line, when: DE });
+      assert.ok((await send(k)).text.includes(line.split(': ')[1]), url);
+      await k.ctx.close();
+    }
 
     // A page built during the holidays, opened on 4 January.
     const e = await open('/', { clock: '2027-01-04T09:00:00+01:00' });

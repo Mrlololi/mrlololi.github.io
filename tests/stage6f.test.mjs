@@ -46,7 +46,8 @@ test('2. honesty: trust line, no Italy, no «hunderte», «oft», no seconds cla
     assert.ok(!m, m && m[0]);
   }
   assert.equal(de.run.summary, '6 Schritte, 0 Fehler (vereinfachtes Beispiel)');
-  assert.match(byFile['website-one-pager/index.html'], /Impressum- und Datenschutzseite angelegt und eingebunden \(Texte von Ihnen\)/);
+  assert.match(byFile['website-one-pager/index.html'], /<li>Impressum, Datenschutz und Cookie-Hinweis eingebunden<\/li>/);
+  assert.match(byFile['website-one-pager/index.html'], /Ich lege beide Seiten an und binde sie ein, die Texte kommen von Ihnen\./);
   assert.match(byFile['impressum/index.html'], /Werbeagentur/, '«Werbeagentur» stays in the Impressum');
 });
 
@@ -133,7 +134,7 @@ test('8/9/10. no hover rules on the strip, no needless tab stop, transcript clos
 });
 
 test('11/12/13/14. EN audience sentence, 404 order, video on the launch page', () => {
-  assert.match(enHome, /<p class="lead">For online course creators selling in Austria, Germany and Switzerland: /);
+  assert.match(enHome, /<p class="lead">For everyone who runs courses, online or in person: /);
   assert.match(byFile['launch-technik/index.html'], /<video class="vid__v" playsinline muted preload="none" tabindex="-1"/);
   assert.match(readFileSync(new URL('../assets/css/components.css', import.meta.url), 'utf8'), /--pink-ink: #8E3650;/);
   assert.match(css, /\.nf-en \.nf__alt \{ order: -1; \}/);

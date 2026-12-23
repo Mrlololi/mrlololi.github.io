@@ -26,17 +26,20 @@ test('short: at most 1050 words (DE) and 1175 (EN), closed answers and form labe
   }
 });
 
-test('two entries with Iva\'s words, three plain sentences without check marks', () => {
+test('three entries with Iva\'s words, three plain sentences without check marks', () => {
   for (const [f, t] of HOMES) {
     const s = section(by[f], 'services');
-    assert.deepEqual([...s.matchAll(/<h3 class="entry__title">([^<]+)<\/h3>/g)].map((m) => m[1]), [t.v9.entries.fix.title, t.v9.entries.launch.title]);
+    assert.deepEqual([...s.matchAll(/<h3 class="entry__title">([^<]+)<\/h3>/g)].map((m) => m[1]), [t.v9.entries.fix.title, t.v9.entries.launch.title, t.v9.entries.local.title]);
     assert.equal((s.match(/<ul class="entry__cases"/g) || []).length, 1);
     assert.equal((s.match(/<ul class="entry__cases"[\s\S]*?<\/ul>/)[0].match(/<li>/g) || []).length, 3);
     assert.ok(!/data-icon="check"|#i-check/.test(s));
-    assert.equal((s.match(/class="mascots? [^"]*entry__mascot|entry__mascot/g) || []).length, 2, 'one small mascot per entry');
+    assert.equal((s.match(/class="mascots? [^"]*entry__mascot|entry__mascot/g) || []).length, 3, 'one small mascot per entry');
   }
   assert.equal(de.v9.entries.fix.title, 'Etwas funktioniert nicht');
   assert.equal(de.v9.entries.launch.title, 'Ihr Launch steht bevor');
+  assert.equal(de.v9.entries.local.title, 'Ihre Kurse sollen online buchbar sein'); // 23.12.2026
+  // Its picture is a made-up booking and says so, to eyes and screen readers.
+  for (const [f, t] of HOMES) assert.match(by[f], new RegExp(`<figure class="tk9" role="img" aria-label="${t.v9.entries.local.tag}: [\\s\\S]*?<figcaption class="fd-note">${t.v9.entries.local.tag}</figcaption>\\n</figure>`), f);
 });
 
 test('small figures: hand-placed, few, never a pattern, hidden from screen readers, never a link or button', () => {
@@ -85,8 +88,8 @@ test('moved, not lost: the questions that left home are on a service page in bot
   }
 });
 
-test('home: title and description unchanged, the first picture is loaded first, home.css only on home', () => {
-  assert.match(by['index.html'], /<title>[^<]*Launch-Technik für Online-Kurse/);
+test('home: title for all courses (23.12.2026), the first picture is loaded first, home.css only on home', () => {
+  assert.match(by['index.html'], /<title>Technik für Kurse: Anmeldung, Zahlung, E-Mails/);
   for (const [f] of HOMES) assert.equal((by[f].match(/fetchpriority="high"/g) || []).length, 1, f);
   for (const [f, h] of Object.entries(by)) assert.equal(h.includes('.entry__cases'), HOMES.some(([x]) => x === f), f);
 });

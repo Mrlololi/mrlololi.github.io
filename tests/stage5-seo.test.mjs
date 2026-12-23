@@ -3,7 +3,7 @@
 import { INDEXABLE } from './pages-manifest.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,8 +22,8 @@ const byFile = Object.fromEntries(all.map((p) => [p.file, p.html]));
 const fileOf = (p) => `${p.slice(1)}index.html`;
 const SERVICES = [...de.services.pages, ...en.services.pages].map((s) => ({ ...s, file: fileOf(s.path), t: de.services.pages.includes(s) ? de : en }));
 const PATHS = {
-  de: ['/launch-technik/', '/e-mails-landen-im-spam/', '/activecampaign-einrichten/', '/ki-antwortentwuerfe/', '/website-one-pager/'],
-  en: ['/en/course-launch-tech/', '/en/emails-going-to-spam/', '/en/activecampaign-setup/', '/en/ai-reply-drafts/', '/en/one-page-website/'],
+  de: ['/launch-technik/', '/e-mails-landen-im-spam/', '/activecampaign-einrichten/', '/ki-antwortentwuerfe/', '/kursanmeldung/', '/website-one-pager/'],
+  en: ['/en/course-launch-tech/', '/en/emails-going-to-spam/', '/en/activecampaign-setup/', '/en/ai-reply-drafts/', '/en/course-booking/', '/en/one-page-website/'],
 };
 const tag = (h, re) => (h.match(re) || [])[1];
 const titleOf = (h) => tag(h, /<title>([^<]*)<\/title>/);
@@ -92,35 +92,41 @@ test('Über mich starts with the full name and pronouns', () => {
   assert.match(byFile['en/index.html'], /<p>I&#39;m Iva Tsatskrialashvili \(he\/him\)|<p>I'm Iva Tsatskrialashvili \(he\/him\)/);
 });
 
-/* ---------- 2. Ten service pages ---------- */
-test('the ten service pages exist at the brief\'s URLs', () => {
+/* ---------- 2. Twelve service pages (ten since Stage 5, the course booking since 23.12.2026) ---------- */
+test('the twelve service pages exist at the brief\'s URLs', () => {
   assert.deepEqual(de.services.pages.map((s) => s.path), PATHS.de);
   assert.deepEqual(en.services.pages.map((s) => s.path), PATHS.en);
   for (const p of [...PATHS.de, ...PATHS.en]) assert.ok(byFile[fileOf(p)], p);
 });
 
-test('service pages: unique title (<= 60, «Focus phrase | mrlololi») and description (<= 155), one H1 with the focus phrase', () => {
+test('service pages: title of at most 60 characters', () => {
+  const long = SERVICES.map((s) => [s.path, unesc(titleOf(byFile[s.file])).length]).filter(([, n]) => n > 60);
+  assert.deepEqual(long, []);
+});
+
+test('service pages: unique title («Focus phrase | mrlololi») and description (<= 155), one H1 with the focus phrase', () => {
   const titles = new Set();
   const descs = new Set();
   for (const s of SERVICES) {
     const h = byFile[s.file];
     const title = unesc(titleOf(h));
     const desc = unesc(descOf(h));
-    assert.ok(title.length <= 60, `${s.path}: title ${title.length} chars`);
     assert.ok(desc.length <= 155 && desc.length >= 70, `${s.path}: description ${desc.length} chars`);
     assert.ok(title === `${s.h1} | mrlololi` || (title === s.h1 && `${s.h1} | mrlololi`.length > 60) || (s.title && title === s.title && title.endsWith(' | mrlololi')), `${s.path}: title pattern`);
     titles.add(title);
     descs.add(desc);
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, `${s.path}: one h1`);
-    assert.equal(unesc(tag(h, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, '')), s.h1);
+    // The heading may carry protected and thin spaces, the words are the same.
+    assert.equal(unesc(tag(h, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, '')).replace(/[\s\u00a0\u2009]+/g, ' '), s.h1);
   }
-  assert.equal(titles.size, 10);
-  assert.equal(descs.size, 10);
+  assert.equal(titles.size, SERVICES.length);
+  assert.equal(descs.size, SERVICES.length);
   assert.equal(de.services.pages.find((s) => s.key === 'launch').h1, 'Launch-Technik für Online-Kurse');
   assert.equal(de.services.pages.find((s) => s.key === 'spam').h1, 'E-Mails landen im Spam? SPF, DKIM und DMARC einrichten');
   assert.equal(de.services.pages.find((s) => s.key === 'activecampaign').h1, 'ActiveCampaign einrichten und betreuen');
   assert.equal(de.services.pages.find((s) => s.key === 'ki').h1, 'KI-Antwortentwürfe für Ihren Kundenservice');
-  assert.equal(de.services.pages.find((s) => s.key === 'website').h1, 'Website als One-Pager mit Leadpages, Wix, WordPress oder eigenem HTML');
+  assert.equal(de.services.pages.find((s) => s.key === 'website').h1, 'Ihre kleine Website mit Buchungsknopf'); // 23.12.2026
+  assert.equal(de.services.pages.find((s) => s.key === 'kurse').h1, 'Kursanmeldung online: Platz wählen, zahlen, fertig');
 });
 
 test('canonical and reciprocal hreflang pairs, checked over a real build output', async () => {
@@ -184,7 +190,7 @@ test('service pages: visible breadcrumb «Startseite › Leistungen › …»', 
 });
 
 test('prices on the service pages match pricing.groups and never introduce unknown euro amounts', () => {
-  const HOME_CARDS = new Set(['quick', 'check', 'launch']);
+  const HOME_CARDS = new Set(['quick', 'check', 'launch', 'kurse', 'website']);
   for (const s of SERVICES) {
     const h = byFile[s.file];
     const home = byFile[fileOf(s.t.paths.home)];
@@ -198,7 +204,8 @@ test('prices on the service pages match pricing.groups and never introduce unkno
     // No other euro amount than the ones on the home page.
     const homeAmounts = new Set(home.replace(/<[^>]+>/g, ' ').match(/€\s?\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*\s?€/g));
     // Stage 6: the calculator's example result (KI page) is a saving, not a price.
-    const main = h.slice(h.indexOf('<main'), h.indexOf('</main>')).replace(/<form class="calc[\s\S]*?<\/form>/, '').replace(/<[^>]+>/g, ' ');
+    // 23.12.2026: the booking demo sells an invented course (its price is guarded by the Wortfilter: 89 €, only there).
+    const main = h.slice(h.indexOf('<main'), h.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<form class="calc[\s\S]*?<\/form>/, '').replace(/<div class="kd card"[\s\S]*?<p class="kd__note">/, '').replace(/<[^>]+>/g, ' ');
     for (const a of main.match(/€\s?\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*\s?€/g) || []) assert.ok(homeAmounts.has(a), `${s.path}: ${a} not on the home page`);
   }
 });
@@ -226,15 +233,19 @@ test('service pages: no mascots in the page body', () => {
   }
 });
 
-test('service pages: structure (problem, what I do, steps, example, 3 to 6 FAQ, related, contact)', () => {
+test('service pages: structure (problem, what I do, steps, example, 3 to 6 FAQ, related, contact); the course booking opens with its demo and answers 8 questions', () => {
   for (const s of SERVICES) {
     const h = byFile[s.file];
     const L = s.t.services.ui;
-    for (const head of [L.problem, L.does, L.steps, L.faq, L.related]) assert.ok(h.includes(`>${head}</h2>`), `${s.path}: ${head}`);
+    // 23.12.2026: /kursanmeldung/ shows the demo in place of the problem, right after the headline.
+    const demo = s.key === 'kurse';
+    const at = [demo ? 'id="svc-example"' : `>${L.problem}</h2>`, `>${L.does}</h2>`, `>${L.steps}</h2>`, `>${L.faq}</h2>`, `>${L.related}</h2>`].map((x) => h.indexOf(x));
+    assert.ok(at.every((x, i) => x > 0 && (!i || x > at[i - 1])), `${s.path}: sections in order ${at}`);
+    assert.equal(h.includes(`>${L.problem}</h2>`), !demo, `${s.path}: ${L.problem}`);
     assert.equal((h.match(/<li class="svc-step\b/g) || []).length, 4, `${s.path}: 4 steps`);
     const faq = (h.match(/<details class="faq__item/g) || []).length;
-    assert.ok(faq >= 3 && faq <= 6, // v9: questions moved over from home
-       `${s.path}: ${faq} FAQ items`);
+    if (demo) assert.equal(faq, 8, `${s.path}: ${faq} FAQ items`);
+    else assert.ok(faq >= 3 && faq <= 6, `${s.path}: ${faq} FAQ items`); // v9: questions moved over from home
     assert.equal(s.related.length, 2);
     for (const k of s.related) {
       const target = s.t.services.pages.find((p) => p.key === k);
@@ -296,18 +307,20 @@ test('service pages: own OG image, canonical, hreflang and x-default (DE)', () =
 test('home: the offers link «Mehr zu …» to their service page; the home title stays', () => {
   for (const t of [de, en]) {
     const h = byFile[fileOf(t.paths.home)];
-    for (const [id, key] of Object.entries(t.services.byPackage).filter(([id]) => ['quick', 'launch'].includes(id))) {
+    for (const [id, key] of Object.entries(t.services.byPackage).filter(([id]) => ['quick', 'launch', 'kurse', 'website'].includes(id))) {
       const p = t.services.pages.find((x) => x.key === key);
       const card = tag(h, new RegExp(`(<div class="offer" id="pkg-${id}">[\\s\\S]*?</div>\\n</div>)`));
       assert.ok(card, `${t.lang} ${id}`);
-      assert.ok(card.includes(`offer__more" href="${p.path}">${p.moreLabel ?? `${t.services.ui.more} ${p.short}`}</a>`), `${t.lang} ${id}`);
+      // 23.12.2026: the course booking is tried out, its link goes to the demo of its page.
+      const [href, words] = id === 'kurse' ? [`${p.path}#svc-example`, t.v9.entries.local.tryIt] : [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`];
+      assert.ok(card.includes(`offer__more" href="${href}">${words}</a>`), `${t.lang} ${id}`);
     }
     assert.equal(unesc(titleOf(h)), t.meta.title, 'home title stays');
   }
-  assert.deepEqual(Object.keys(de.services.byPackage).sort(), ['check', 'ki', 'launch', 'quick', 'support', 'website']);
+  assert.deepEqual(Object.keys(de.services.byPackage).sort(), ['check', 'ki', 'kurse', 'launch', 'quick', 'support', 'website']);
 });
 
-test('footer: a «Leistungen» column with the five pages on every page', () => {
+test('footer: a «Leistungen» column with every service page on every page', () => {
   for (const { file, html } of all) {
     const t = html.includes('<html lang="en"') ? en : de;
     const col = tag(html, /(<nav class="site-footer__services"[\s\S]*?<\/nav>)/);
@@ -371,14 +384,9 @@ test('sitemap contains exactly the live pages, with lastmod from page_dates', ()
     .sort();
   assert.deepEqual(locs, live);
   assert.equal(locs.length, INDEXABLE); // tests/pages-manifest.mjs
-  assert.equal(config.page_dates.website, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // R6: WordPress added to One-Pager H1/description/promise
-  // Stage 6 (29.10.2026): the KI demo and calculator moved to the KI page, the video to the launch page.
-  assert.equal(config.page_dates.ki, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // R1 // 18.11.2026: the calculator note (Wortfilter)
-  assert.equal(config.page_dates.launch, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // Referenz Claudia (27.11.2026)
-  // Iva's corrections of 29.10.2026 changed these two pages; 27.11.2026: Referenz Claudia.
-  assert.equal(config.page_dates.activecampaign, '2026-12-16'); // v8.2 16.12.2026; v8 14.12.2026; // Referenz Claudia (27.11.2026)
-  assert.equal(config.page_dates.spam, '2026-12-17'); // v9.2; v8.2 16.12.2026; v8 14.12.2026; // R1 // 18.11.2026: the problem line (Wortfilter)
-  assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-16</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
+  // 23.12.2026: every service page changed (new audience, no start dates, new crediting rule), the course booking is new.
+  for (const k of ['website', 'kurse', 'ki', 'launch', 'activecampaign', 'spam']) assert.equal(config.page_dates[k], '2026-12-23', k);
+  assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-23</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
 });
 
 test('robots.txt names the Webprojekte sitemap only when it answered 200', () => {
@@ -386,8 +394,15 @@ test('robots.txt names the Webprojekte sitemap only when it answered 200', () =>
   assert.match(robots(config, { webprojekteSitemap: true }), /^Sitemap: https:\/\/mrlololi\.com\/Webprojekte\/sitemap\.xml$/m);
 });
 
+// Found 23.12.2026: a build without network drops the sitemap line and, less visibly, «Alle 20 Beispiele» on the KI pages.
+test('the committed pages come from one build with network: robots.txt and both KI pages agree on what Webprojekte answered', () => {
+  const read = (f) => readFileSync(path.join(root, f), 'utf8');
+  const online = read('robots.txt').includes('Webprojekte/sitemap.xml');
+  for (const f of ['ki-antwortentwuerfe/index.html', 'en/ai-reply-drafts/index.html']) assert.equal(read(f).includes(`<p class="kidemo__all"><a class="ext" href="${config.ki_portfolio_url}"`), online, `${f}: run npm run build with network`);
+});
+
 /* ---------- 5. Internal links and small fixes ---------- */
-test('404 links to the five service pages', () => {
+test('404 links to every service page', () => {
   const h = byFile['404.html'];
   for (const p of [...de.services.pages, ...en.services.pages]) assert.ok(h.includes(`href="${p.path}"`), p.path);
 });

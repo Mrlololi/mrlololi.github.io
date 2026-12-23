@@ -97,7 +97,7 @@ test('10. phone menu: a card of four tiles (icon and word centred), EN and «Bew
 });
 
 test('3. large system font (150 % and 200 %) at 390 px: no page scrolls sideways', { timeout: 240000 }, async () => {
-  const urls = ['/', '/en/', '/launch-technik/', '/activecampaign-einrichten/', '/en/activecampaign-setup/', '/e-mails-landen-im-spam/', '/ki-antwortentwuerfe/', '/website-one-pager/', '/werkzeuge/ein-kauf/', '/musterbericht/technik-check/', '/qualitaet/', '/impressum/', '/datenschutz/', '/en/privacy/', '/danke/', '/404.html'];
+  const urls = ['/', '/en/', '/launch-technik/', '/activecampaign-einrichten/', '/en/activecampaign-setup/', '/e-mails-landen-im-spam/', '/ki-antwortentwuerfe/', '/website-one-pager/', '/kursanmeldung/', '/en/course-booking/', '/werkzeuge/ein-kauf/', '/musterbericht/technik-check/', '/qualitaet/', '/impressum/', '/datenschutz/', '/en/privacy/', '/danke/', '/404.html'];
   for (const px of [24, 32]) await browse(async (open) => {
     for (const url of urls) {
       const page = await open(url, 390);
@@ -148,10 +148,11 @@ test('7. layout: about photo beside its text, FAQ columns level, «Gut zu wissen
         return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, entries: [...document.querySelectorAll('.entry')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
       });
       assert.ok(m.gap >= 24 && m.mid <= 40 && m.tall < 2.2, `${url} @${width}: photo and text ${JSON.stringify(m)}`);
-      assert.ok(new Set(m.entries).size === 1 && new Set(m.voices).size === 1, `${url} @${width}: entries ${m.entries}, quotes ${m.voices}`);
+      // 23.12.2026: the third entry stands below the first two.
+      assert.ok(m.entries.length === 3 && m.entries[0] === m.entries[1] && m.entries[2] > m.entries[1] && new Set(m.voices).size === 1, `${url} @${width}: entries ${m.entries}, quotes ${m.voices}`);
       await page.context().close();
     }
-    for (const [url, sel, max] of [['/', '.entry--launch', 1.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
+    for (const [url, sel, max] of [['/', '.entry--launch', 1.6], ['/', '.entry--local', 1.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
       const page = await open(url, 390);
       const h = await page.evaluate((q) => document.querySelector(q).offsetHeight / 844, sel);
       assert.ok(h <= max, `${url} ${sel}: ${h.toFixed(2)} screens`);
@@ -208,7 +209,7 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       const r = await trace(page);
       const names = Object.keys(r.runs);
       // v9.2: the counter, the flow and the three previews play too.
-      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9', 'ki', 'musterbericht', 'process'], `${url}: ${names}`);
+      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9', 'kurs', 'musterbericht', 'process'], `${url}: ${names}`);
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);

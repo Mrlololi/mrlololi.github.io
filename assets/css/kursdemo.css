@@ -64,7 +64,7 @@
 .kd__effort { display: grid; gap: 0; margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .kd__effort strong { font: 750 var(--step-2)/1.15 var(--font-display); }
 .kd__note { margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
-@media (min-width: 560px) { .kd__desk { padding: var(--space-5); } }
+@media (min-width: 600px) { .kd__desk { padding: var(--space-5); } }
 @media (min-width: 900px) { .kd__see { display: none; } }
 @media (min-width: 900px) {
   .kd { padding: var(--space-6); }

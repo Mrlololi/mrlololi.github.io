@@ -10,6 +10,7 @@ export const PAGES = {
   'e-mails-landen-im-spam/index.html': { lang: 'de', index: true, twin: 'en/emails-going-to-spam/index.html' },
   'activecampaign-einrichten/index.html': { lang: 'de', index: true, twin: 'en/activecampaign-setup/index.html' },
   'ki-antwortentwuerfe/index.html': { lang: 'de', index: true, twin: 'en/ai-reply-drafts/index.html' },
+  'kursanmeldung/index.html': { lang: 'de', index: true, twin: 'en/course-booking/index.html' },
   'website-one-pager/index.html': { lang: 'de', index: true, twin: 'en/one-page-website/index.html' },
   'en/index.html': { lang: 'en', index: true, twin: 'index.html' },
   'en/legal-notice/index.html': { lang: 'en', index: true, twin: 'impressum/index.html' },
@@ -18,6 +19,7 @@ export const PAGES = {
   'en/emails-going-to-spam/index.html': { lang: 'en', index: true, twin: 'e-mails-landen-im-spam/index.html' },
   'en/activecampaign-setup/index.html': { lang: 'en', index: true, twin: 'activecampaign-einrichten/index.html' },
   'en/ai-reply-drafts/index.html': { lang: 'en', index: true, twin: 'ki-antwortentwuerfe/index.html' },
+  'en/course-booking/index.html': { lang: 'en', index: true, twin: 'kursanmeldung/index.html' },
   'en/one-page-website/index.html': { lang: 'en', index: true, twin: 'website-one-pager/index.html' },
   // German only, indexable, no hreflang.
   'qualitaet/index.html': { lang: 'de', index: true, twin: null },

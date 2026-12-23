@@ -26,7 +26,7 @@ test('pause: no button on the pictures, the global toggle in header and footer, 
   assert.ok(!deHome.includes('class="rl__ctl"'), 'R3: the run-log left home (teaser card)');
   assert.ok(!/class="replay\b/.test(deHome), 'no «Nochmal ansehen» button while it loops');
   // v8.3 (Iva 16.12.2026, Claudia clicked on them): scenes and strips do not react to clicks.
-  for (const f of ['main.js', 'scenes.js', 'films.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
+  for (const f of ['main.js', 'kursdemo.js', 'films.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
 });
 
 test('loops.js: loop while visible, pause kept for the visit, no cap on plays', () => {
@@ -81,8 +81,8 @@ test('old run-log behind «Ablauf selbst ausprobieren» (Stage 6e): kept in src/
 
 test('«Worauf Sie sich verlassen können»: the four labels as a plain grid, nothing about passwords (v8.3, v9)', () => {
   const rely = (h) => [...h.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(rely(deHome), ['Festpreise', 'Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch und Englisch']);
-  assert.deepEqual(rely(byFile['en/index.html']), ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'German and English']);
+  assert.deepEqual(rely(deHome), ['Festpreise', 'Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch, Englisch, Russisch und Georgisch']);
+  assert.deepEqual(rely(byFile['en/index.html']), ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'German, English, Russian and Georgian']);
   assert.ok(!/nie Ihr Passwort/.test(deHome) && !/never your password/.test(byFile['en/index.html']));
 });
 

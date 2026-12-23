@@ -9,10 +9,10 @@ const en = all.find((p) => p.file === 'en/index.html').html;
 const count = (html, re) => (html.match(re) || []).length;
 
 test('hero: H1, CTAs to contact and to the offers (v9)', () => {
-  assert.match(de, /<h1[^>]*>Ich begleite Ihren Launch in der <em class="accent">Technik\.<\/em><\/h1>/);
+  assert.match(de, /<h1[^>]*>Sie geben Kurse\. <br>Ich mache die <em class="accent">Technik\.<\/em><\/h1>/);
   assert.match(de, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch, 30 Minuten<\/a>/);
   assert.match(de, /<a class="text-link" href="#services">Preise ansehen<\/a>/);
-  assert.match(en, /<h1[^>]*>I take care of the tech for your <em class="accent">launch\.<\/em><\/h1>/);
+  assert.match(en, /<h1[^>]*>You run courses\. <br>I take care of the <em class="accent">tech\.<\/em><\/h1>/);
 });
 
 test('process: numbered list of three steps (v9)', () => {

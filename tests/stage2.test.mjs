@@ -21,12 +21,16 @@ test('accent: *x* becomes an italic serif em, everything escaped', () => {
 });
 
 test('headings carry exactly one accent each', () => {
-  assert.match(de, /<h1 id="hero-title">Ich begleite Ihren Launch in der <em class="accent">Technik\.<\/em><\/h1>/);
+  assert.match(de, /<h1 id="hero-title">Sie geben Kurse\. <br>Ich mache die <em class="accent">Technik\.<\/em><\/h1>/);
   for (const id of ['services-title', 'refs-title', 'about-title', 'process-title', 'projects-title', 'faq-title', 'contact-title']) {
     for (const html of [de, en]) {
       const h = html.match(new RegExp(`<h2[^>]*id="${id}"[^>]*>([\\s\\S]*?)</h2>`))[1];
       assert.equal(count(h, /<em class="accent">/g), 1, id);
     }
+  }
+  // 23.12.2026: the two pages with their own first and last heading keep the rule too.
+  for (const p of all.filter((x) => /<body class="page-service">/.test(x.html))) {
+    for (const h of [p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], p.html.match(/<h2[^>]*id="svc-contact-title"[^>]*>([\s\S]*?)<\/h2>/)[1]]) assert.equal(count(h, /<em class="accent">/g), 1, `${p.file}: ${h}`);
   }
   assert.match(de, /Wobei brauchen Sie <em class="accent">Hilfe\?<\/em>/);
   assert.match(de, /Erzählen Sie mir, <em class="accent">was hakt\.<\/em>/);

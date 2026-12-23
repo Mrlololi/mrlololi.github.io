@@ -683,7 +683,7 @@ export default {
       askLine: 'Schreiben Sie mir, ich antworte innerhalb von zwei Werktagen.',
       related: [[3, 7], [2, 6], [6, 1], [8, 11], [3, 9], [7, 0], [10, 2], [2, 0], [3, 11], [4, 5], [6, 4], [8, 0]],
       // Design v7 Stage 4 (CHOICE 9 A + C): 12 questions in three themes, all collapsed to one line each.
-      cats: { label: 'Fragen nach Thema', all: 'Alle', groups: [['Zugang und Sicherheit', [4, 9, 10, 6]], ['Ablauf und Preis', [1, 2, 5, 7]], ['Technik', [0, 3, 8, 11]]] },
+      cats: { label: 'Fragen nach Thema', all: 'Alle', groups: [['Zugang und Sicherheit', [4, 9, 10, 6]], ['Ablauf und Preis', [1, 2, 5, 7, 12]], ['Technik', [0, 3, 8, 11]]] },
     },
     contact: {
       builderLabel: 'Kurzes Briefing',

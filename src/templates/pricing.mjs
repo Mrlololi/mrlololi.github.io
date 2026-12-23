@@ -7,7 +7,7 @@ import { esc, accent, when } from './util.mjs';
 const check = '<svg class="viz-check" viewBox="0 0 16 16" focusable="false"><circle cx="8" cy="8" r="7.5"/><path d="M4.6 8.3l2.2 2.2 4.6-5"/></svg>';
 const MAIN = ['quick', 'check', 'launch'];
 
-// Pictures of the solved state (HTML = end frame). Stage 3: lazy loaded via assets/js/scenes.js.
+// Pictures of the solved state (HTML = end frame). Not on a page since v9; their scenes.js and prices.js left on 23.12.2026.
 const VIZ = {
   quick: (t) => {
     const q = t.s4.starter.quick;

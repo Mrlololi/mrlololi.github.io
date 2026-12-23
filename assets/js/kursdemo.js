@@ -38,7 +38,8 @@ export function init() {
       const input = el('input', '', [], { type: 'text', maxlength: '24', autocomplete: 'off' });
       input.value = name;
       const next = () => { name = input.value.trim() || T.nameDefault; go(2); };
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') next(); });
+      // preventDefault: the same Enter would press the button that gets the focus, and book at once.
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
       return [head, el('p', 'kd__soft', `${date}, ${time}`), el('label', 'kd__field kd__in', [T.nameQ, input]),
         el('div', 'kd__go', [button('kd__btn', T.next, next), button('kd__link', T.back, () => go(0))])];
     }
@@ -91,7 +92,8 @@ export function init() {
     for (const b of root.querySelectorAll('.kd__mode')) b.setAttribute('aria-pressed', String(b.dataset.to === mode));
     screen.replaceChildren(...(mode === 'neu' ? phoneNew() : phoneOld()));
     desk.replaceChildren(...(mode === 'neu' ? deskNew() : deskOld()));
-    if (focus) screen.querySelector(step === 1 && mode === 'neu' ? 'input' : 'button:not(:disabled)')?.focus({ preventScroll: true });
+    // The first control one can see (from 900 px on «Was Sie davon sehen» is hidden: the list stands beside the phone).
+    if (focus) [...screen.querySelectorAll('input, button:not(:disabled)')].find((x) => x.offsetParent)?.focus({ preventScroll: true });
     screen.scrollTop = mode === 'alt' ? screen.scrollHeight : 0;
   }
   for (const b of root.querySelectorAll('.kd__mode')) b.addEventListener('click', () => { mode = b.dataset.to; step = 0; said = 1; draw(false); });

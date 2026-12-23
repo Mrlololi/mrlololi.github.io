@@ -1,5 +1,5 @@
 // December release R4 «Kontaktformular» (docs/PROMPT_Dezember_Eine_Tuer_2026-11-24.md): required only name, e-mail
-// and «Was hakt? Ein Satz reicht.»; the builder and the other fields in «Mehr Details (freiwillig)»; the new options
+// and one sentence («Worum geht es? Ein Satz reicht.» since 23.12.2026); the builder and the other fields in «Mehr Details (freiwillig)»; the new options
 // with their own sentences; the information line instead of the consent box; «Und wenn Sie ausfallen?».
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ const frame = (t) => ({ ...t.s4.contact, subject: 's' });
 const sentence = (t, choices) => briefMail(frame(t), choices).body.split('\n\n')[1];
 const base = { what: 'einen Online-Kurs', via: 'Leadpages', issue: 'Zahlungen', start: 'in 4 Wochen' };
 
-test('required are only name, e-mail and «Was hakt? Ein Satz reicht.»; everything else folds into «Mehr Details (freiwillig)»', () => {
+test('required are only name, e-mail and one sentence; everything else folds into «Mehr Details (freiwillig)»', () => {
   for (const f of ['index.html', 'launch-technik/index.html']) {
     const c = form(f);
     assert.deepEqual([...c.matchAll(/<(?:input|textarea|select)[^>]* id="([^"]+)"[^>]*\srequired/g)].map((m) => m[1]), ['cf-name', 'cf-email', 'cf-text'], f);
@@ -25,6 +25,9 @@ test('required are only name, e-mail and «Was hakt? Ein Satz reicht.»; everyth
     assert.ok(more.includes('<summary class="cf-more__sum">Mehr Details (freiwillig)</summary>'), f);
     for (const id of ['brief-what', 'brief-via', 'brief-issue', 'brief-start', 'cf-paket', 'cf-termin', 'cf-gefunden']) assert.ok(more.includes(`id="${id}"`), `${f} ${id}`);
   }
+  // 23.12.2026: the pages about courses and small websites ask their own question, with the same field.
+  for (const [f, ask] of [['index.html', de.s4.contact.form.text], ['launch-technik/index.html', de.s4.contact.form.text], ...de.services.pages.filter((p) => p.formText).map((p) => [`${p.path.slice(1)}index.html`, p.formText])]) assert.ok(form(f).includes(`<label for="cf-text">${ask}</label>`), f);
+  assert.deepEqual(de.services.pages.filter((p) => p.formText).map((p) => p.key), ['kurse', 'website']);
   // Design v7 Stage 4 (UX-07): the preview sits cleanly inside «Mehr Details (freiwillig)».
   assert.ok(form('index.html').includes('<div class="brief__preview">\n<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an</p>'));
   assert.ok(js.includes("if (key === 'text') return v ? '' : f.dataset.errText;"));
@@ -40,13 +43,13 @@ test('the new options, each with its own sentence (DE and EN)', () => {
   assert.equal(sentence(en, { ...e, issue: 'not sure yet' }), 'I sell an online course via Leadpages. I am not sure yet where the problem is. Start: in 4 weeks.');
   assert.equal(sentence(en, { ...e, issue: 'the course access after purchase' }), 'I sell an online course via Leadpages. The course access after purchase is not working. Start: in 4 weeks.');
   assert.equal(sentence(en, { ...e, what: 'I am asking for a client (agency, OBM)' }), 'I am asking for a client (agency, OBM). The client sells via Leadpages. The problem is payments. Start: in 4 weeks.');
-  for (const o of ['Ich frage für eine Kundin an (Agentur, OBM)', 'dem Kurszugang nach dem Kauf', 'weiß ich noch nicht']) assert.ok(form('index.html').includes(`<option>${o}</option>`), o);
+  for (const o of ['Ich frage für eine Kundin an (Agentur, OBM)', 'dem Kurszugang nach dem Kauf', 'weiß ich noch nicht', 'Kurse vor Ort', 'Termine vor Ort']) assert.ok(form('index.html').includes(`<option>${o}</option>`), o);
 });
 
 test('the consent box became one honest information line under submit; the key goes on for the Make scenario; the Datenschutz text matches (v8 Phase 3)', () => {
   const c = form('index.html');
   assert.ok(!c.includes('type="checkbox"'));
-  assert.ok(c.includes('<p class="contact__info small">Sie bekommen zwei, drei Terminvorschläge per Zoom oder Telefon. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der <a class="contact__privacy" href="/datenschutz/#form">Datenschutzerklärung</a>.</p>'));
+  assert.ok(c.includes('<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der <a class="contact__privacy" href="/datenschutz/#form">Datenschutzerklärung</a>.</p>'));
   assert.ok(c.includes('<input type="hidden" name="consent" value="true">'));
   assert.ok(js.includes('consent: true,'));
   const p = by['datenschutz/index.html'];
@@ -57,7 +60,7 @@ test('the consent box became one honest information line under submit; the key g
 test('no tel: link, no fixed call slots in the form; «Und wenn Sie ausfallen?»', () => {
   for (const f of ['index.html', 'launch-technik/index.html', 'en/index.html']) assert.ok(!by[f].includes('href="tel:'), f);
   assert.ok(!/Montag|Dienstag|um \d{1,2} Uhr/.test(form('index.html').replace('z. B. vormittags, Di oder Do', '')));
-  assert.equal(de.faq.items.find((x) => x.q === 'Und wenn Sie ausfallen?').a, 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Ihre Assistenz kann damit weiterarbeiten.');
+  assert.equal(de.faq.items.find((x) => x.q === 'Und wenn Sie ausfallen?').a, 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Damit kann auch jemand anderer weiterarbeiten.');
   assert.ok(!de.faq.items.some((x) => /krank/.test(x.q)) && en.faq.items.some((x) => x.q === 'And if you are unavailable?'));
 });
 
