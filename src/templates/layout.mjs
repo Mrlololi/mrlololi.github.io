@@ -163,7 +163,9 @@ ${footerMascots()}
 // Stage 5: a «Leistungen» column with the five service pages (and the Ratgeber once it is live, DE only).
 function footerServices(t, ratgeber) {
   const L = t.services.ui;
-  const links = t.services.pages.map((p) => `<li><a href="${p.path}">${esc(p.short)}</a></li>`);
+  // 23.12.2026: what people look for first stands first.
+  const order = ['launch', 'kurse', 'website', 'spam', 'activecampaign', 'ki'];
+  const links = [...t.services.pages].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)).map((p) => `<li><a href="${p.path}">${esc(p.short)}</a></li>`);
   if (ratgeber && t.ratgeber) links.push(`<li><a href="${t.ratgeber.path}">${esc(t.ratgeber.h1)}</a></li>`);
   return `<nav class="site-footer__services" aria-label="${esc(L.services)}">
 <p class="site-footer__title">${esc(L.services)}</p>

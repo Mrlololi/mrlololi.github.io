@@ -51,22 +51,17 @@ function preselect(section) {
   section.querySelector('#cf-name').focus({ preventScroll: true });
 }
 
-// v8.2: after «Anfragen» on a package the form says what is asked («Ihre Anfrage: …») and shows only the dates of
-// that package; both follow the choice in «Mir geht es um».
+// v8.2: after «Anfragen» on a package the form says what is asked («Ihre Anfrage: …»); it
+// follows the choice in «Mir geht es um».
 let asked = false;
 function forPackage(section) {
   const sel = section.querySelector('#cf-paket');
   const line = section.querySelector('.contact__for');
-  const dates = section.querySelector('.contact__when');
   if (!sel || !line) return;
   sel.addEventListener('change', () => {
     if (!asked) return;
     line.querySelector('strong').textContent = sel.value ? sel.options[sel.selectedIndex].text : '';
     line.hidden = !sel.value;
-    if (!dates) return;
-    const all = [...dates.querySelectorAll('[data-when]')];
-    for (const d of all) d.hidden = Boolean(sel.value) && d.dataset.when !== sel.value;
-    dates.hidden = all.every((d) => d.hidden);
   });
 }
 

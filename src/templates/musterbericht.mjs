@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { esc as escape, headline, absUrl, note } from './util.mjs';
+import { esc as escape, headline, absUrl } from './util.mjs';
 
 // Musterbericht Technik-Check (docs/PROMPT_Musterbericht_Technik-Check_2026-11-24.md): the sample report Iva
 // approved on 22.11.2026, rebuilt as a calm document page in the site shell. All texts come from t.musterbericht
@@ -32,9 +32,9 @@ export function musterberichtPage(t, config) {
 <th scope="row" class="mb-nr">${nr}</th>
 <td>${esc(area)}</td>
 <td>${esc(text)}<span class="mb-how">${esc(how)}</span></td>
-<td>${word(risk)}</td>
-<td class="mb-effort">${esc(effort)}</td>
-<td>${esc(who)}</td>
+<td data-l="${esc(cRisk)}">${word(risk)}</td>
+<td class="mb-effort" data-l="${esc(cEffort)}">${esc(effort)}</td>
+<td data-l="${esc(cWho)}">${esc(who)}</td>
 </tr>`).join('\n');
   const topRows = renderRows(M.findings.slice(0, 3));
   const restRows = renderRows(M.findings.slice(3));
@@ -118,7 +118,7 @@ ${plan}
 </div>
 <div class="card card--note mb-price">
 <h3>${esc(M.priceTitle)}</h3>
-${M.price.map((p, i) => `<p>${esc(i === M.price.length - 1 && note(config, 'credit_winter', 'de') ? `${p} ${note(config, 'credit_winter', 'de')}` : p)}</p>`).join('\n')}
+${M.price.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 </div>
 <div class="card card--row mb-box">
 <div class="mb-box__body">

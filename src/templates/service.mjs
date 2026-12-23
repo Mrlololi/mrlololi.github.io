@@ -1,4 +1,4 @@
-import { esc, accent, headline, absUrl, extLink, note, holiday, when, dates } from './util.mjs';
+import { esc, accent, headline, absUrl, extLink, holiday, when, dates } from './util.mjs';
 import { faqLd } from './seo.mjs';
 import { toolRow } from './hero.mjs';
 import { shotFrame, alexandraLogo, claudiaLogo, claudiaQuote, clientQuote } from './references.mjs';
@@ -6,6 +6,7 @@ import { icon } from '../../assets/js/kit/icons.mjs';
 import { kiDemo, calculator } from './ki.mjs';
 import { videoFigure, videoLd } from './video.mjs';
 import { contactForm } from './sections.mjs';
+import { kursDemo } from './kursdemo.mjs';
 
 // Stage 5 / v8 Phase 2: unified two-column service page template (DE and EN).
 // Desktop (>= 960 px): sticky H2 left (4fr), structured content right (8fr); video, KI demo and
@@ -33,7 +34,7 @@ export function serviceLd(t, config, s) {
   const pk = packagesOf(t);
   const offers = s.packages.map((id) => offer(t, pk[id], url));
   const L = t.services.ui;
-  const faqPairs = s.faq.map(([q, a]) => [q, a.replace(/\{creditWinter\}/g, note(config, 'credit_winter', t.lang) ? ` ${note(config, 'credit_winter', t.lang)}` : '')]);
+  const faqPairs = s.faq;
   return [
     {
       '@type': 'Service',
@@ -74,7 +75,7 @@ function crumbs(t, s) {
 }
 
 // v8.2: small under a price: how it is fixed (Launch-Setup) or when the work starts (Quick-Fix).
-const priceSub = (config, t, it) => (it.priceSub || it.when ? ` <span class="item__price-sub">${it.when ? when(config, it, t.lang) : esc(it.priceSub)}</span>` : '');
+const priceSub = (config, t, it) => (it.priceSub || it.when ? ` <span class="item__price-sub">${it.when ? when(config, it) : esc(it.priceSub)}</span>` : '');
 const priceChip = (config, t) => (it) => `<p class="svc-price"><span class="label label--pist">${esc(it.name)}</span> <span class="svc-price__value">${esc(it.price)}</span>${priceSub(config, t, it)}</p>`;
 
 // «Spam -> Posteingang»: the drawing is the finished picture (the mail sits in the inbox, the three records are
@@ -156,6 +157,7 @@ function example(t, config, s, live) {
   if (s.example === 'spam') return `<div class="svc-spam-wrap card">
 ${s.exampleText ? `<p class="svc-text">${esc(s.exampleText)}</p>\n` : ''}<figure class="svc-figure">${spamSvg(t)}</figure>
 </div>`;
+  if (s.example === 'kurse') return kursDemo(t);
   if (s.example === 'ki') return `${kiDemo(t, config, { live })}
 ${calculator(t)}`;
   return '';
@@ -170,14 +172,14 @@ ${body}
 
 // R2 / v8 Phase 2: the door to the Launch-Generalprobe right at the end of Band 1 (before «So läuft es ab»).
 // launch: full check door; activecampaign: Quick-Fix + Generalprobe; spam: Generalprobe only (no self-sell);
-// ki and website: the link to the sample report stands in the package card.
+// ki, kurse and website: a link to the example further down stands in the package card.
 function door(t, config, s) {
   const D = t.services.ui.door;
   const report = config.check_report_url;
-  if (!s.door || s.door === 'link' || !report) return '';
+  if (!s.door || s.door === 'example' || !report) return '';
   const link = (text) => `<a class="text-link" href="${esc(report)}">${esc(text)}</a>`;
   const body = s.door === 'check'
-    ? `<p><strong>${esc(D.check[0])}</strong> ${esc(D.check[1].replace('{creditWinter}', note(config, 'credit_winter', t.lang) ? ` ${note(config, 'credit_winter', t.lang)}` : ''))}</p>
+    ? `<p><strong>${esc(D.check[0])}</strong> ${esc(D.check[1])}</p>
 <p class="svc-door__links">${link(D.report)}<a class="text-link" href="${esc(`${s.path}?paket=check#svc-form`)}">${esc(D.checkAsk)}</a></p>`
     : s.door === 'quickcheck'
       ? `<p>${esc(D.quick)}</p>
@@ -205,7 +207,8 @@ export function servicePage(t, config, s, { live = {} } = {}) {
   const cards = pkgs.map((it) => {
     const c = t.s6.pricing.cards[it.id];
     const bullets = one ? list : it.id === 'check' ? c.bullets.slice(0, 3) : [];
-    const link = report && (it.id === 'check' || s.door === 'link') ? `<a class="text-link" href="${esc(report)}">${esc(t.services.ui.door.report)}</a>` : '';
+    const link = report && it.id === 'check' ? `<a class="text-link" href="${esc(report)}">${esc(t.services.ui.door.report)}</a>`
+      : s.door === 'example' ? `<a class="text-link" href="#svc-example">${esc(t.services.ui.door.example)}</a>` : '';
     return `<li class="svc-pkg">${LABELS[it.id] ? `
 <p class="label label--lav svc-pkg__label">${esc(LABELS[it.id])}</p>` : ''}
 <h3 class="svc-pkg__name">${esc(it.name)}</h3>
@@ -218,7 +221,7 @@ ${li(bullets)}` : ''}${one ? extra : ''}${it.id === 'check' ? `
   }).join('\n');
   // The fine print under the prices: the crediting rule where the rehearsal is offered, tax and reverse charge.
   const fine = `<div class="fine svc-fine">${s.door === 'check' || s.packages.includes('check') ? `
-<p>${esc([t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' '))}</p>` : ''}
+<p>${esc(t.s4.starter.checkCredit)}</p>` : ''}
 <p>${esc(t.pricing.smallPrint)} ${esc(t.pricing.reverse)}</p>${s.key === 'launch' ? `
 <p>${esc(t.s6.b.notDo)}</p>` : ''}
 </div>`;
@@ -226,7 +229,7 @@ ${li(bullets)}` : ''}${one ? extra : ''}${it.id === 'check' ? `
   // The questions: one card per group with its own heading (pages with six questions), else one card.
   const ask = ([q, a]) => `<details class="faq__item svc-faq__item">
 <summary>${esc(q)}</summary>
-<p>${esc(a.replace(/\{creditWinter\}/g, note(config, 'credit_winter', t.lang) ? ` ${note(config, 'credit_winter', t.lang)}` : ''))}</p>
+<p>${esc(a)}</p>
 </details>`;
   const names = t.s4.faq.cats.groups.map(([name]) => name);
   const faq = s.faqGroups
@@ -241,6 +244,8 @@ ${s.faq.map(ask).join('\n')}
 </div>`;
   const related = s.related.map((k) => t.services.pages.find((p) => p.key === k)).map((p) => `<li><a class="svc-rel" href="${p.path}">${esc(p.h1)}</a></li>`).join('\n');
   const ex = example(t, config, s, live);
+  // 23.12.2026: on /kursanmeldung/ the demo comes first, right after the headline (people try, they do not read).
+  const first = s.example === 'kurse';
   const subjectOnly = `mailto:${config.contact_email}?subject=${t.contact.subject}`;
   const summaryNote = s.summaryNote ?? pkgs[0].summary;
 
@@ -283,7 +288,7 @@ ${steps}
 ${crumbs(t, s)}
 <h1>${headline(s.h1Accent || s.h1)}</h1>
 <p class="lead">${esc(s.promise)}</p>
-<p><a class="btn btn--primary" href="#svc-form">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(pkgs[0].name)}</span></a></p>
+<p><a class="btn btn--primary" href="#svc-form">${esc(t.pricing.ask)}<span class="sr-only">: ${esc(pkgs[0].name)}</span></a></p>
 </div>
 <aside class="sub-summary card" aria-label="${esc(L.summaryTitle)}">
 <p class="sub-summary__k">${esc(L.summaryTitle)}</p>
@@ -295,17 +300,26 @@ ${pkgs.map(priceChip(config, t)).join('\n')}
 </div>
 </section>
 ${s.key === 'launch' && config.tool_row ? `${toolRow(t)}
-` : ''}<section class="svc-sec bg-blue edge" aria-labelledby="svc-problem">
+` : ''}${first ? `<section class="svc-sec bg-paper edge" aria-labelledby="svc-example">
 <div class="wrap svc-band">
-${row('problem', L.problem, problemBody)}
-${row('does', L.does, doesBody, { split: true })}
+<div class="svc-row__head">
+<h2 id="svc-example" data-enter="lines">${accent(s.exampleTitle)}</h2>
+<p class="svc-text">${esc(s.exampleText)}</p>
+</div>
+${ex}
+</div>
+</section>
+` : ''}<section class="svc-sec bg-blue edge" aria-labelledby="${first ? 'svc-does' : 'svc-problem'}">
+<div class="wrap svc-band">
+${first ? '' : row('problem', L.problem, problemBody)}
+${row('does', L.does, doesBody, { split: !first })}
 </div>
 </section>
 <section class="svc-sec bg-paper edge" aria-labelledby="${videoRow ? 'svc-video' : 'svc-steps'}">
 <div class="wrap svc-band">
 ${videoRow}
 ${row('steps', L.steps, stepsBody, { split: Boolean(videoRow) })}
-${ex ? row('example', L.example, ex, { full: s.example === 'ki' || s.key === 'launch', split: true }) : ''}
+${ex && !first ? row('example', L.example, ex, { full: s.example === 'ki' || s.key === 'launch', split: true }) : ''}
 ${row('faq', L.faq, `<div class="svc-faq">\n${faq}\n</div>`, { split: true })}
 </div>
 </section>
@@ -314,7 +328,7 @@ ${row('faq', L.faq, `<div class="svc-faq">\n${faq}\n</div>`, { split: true })}
 ${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul>`)}
 <div class="svc-row svc-row--split svc-contact-row" aria-labelledby="svc-contact-title">
 <div class="svc-contact__intro">
-<h2 class="svc-contact__title" id="svc-contact-title">${accent(t.contact.h2)}</h2>
+<h2 class="svc-contact__title" id="svc-contact-title">${accent(s.contactH2 ?? t.contact.h2)}</h2>
 <p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)} ${esc(t.contact.free)}</p>
 <ul class="svc-links" role="list">
 <li><a class="text-link" href="${esc(subjectOnly)}">${esc(config.contact_email)}</a></li>
@@ -324,8 +338,8 @@ ${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul
 </div>
 <div class="svc-sec__body">
 <div class="svc-form" id="svc-form">
-${dates(config, t, s.packages, s.door === 'check' ? ['check'] : [])}
-${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true })}
+${dates(t)}
+${contactForm(t, config, { page: s.path, paket: pkgs[0].id, compact: true, ask: s.formText })}
 </div>
 </div>
 </div>

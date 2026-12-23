@@ -33,7 +33,7 @@ export function ogHtml(t) {
   .sum { padding: 14px 24px 18px; border-top: 1px solid rgb(43 42 51 / 0.08); font-family: var(--font-body); font-weight: 700; font-size: 17px; color: #3F6B31; }
 </style></head>
 <body><div class="og">
-<div><div class="top">${lockup({ kind: 'full', lang: t.lang, class: 'mark' })}<div class="crew">${MASCOTS.map((m, i) => mascotSvg(i, ['idle', 'idle', 'joy'][i], 'aria-hidden="true"')).join('')}</div></div><div class="name">Iva Tsatskrialashvili</div><div class="claim">${accent(t.hero.h1)}</div></div>
+<div><div class="top">${lockup({ kind: 'full', lang: t.lang, class: 'mark' })}<div class="crew">${MASCOTS.map((m, i) => mascotSvg(i, ['idle', 'idle', 'joy'][i], 'aria-hidden="true"')).join('')}</div></div><div class="name">Iva Tsatskrialashvili</div><div class="claim">${accent(t.v9.hero.h1.replace(" | ", " "))}</div></div>
 <div class="log"><h2>${esc(t.run.title)}</h2><ol>${steps}</ol><div class="sum">${esc(t.run.summary)}</div></div>
 </div></body></html>`;
 }

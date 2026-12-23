@@ -4,7 +4,7 @@ import { films, strip } from './kit/film.js';
 import { jump, setPose } from './kit/mascot-react.js';
 
 const $ = (sel) => document.querySelector(sel);
-const PV = { 'ein-kauf': 3600, musterbericht: 2300, ki: 3000 };
+const PV = { 'ein-kauf': 3600, musterbericht: 2300, ki: 3000, kurs: 2900 };
 const LIT = [200, 1300, 2400, 3500]; // ms: a stop of the flow lights up (the same numbers as --at in home.css)
 
 export function init({ locale }) {

@@ -1908,3 +1908,6 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .about__layer { inset-inline: 0.375rem -0.375rem; }
   .footer-mascots .mascot { width: min(3.5rem, 25vw); }
 }
+
+/* 23.12.2026: the play button never wider than the upright film on phones. */
+@media (max-width: 599.98px) { .vid__play { gap: var(--space-2); padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1); font-size: var(--step--1); white-space: nowrap; } .vid__play .vid__icon { width: 2.25rem; height: 2.25rem; } }

@@ -1,7 +1,7 @@
 // v9 «Einfach» (Iva 16.12.2026 after Claudia's feedback): a simple home page with two entries. Order: photo and one
 // sentence, «Wobei brauchen Sie Hilfe?» (something is broken / a launch is coming), the two quotes, about, three steps,
 // two things to try, six questions, the form. The details stay on the service pages. The page before: src/_alt/v8-3/.
-import { esc, accent, headline, extLink, holiday, when, note } from './util.mjs';
+import { esc, accent, headline, extLink, holiday, when } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { clientQuote, caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
@@ -46,7 +46,7 @@ function hero(t) {
 ${heroPhoto(h.photoAlt)}
 </div>
 <div class="h9__text">
-<h1 id="hero-title">${headline(h.h1)}</h1>
+<h1 id="hero-title">${headline(h.h1).replace(' | ', ' <br>')}</h1>
 <p class="lead">${esc(h.lead)}</p>
 <div class="hero__ctas h9__ctas">
 <a class="btn btn--primary" href="#contact">${esc(h.primary)}</a>
@@ -71,11 +71,18 @@ ${link[0] ? `<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[
 </div>`;
 }
 
+// 23.12.2026: the third entry, a course ticket that is booked: chosen, paid, confirmed. A picture, no clicks.
+const ticket = (v) => `<figure class="tk9" role="img" aria-label="${esc(v.alt)}">
+<span class="tk9__card"><span class="tk9__name">${esc(v.course)}</span><span class="tk9__date">${esc(v.date)}</span><span class="tk9__left">${esc(v.left)}</span></span>
+<span class="tk9__steps">${v.steps.map((s, i) => `<span class="tk9__step" style="--at:${0.3 + i * 0.7}s">${TICK}${esc(s)}</span>`).join('')}</span>
+<figcaption class="fd-note">${esc(v.tag)}</figcaption>
+</figure>`;
+const TICK = '<svg class="tick" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><circle cx="8" cy="8" r="7.5"/><path d="M4.6 8.3l2.2 2.2 4.6-5"/></svg>';
+
 function entries(t, config) {
   const v = t.v9.entries;
   const it = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((x) => [x.id, x]));
   const page = (key) => { const p = t.services.pages.find((x) => x.key === key); return [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`]; };
-  const credit = [t.s4.starter.checkCredit, note(config, 'credit_winter', t.lang)].filter(Boolean).join(' ');
   const head = (title, scene, member) => `<div class="entry__head"><h3 class="entry__title">${esc(title)}</h3>${mascotScene(scene, [member], 'entry__mascot')}</div>`;
   return `<section class="section services bg-pink edge" id="services" aria-labelledby="services-title">
 <div class="wrap">
@@ -88,7 +95,7 @@ ${accents(['card', 'unlock', 'mail-star'])}
 ${head(v.fix.title, 'entry-fix', [1, 'idle'])}
 <ul class="entry__cases" role="list">${v.fix.cases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 ${signupFilm(t)}
-${offer(t, config, it.quick, { line: v.fix.line, sub: when(config, it.quick, t.lang), link: page('spam') })}
+${offer(t, config, it.quick, { line: v.fix.line, sub: when(config, it.quick), link: page('spam') })}
 </article>
 <article class="entry entry--launch card">
 ${head(v.launch.title, 'entry-launch', [2, 'joy'])}
@@ -98,10 +105,17 @@ ${offer(t, config, it.check, { line: t.s6.pricing.cards.check.line, credit: t.s4
 ${offer(t, config, it.launch, { line: it.launch.priceSub, link: page('launch') })}
 </div>
 </article>
+<article class="entry entry--local card">
+${head(v.local.title, 'entry-local', [0, 'joy'])}
+${ticket(v.local)}
+<div class="entry__offers">
+${offer(t, config, it.kurse, { line: it.kurse.line, link: [`${page('kurse')[0]}#svc-example`, v.local.tryIt] })}
+${offer(t, config, it.website, { line: it.website.line, link: [page('website')[0], v.local.more] })}
+</div>
+</article>
 </div>
 <p class="entries__else">${esc(t.s6.cta.text)} <a class="text-link" href="#contact">${esc(v.talk)}</a></p>
 <div class="fine entries__fine">
-<p>${esc(credit)}</p>
 <p>${esc(t.pricing.smallPrint)}</p>
 </div>
 </div>
@@ -206,7 +220,7 @@ ${p.tryItems.map(tile).join('\n')}
 }
 
 // The six questions of the home page (indexes into t.faq.items); the others are on the service pages.
-export const HOME_FAQ = [4, 2, 0, 8, 6, 7];
+export const HOME_FAQ = [4, 2, 0, 8, 7, 12];
 function faq(t, config) {
   // One soft card, one column (Iva 17.12.2026), the first question open, at the end the way to ask. From 1100 px the
   // way to ask is a small card beside the questions instead (Iva 17.12.2026, v9.3).

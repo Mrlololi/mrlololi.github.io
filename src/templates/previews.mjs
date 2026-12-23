@@ -32,6 +32,10 @@ const DRAW = {
 ${fx('pop', 2.8, `${box(12, 144, 296, 44, 22, tone('pink', '-tint'), BAD)}<circle cx="96" cy="166" r="11" fill="${BAD}"/>${line('M92 162l8 8M100 162l-8 8', WHITE)}${text(116, 172, p.missing, { size: 18, fill: BAD })}`)}`,
   // The three findings slide in, each gets its label.
   musterbericht: (p) => `${tag(p.tag, 132)}${[0, 1, 2].map((i) => { const y = 46 + i * 48, at = 0.2 + i * 0.6; return fx('slide', at, `${box(12, y, 296, 42, 10, WHITE)}${text(24, y + 26, p.found[i], { size: 14.5 })}${fx('pop', at + 0.35, risk(i, p.risk[i], 234, y + 9))}`); }).join('\n')}`,
+  // A course date, one tap, paid, the place is booked (23.12.2026).
+  kurs: (p) => `${tag(p.tag, 76)}${fx('slide', 0.2, `${box(12, 46, 296, 44, 12, tone('peach', '-tint'))}${glyph('calendar', 22, 56, 24, { fill: tone('peach') })}${text(54, 73, p.date, { size: 14.5 })}${text(296, 73, p.left, { size: 13, fill: SOFT, anchor: 'end' })}`)}
+${fx('slide', 0.9, `${box(12, 98, 296, 38, 12, WHITE)}${glyph('card', 22, 105, 24, { fill: tone('blue') })}${text(54, 122, p.pay, { size: 14.5 })}`)}${fx('tick', 1.4, tick(288, 117, 9))}
+${box(12, 144, 296, 44, 22, tone('pist', '-tint'), tone('pist', '-ink'))}${fx('tick', 2.1, tick(36, 166, 11))}${text(172, 171.5, p.ok, { size: 15.5, fill: tone('pist', '-ink'), anchor: 'middle' })}`,
   // The mail arrives, the draft is written, a person approves.
   ki: (p) => `${tag(p.tag, 76)}${fx('slide', 0.2, `${box(12, 44, 226, 40, 12, tone('blue', '-tint'))}${glyph('mail', 22, 52, 24, { fill: tone('blue') })}${text(54, 69, p.question, { size: 14.5 })}`)}
 ${fx('in', 0.9, `${box(62, 92, 246, 42, 12, WHITE)}${text(76, 118, p.draft, { size: 14.5 })}`)}${fx('draw', 1.2, line('M146 107h146', WIRE))}${fx('draw', 1.5, line('M146 119h96', WIRE))}

@@ -201,3 +201,19 @@ main h2, .entry__title, .tile__text, .a9__text, .offer, .step, .voice, .contact9
   .fl9__node, .sig9 .sig__retry { white-space: normal; }
   .sig9 .sig__count { flex-wrap: wrap; }
 }
+
+/* 23.12.2026: the third entry, for courses on site and small businesses. A course ticket that gets booked. */
+.entry--local { border-top-color: var(--peach-ink); }
+.entry--local .offer { background: var(--peach-tint); }
+.tk9 { display: grid; gap: var(--space-4); align-content: center; margin: 0; padding: var(--space-5) var(--space-4) var(--space-3); border-radius: var(--radius-card); background: var(--sec-paper); }
+.tk9__card { position: relative; display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-5); border-radius: 14px; background: var(--peach); color: var(--ink);
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.tk9__name { font: 750 var(--step-1)/1.15 var(--font-display); }
+.tk9__left { font-weight: 700; color: var(--peach-ink); }
+.tk9__steps { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-weight: 700; }
+.tk9__step { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tk9__step .tick { flex: none; width: 1.35rem; height: 1.35rem; }
+@media (min-width: 960px) {
+  .entry--local { grid-column: 1 / -1; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); grid-template-rows: auto 1fr; column-gap: var(--space-6); }
+  .entry--local .entry__head { grid-column: 1 / -1; }
+}

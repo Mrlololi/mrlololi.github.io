@@ -51,14 +51,7 @@ export const holiday = (config, lang, now) => { const h = note(config, 'holiday'
 export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
   ? `<script>if(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna'}).format()>'${config.notes.holiday.until}')document.documentElement.classList.add('no-hol')</script>` : '';
 // When a package can start, next to its price (Quick-Fix).
-export const when = (config, it, lang, now) => `${note(config, 'holiday', lang, now) ? `<span class="hol">${esc(config.notes.holiday.start[lang])}, </span>` : ''}${esc(it.when)}`;
+export const when = (config, it) => esc(it.when);
 
-// v8.2: the dates above a form, one line per package. ids: the packages of the page; more: packages a link on the
-// page can preselect (?paket=), hidden until then (assets/js/contact.js).
-export function dates(config, t, ids, more = [], now) {
-  const items = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it]));
-  const fixed = note(config, 'availability', t.lang, now) || {};
-  const line = (id) => (items[id].when ? `${esc(items[id].name)}: ${when(config, items[id], t.lang, now)}.` : fixed[id] ? esc(fixed[id]) : '');
-  const lines = [...ids.map((id) => [id, '']), ...more.map((id) => [id, ' hidden'])].filter(([id]) => line(id));
-  return lines.length ? `<p class="contact__when"${lines.every(([, h]) => h) ? ' hidden' : ''}>${lines.map(([id, h]) => `<span data-when="${id}"${h}>${line(id)}</span>`).join(' ')}</p>` : '';
-}
+// 23.12.2026: one line above every form instead of dates per package. No promised start dates on the site.
+export const dates = (t) => `<p class="contact__when">${esc(t.contact.when)}</p>`;

@@ -144,7 +144,7 @@ const PAYLOAD = { what: 'was', via: 'plattform', issue: 'problem', start: 'start
 // so it works before contact.js has loaded; without JS the field stays empty. No cookies, no storage.
 const QUELLE = `<script>(function(){var q=(new URLSearchParams(location.search).get('quelle')||'').toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(q))return;var f=document.getElementById('contact-form');f.elements.quelle.value=q;if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}})();</script>`;
 
-export function contactForm(t, config, { page, paket = '', compact = false } = {}) {
+export function contactForm(t, config, { page, paket = '', compact = false, ask = '' } = {}) {
   const c = t.s4.contact;
   const email = config.contact_email;
   const subjectOnly = `mailto:${email}?subject=${t.contact.subject}`;
@@ -178,7 +178,7 @@ export function contactForm(t, config, { page, paket = '', compact = false } = {
 <div class="contact__fields">
 ${field('name', 'text', 'autocomplete="name" maxlength="120" required')}
 ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="false" required')}
-<div class="field field--wide"><label for="cf-text">${esc(f.text)}</label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"></textarea><p class="field__err" id="cf-text-err" hidden></p></div>
+<div class="field field--wide"><label for="cf-text">${esc(ask || f.text)}</label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"></textarea><p class="field__err" id="cf-text-err" hidden></p></div>
 </div>
 <details class="cf-more faq__item">
 <summary class="cf-more__sum">${esc(f.more)}</summary>
@@ -230,7 +230,7 @@ export function contact(t, config) {
 <h2 class="contact__title" id="contact-title" data-enter="lines">${accent(t.contact.h2)}</h2>
 <p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)}</p>
 <p class="contact__free">${esc(t.contact.free)}</p>
-${dates(config, t, ['quick', 'check', 'launch'])}
+${dates(t)}
 ${contactForm(t, config, { page: t.paths.home })}
 </div>
 <div class="contact__side">

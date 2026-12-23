@@ -40,6 +40,7 @@ const motion = home ? loadMotion() : Promise.resolve(null);
 const ctx = { motion, reduceMotion, locale };
 lazy('.tiles, .entries', () => import('./films.js'));
 lazy('.svc-spam', () => import('./spam.js'));
+lazy('[data-kd]', () => import('./kursdemo.js'));
 lazy('.pkgs-wrap', () => import('./scenes.js'));
 lazy('[data-video]', () => import('./video.js'));
 lazy('.wf16', () => import('./prices.js'));
@@ -199,7 +200,7 @@ function initFloatCta() {
   const ask = (a) => a !== cta && /#contact|#svc-form|[?&]paket=/.test(a.getAttribute('href') || '');
   const hides = [...document.querySelectorAll('.hero__ctas, .ctastrip, .wf16, #contact, .site-footer'), ...[...document.querySelectorAll('a.btn')].filter(ask)];
   const seen = new Set([hides[0]]);
-  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"]), .rand';
+  const CONTROL = 'a, button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"]), .rand, .a9__rely';
   let free = false;
   let box = null;
   const covers = () => {

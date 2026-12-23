@@ -1,4 +1,4 @@
-import { esc, accent, note, when } from './util.mjs';
+import { esc, accent, when } from './util.mjs';
 
 // Stage 6 / v8 Phase 3: «Leistungen und Preise» in one glance (<= 640 px card height so WF-16 + 3 cards
 // fit inside 1536 x 860). .viz sits first in the DOM (no order:-1); 3 cards share 5 subgrid rows on
@@ -45,7 +45,7 @@ const moreLink = (t, id, cls) => {
 // v8.2: the price in the display font, small underneath what it covers (Launch-Setup, v8.3) or when the
 // work starts (Quick-Fix).
 function priceMarkup(config, t, it) {
-  const sub = it.when ? when(config, it, t.lang) : esc(it.priceSub || '');
+  const sub = it.when ? when(config, it) : esc(it.priceSub || '');
   return `<p class="item__price">${esc(it.price)}${sub ? ` <span class="item__price-sub">${sub}</span>` : ''}</p>`;
 }
 
@@ -76,8 +76,7 @@ export function pricing(t, config) {
   const w = p.wf16;
   const items = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it]));
   const firstId = w.options[0][0];
-  const winter = note(config, 'credit_winter', t.lang);
-  const creditFull = [t.s4.starter.checkCredit, winter].filter(Boolean).join(' ');
+  const creditFull = t.s4.starter.checkCredit;
   const wf16 = `<div class="wf16 card" data-wf16 data-home="${esc(t.paths.home)}">
 <p class="wf16__row"><label class="wf16__prefix" for="wf16-goal">${esc(w.prefix)}</label><select class="wf16__select" id="wf16-goal" aria-label="${esc(w.label)}">${w.options.map(([id, text]) => `<option value="${id}" data-name="${esc(items[id].name)}">${esc(text)}</option>`).join('')}</select></p>
 <p class="wf16__out" aria-live="polite"><span class="wf16__match">${esc(w.match)}</span> <strong class="wf16__name">${esc(items[firstId].name)}</strong> <a class="btn btn--secondary btn--sm wf16__go" href="${esc(`${t.paths.home}?paket=${firstId}#contact`)}">${esc(w.go)}</a></p>

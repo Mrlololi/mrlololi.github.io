@@ -12,6 +12,7 @@ import { home, HOME_FAQ } from './templates/home.mjs';
 import { impressum, privacy, notFound, thanksPage } from './templates/legal.mjs';
 import { robots, sitemap, cname, manifest, faqLd, llmsTxt } from './templates/seo.mjs';
 import { servicePage, serviceLd, serviceTitle } from './templates/service.mjs';
+import { kursDemoCss } from './templates/kursdemo.mjs';
 import { ratgeberIndex, ratgeberArticle, blogPostingLd } from './templates/ratgeber.mjs';
 import { loadArticles } from './ratgeber.mjs';
 import { qualitaetPage, qualitaetCss, loadProtokoll } from './templates/qualitaet.mjs';
@@ -59,7 +60,7 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
         file: fileFor(s.path),
         html: layout({
           ...ctx,
-          page: { key: 'service', path: s.path, altPath: twin.path, title: serviceTitle(s), description: s.description, ogImage: `/assets/og/${t.lang}-${s.key}.png`, ld: serviceLd(t, cfg, s) },
+          page: { key: 'service', path: s.path, altPath: twin.path, title: serviceTitle(s), description: s.description, ogImage: `/assets/og/${t.lang}-${s.key}.png`, ld: serviceLd(t, cfg, s), ...(s.example === 'kurse' ? { css: kursDemoCss } : {}) },
           main: servicePage(t, cfg, s, { live: { ...live, qualitaet } }),
         }),
       });
