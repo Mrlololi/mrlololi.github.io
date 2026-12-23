@@ -15,8 +15,8 @@ const css = readFileSync(new URL('../assets/css/main.css', import.meta.url), 'ut
 
 test('form: the brief builder stays, then name, e-mail, optional text, consent, «Anfrage senden» (DE)', () => {
   const c = contact('index.html');
-  // Stage 6f: native post to the hook without JS; the inline guard holds clicks until contact.js is there.
-  assert.match(c, /<form class="contact__form" id="contact-form" action="https:\/\/hook\.eu1\.make\.com\/49mmc0uciouni5rlvys2vb6drzdhhlph" method="post" onsubmit="return window\.__cfReady===true" data-endpoint="https:\/\/hook\.eu1\.make\.com\/49mmc0uciouni5rlvys2vb6drzdhhlph" data-lang="de"/);
+  // 24.12.2026 (spam): no address in the HTML; the inline guard holds clicks until contact.js is there.
+  assert.match(c, /<form class="contact__form" id="contact-form" method="post" onsubmit="return window\.__cfReady===true" data-z="[A-Za-z0-9+/=]+" data-lang="de"/);
   assert.equal((c.match(/<select class="brief__select"/g) || []).length, 4);
   assert.match(c, /<label for="cf-name">Ihr Name<\/label><input id="cf-name" name="name" type="text" autocomplete="name"[^>]* required aria-describedby="cf-name-err">/);
   assert.match(c, /<label for="cf-email">Ihre E-Mail-Adresse<\/label><input id="cf-email" name="email" type="email" autocomplete="email"[^>]* required aria-describedby="cf-email-err">/);

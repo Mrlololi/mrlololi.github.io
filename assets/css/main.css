@@ -1331,6 +1331,8 @@ html:not(.js) .calc__fields { display: none; }
 
 /* Kontaktformular 30.10.2026: name, e-mail, optional text, consent under the brief; one primary
    «Anfrage senden». The mailto actions show only without JS and when sending fails. */
+html:not(.js) .contact__form { display: none; }
+.contact__nojs { max-width: 34rem; font-weight: 700; }
 .contact__form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
 .js .contact__alt:not(.is-open) { display: none; }
 .contact__alt { display: grid; gap: var(--space-3); }

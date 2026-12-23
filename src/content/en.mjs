@@ -839,6 +839,8 @@ export default {
         more: 'More details (optional)',
         info: 'You get two or three suggestions for a call by email: Zoom, phone or in person in Graz. Your enquiry reaches me by email via Make and Gmail, without cookies or tracking. More in the {link}.',
         consentLink: 'privacy policy',
+        // 24.12.2026: without JavaScript the form is hidden and this line stands in its place.
+        nojs: 'The form needs JavaScript. Write to me at {email} or call {phone}.',
         honeypot: 'Please leave empty',
         submit: 'Send request',
         sending: 'Sending…',

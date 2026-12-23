@@ -634,19 +634,14 @@ export async function checkStage6(browser, base) {
     check('contact form: a click before contact.js has loaded does not navigate (no 405)', navs === 1 && page.url().startsWith(base), `${navs} ${page.url()}`);
     await page.close();
   }
-  // Without JS: the form posts natively to the hook (nojs=1) and lands on /danke/.
-  {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+  // Without JS (24.12.2026): no form and no address to post to, but e-mail and phone in its place.
+  for (const [p, w] of [['/', 1440], ['/en/', 390], ['/launch-technik/', 390]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, javaScriptEnabled: false });
     const page = await ctx.newPage();
-    const posted = [];
-    await page.route('https://hook.eu1.make.com/**', (route) => { posted.push(route.request().postData()); return route.fulfill({ status: 302, headers: { location: `${base}/danke/` } }); });
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await page.fill('#cf-name', 'Ohne JS');
-    await page.fill('#cf-email', 'nojs@example.com');
-    await page.fill('#cf-text', 'Ohne JS gesendet.');
-    await Promise.all([page.waitForURL('**/danke/', { timeout: 8000 }).catch(() => {}), page.click('.contact__send')]);
-    const body = posted[0] || '';
-    check('contact form, no JS: native post with nojs=1, lang, page, the payload names, consent=true; lands on /danke/', /nojs=1/.test(body) && /lang=de/.test(body) && /was=/.test(body) && /plattform=/.test(body) && /consent=true/.test(body) && page.url().endsWith('/danke/'), `${body.slice(0, 160)} -> ${page.url()}`);
+    await page.goto(base + p, { waitUntil: 'load' });
+    const line = page.locator('.contact__nojs');
+    const ok = await line.isVisible() && !(await page.locator('.contact__form').isVisible()) && await line.locator('a[href^="mailto:"]').count() === 1 && await line.locator('a[href^="tel:"]').count() === 1 && !(await page.content()).includes('hook.eu1');
+    check(`contact without JS ${p} @${w}: e-mail and phone instead of the form, no address in the page`, ok, await line.innerText().catch(() => 'no line'));
     await ctx.close();
   }
   // The global pause: everything stops on its end frame, it is remembered, and it comes back.
@@ -814,22 +809,6 @@ export async function checkStage6(browser, base) {
     const q = await page.evaluate(() => document.getElementById('contact-form').elements.quelle.value);
     check('?quelle= with other characters is ignored', q === '', JSON.stringify(q));
     await page.close();
-  }
-  {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
-    const page = await ctx.newPage();
-    const posted = [];
-    await page.route('https://hook.eu1.make.com/**', (r) => { posted.push(r.request().postData()); return r.fulfill({ status: 302, headers: { location: `${base}/danke/` } }); });
-    await page.goto(base + '/?quelle=brief-nov', { waitUntil: 'load' });
-    await page.fill('#cf-name', 'Ohne JS');
-    await page.fill('#cf-email', 'nojs@example.com');
-    await page.fill('#cf-text', 'Ohne JS gesendet.');
-    await page.click('.cf-more__sum');
-    await page.selectOption('#cf-gefunden', { label: 'LinkedIn' });
-    await Promise.all([page.waitForURL('**/danke/', { timeout: 8000 }).catch(() => {}), page.click('.contact__send')]);
-    const body = posted[0] || '';
-    check('contact form, no JS: gefunden goes with the native post, quelle stays empty without JS', /gefunden=LinkedIn/.test(body) && /(^|&)quelle=(&|$)/.test(body), body.slice(0, 200));
-    await ctx.close();
   }
   // Stage 6i: scrolling slowly and fast through the whole home page, up and down, with the loops
   // running at the steps: no layout shift after the first paint.

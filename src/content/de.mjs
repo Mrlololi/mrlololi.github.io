@@ -861,6 +861,8 @@ export default {
         // R4 / v8 Phase 3+4: single honest line under submit matching Datenschutz (Make, Gmail; Iva 14.12: without «EU-Region»).
         info: 'Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der {link}.',
         consentLink: 'Datenschutzerklärung',
+        // 24.12.2026: without JavaScript the form is hidden and this line stands in its place.
+        nojs: 'Das Formular braucht JavaScript. Schreiben Sie mir an {email} oder rufen Sie an: {phone}.',
         honeypot: 'Bitte leer lassen',
         submit: 'Anfrage senden',
         sending: 'Wird gesendet…',

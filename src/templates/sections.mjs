@@ -8,8 +8,10 @@ import { briefMail } from '../../assets/js/pure.js';
 // «E-Mail öffnen» and «Text kopieren» show only when sending fails. Right: Iva's photo with a speech
 // bubble, Graz time, LinkedIn and Malt, and «Was nach dem Klick passiert».
 // Stage 6f (4.11.2026): «Mir geht es um» (package, preselected by ?paket=), «Wann passt es Ihnen?»,
-// the next step under the button, an error summary. Without JS the form posts natively to the hook
-// (nojs=1, Make answers 302 to /danke/); with JS a click before contact.js has loaded does nothing.
+// the next step under the button, an error summary. A click before contact.js has loaded does nothing.
+// 24.12.2026 (spam): bots read the form's address out of the HTML and post to it without opening the page.
+// So the page carries no address any more: data-z holds it reversed in base64, contact.js reads it when
+// a visitor sends. No filter on words or links, no captcha. Without JS: e-mail and phone instead of the form.
 // The same form, without the preview, closes every service page (compact).
 // The four choices carry the payload's field names, so the native (no JS) post matches the JSON one.
 const PAYLOAD = { what: 'was', via: 'plattform', issue: 'problem', start: 'start' };
@@ -17,6 +19,8 @@ const PAYLOAD = { what: 'was', via: 'plattform', issue: 'problem', start: 'start
 // Stage 6h: ?quelle=<code> (e.g. the QR code in a letter: ?quelle=brief-nov#contact) goes into the hidden
 // field, only [a-z0-9-], at most 40 characters; «brief…» preselects «Brief per Post». It runs inline,
 // so it works before contact.js has loaded; without JS the field stays empty. No cookies, no storage.
+const hidden = (url) => Buffer.from([...url].reverse().join('')).toString('base64');
+
 const QUELLE = `<script>(function(){var q=(new URLSearchParams(location.search).get('quelle')||'').toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(q))return;var f=document.getElementById('contact-form');f.elements.quelle.value=q;if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}})();</script>`;
 
 export function contactForm(t, config, { page, paket = '', compact = false, ask = '', hints = null, example = '' } = {}) {
@@ -43,8 +47,8 @@ export function contactForm(t, config, { page, paket = '', compact = false, ask 
 </div>`;
   // The service pages stay without mascots (Stage 5): the compact form's panels have none.
   const thanks = `<div class="thanks">${compact ? '' : mascotScene('contact', [[2, 'wave']])}<div class="thanks__text"><p>${esc(c.thanks)}${holiday(config, t.lang)}</p></div></div>`;
-  return `<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" action="${esc(config.contact_hook)}" method="post" onsubmit="return window.__cfReady===true" data-endpoint="${esc(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-summary-one="${esc(f.summaryOne)}" data-summary-many="${esc(f.summaryMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
-<input type="hidden" name="nojs" value="1">
+  return `<noscript><p class="contact__nojs">${fill(esc(f.nojs), { email: `<a href="${esc(subjectOnly)}">${esc(email)}</a>`, phone: `<a href="${telHref(config)}">${esc(config.phone)}</a>` })}</p></noscript>
+<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" method="post" onsubmit="return window.__cfReady===true" data-z="${hidden(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-summary-one="${esc(f.summaryOne)}" data-summary-many="${esc(f.summaryMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
 <input type="hidden" name="lang" value="${t.lang}">
 <input type="hidden" name="page" value="${esc(absUrl(config, page))}">
 <input type="hidden" name="quelle" value="">
