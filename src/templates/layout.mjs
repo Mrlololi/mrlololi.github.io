@@ -68,7 +68,7 @@ export function layout({ t, other, config, page, main, ratgeber = false, qualita
     '<link rel="manifest" href="/site.webmanifest">',
     '<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>',
-    // The h1 accent words: without this they fall back to Georgia on a cold cache (font-display: optional).
+    // The h1 accent words: without this they fall back to Georgia on a cold cache (font-display: swap).
     '<link rel="preload" href="/assets/fonts/eb-garamond-italic-500.woff2" as="font" type="font/woff2" crossorigin>',
     // The stylesheet is inlined at build time (saves a render-blocking request on slow phones).
     // page.css: page-only rules (e.g. /qualitaet/), appended for that page alone.
