@@ -46,7 +46,7 @@
 .sv__actions .text-link { margin: 0; }
 .sv__call { gap: var(--space-2); }
 .sv__small { font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }
-.sv__small a { display: inline-block; font-weight: 700; padding-block: 0.6rem; margin-block: -0.6rem; }
+.sv__small a { display: inline-block; font-weight: 700; padding-block: 0.75rem; margin-block: -0.75rem; }
 /* The sample report: a tile that is a link and looks like one (ink frame, underlined words, an arrow). */
 .sv__report { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2); border: 1px solid var(--ink); border-radius: var(--radius-field); color: var(--ink); text-decoration: none; background: var(--card); transition: background-color 0.2s ease; }
 .sv__report .pv { border-radius: 8px; }

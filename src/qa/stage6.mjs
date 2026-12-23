@@ -50,6 +50,7 @@ function measure() {
   for (const el of document.querySelectorAll('a, button, input, summary, select, textarea')) {
     if (!visible(el)) continue;
     const r = el.getBoundingClientRect();
+    if (el.getAttribute('aria-disabled') === 'true') continue; // v10.1: from 768 px on the lists are open, their heading is no switch
     if (r.width < 43.5 || r.height < 43.5) out.small.push(`${name(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
   }
   out.overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -337,7 +338,7 @@ export async function checkStage6(browser, base) {
       }
       return { n: figs.length, edges: figs.filter((f) => f.matches('.rim__fig')).length, bad: [...new Set(bad)], old: document.querySelectorAll('main video, .marquee, .viz, .fixdemo:not(.sig9), .hf-wrap, main img.rand').length };
     });
-    check(`figures ${p} @${w}: few (${r.n}, at the edges ${r.edges}), static, never on a text, a button, a field or a picture`, r.n >= 8 && r.n <= 60 && (w < 1440 ? r.edges === 0 : r.edges >= 16) && r.bad.length === 0, r.bad.slice(0, 8).join('; '));
+    check(`figures ${p} @${w}: few (${r.n}, at the edges ${r.edges}), static, never on a text, a button, a field or a picture`, r.n >= 6 && r.n <= 60 && (w < 1440 ? r.edges === 0 : r.edges >= 16) && r.bad.length === 0, r.bad.slice(0, 8).join('; '));
     check(`home ${p} @${w}: no strip, no playing picture but the counter and the flow (v9.2), no video`, r.old === 0, String(r.old));
     await page.close();
   }

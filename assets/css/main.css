@@ -1342,6 +1342,7 @@ html:not(.js) .calc__fields { display: none; }
 .contact__fields--hp { display: block; }
 .brief > * { min-width: 0; }
 .cf-more .brief { padding-inline: var(--space-3); }
+.cf-more[open] { padding-bottom: var(--space-4); }
 @media (min-width: 640px) {
   .contact__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field--wide, .field--check { grid-column: 1 / -1; }
