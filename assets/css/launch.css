@@ -46,6 +46,7 @@
 .sv__actions .text-link { margin: 0; }
 /* The number moves to the next line as a whole and breaks only when the text is very large. */
 .tel__n { display: inline-block; }
+.sv__call > span, .sv__call .tel__n { text-decoration: inherit; text-underline-offset: inherit; }
 a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 .sv__call { gap: var(--space-2); align-items: center; }
 .sv__small { font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }

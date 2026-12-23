@@ -470,7 +470,7 @@ export default {
         button: 'Ask about Launch setup',
         more: 'All about Launch setup',
         small: 'Less than four weeks left? Ask anyway: I tell you straight away whether it can work or whether a rehearsal fits better.',
-        tools: [['Pages', 'Leadpages, WordPress, Wix'], ['Emails', 'ActiveCampaign'], ['Workflows', 'Zapier, Make, Google Apps Script'], ['Payment', 'Stripe, Quaderno'], ['Course', 'GoHighLevel, Zoom']],
+        tools: [['Pages', 'Leadpages, WordPress, Wix'], ['Emails', 'ActiveCampaign'], ['Workflows', 'Zapier, Make'], ['Payment', 'Stripe, Quaderno'], ['Course', 'GoHighLevel, Zoom']],
         full: [
           ['Who it is for', "For anyone planning a launch with a fixed date who doesn't want to put the tech together alone."],
           ['Tools', 'Leadpages, WordPress or Wix · ActiveCampaign · Zapier, Make and Google Apps Script · Stripe and Quaderno · GoHighLevel · Zoom'],
@@ -576,7 +576,7 @@ export default {
     },
     faq: [
       ['My launch is running and something is broken. What now?', "Call me instead of sending the form: {phone}, {hours}. If I'm free, I help the same day. My time is only firmly set aside if you reserved your launch day in advance.", 'phone'],
-      ['How early should I get in touch before the launch?', 'For a Launch setup four to six weeks ahead, at least three. For a rehearsal two to three weeks, so there is time for fixes. If it is tighter, ask anyway.', 'calendar'],
+      ['How early should I get in touch before the launch?', 'For a Launch setup four to six weeks ahead, at least three. For a rehearsal two to three weeks, so there is time for fixes. If it is tighter, ask anyway: I tell you straight away whether it can work.', 'calendar'],
       ['What does “from” mean? What do I pay in the end?', 'The price depends on how many pages, prices and tools are involved. The quote states an exact amount, and that amount stands. If something new comes up later, you know the price before I do it.', 'price-offer'],
       ['I use other tools. Does that work?', 'Many connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. I look at your tool first and tell you honestly whether I can help.', 'blocks'],
       ["You work with AI. What about my customers' data?", 'What may go into an AI tool, we agree in writing before the start. For tests I use invented names and test addresses. I check what the AI suggests before it reaches you.', 'sliders'],

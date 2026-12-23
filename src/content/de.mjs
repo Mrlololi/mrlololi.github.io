@@ -479,7 +479,7 @@ export default {
         button: 'Launch-Setup anfragen',
         more: 'Alles zum Launch-Setup',
         small: 'Weniger als vier Wochen? Fragen Sie trotzdem: Ich sage Ihnen gleich, ob es zu schaffen ist oder ob eine Generalprobe besser passt.',
-        tools: [['Seiten', 'Leadpages, WordPress, Wix'], ['E-Mails', 'ActiveCampaign'], ['Abläufe', 'Zapier, Make, Google Apps Script'], ['Zahlung', 'Stripe, Quaderno'], ['Kurs', 'GoHighLevel, Zoom']],
+        tools: [['Seiten', 'Leadpages, WordPress, Wix'], ['E-Mails', 'ActiveCampaign'], ['Abläufe', 'Zapier, Make'], ['Zahlung', 'Stripe, Quaderno'], ['Kurs', 'GoHighLevel, Zoom']],
         full: [
           ['Für wen', 'Für alle, die einen Launch mit festem Datum planen und die Technik nicht selbst zusammenbauen wollen.'],
           ['Womit', 'Leadpages, WordPress oder Wix · ActiveCampaign · Zapier, Make und Google Apps Script · Stripe und Quaderno · GoHighLevel · Zoom'],
@@ -547,7 +547,7 @@ export default {
     // Iva 23.12.2026: «писать, что работаю с КИ и хорошо разбираюсь в нём». With a proof beside it, never «Experte».
     ki: {
       h3: 'Und *KI?*',
-      text: 'Ich arbeite viel mit KI und kenne mich gut damit aus. Ich nutze sie beim Programmieren und bei der Fehlersuche. Für Ihren Kundenservice richte ich auf Wunsch Antwortentwürfe ein. Ergebnisse prüfe ich selbst, und was an Ihre Kundschaft geht, gibt ein Mensch frei.',
+      text: 'Ich arbeite viel mit KI und kenne mich gut damit aus. Ich nutze sie beim Programmieren und bei der Fehlersuche. Für Ihren Kundenservice richte ich Antwortentwürfe ein. Ergebnisse prüfe ich selbst, und was an Ihre Kundschaft geht, gibt ein Mensch frei.',
       link: 'KI-Antwortentwürfe ansehen',
     },
     local: {
@@ -587,7 +587,7 @@ export default {
     },
     faq: [
       ['Mein Launch läuft schon, und etwas geht nicht. Was jetzt?', 'Rufen Sie an, statt das Formular zu schicken: {phone}, {hours}. Wenn ich frei bin, helfe ich am selben Tag. Fest eingeplant ist meine Zeit nur, wenn Sie den Launch-Tag vorher reserviert haben.', 'phone'],
-      ['Wann soll ich mich vor dem Launch melden?', 'Für ein Launch-Setup vier bis sechs Wochen vorher, mindestens drei. Für eine Generalprobe zwei bis drei Wochen, damit Zeit zum Beheben bleibt. Ist es knapper, fragen Sie trotzdem.', 'calendar'],
+      ['Wann soll ich mich vor dem Launch melden?', 'Für ein Launch-Setup vier bis sechs Wochen vorher, mindestens drei. Für eine Generalprobe zwei bis drei Wochen, damit Zeit zum Beheben bleibt. Ist es knapper, fragen Sie trotzdem: Ich sage Ihnen gleich, ob es zu schaffen ist.', 'calendar'],
       ['Was heißt „ab“? Was zahle ich am Ende?', 'Der Preis hängt davon ab, wie viele Seiten, Preise und Programme dazugehören. Im Angebot steht ein genauer Betrag, und der gilt. Kommt später etwas Neues dazu, erfahren Sie den Preis, bevor ich es mache.', 'price-offer'],
       ['Ich arbeite mit anderen Programmen. Geht das auch?', 'Viele lassen sich über ActiveCampaign, Zapier oder Make anbinden, zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. Ich sehe mir Ihr Programm zuerst an und sage Ihnen ehrlich, ob ich helfen kann.', 'blocks'],
       // Entwurf: the stronger sentence («nur, wenn Sie das vorher schriftlich erlauben») only after Iva has checked it.
