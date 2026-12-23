@@ -485,6 +485,7 @@ export default {
         exampleAlt: 'Drawing: a report with three findings, priority high, medium and low, marked as a fictional example',
         exampleDraw: { tag: 'Fictional example', risk: ['high', 'medium', 'low'], found: ['Confirmation in spam', 'No thank-you page', 'No reply template'] },
         button: 'Ask about the rehearsal',
+        more: 'About the rehearsal',
         small: 'I credit the amount if you book the fixes or a Launch setup with me before the launch, up to the price of the new order.',
         full: [
           ['Who it is for', 'For anyone whose tech is already in place and who wants to be sure before sales open.'],
@@ -577,10 +578,10 @@ export default {
       ['My launch is running and something is broken. What now?', "Call me instead of sending the form: {hours}. If I'm free, I help the same day. My time is only firmly set aside if you reserved your launch day in advance.", 'phone'],
       ['How early should I get in touch before the launch?', 'For a Launch setup four to six weeks ahead, at least three. For a rehearsal two to three weeks, so there is time for fixes. If it is tighter, ask anyway: I tell you straight away whether it can work.', 'calendar'],
       ['What does “from” mean? What do I pay in the end?', 'The price depends on how many pages, prices and tools are involved. The quote states an exact amount, and that amount stands. If something new comes up later, you know the price before I do it.', 'price-offer'],
-      ['What do you need from me?', "Texts, prices and dates, plus my own access to your tools. I don't need your passwords. If a tool doesn't allow a second login, we work together via screen sharing. After the project you remove my access and I delete the copies of your data that I hold.", 'key'],
       ['I use other tools. Does that work?', 'Many connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. I look at your tool first and tell you honestly whether I can help.', 'blocks'],
       ["You work with AI. What about my customers' data?", 'What may go into an AI tool, we agree in writing before the start. For tests I use invented names and test addresses. I check what the AI suggests before it reaches you.', 'sliders'],
       ['You work alone. What if you are unavailable?', 'Everything is in your own accounts and written down, so someone else can continue. To have time for you, I support no more than one launch per week.', 'person'],
+      ['What do you need from me?', "Texts, prices and dates, plus my own access to your tools. I don't need your passwords. If a tool doesn't allow a second login, we work together via screen sharing. After the project you remove my access and I delete the copies of your data that I hold.", 'key'],
     ],
     day: {
       h2: '*Reserve* your launch day',
@@ -831,7 +832,7 @@ export default {
         name: 'Your name',
         email: 'Your email address',
         text: 'What is it about?',
-        hintLead: 'So that my reply helps you right away:',
+        hintLead: 'So my reply helps right away:',
         hints: ['What do you sell, and when is the launch or class?', 'Which tools do you use?', "What should be ready, or what isn't working?"],
         placeholder: 'e.g. online course, webinar on 18 March, then five days of sales. Leadpages, ActiveCampaign, Stripe. We still send course access by hand.',
         running: 'Your launch is running? Please call as well, {hours}.',

@@ -56,8 +56,8 @@ export function launchCards(t, config, { full = false, href, more = '' } = {}) {
     const extra = id === 'launch' ? `${gets(v.gets, c.gets)}${full ? '' : `\n${flow(t.hero.flow.nodes)}`}`
       : id === 'check' ? `${gets(v.gets, c.gets)}\n${reportTile(config, c)}`
         : `<dl class="sv__ways">${c.ways.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${fill(esc(x), { hours })}</dd></div>`).join('')}</dl>`;
-    const links = id === 'launch' ? (more && !full ? `<a class="text-link" href="${esc(more)}">${esc(c.more)}</a>` : '')
-      : id === 'quick' ? `<a class="text-link sv__call" href="${telHref(config)}">${PHONE}${esc(c.call)}</a>` : '';
+    const links = id !== 'quick' ? (more && !full ? `<a class="text-link" href="${esc(more)}${id === 'check' ? '#pkg-check' : ''}">${esc(c.more)}</a>` : '')
+      : `<a class="text-link sv__call" href="${telHref(config)}">${PHONE}${esc(c.call)}</a>`;
     // Launch-Setup: the last fact of the page /launch-technik/ («Danach») leads to the third card.
     const text = id === 'launch' && !full ? c.full.at(-1)[1] : c.small;
     const small = !text ? '' : `<p class="sv__small">${prose(text)}${c.smallLink ? ` <a href="${esc(`${href.path}?paket=klein${href.hash}`)}">${esc(c.smallLink)}</a>` : ''}</p>`;
@@ -70,9 +70,9 @@ ${col[0]}<div class="sv__head"><p class="sv__time">${esc(c.time)}</p>${full ? ''
 <p class="sv__line2">${esc(c.sub)}</p></div>
 <div class="sv__cost">${price(it, full)}</div>
 <p class="sv__result">${prose(c.result)}</p>
-${full ? `${actions}\n${small}` : ''}${col[1]}${list(v.does, c.does)}
+${full ? `${actions}\n${small}` : ''}${full ? col[1] : '<div class="sv__body">'}${list(v.does, c.does)}
 <div class="sv__extra">${extra}</div>
-${full ? `${col[2]}\n${facts(v.facts, c.full)}` : `${actions}\n${small}`}
+${full ? '' : '</div>\n'}${full ? `${col[2]}\n${facts(v.facts, c.full)}` : `${actions}\n${small}`}
 </li>`;
   };
   return `<div class="svs${full ? ' svs--full' : ''}">${full ? '' : `\n${BRIDGE}`}

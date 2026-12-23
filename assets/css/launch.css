@@ -14,12 +14,13 @@
 .sv--kurse, .sv--website { --c: var(--peach-ink); }
 .sv:target { outline: 3px solid var(--ink); outline-offset: 3px; }
 .sv__head { display: grid; gap: var(--space-1); align-content: start; }
-.sv__head:has(.sv__mascot) .sv__time { padding-right: 3.5rem; }
+.sv__time, .sv__name { justify-self: start; }
+.sv__head:has(.sv__mascot) .sv__time { max-width: calc(100% - 3.75rem); }
 .sv__time { font-weight: 700; color: var(--c); }
 .sv__name { font-size: var(--step-2); line-height: 1.15; }
 .sv__line2 { font-weight: 700; }
-.sv__mascot { position: absolute; top: 0.5rem; right: var(--space-4); }
-.sv__mascot .mascot { display: block; width: 3.25rem; height: 3.5rem; overflow: visible; }
+.sv__mascot { position: absolute; top: 0.25rem; right: var(--space-4); }
+.sv__mascot .mascot { display: block; width: 3.5rem; height: 3.75rem; overflow: visible; }
 .sv__cost { display: grid; gap: var(--space-1); align-content: start; }
 .sv__price { font-family: var(--font-display); font-size: 1.625rem; font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
 .sv__sub { font-size: var(--step--1); line-height: 1.4; color: var(--ink-soft); }
@@ -30,6 +31,7 @@
 .sv__list { display: grid; gap: var(--space-2); }
 .sv__list li { position: relative; padding-left: 1.25rem; line-height: 1.45; }
 .sv__list li::before { content: ""; position: absolute; left: 0.125rem; top: 0.5em; width: 0.5rem; height: 0.5rem; border-radius: var(--radius-pill); background: var(--c); }
+.sv__body { display: contents; }
 .sv__extra { display: grid; gap: var(--space-4); align-content: start; }
 .sv__gets { line-height: 1.5; }
 .sv__gets .sv__k { display: block; }
@@ -90,16 +92,18 @@
   .svs__head { max-width: 16.5rem; margin-bottom: 0; } /* left of the first arch */
   .svs__head p { text-wrap: balance; }
   .svs:not(.svs--full) { margin-top: var(--space-5); }
-  .svs:not(.svs--full) > .svs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); }
-  .svs:not(.svs--full) .sv { grid-row: span 7; grid-template-rows: subgrid; padding: var(--space-6) var(--space-5) var(--space-5); border-top-color: transparent; }
+  .svs:not(.svs--full) > .svs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
+  .svs:not(.svs--full) .sv { grid-row: span 6; grid-template-rows: subgrid; padding: var(--space-6) var(--space-5) var(--space-5); border-top-color: transparent; }
   .svs:not(.svs--full) :is(.sv__actions), .svs__list--two .sv__actions { flex-direction: column; align-items: flex-start; align-self: start; }
-  /* No empty stretch: the drawn flow and the sample report take the height that the two boxes of Quick-Fix give the row. */
+  /* No empty stretch: list and extra form one part, the drawn flow and the sample report take the height that is left. */
+  .sv__body { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-5); }
   .svs:not(.svs--full) :is(.sv--launch, .sv--check) .sv__extra { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  .svs:not(.svs--full) .sv--quick .sv__extra { align-content: stretch; }
   .svs:not(.svs--full) .sv__report { grid-template: minmax(8rem, 1fr) auto / minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-3); }
   .svs:not(.svs--full) .sv__report .pv { height: 0; min-height: 100%; }
   .svs:not(.svs--full) .sv__report-t { padding-inline: var(--space-2); }
   .svf { display: grid; grid-template-rows: repeat(3, 1fr) auto; padding: var(--space-4); border-radius: var(--radius-field); background: var(--sec-paper); }
-  .svf__n { --k: var(--pink-ink); --n: var(--blue-ink); position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; min-height: 2.75rem; font-weight: 700; line-height: 1.5rem; }
+  .svf__n { --k: var(--pink-ink); --n: var(--blue-ink); position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; min-height: 2.5rem; font-weight: 700; line-height: 1.5rem; }
   .svf__n:nth-child(2) { --k: var(--blue-ink); --n: var(--lav-ink); }
   .svf__n:nth-child(3) { --k: var(--lav-ink); --n: var(--pist-ink); }
   .svf__n:nth-child(4) { --k: var(--pist-ink); min-height: 0; }
@@ -132,7 +136,7 @@
 .ll__legend .tick { margin-top: 0.15em; }
 .tick--no circle { fill: var(--error); }
 .ll__list { display: grid; grid-template-columns: minmax(0, 1fr); }
-.ll__stop { --c: var(--pink); --l: var(--pink-ink); --n: var(--pink-ink); position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: var(--space-1) var(--space-4); align-content: start; padding-bottom: var(--space-5); overflow-wrap: anywhere; }
+.ll__stop { --c: var(--pink); --l: var(--pink-ink); --n: var(--pink-ink); position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: var(--space-1) var(--space-4); align-content: start; padding-bottom: var(--space-4); overflow-wrap: anywhere; }
 .ll__stop:nth-child(2) { --c: var(--pink); --n: var(--lav-ink); }
 .ll__stop:nth-child(3) { --c: var(--lav); --l: var(--lav-ink); --n: var(--lav-ink); }
 .ll__stop:nth-child(4) { --c: var(--lav); --l: var(--lav-ink); --n: var(--blue-ink); }

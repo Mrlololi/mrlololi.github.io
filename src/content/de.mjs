@@ -494,6 +494,7 @@ export default {
         exampleAlt: 'Zeichnung: Protokoll mit drei Befunden, Priorität hoch, mittel und niedrig, gekennzeichnet als fiktives Beispiel',
         exampleDraw: { tag: 'Fiktives Beispiel', risk: ['hoch', 'mittel', 'niedrig'], found: ['Bestätigung im Spam', 'Danke-Seite fehlt', 'Antwortvorlage fehlt'] },
         button: 'Generalprobe anfragen',
+        more: 'Mehr zur Generalprobe',
         small: 'Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.',
         full: [
           ['Für wen', 'Für alle, deren Technik schon steht und die es vor dem Verkaufsstart genau wissen wollen.'],
@@ -572,7 +573,7 @@ export default {
       h2: 'So läuft es *ab*',
       parts: [
         { label: 'Kostenlos und unverbindlich', steps: [
-          ['Antwort innerhalb von 48 Stunden', 'Samstag, Sonntag und Feiertage zählen nicht mit. Sie bekommen eine erste Einschätzung und zwei, drei Termine zur Auswahl.'],
+          ['Antwort in 48 Stunden', 'Samstag, Sonntag und Feiertage zählen nicht mit. Sie bekommen eine erste Einschätzung und zwei, drei Termine zur Auswahl.'],
           ['Gespräch, 30 Minuten', 'Über Zoom, am Telefon oder in Graz. Ich sage Ihnen ehrlich, ob ich helfen kann.'],
           ['Angebot mit Ablaufplan', 'Was ich mache, was es kostet und was ich bis wann von Ihnen brauche. Erst dann entscheiden Sie.'],
         ] },
@@ -588,11 +589,11 @@ export default {
       ['Mein Launch läuft schon, und etwas geht nicht. Was jetzt?', 'Rufen Sie an, statt das Formular zu schicken: {hours}. Wenn ich frei bin, helfe ich am selben Tag. Fest eingeplant ist meine Zeit nur, wenn Sie den Launch-Tag vorher reserviert haben.', 'phone'],
       ['Wann soll ich mich vor dem Launch melden?', 'Für ein Launch-Setup vier bis sechs Wochen vorher, mindestens drei. Für eine Generalprobe zwei bis drei Wochen, damit Zeit zum Beheben bleibt. Ist es knapper, fragen Sie trotzdem: Ich sage Ihnen gleich, ob es zu schaffen ist.', 'calendar'],
       ['Was heißt «ab»? Was zahle ich am Ende?', 'Der Preis hängt davon ab, wie viele Seiten, Preise und Programme dazugehören. Im Angebot steht ein genauer Betrag, und der gilt. Kommt später etwas Neues dazu, erfahren Sie den Preis, bevor ich es mache.', 'price-offer'],
-      ['Was brauchen Sie von mir?', 'Texte, Preise und Termine, dazu einen eigenen Zugang zu Ihren Programmen. Ihre Passwörter brauche ich nicht. Erlaubt ein Programm keinen zweiten Zugang, arbeiten wir gemeinsam per Bildschirmfreigabe. Nach dem Projekt entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.', 'key'],
       ['Ich arbeite mit anderen Programmen. Geht das auch?', 'Viele lassen sich über ActiveCampaign, Zapier oder Make anbinden, zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. Ich sehe mir Ihr Programm zuerst an und sage Ihnen ehrlich, ob ich helfen kann.', 'blocks'],
       // Entwurf: the stronger sentence («nur, wenn Sie das vorher schriftlich erlauben») only after Iva has checked it.
       ['Sie arbeiten mit KI. Was ist mit den Daten meiner Kundschaft?', 'Was davon in ein KI-Programm darf, legen wir vor dem Start schriftlich fest. Zum Testen nehme ich erfundene Namen und Testadressen. Was die KI vorschlägt, prüfe ich, bevor es zu Ihnen kommt.', 'sliders'],
       ['Sie arbeiten allein. Was ist, wenn Sie ausfallen?', 'Alles liegt in Ihren eigenen Konten und ist schriftlich festgehalten. So kann auch jemand anderer weitermachen. Damit ich Zeit für Sie habe, begleite ich höchstens einen Launch pro Woche.', 'person'],
+      ['Was brauchen Sie von mir?', 'Texte, Preise und Termine, dazu einen eigenen Zugang zu Ihren Programmen. Ihre Passwörter brauche ich nicht. Erlaubt ein Programm keinen zweiten Zugang, arbeiten wir gemeinsam per Bildschirmfreigabe. Nach dem Projekt entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.', 'key'],
     ],
     // /launch-technik/: the launch day as a booking, prepared before.
     day: {

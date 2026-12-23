@@ -63,7 +63,7 @@ test('3 and 1 (v10.1): three equal service cards, their parts and buttons on one
         const S = '#services .sv', L = '#vor-ort .sv';
         const b = document.querySelector('.sv__bridge').getBoundingClientRect();
         const head = document.querySelector('.svs__head p:last-child'); const range = document.createRange(); range.selectNodeContents(head);
-        return { over: document.documentElement.scrollWidth - innerWidth, card: spread(of(S, 'height')), top: spread(of(S, 'top')), parts: Math.max(...['.sv__name', '.sv__result', '.sv__does', '.sv__extra', '.btn'].map((x) => spread(of(`${S} ${x}`, 'top')))), local: spread(of(L, 'height')) + spread(of(`${L} .btn`, 'top')), voice: spread(of('.voice', 'height')),
+        return { over: document.documentElement.scrollWidth - innerWidth, card: spread(of(S, 'height')), top: spread(of(S, 'top')), parts: Math.max(...['.sv__name', '.sv__result', '.sv__does', '.btn'].map((x) => spread(of(`${S} ${x}`, 'top')))), local: spread(of(L, 'height')) + spread(of(`${L} .btn`, 'top')), voice: spread(of('.voice', 'height')),
           bridge: b.height > 0, foot: Math.round(b.bottom - document.querySelector(S).getBoundingClientRect().top), text: range.getBoundingClientRect().right <= b.left + b.width * 0.215, hyphens: getComputedStyle(document.querySelector('.faq10__a p')).hyphens };
       });
       const at = `${path} ${width}: ${JSON.stringify(r)}`;

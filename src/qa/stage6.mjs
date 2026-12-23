@@ -491,7 +491,7 @@ export async function checkStage6(browser, base) {
     const { ctx, page, posts, foreign } = await formPage({ width, lang });
     // Empty: three messages, linked to their fields, focus on the first; nothing is sent.
     await page.click('.contact__send');
-    const v = await page.evaluate(() => [...document.querySelectorAll('[aria-invalid="true"]')].map((el) => ({ id: el.id, msg: document.getElementById(el.getAttribute('aria-describedby'))?.textContent || '' })).concat({ focus: document.activeElement.className, links: document.querySelectorAll('.contact__errsum a').length }));
+    const v = await page.evaluate(() => [...document.querySelectorAll('[aria-invalid="true"]')].map((el) => ({ id: el.id, msg: document.getElementById(el.getAttribute('aria-describedby').split(' ').at(-1))?.textContent || '' })).concat({ focus: document.activeElement.className, links: document.querySelectorAll('.contact__errsum a').length }));
     check(`${tag}: empty submit marks name, e-mail and «Was hakt?» (aria-invalid + message), an error summary with three links takes the focus, nothing sent`, v.length === 4 && v.slice(0, 3).every((x) => x.msg.length > 5) && v[3].focus === 'contact__errsum' && v[3].links === 3 && posts.length === 0, JSON.stringify(v));
     await page.click('.contact__errsum a');
     const jumped = await page.evaluate(() => document.activeElement.id);

@@ -105,7 +105,7 @@ test('process (v10.1): «So läuft es ab», six steps in two parts, a line and t
   assert.deepEqual([...p.matchAll(/<h3 class="stepsrow__label"[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Kostenlos und unverbindlich', 'Nach Ihrer Zusage']);
   assert.deepEqual([...p.matchAll(/<span class="step__n" aria-hidden="true">(\d)<\/span>/g)].map((m) => m[1]), ['1', '2', '3', '4', '5', '6']);
   assert.equal((p.match(/<svg class="step__icon i i--40 tone-(pink|blue|pist)" data-icon="(mail|calendar|price-offer|blocks|form|key)" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g) || []).length, 6);
-  assert.match(p, /<h4 class="step__title">Antwort innerhalb von 48 Stunden<\/h4>\n<p>Samstag, Sonntag und Feiertage zählen nicht mit\./);
+  assert.match(p, /<h4 class="step__title">Antwort in 48 Stunden<\/h4>\n<p>Samstag, Sonntag und Feiertage zählen nicht mit\./);
   assert.match(section(EN, 'process'), /How it <em class="accent">works<\/em>/);
 });
 
