@@ -15,7 +15,7 @@ const deHome = html('index.html');
 const enHome = html('en/index.html');
 const root = (f) => new URL(`../${f}`, import.meta.url);
 
-test('JSON-LD: business with @id, city/country (no street/postal/phone), logo, sameAs, IT; a WebSite node; no inLanguage on the business', () => {
+test('JSON-LD: business with @id, city/country (no street/postal), logo, sameAs, IT; a WebSite node; no inLanguage on the business', () => {
   const data = JSON.parse(deHome.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const biz = data['@graph'].find((n) => n['@type'] === 'ProfessionalService');
   const site = data['@graph'].find((n) => n['@type'] === 'WebSite');
@@ -26,7 +26,7 @@ test('JSON-LD: business with @id, city/country (no street/postal/phone), logo, s
   assert.equal(biz.address.postalCode, undefined);
   assert.equal(biz.address.addressLocality, 'Graz');
   assert.equal(biz.address.addressCountry, 'AT');
-  assert.equal(biz.telephone, undefined);
+  assert.equal(biz.telephone, '+4367763461404'); // Iva 23.12.2026: phone with hours, tests/v10.test.mjs
   assert.match(biz.logo, /^https:\/\/mrlololi\.com\/assets\/brand\/.+\.(png|svg)$/);
   assert.deepEqual(biz.sameAs, [config.linkedin, config.malt]);
   assert.deepEqual(biz.areaServed, ['AT', 'DE', 'CH']); // Iva 14.12.2026: DACH only

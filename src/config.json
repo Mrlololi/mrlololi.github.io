@@ -4,7 +4,8 @@
   "contact_hook": "https://hook.eu1.make.com/49mmc0uciouni5rlvys2vb6drzdhhlph",
   "booking_url": "",
   "uid": "ATU83778137",
-  "phone": "+43 677 63461404",
+  "phone": "+43 677 634 614 04",
+  "phone_hours": { "days": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "14:00", "closes": "18:00" },
   "linkedin": "https://www.linkedin.com/in/tsatskrialashvili-iva",
   "malt": "https://www.malt.de/profile/ivatsatskrialashvili",
   "github": "https://github.com/Mrlololi",
@@ -37,11 +38,12 @@
   "google_dpf_checked": "2026-10-21: dataprivacyframework.gov/participant/5780 Google LLC: EU-U.S. DPF Active, next due 09/13/2027",
   "notes": {
     "holiday": {
-      "about": "v8.2: shown next to every «innerhalb von zwei Werktagen» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «start»: the Quick-Fix beside its price.",
+      "about": "v8.2: shown next to every «innerhalb von zwei Werktagen» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «phone»: behind the phone hours, hidden the same way.",
       "from": "2026-12-15",
       "until": "2027-01-03",
       "de": "Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.",
-      "en": "Requests sent between 21 December and 3 January will be answered from 4 January."
+      "en": "Requests sent between 21 December and 3 January will be answered from 4 January.",
+      "phone": { "de": "ab 4. Januar", "en": "from 4 January" }
     }
   },
   "check_report_url": "/musterbericht/technik-check/",

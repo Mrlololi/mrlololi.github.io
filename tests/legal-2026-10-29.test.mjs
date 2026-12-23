@@ -17,21 +17,20 @@ test('UID from config on both legal pages', () => {
 });
 
 test('phone directly under the e-mail on both legal pages, as a tel: link', () => {
-  assert.equal(config.phone, '+43 677 63461404');
-  const link = '<a href="tel:+4367763461404">+43 677 63461404</a>';
+  assert.equal(config.phone, '+43 677 634 614 04'); // written as in the contact blocks since 23.12.2026
+  const link = '<a href="tel:+4367763461404">+43 677 634 614 04</a>';
   assert.ok(html(LEGAL[0]).includes(`E-Mail: <a href="mailto:hello@mrlololi.com">hello@mrlololi.com</a><br>\nTelefon: ${link}</address>`));
   assert.ok(html(LEGAL[1]).includes(`Email: <a href="mailto:hello@mrlololi.com">hello@mrlololi.com</a><br>\nPhone: ${link}</address>`));
 });
 
-test('phone only in the Impressum: no other page, no JSON-LD', () => {
+// 23.12.2026 (Iva: «Телефон рядом с почтой, с часами»): the rule «phone only in the Impressum» is lifted. The number
+// stands in every contact block too, always as the same link; the hours and the structured data: tests/v10.test.mjs.
+test('phone: in the Impressum and in the contact blocks, the same link everywhere, never as plain text', () => {
   for (const { file, html: h } of all) {
-    if (LEGAL.includes(file)) continue;
-    assert.ok(!/63461404|tel:/.test(h), file);
-  }
-  for (const f of LEGAL) {
-    const ld = [...html(f).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('');
-    assert.ok(!/63461404|telephone/.test(ld), `${f} JSON-LD`);
-    assert.equal((html(f).match(/63461404/g) || []).length, 2, `${f}: once (href and text)`);
+    const links = h.match(/<a [^>]*href="tel:[^>]*>[^<]*<\/a>/g) || [];
+    assert.equal(links.length, LEGAL.includes(file) || h.includes('id="contact-form"') ? 1 : 0, file);
+    for (const a of links) assert.equal(a, '<a href="tel:+4367763461404">+43 677 634 614 04</a>', file);
+    assert.equal((h.match(/677 634/g) || []).length, links.length, file);
   }
 });
 

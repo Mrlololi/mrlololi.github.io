@@ -57,8 +57,10 @@ test('the consent box became one honest information line under submit; the key g
   assert.ok(!/einverstanden|Einwilligung in die Verarbeitung meiner Anfrage/.test(c));
 });
 
-test('no tel: link, no fixed call slots in the form; «Und wenn Sie ausfallen?»', () => {
-  for (const f of ['index.html', 'launch-technik/index.html', 'en/index.html']) assert.ok(!by[f].includes('href="tel:'), f);
+// 23.12.2026 (Iva): «no tel: link» is lifted, the phone stands beside the e-mail with its hours (tests/v10.test.mjs).
+// The form stays the main way: no phone inside it, in the header or as a button.
+test('no phone and no fixed call slots in the form; «Und wenn Sie ausfallen?»', () => {
+  for (const f of ['index.html', 'launch-technik/index.html', 'en/index.html']) assert.ok(!form(f).includes('tel:'), f);
   assert.ok(!/Montag|Dienstag|um \d{1,2} Uhr/.test(form('index.html').replace('z. B. vormittags, Di oder Do', '')));
   assert.equal(de.faq.items.find((x) => x.q === 'Und wenn Sie ausfallen?').a, 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Damit kann auch jemand anderer weiterarbeiten.');
   assert.ok(!de.faq.items.some((x) => /krank/.test(x.q)) && en.faq.items.some((x) => x.q === 'And if you are unavailable?'));

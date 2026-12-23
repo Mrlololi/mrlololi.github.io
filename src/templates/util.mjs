@@ -50,6 +50,13 @@ export function note(config, key, lang, now = new Date()) {
 export const holiday = (config, lang, now) => { const h = note(config, 'holiday', lang, now); return h ? ` <span class="hol">${esc(h.replace(/(\d\.?) (?=[A-Z])/g, '$1\u00a0'))}</span>` : ''; };
 export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
   ? `<script>if(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna'}).format()>'${config.notes.holiday.until}')document.documentElement.classList.add('no-hol')</script>` : '';
+// 23.12.2026 (Iva): the phone with its hours beside the e-mail in every contact block. Number and hours come from the
+// config (the structured data take them from there too), the words from t.contact.phone.
+export const telHref = (config) => `tel:${config.phone.replace(/[^+\d]/g, '')}`;
+export const phoneLine = (t, config) => {
+  const late = note(config, 'holiday', t.lang) && config.notes.holiday.phone[t.lang];
+  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a>, <span>${esc(t.contact.phone.hours)}</span>${late ? `<span class="hol">, ${esc(late).replace(/(\d\.?) (?=[A-Z])/g, '$1\u00a0')}</span>` : ''}</li>`;
+};
 // When a package can start, next to its price (Quick-Fix).
 export const when = (config, it) => esc(it.when);
 

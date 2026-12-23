@@ -66,7 +66,7 @@ test('3. Launch-Generalprobe on home: buyer sentence (v8.3), no access line, no 
 test('4. Musterbericht: booking block on top, the quiet talk link under the priced exit; Ein Kauf the same; one button each', () => {
   const m = by['musterbericht/technik-check/index.html'];
   const top = m.slice(m.indexOf('<main'), m.indexOf('</section>'));
-  assert.ok(top.includes('<p class="mb-book">Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang, bei Auftrag angerechnet. <a class="text-link" href="/?paket=check&amp;quelle=musterbericht#contact">Launch-Generalprobe anfragen</a></p>'));
+  assert.ok(top.includes('<p class="mb-book">Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen. <a class="text-link" href="/?paket=check&amp;quelle=musterbericht#contact">Launch-Generalprobe anfragen</a></p>'));
   assert.ok(m.includes('</a>\n<p class="mb-talk"><a class="text-link" href="/?quelle=musterbericht#contact">Lieber erst reden? 30 Minuten, kostenlos</a></p>'));
   const e = by['werkzeuge/ein-kauf/index.html'];
   assert.ok(e.includes('</a>\n<p class="ek-talk"><a class="text-link" href="/?quelle=ein-kauf#contact">Lieber erst reden? 30 Minuten, kostenlos</a></p>'));

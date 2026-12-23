@@ -100,7 +100,7 @@ test('404 is noindex and links home', () => {
   assert.match(byFile['404.html'], /href="\/"/);
 });
 
-test('home pages carry ProfessionalService JSON-LD without streetAddress/postalCode/telephone (Phase 8 SAB)', () => {
+test('home pages carry ProfessionalService JSON-LD without streetAddress/postalCode (Phase 8 SAB)', () => {
   for (const file of ['index.html', 'en/index.html']) {
     const m = byFile[file].match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(m, 'JSON-LD missing');
@@ -112,7 +112,7 @@ test('home pages carry ProfessionalService JSON-LD without streetAddress/postalC
     assert.equal(data.address.addressCountry, 'AT');
     assert.equal(data.address.streetAddress, undefined);
     assert.equal(data.address.postalCode, undefined);
-    assert.equal(data.telephone, undefined);
+    assert.equal(data.telephone, '+4367763461404'); // Iva 23.12.2026: phone with hours, tests/v10.test.mjs
     // Stage 5: the founder is a reference to the full Person node.
     assert.deepEqual(data.founder, { '@id': 'https://mrlololi.com/#iva' });
     const iva = graph.find((n) => n['@id'] === 'https://mrlololi.com/#iva');

@@ -1,12 +1,12 @@
-import { esc, fill, formatDate, holiday } from './util.mjs';
+import { esc, fill, formatDate, holiday, telHref } from './util.mjs';
 import { mascotSvg } from '../../assets/js/kit/mascot-art.js';
 import { mascotScene } from './mascots.mjs';
 
 const mail = (config) => `<a href="mailto:${esc(config.contact_email)}">${esc(config.contact_email)}</a>`;
 
-// Legal 29.10.2026: the phone is the second contact under § 5 ECG and appears only in the Impressum.
+// Legal 29.10.2026: the phone is the second contact under § 5 ECG. Since 23.12.2026 it also stands in every contact block (phoneLine).
 const phone = (L, config) => config.phone
-  ? `<br>\n${esc(L.phoneLabel)}: <a href="tel:${config.phone.replace(/[^+\d]/g, '')}">${esc(config.phone)}</a>`
+  ? `<br>\n${esc(L.phoneLabel)}: <a href="${telHref(config)}">${esc(config.phone)}</a>`
   : '';
 
 function facts(rows, config) {

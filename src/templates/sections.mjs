@@ -1,4 +1,4 @@
-import { esc, accent, extLink, fill, absUrl, note, holiday, dates } from './util.mjs';
+import { esc, accent, extLink, fill, absUrl, note, holiday, dates, phoneLine } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
 import { ctaStrip } from './pricing.mjs';
 import { briefMail } from '../../assets/js/pure.js';
@@ -240,6 +240,7 @@ ${contactForm(t, config, { page: t.paths.home })}
 <p class="contact__time-row"><time class="contact__time" hidden data-label="${esc(c.time)}" data-locale="${t.locale}"></time></p>
 <ul class="contact__links" role="list">
 <li><a href="${esc(subjectOnly)}">${esc(email)}</a></li>
+${phoneLine(t, config)}
 <li>${extLink(config.linkedin, esc(t.contact.linkedin), t, { me: true })}</li>
 <li>${extLink(config.malt, esc(t.contact.malt), t, { me: true })}</li>
 </ul>

@@ -1,4 +1,4 @@
-import { absUrl, note } from './util.mjs';
+import { absUrl, telHref } from './util.mjs';
 import de from '../content/de.mjs';
 import en from '../content/en.mjs';
 import { loadProtokoll } from './qualitaet.mjs';
@@ -40,7 +40,7 @@ export function person(config, lang = 'de') {
 }
 
 // One business; city + country only in JSON-LD (SAB-friendly; full street stays on /impressum/).
-// No telephone field (not published on the site). Identical on every page (German, the x-default).
+// 23.12.2026 (Iva): the phone and its hours, the same as in the contact blocks (config.phone, config.phone_hours). Identical on every page (German, the x-default).
 export function business(config) {
   return {
     '@type': 'ProfessionalService',
@@ -50,6 +50,8 @@ export function business(config) {
     description: de.meta.description,
     url: absUrl(config, '/'),
     email: config.contact_email,
+    telephone: telHref(config).slice(4),
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: config.phone_hours.days, opens: config.phone_hours.opens, closes: config.phone_hours.closes }],
     image: absUrl(config, '/og-image-de.png'),
     logo: absUrl(config, '/assets/brand/apple-touch-icon.png'),
     sameAs: [config.linkedin, config.malt],

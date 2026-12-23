@@ -15,14 +15,15 @@ const text = (h) => h.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, '
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
-test('short: at most 1050 words (DE) and 1175 (EN), closed answers and form labels included', () => {
+test('short: at most 1065 words (DE) and 1175 (EN), closed answers and form labels included', () => {
   // 1000 -> 1020 (EN 1150 -> 1175) with Iva's polish round of 16.12.2026: the third tile (12 words), the result line of Alexandra (19), two more
   // labels with their heading (12); the shorter tax line gave some back.
   // 1020 -> 1050 (DE only) with v9.3 (Iva 17.12.2026), 34 words more: the hint of two logo links for screen readers (8), the contact card beside
   // the questions (14, hidden where the row in the card stands) and its holiday line (12, gone after 3 January).
+  // 1050 -> 1065 (DE only) with v10 (Iva 23.12.2026), 16 words more: the phone with its hours beside the e-mail (3 of them gone after 3 January).
   for (const [f] of HOMES) {
     const n = text(main(by[f])).split(' ').filter((x) => /[\p{L}\d]/u.test(x)).length;
-    assert.ok(n <= (f === 'index.html' ? 1050 : 1175), `${f}: ${n} words`);
+    assert.ok(n <= (f === 'index.html' ? 1065 : 1175), `${f}: ${n} words`);
   }
 });
 

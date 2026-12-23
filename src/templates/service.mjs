@@ -1,4 +1,4 @@
-import { esc, accent, headline, absUrl, extLink, holiday, when, dates } from './util.mjs';
+import { esc, accent, headline, absUrl, extLink, holiday, when, dates, phoneLine } from './util.mjs';
 import { faqLd } from './seo.mjs';
 import { toolRow } from './hero.mjs';
 import { shotFrame, alexandraLogo, claudiaLogo, claudiaQuote, clientQuote } from './references.mjs';
@@ -332,6 +332,7 @@ ${row('related', L.related, `<ul class="svc-rels" role="list">\n${related}\n</ul
 <p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)} ${esc(t.contact.free)}</p>
 <ul class="svc-links" role="list">
 <li><a class="text-link" href="${esc(subjectOnly)}">${esc(config.contact_email)}</a></li>
+${phoneLine(t, config)}
 <li>${extLink(config.linkedin, esc(t.contact.linkedin), t, { me: true })}</li>
 <li>${extLink(config.malt, esc(t.contact.malt), t, { me: true })}</li>
 </ul>

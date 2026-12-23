@@ -64,7 +64,7 @@ export default {
   hero: {
     eyebrow: 'For online course creators selling in Austria, Germany and Switzerland',
     h1: 'The tech behind your *course launch.*',
-    lead: 'I test your launch before your customers do. I connect your form, email tool, payments and course platform, so no sign-up gets lost when sales open. Fixed prices, no meter running.',
+    lead: 'I test your launch before your customers do. I connect your form, email tool, payments and course platform, so no sign-up gets lost when sales open. Fixed prices instead of an hourly rate.',
     primary: 'Request a free call',
     floatCta: 'Request a free call',
     secondary: 'See pricing',
@@ -163,7 +163,7 @@ export default {
             "name": "Quick fix",
             "price": "€290 fixed",
             "when": "You get the date together with the quote",
-            "summary": "One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running."
+            "summary": "One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price instead of an hourly rate."
           },
           {
             "id": "check",
@@ -563,12 +563,12 @@ export default {
       { q: 'Do I need specific tools?', a: 'No. I work with what you already have and only suggest a switch when it pays off.' },
       { q: 'Do you need my passwords?', a: 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.' },
       { q: 'Do you also do customer support?', a: 'No. I build the tech that takes load off your support, for example draft replies for recurring questions.' },
-      { q: 'Are you available on launch day?', a: 'On request, I am available on launch day in an agreed time window, for example two hours from the start of sales and the last two hours before sales close. I bill this window separately by effort, and you know the price beforehand. Outside it I reply by 3 pm the next day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers.' },
+      { q: 'Are you available on launch day?', a: 'On request, I am available on launch day in an agreed time window, for example two hours from the start of sales and the last two hours before sales close. I bill this window separately by effort, and you know the price beforehand. Outside it I reply by 3 pm the next working day. We catch problems beforehand wherever possible: with test contacts, test purchases and an emergency card with ready answers for your customers.' },
       { q: "What if my problem doesn't fit a package?", a: "Send me a short note on what isn't working. You get the price before I start." },
       // Stage 6f (4.11.2026): two new questions.
       { q: 'I use a different tool. Does that work?', a: 'Many course platforms connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. In the launch rehearsal I look at your tool first and tell you honestly whether I can help.' },
       { q: 'Is there a data processing agreement?', a: 'Yes. Before the project starts we sign a data processing agreement under Art. 28 GDPR (the WKO template), including the sub-processors.' },
-      { q: 'And if you are unavailable?', a: 'Everything I set up is documented in your account from the first day. Your assistant can carry on with it.' },
+      { q: 'And if you are unavailable?', a: 'Everything I set up is documented in your account from the first day. Someone else can carry on with it too.' },
       { q: "My setup already exists, but it's messy. Do you clean up too?", a: 'Yes. I check tags, automations and Zaps, clean them up and document what happens where. The best start is the launch rehearsal.' },
       { q: 'Do you also work for agencies and web designers?', a: 'Yes. You design, I set up booking, payment and emails. Your client stays your client.' },
     ],
@@ -582,6 +582,7 @@ export default {
     mail: 'Write an email',
     subject: 'Enquiry%20via%20mrlololi.com',
     booking: 'Book a call',
+    phone: { label: 'Phone', hours: 'Monday to Thursday, 2 to 6 pm (Graz time)' },
     linkedin: 'LinkedIn',
     malt: 'Malt profile',
   },
@@ -895,8 +896,8 @@ export default {
       },
       moreHint: 'One-pager, AI, Support',
       cards: {
-        quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price, no meter running.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
-        check: { line: 'I test your launch like a buyer before it goes live.', bullets: ['Complete test purchase in test mode, all the way into the course.', 'I fix one or two small items right away. Otherwise I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.', 'Fully credited towards a launch setup (details below).'] },
+        quick: { line: 'One clearly defined fault in your course or email setup: fixed, tested and documented. Fixed price instead of an hourly rate.', bullets: ['Email delivery (SPF, DKIM, DMARC)', 'Broken links or forms', 'Bookings or an automation'] },
+        check: { line: 'I test your launch like a buyer before it goes live.', bullets: ['Complete test purchase in test mode, all the way into the course.', 'I fix one or two small items right away. Otherwise I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.', 'Credited in full if you book the fixes or a launch setup with me before the launch.'] },
         launch: { line: 'Everything is ready when sales open: sign-up, payment, invoice and course access, set up, tested and documented.', bullets: ['Landing pages and checkout', 'ActiveCampaign flows from sign-up to failed payments', 'Forms with double opt-in and tags', 'Course access in your members area'] },
       },
       ongoing: 'Ongoing support for existing clients on request.',
@@ -938,7 +939,7 @@ export default {
     },
     contact: { fallback: 'Nothing opens? Write to {email}', copy: 'Copy text', copied: 'Text copied', manual: 'Your text to copy' },
     ki: {
-      top: 'On the left, the customer email; on the right, the draft. Your team checks and approves.',
+      top: 'First the customer email, then the draft. Your team checks and approves.',
       steps: ['Read', 'Spot', 'Draft'],
       stepsLabel: 'Steps of the demo',
       mail: 'Customer email',
@@ -955,7 +956,7 @@ export default {
       h1: 'The line is broken here.',
       lead: 'This page does not exist (anymore). No problem, this way:',
       home: 'Home',
-      projects: 'Projects',
+      projects: 'Try it',
       contact: 'Contact',
       label: 'Go to',
       nodes: ['Your page', 'Goal'],
@@ -1040,7 +1041,7 @@ export default {
             ['Not included', 'Copy for emails and sales pages, ads, course content and videos, legal texts, the costs of your tools.'],
             ['Timing', 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
             ['Payment', '50% when you place the order, 50% after go-live. Invoice by email, payable within 14 days.'],
-            ['Launch day', 'On request, I am available on launch day in an agreed time window. I bill this window separately by effort, and you know the price beforehand. Outside it I reply by 3 pm the next day. I support at most one launch per week.'],
+            ['Launch day', 'On request, I am available on launch day in an agreed time window. I bill this window separately by effort, and you know the price beforehand. Outside it I reply by 3 pm the next working day. I support at most one launch per week.'],
           ],
         },
         steps: [
@@ -1056,7 +1057,7 @@ export default {
           ['Do I need specific tools?', 'No. I work with what you already have and only suggest a switch when it pays off.'],
           ['How soon can you start?', 'Tell me your launch date. I will tell you honestly whether it can be done.'],
           ['Is there a data processing agreement?', 'Yes. Before the project starts we sign a data processing agreement under Art. 28 GDPR (the WKO template), including the sub-processors.'],
-          ['And if you are unavailable?', 'Everything I set up is documented in your account from the first day. Your assistant can carry on with it.'],
+          ['And if you are unavailable?', 'Everything I set up is documented in your account from the first day. Someone else can carry on with it too.'],
           ['Do you need my passwords?', 'No. I get my own access where a tool offers that. Otherwise we work together via screen sharing. When the project ends, you remove my access and I delete the copies of your data that I hold.'],
         ],
         related: ['activecampaign', 'spam'],
@@ -1139,7 +1140,7 @@ export default {
         doesText: ['Only drafts are created: your team reviews and sends every reply itself.'],
         steps: [
           ['Free intro call, 30 minutes.', 'You tell me which questions keep coming up. I tell you honestly whether I can help.'],
-          ['Quote.', 'Fixed price after a short call.'],
+          ['Quote.', 'You get a fixed price before work begins.'],
           ['Build.', 'I build the knowledge base and the flow and test with 50 anonymised sample emails.'],
           ['Handover.', 'Written instructions, and a short video on request, so your team can maintain everything.'],
         ],
@@ -1183,7 +1184,7 @@ export default {
           ['Where does the money go?', 'To your account. The payment runs through your own contract, for example with Stripe. I never touch the money.'],
           ['Can people still call me?', 'Of course. You add callers to the list yourself. Then the number of free places stays right.'],
           ['What about vouchers and ten-class cards?', 'They are not part of the fixed price. Tell me in the intro call what you need, and you get a separate price.'],
-          ['And the legal texts?', 'Terms, cancellation rules and the privacy text come from you, I put them in place. The order button says «Zahlungspflichtig buchen» (book with obligation to pay), as Austrian law requires. Whether you also need the button «Vertrag widerrufen» (withdraw from the contract) is a question for the WKO or your lawyer.'],
+          ['And the legal texts?', 'Terms, cancellation rules and the privacy text come from you, I put them in place. The order button says «Zahlungspflichtig buchen» (book with obligation to pay). Whether you also need the button «Vertrag widerrufen» (withdraw from the contract) is a question for the WKO or your lawyer.'],
           ['What if something breaks later?', 'Write to me. A fault in what I set up is fixed at no extra cost. For new wishes you get the price first.'],
         ],
         formText: 'Which courses do you run? One sentence is enough.',
@@ -1203,7 +1204,7 @@ export default {
         promise: 'One page with your offer, your pictures, your prices and a booking button. Ready for phones and on your domain.',
         packages: ['website'],
         problem: ['People who look for you online do not find you, or the page does not fit on a phone.', 'And whoever wants to book has to call or write an email.'],
-        does: ['One page with up to five sections, for phone and computer', 'One booking button that leads to your calendar', 'Your texts and pictures, shortened and arranged by me', 'Legal notice, privacy page and cookie notice in place (texts from you)', 'Your own domain, with a title and description for Google', 'One round of changes and a handover call'],
+        does: ['One page with up to five sections, for phone and computer', 'One booking button that leads to your calendar', 'Your texts and pictures, shortened and arranged by me', 'Legal notice, privacy page and cookie notice in place', 'Your own domain, with a title and description for Google', 'One round of changes and a handover call'],
         need: ['What I need from you:', 'five to ten good photos, your prices and half an hour for questions.'],
         steps: [
           ['Free intro call, 30 minutes.', 'You tell me what your page should do. I tell you honestly whether I can help.'],
@@ -1215,7 +1216,7 @@ export default {
         faq: [
           ['What do you build the page with?', 'Leadpages, Wix, WordPress or custom HTML. I take what you already have or can handle yourself later.'],
           ['What does the page cost per month?', 'You pay the domain and the website builder directly. I tell you the amount before you agree.'],
-          ['Are the legal notice and privacy policy included?', 'I set up both pages and link them, the texts come from you (for example from a generator or your lawyer).'],
+          ['Are the legal notice and privacy policy included?', 'I set up both pages and link them, the texts come from you. If you do not have them yet, I show you where to get them, for example from the WKO.'],
           ['Can people pay there as well?', 'The booking button is part of the fixed price. Payment, free places and reminders belong to online booking for classes. If you need both, you get the price in the intro call.'],
           ['How many changes are included?', 'One round: you collect everything that should be different, and I do it in one go.'],
           ['What if something breaks later?', 'Write to me. A fault in what I set up is fixed at no extra cost. For new wishes you get the price first.'],

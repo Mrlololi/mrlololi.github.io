@@ -67,7 +67,7 @@ export default {
     eyebrow: 'Für Online-Kursanbieter:innen im DACH-Raum',
     h1: 'Die Technik hinter Ihrem *Kurs-Launch.*',
     // Stage 6h / Stage P (02.12.2026): the one positioning line first.
-    lead: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Ich verbinde Formular, E-Mail-Tool, Zahlung und Kursplattform, damit beim Verkaufsstart keine Anmeldung verloren geht. Feste Preise, ohne laufende Uhr.',
+    lead: 'Ich teste Ihren Launch, bevor es Ihre Kundschaft tut. Ich verbinde Formular, E-Mail-Tool, Zahlung und Kursplattform, damit beim Verkaufsstart keine Anmeldung verloren geht. Feste Preise statt Stundensatz.',
     primary: 'Kostenloses Erstgespräch anfragen',
     floatCta: 'Kostenloses Erstgespräch',
     secondary: 'Preise ansehen',
@@ -592,6 +592,8 @@ export default {
     mail: 'E-Mail schreiben',
     subject: 'Anfrage%20%C3%BCber%20mrlololi.com',
     booking: 'Termin buchen',
+    // 23.12.2026 (Iva): the hours are config.phone_hours in words (tests/v10.test.mjs compares them).
+    phone: { label: 'Telefon', hours: 'Montag bis Donnerstag, 14 bis 18 Uhr' },
     linkedin: 'LinkedIn',
     malt: 'Malt-Profil',
   },
@@ -917,7 +919,7 @@ export default {
       moreHint: 'Website, KI, Betreuung',
       cards: {
         quick: { line: 'Ein klar umrissener Fehler in Ihrem Kurs- oder E-Mail-Setup: behoben, getestet und dokumentiert. Festpreis statt Stundensatz.', bullets: ['E-Mail-Zustellung (SPF, DKIM, DMARC)', 'Defekte Links oder Formulare', 'Termine oder eine Automation'] },
-        check: { line: 'Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.', bullets: ['Kompletter Testkauf im Testmodus, bis in den Kurs hinein.', 'Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Bei Auftrag eines Launch-Setups voll angerechnet (Details unten).'] },
+        check: { line: 'Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.', bullets: ['Kompletter Testkauf im Testmodus, bis in den Kurs hinein.', 'Ein bis zwei kleine Punkte behebe ich direkt. Sonst ändere ich nichts ohne Ihre Zustimmung.', 'Liste mit Prioritäten, Aufwand und Preisen, 45-Minuten-Auswertungsgespräch.', 'Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'] },
         launch: { line: 'Zum Verkaufsstart ist alles startklar: Anmeldung, Zahlung, Rechnung und Kurszugang, eingerichtet, getestet und dokumentiert.', bullets: ['Landingpages und Checkout', 'ActiveCampaign-Abläufe von der Anmeldung bis zum Zahlungsausfall', 'Formulare mit Double-Opt-In und Tags', 'Kurszugang in Ihrem Mitgliederbereich'] },
       },
       ongoing: 'Begleitung für Bestandskund:innen auf Anfrage.',
@@ -1188,7 +1190,7 @@ export default {
         door: 'example',
         path: '/kursanmeldung/',
         short: 'Kursanmeldung online',
-        title: 'Kursanmeldung online: Platz wählen, zahlen, fertig | mrlololi',
+        title: 'Kursanmeldung online: Platz wählen, zahlen | mrlololi',
         h1: 'Kursanmeldung online: Platz wählen, zahlen, fertig',
         h1Accent: 'Kursanmeldung online: Platz wählen, zahlen,\u00a0\u2009*fertig*',
         description: 'Ihre Kundschaft bucht den Kurs selbst, zahlt und bekommt sofort eine Bestätigung. Ich baue das in Ihre jetzige Website ein. 990 € fix. Aus Graz.',
@@ -1496,7 +1498,7 @@ export default {
     pdfPage: 'Seite {page} von {pages}',
     exitLead: 'Ihren Launch so prüfen lassen:',
     // R2 / Stage P: the booking block on top and the quiet text link under the priced exit.
-    book: ['Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang, bei Auftrag angerechnet.', 'Launch-Generalprobe anfragen'],
+    book: ['Launch-Generalprobe, 490 € fix. Ein Tag, eigener Zugang. Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.', 'Launch-Generalprobe anfragen'],
     bookHref: '/?paket=check&quelle=musterbericht#contact',
     talk: 'Lieber erst reden? 30 Minuten, kostenlos',
     talkHref: '/?quelle=musterbericht#contact',
