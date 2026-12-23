@@ -2,7 +2,7 @@
 .h9__grid { display: grid; gap: var(--space-5); align-items: center; }
 .h9__photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
 .h9__text { display: grid; gap: var(--space-4); }
-.h9__text h1 { max-width: 14ch; }
+.h9__text h1 { max-width: 8.61em; }
 .h9__text .lead { max-width: 34rem; }
 .h9__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
 .h9__ctas .text-link { margin: 0; }

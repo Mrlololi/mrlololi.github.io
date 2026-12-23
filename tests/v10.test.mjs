@@ -1,6 +1,7 @@
 // v10 (Iva 23.12.2026, docs/v10/PROMPT.md): phone with hours, one crediting rule everywhere, EN follows DE.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { pages } from '../src/build.mjs';
 import config from '../src/config.json' with { type: 'json' };
 import de from '../src/content/de.mjs';
@@ -42,6 +43,10 @@ test('phone: the structured data say the same number and the same hours as the p
 test('one crediting rule (16.12.2026) on every page, no old one left; no «running meter»', () => {
   for (const [f, h] of Object.entries(by)) assert.ok(!/bei Auftrag angerechnet|Bei Auftrag eines|innerhalb von 30 Tagen nach|within 30 days|15\. März|laufende Uhr|meter running/.test(h), f);
   assert.ok(by['musterbericht/technik-check/index.html'].includes('Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
+});
+
+test('headings: widths in em, never in ch (the «0» of the fallback is narrower, so the box jumped when the font came)', () => {
+  for (const f of ['main', 'home', 'components', 'kursdemo', 'musterbericht', 'qualitaet', 'werkzeug']) assert.ok(!/max-width: [\d.]+ch/.test(readFileSync(new URL(`../assets/css/${f}.css`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), f);
 });
 
 test('EN says what DE says: working day, someone else, first the mail and then the draft', () => {

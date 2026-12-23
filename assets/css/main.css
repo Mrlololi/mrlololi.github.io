@@ -5,7 +5,7 @@
 /* ---------- Fonts (self-hosted) ---------- */
 /* Headline face "swap" since 23.12.2026: with "optional" a first visit (QR code from a letter) kept
    Arial for the whole page. The fallback is metric-matched; measured CLS with a font 1 s late:
-   0.00 to 0.03 on 390 and 1440 px, one page 0.14 on 390. */
+   0.00 to 0.03 on 390 and 1440 px on every page. */
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
@@ -40,11 +40,13 @@
 }
 /* Metric-matched local fallbacks (measured by src/tools/fallback-metrics.mjs). */
 /* Weight ranges stop the browser from synthesising bold on top of Arial Bold. */
+/* 23.12.2026: size-adjust fine-tuned on the real h1 of all pages (measured 93.48 and 85.58): fewest headings with another
+   number of lines before the font arrives. Heading widths are in em, not ch: the «0» of Arial is narrower, so ch moved the edge. */
 @font-face {
   font-family: "Bricolage Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
   font-weight: 500 900;
-  size-adjust: 93.48%; ascent-override: 99.49%; descent-override: 28.88%; line-gap-override: 0%;
+  size-adjust: 93%; ascent-override: 100.00%; descent-override: 29.03%; line-gap-override: 0%;
 }
 @font-face {
   font-family: "Atkinson Fallback";
@@ -72,7 +74,7 @@
   font-family: "EB Garamond Fallback";
   src: local("Georgia Italic"), local("Georgia-Italic"), local("Georgia");
   font-style: italic; font-weight: 100 900;
-  size-adjust: 85.58%; ascent-override: 118.02%; descent-override: 35.06%; line-gap-override: 0%;
+  size-adjust: 84%; ascent-override: 120.24%; descent-override: 35.72%; line-gap-override: 0%;
 }
 
 /* Tokens and shared components: assets/css/components.css (Stage 6), inlined before this file. */
@@ -304,7 +306,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.5rem, 3.5vw, 2.75rem) var(--section); }
 .hero__grid { display: grid; gap: var(--space-8); align-items: center; }
 .hero__text { display: grid; gap: var(--space-5); max-width: 42rem; }
-.hero h1 { max-width: 15ch; }
+.hero h1 { max-width: 9.225em; }
 .hero__ctas { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-2); }
 .hero__ctas .hero__micro { margin: 0; }
 .hero__ctas .text-link { margin-top: calc(-1 * var(--space-1)); }
@@ -402,7 +404,7 @@ html:not(.js) .site-nav__toggle { display: none; }
 }
 
 /* ---------- Contact: one soft panel ---------- */
-.contact__title { font-size: var(--step-4); line-height: 1.04; letter-spacing: -0.025em; max-width: 16ch; }
+.contact__title { font-size: var(--step-4); line-height: 1.04; letter-spacing: -0.025em; max-width: 9.824em; }
 .contact .lead, .contact__free { margin-top: 0; }
 .contact__free { font-weight: 700; }
 .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
@@ -605,7 +607,7 @@ html:not(.js) .brief__preview { display: none; }
 .crumbs [aria-current] { color: var(--ink); font-weight: 700; }
 .svc-hero { padding-block: var(--space-4) var(--section-end); }
 .svc-hero__in { display: grid; gap: var(--space-5); justify-items: start; }
-.svc-hero h1 { max-width: 20ch; font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem); line-height: 1.06; }
+.svc-hero h1 { max-width: 12.3em; font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem); line-height: 1.06; }
 .svc-hero .lead { max-width: var(--measure); }
 .svc-prices { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
 .svc-price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
