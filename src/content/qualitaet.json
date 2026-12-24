@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
-  "measured": "2026-12-23",
-  "measuredAt": "2026-12-23T12:20:03.350Z",
-  "commit": "a7b44bf",
+  "measured": "2026-12-24",
+  "measuredAt": "2026-12-24T20:30:23.838Z",
+  "commit": "53ac6e6",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -13,8 +13,8 @@
   },
   "lighthouseRuns": 3,
   "tests": {
-    "total": 391,
-    "pass": 391,
+    "total": 400,
+    "pass": 400,
     "fail": 0
   },
   "gates": {
@@ -25,7 +25,7 @@
   "summary": {
     "pages": 22,
     "perfLimit": 95,
-    "perfMin": 95,
+    "perfMin": 97,
     "perfMax": 100,
     "clsMax": 0,
     "keyboardPassed": 66,
@@ -33,7 +33,7 @@
     "axeSerious": 0,
     "cookies": 0,
     "external": 0,
-    "budget": "JS 98.9 KB gzip (limit 100)",
+    "budget": "JS 98.0 KB gzip (limit 100)",
     "budgetOk": true
   },
   "form_live": "2026-11-18",
@@ -52,7 +52,7 @@
           "pass": true
         },
         {
-          "name": "59 tab stops with a visible focus ring",
+          "name": "55 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -61,12 +61,12 @@
           "pass": true
         }
       ],
-      "perf": 95,
+      "perf": 97,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.55,
-      "tbt": 26,
+      "lcp": 2.48,
+      "tbt": 0,
       "clsLighthouse": 0
     },
     {
@@ -83,7 +83,7 @@
           "pass": true
         },
         {
-          "name": "58 tab stops with a visible focus ring",
+          "name": "54 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -97,7 +97,7 @@
       "best": 100,
       "seo": 100,
       "lcp": 2.48,
-      "tbt": 10,
+      "tbt": 0,
       "clsLighthouse": 0
     },
     {
@@ -145,7 +145,7 @@
           "pass": true
         },
         {
-          "name": "23 tab stops with a visible focus ring",
+          "name": "24 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -207,7 +207,7 @@
           "pass": true
         },
         {
-          "name": "42 tab stops with a visible focus ring",
+          "name": "47 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -216,11 +216,11 @@
           "pass": true
         }
       ],
-      "perf": 100,
+      "perf": 99,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.73,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -238,7 +238,7 @@
           "pass": true
         },
         {
-          "name": "41 tab stops with a visible focus ring",
+          "name": "46 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -247,11 +247,11 @@
           "pass": true
         }
       ],
-      "perf": 100,
+      "perf": 99,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.73,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -344,7 +344,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 63,
-      "lcp": 1.81,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -402,12 +402,12 @@
           "pass": true
         }
       ],
-      "perf": 99,
+      "perf": 100,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.81,
-      "tbt": 69,
+      "lcp": 1.8,
+      "tbt": 57,
       "clsLighthouse": 0
     },
     {
@@ -437,8 +437,8 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.66,
-      "tbt": 29,
+      "lcp": 1.65,
+      "tbt": 0,
       "clsLighthouse": 0
     },
     {
@@ -455,7 +455,7 @@
           "pass": true
         },
         {
-          "name": "37 tab stops with a visible focus ring",
+          "name": "38 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -486,7 +486,7 @@
           "pass": true
         },
         {
-          "name": "41 tab stops with a visible focus ring",
+          "name": "43 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -579,7 +579,7 @@
           "pass": true
         },
         {
-          "name": "36 tab stops with a visible focus ring",
+          "name": "37 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -610,7 +610,7 @@
           "pass": true
         },
         {
-          "name": "40 tab stops with a visible focus ring",
+          "name": "42 tab stops with a visible focus ring",
           "pass": true,
           "details": ""
         },
@@ -650,12 +650,12 @@
           "pass": true
         }
       ],
-      "perf": 96,
+      "perf": 100,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.73,
-      "tbt": 153,
+      "lcp": 1.65,
+      "tbt": 0,
       "clsLighthouse": 0
     },
     {
@@ -712,12 +712,12 @@
           "pass": true
         }
       ],
-      "perf": 98,
+      "perf": 100,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.81,
-      "tbt": 15,
+      "lcp": 1.8,
+      "tbt": 0,
       "clsLighthouse": 0
     }
   ]
