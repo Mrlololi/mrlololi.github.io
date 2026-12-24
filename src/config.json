@@ -39,12 +39,12 @@
   "zoom_dpf_checked": "2026-12-24: dataprivacyframework.gov/list Zoom (San Jose, CA), covered entity Zoom Communications, Inc.: EU-U.S. DPF Active, HR and Non-HR data, next due 12/16/2027",
   "notes": {
     "holiday": {
-      "about": "v8.2: shown next to every «innerhalb von 48 Stunden» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «phone»: behind the phone hours, hidden the same way.",
+      "about": "v8.2: shown next to every «innerhalb von 48 Stunden» on builds from 15.12 to 06.01 (Iva 24.12: away 3 to 5 January, the 6th is a holiday); a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «phone»: behind the phone hours, hidden the same way.",
       "from": "2026-12-15",
-      "until": "2027-01-03",
-      "de": "Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.",
-      "en": "Requests sent between 21 December and 3 January will be answered from 4 January.",
-      "phone": { "de": "ab 4. Januar", "en": "from 4 January" }
+      "until": "2027-01-06",
+      "de": "Anfragen vom 21. Dezember bis 6. Januar beantworte ich ab 7. Januar.",
+      "en": "Requests sent between 21 December and 6 January will be answered from 7 January.",
+      "phone": { "de": "ab 7. Januar", "en": "from 7 January" }
     }
   },
   "check_report_url": "/musterbericht/technik-check/",

@@ -13,7 +13,7 @@ import { RULES } from '../src/qa/wortfilter.mjs';
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const all = Object.values(by).map(text).join('\n');
-const HOLIDAY = 'Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.';
+const HOLIDAY = 'Anfragen vom 21. Dezember bis 6. Januar beantworte ich ab 7. Januar.';
 
 test('1. frequency words: the brief\'s new sentences in, the old ones out (DE, EN twins)', () => {
   for (const s of ['Schreiben Sie mir, bis wann es fertig sein soll. Den Termin nenne ich Ihnen, bevor Sie zusagen.', 'und niemand weiß genau, wo.', 'Ja. Ich arbeite remote im DACH-Raum. In Graz komme ich gern persönlich vorbei.', 'Sie merken es erst, wenn sich jemand bei Ihnen meldet.', 'Solche Stolpersteine findet eine Launch-Generalprobe.', 'für die erwartbaren Fragen']) assert.ok(all.includes(s), s);
@@ -64,9 +64,9 @@ test('3. no promised start dates or deadlines: the hints of every form ask for t
   }
   assert.ok(!all.includes('Termine ab Januar 2027') && !all.includes('Im Februar 2027 plane ich keine Launches ein'));
   assert.ok(!/noch \d+ frei|\d+ Termine frei/.test(all), 'no counts of free dates');
-  // v8.2 b: from 15.12 to 03.01 the holiday line stands beside every «innerhalb von 48 Stunden».
+  // v8.2 b: from 15.12 to 06.01 (Iva 24.12.2026: away 3 to 5 January, the 6th is a holiday; was 03.01) the holiday line stands beside every «innerhalb von 48 Stunden».
   const day = (d) => note(config, 'holiday', 'de', new Date(`${d}T12:00:00Z`));
-  assert.deepEqual(['2026-12-14', '2026-12-15', '2027-01-03', '2027-01-04'].map(day), ['', HOLIDAY, HOLIDAY, '']);
+  assert.deepEqual(['2026-12-14', '2026-12-15', '2027-01-06', '2027-01-07'].map(day), ['', HOLIDAY, HOLIDAY, '']);
 });
 
 test('4. tax and B2B line under the prices (DE, EN), no «Endpreise» beside «ab»; 6. Quick-Fix without an amount', () => {

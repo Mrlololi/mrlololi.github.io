@@ -46,7 +46,7 @@ test('honeypot «website»: off-screen, tabindex -1, autocomplete off, aria-hidd
 
 test('success and error: the panel with Live (joy), the error line with the address, mail fallback only on error', () => {
   const c = contact('index.html');
-  assert.match(c, /<div class="contact__done" role="status" tabindex="-1" hidden data-text="Danke, \{name\}! Sie bekommen gleich eine Bestätigung per E-Mail\. Meine Antwort kommt in der Regel innerhalb von 48 Stunden \(Montag bis Freitag\), mit zwei, drei Terminen für ein Gespräch\. Danach schicke ich Ihnen ein Angebot mit Preis und Ablaufplan\."(?: data-holiday="Anfragen vom 21\. Dezember bis 3\. Januar beantworte ich ab 4\. Januar\.")?>/);
+  assert.match(c, /<div class="contact__done" role="status" tabindex="-1" hidden data-text="Danke, \{name\}! Sie bekommen gleich eine Bestätigung per E-Mail\. Meine Antwort kommt in der Regel innerhalb von 48 Stunden \(Montag bis Freitag\), mit zwei, drei Terminen für ein Gespräch\. Danach schicke ich Ihnen ein Angebot mit Preis und Ablaufplan\."(?: data-holiday="Anfragen vom 21\. Dezember bis 6\. Januar beantworte ich ab 7\. Januar\.")?>/);
   assert.match(c, /data-scene="contact-done"[\s\S]*data-base="joy"/);
   assert.match(c, /<p class="contact__failed" role="alert" tabindex="-1" hidden>Das hat leider nicht geklappt\. Schreiben Sie mir direkt an <a href="mailto:hello@mrlololi\.com[^"]*">hello@mrlololi\.com<\/a><\/p>/);
   assert.match(css, /\.js \.contact__alt:not\(\.is-open\) \{ display: none; \}/);

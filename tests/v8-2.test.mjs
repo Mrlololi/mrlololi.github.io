@@ -87,8 +87,8 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», the note for a running
       await k.ctx.close();
     }
 
-    // A page built during the holidays, opened on 4 January.
-    const e = await open('/', { clock: '2027-01-04T09:00:00+01:00' });
+    // A page built during the holidays, opened on 7 January (24.12.2026: was the 4th, Iva is away until the 6th).
+    const e = await open('/', { clock: '2027-01-07T09:00:00+01:00' });
     assert.equal(await e.page.evaluate(() => [...document.querySelectorAll('.hol')].filter((x) => x.getClientRects().length).length), 0);
     await e.ctx.close();
 
