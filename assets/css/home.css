@@ -64,7 +64,7 @@
   .entry__offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entry--launch { grid-template-rows: auto 1fr auto; }
   .offer { display: flex; flex-direction: column; }
-  .entry .offer__actions { gap: 0; }
+  .entry .offer__more { min-height: 3rem; } /* a link on two lines is as tall as one on one line */
 }
 
 /* Proof (v10.2, Iva 24.12.2026): the photo on the left, the quote beside it over the whole width, under it the name and the

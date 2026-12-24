@@ -469,7 +469,7 @@ export default {
     tryIt: {
       h2: 'Try it *yourself*',
       items: [
-        { key: 'ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off a step and see what buyers experience.', alt: 'Drawing: six steps of a purchase, the access step is switched off, below it «Access missing»', draw: { tag: 'Example', missing: 'Access missing', steps: ['Order', 'Payment', 'Invoice', 'Tag', 'Access', 'Email'] } },
+        { key: 'ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off a step and see what buyers experience.', alt: 'Drawing: six steps of a purchase, the access step is switched off, below it “Access missing”', draw: { tag: 'Example', missing: 'Access missing', steps: ['Order', 'Payment', 'Invoice', 'Tag', 'Access', 'Email'] } },
         { key: 'musterbericht', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: '12 findings for a fictional online school.', alt: 'Drawing: a report with three findings, priority high, medium and low, marked as a fictional example', draw: { tag: 'Fictional example', risk: ['high', 'medium', 'low'], found: ['Confirmation in spam', 'No thank-you page', 'No reply template'] } },
         { key: 'ki', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Drawing: a customer email becomes a draft reply, a person approves it before it is sent', draw: { tag: 'Example', draft: 'Draft', question: 'Where is my access?', approve: 'Approved by a person' } },
       ],
