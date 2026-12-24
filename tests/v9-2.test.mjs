@@ -67,8 +67,8 @@ test('3 and 1 (v10.1): three equal service cards, their parts and buttons on one
       });
       const at = `${path} ${width}: ${JSON.stringify(r)}`;
       assert.ok(r.over <= 0 && r.hyphens === 'manual', at);
-      // Iva 24.12.2026: the first two cards stand a little apart on one sheet, the third one clearly apart.
-      if (width >= 1100) assert.ok(r.card <= 1 && r.top <= 1 && r.parts <= 1 && r.local <= 1 && r.wide <= 2 && r.near >= 20 && r.near <= 28 && r.apart >= r.near + 16, at);
+      // Iva 24.12.2026: the first two cards stand close together, each with its own edge, the third one clearly apart.
+      if (width >= 1100) assert.ok(r.card <= 1 && r.top <= 1 && r.parts <= 1 && r.local <= 1 && r.wide <= 2 && r.near >= 10 && r.near <= 16 && r.apart >= 36, at);
       if (width >= 960) assert.ok(r.voice <= 1, at);
       await close();
     }

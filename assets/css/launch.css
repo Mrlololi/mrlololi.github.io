@@ -8,14 +8,13 @@
 .svs__head { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
 .svs { position: relative; }
 .svs__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-/* Home: a group is one sheet with one coloured edge (red before the launch, blue while it runs); the cards on it stand
-   together, a little apart (Iva 24.12.2026: «немножко разделить»), and have no edge of their own. */
-.svs:not(.svs--full) { --in: 0.5rem; --near: var(--space-4); display: grid; gap: var(--space-5); }
-.svs__group { --c: var(--pink-ink); display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--in) var(--in); background: color-mix(in srgb, var(--card) 45%, transparent); border-top: 4px solid var(--c); border-radius: calc(var(--radius-card) + var(--in)); }
+/* Home (Iva 24.12.2026, picture 3): two groups, each under its own words. Before the launch two cards close together, each with
+   its red edge; the help during the launch stands apart with the blue one. No sheet behind them, no line across. */
+.svs:not(.svs--full) { --near: var(--space-4); display: grid; gap: var(--space-6); }
+.svs__group { --c: var(--pink-ink); display: grid; grid-template-columns: minmax(0, 1fr); }
 .svs__group--during { --c: var(--blue-ink); }
-.svs__label { padding: var(--space-3) var(--space-4); font-weight: 700; color: var(--c); }
+.svs__label { padding-bottom: var(--space-3); font-weight: 700; color: var(--c); }
 .svs__group > .svs__list { gap: var(--near); }
-.svs__group .sv { border-top: 0; }
 .svs__group--before .sv { --c: var(--pink-ink); }
 .sv { --c: var(--pink-ink); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--c); overflow-wrap: anywhere; scroll-margin-top: calc(var(--head-b) + var(--space-5)); }
 .sv--check { --c: var(--lav-ink); }
@@ -102,7 +101,7 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 }
 @media (min-width: 1100px) {
   /* Three cards of the same width: two in the red group, one in the blue one. Rows line up over both groups (subgrid). */
-  .svs:not(.svs--full) { --gap: var(--space-6); --in: 0.625rem; --near: 1.5rem; grid-template-columns: calc((100% - var(--gap) - var(--near) - 4 * var(--in)) / 3 * 2 + var(--near) + 2 * var(--in)) minmax(0, 1fr); grid-template-rows: auto repeat(6, auto); gap: 0 var(--gap); }
+  .svs:not(.svs--full) { --gap: 2.5rem; --near: var(--space-3); grid-template-columns: calc((100% - var(--gap) - var(--near)) / 3 * 2 + var(--near)) minmax(0, 1fr); grid-template-rows: auto repeat(6, auto); gap: 0 var(--gap); }
   .svs__group { grid-row: span 7; grid-template-rows: subgrid; }
   .svs__group > .svs__list { grid-row: span 6; grid-template-rows: subgrid; }
   .svs__group--before > .svs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
