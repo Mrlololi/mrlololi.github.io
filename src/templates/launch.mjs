@@ -103,9 +103,14 @@ ${fold(v.does, L[id].does)}
 ${FOLD}`;
 }
 
+// Home on phones (24.12.2026): the first two stops, then a button for all six. As with FOLD the HTML is open (also without JS)
+// and the script right after the list closes it before it is painted; from 768 px on it stays open. After the button the
+// focus stands on the third stop.
+const SHORT = `<script>(()=>{const m=matchMedia('(min-width: 768px)'),l=document.currentScript.previousElementSibling,b=l.querySelector('.ll__all');let o=false;const s=()=>{b.hidden=m.matches||o;l.classList.toggle('ll--short',!b.hidden)};s();m.addEventListener('change',s);b.addEventListener('click',()=>{o=true;s();const h=l.querySelectorAll('.ll__name')[2];h.tabIndex=-1;h.focus({preventScroll:true})})})()</script>`;
+
 // The launch as a line of days: six stops, what can go wrong there, what is checked before, with which tools.
-// A picture with text, nothing to click.
-export function launchLine(t) {
+// A picture with text, nothing to click but the button under it (short: home on phones).
+export function launchLine(t, { short = false } = {}) {
   const L = t.v10.line;
   return `<div class="ll card">
 <p class="ll__legend"><span>${CROSS}${esc(L.risk)}</span><span>${TICK}${esc(L.test)}</span></p>
@@ -118,8 +123,10 @@ ${L.stops.map((s) => `<li class="ll__stop">
 <p class="ll__test">${TICK}<span><span class="sr-only">${esc(L.test)}: </span>${prose(s.test)}</span></p>
 <p class="ll__tools"><strong>${esc(L.tools)}:</strong> ${esc(s.tools)}</p>
 </li>`).join('\n')}
-</ol>
-</div>`;
+</ol>${short ? `
+<button class="ll__all" type="button" hidden>${esc(L.all)}</button>` : ''}
+</div>${short ? `
+${SHORT}` : ''}`;
 }
 
 // /launch-technik/: the launch day as a booking («Den Launch-Tag reservieren»).

@@ -526,6 +526,7 @@ export default {
       test: 'What I check before',
       tools: 'Tools',
       more: 'More about:',
+      all: 'Show all six',
       stops: [
         { icon: 'form', day: 'Weeks before', name: 'Sign-up', risk: 'The sign-up never reaches your list.', test: 'A test sign-up on a phone and a computer', tools: 'Leadpages, WordPress, Wix, ActiveCampaign' },
         { icon: 'mail', day: 'Right after', name: 'Confirmation', risk: 'The email lands in spam.', test: 'Three mailboxes: Gmail, GMX, Outlook', tools: 'ActiveCampaign, domain records (SPF, DKIM, DMARC)' },

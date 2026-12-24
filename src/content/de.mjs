@@ -536,6 +536,7 @@ export default {
       test: 'Was ich vorher prüfe',
       tools: 'Womit',
       more: 'Mehr dazu:',
+      all: 'Alle sechs ansehen',
       stops: [
         { icon: 'form', day: 'Wochen vorher', name: 'Anmeldung', risk: 'Die Anmeldung kommt nicht in der Liste an.', test: 'Testanmeldung am Handy und am Computer', tools: 'Leadpages, WordPress, Wix, ActiveCampaign' },
         { icon: 'mail', day: 'Gleich danach', name: 'Bestätigung', risk: 'Die E-Mail landet im Spam.', test: 'Drei Postfächer: Gmail, GMX, Outlook', tools: 'ActiveCampaign, Domain-Einträge (SPF, DKIM, DMARC)' },

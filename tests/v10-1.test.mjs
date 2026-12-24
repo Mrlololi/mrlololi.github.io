@@ -7,6 +7,9 @@ import { pages, llmsTxt } from '../src/build.mjs';
 import config from '../src/config.json' with { type: 'json' };
 import de from '../src/content/de.mjs';
 import en from '../src/content/en.mjs';
+import { fileURLToPath } from 'node:url';
+import { startServer } from '../src/qa/serve.mjs';
+import { chromium } from '../src/qa/browsers.mjs';
 
 const all = pages(config, { live: {} });
 const by = Object.fromEntries(all.map((p) => [p.file, p.html]));
@@ -111,4 +114,52 @@ test('second reading (23.12.2026): five services stay short on phones, the tools
   for (const [css, sel] of [[main, '.ref__tools'], [readFileSync(new URL('../assets/css/musterbericht.css', import.meta.url), 'utf8'), '.mb-chip']]) assert.ok(!new RegExp(`\\${sel} \\{[^}]*border`).test(css), sel);
   // Austrian quotation marks on the German pages, no «…».
   for (const [f, x] of files) assert.ok(!/[«»]/.test(x), f);
+});
+
+// v10.1, third part (24.12.2026): shorter home page on phones, no hole beside a short card, a phone as tall as its content.
+test('home on phones: two of the six stops, then the button; everything is open in the HTML; /launch-technik/ has no button', () => {
+  for (const [f, t] of [['index.html', de], ['en/index.html', en]]) {
+    const l = by[f].slice(by[f].indexOf('<div class="ll card">'), by[f].indexOf('class="ll__more"'));
+    assert.ok(l.includes(`<button class="ll__all" type="button" hidden>${t.v10.line.all}</button>`), f);
+    assert.ok(!l.includes('ll--short"') && l.includes("classList.toggle('ll--short'"), `${f}: only the script folds it`);
+  }
+  assert.deepEqual([de.v10.line.all, en.v10.line.all], ['Alle sechs ansehen', 'Show all six']);
+  for (const [f, h] of Object.entries(by)) if (!/^(en\/)?index\.html$/.test(f)) assert.ok(!h.includes('ll__all" type'), f);
+});
+
+test('in a browser: the button shows all six, by finger and by key, nothing jumps; from 768 px and without JavaScript all six stand there; the package cards leave no hole', { timeout: 60000 }, async () => {
+  const srv = await startServer({ root: fileURLToPath(new URL('..', import.meta.url)) });
+  const br = await chromium.launch();
+  const stops = (p) => p.evaluate(() => ({ seen: [...document.querySelectorAll('.ll__stop')].filter((x) => x.offsetHeight).length, button: document.querySelector('.ll__all')?.offsetHeight ?? 0, y: scrollY, over: document.documentElement.scrollWidth - innerWidth }));
+  try {
+    await Promise.all([['/', 390, 'tap'], ['/en/', 360, 'key'], ['/', 767, 'key'], ['/', 768, ''], ['/launch-technik/', 390, ''], ['/', 390, 'nojs']].map(async ([url, width, how]) => {
+      const ctx = await br.newContext({ viewport: { width, height: 844 }, hasTouch: true, javaScriptEnabled: how !== 'nojs' });
+      const p = await ctx.newPage();
+      await p.goto(srv.url + url, { waitUntil: 'load' });
+      const at = `${url} @${width} ${how}`;
+      let s = await stops(p);
+      if (how === 'tap' || how === 'key') {
+        assert.ok(s.seen === 2 && s.button >= 44 && s.over <= 0, `${at}: ${JSON.stringify(s)}`);
+        const b = p.locator('.ll__all');
+        await b.scrollIntoViewIfNeeded();
+        await p.waitForTimeout(500);
+        const { y } = await stops(p);
+        if (how === 'tap') await b.tap(); else { await b.focus(); await p.keyboard.press('Enter'); }
+        s = await stops(p);
+        assert.ok(s.seen === 6 && s.button === 0 && s.y === y && s.over <= 0, `${at}: ${JSON.stringify(s)}, scrolled from ${y}`);
+        assert.ok(await p.evaluate(() => document.activeElement === document.querySelectorAll('.ll__name')[2]), `${at}: the focus stands on the third stop`);
+        await p.setViewportSize({ width: 1440, height: 900 });
+      }
+      s = await stops(p);
+      assert.ok(s.seen === 6 && s.button === 0, `${at}: ${JSON.stringify(s)}`);
+      await ctx.close();
+    }));
+    await Promise.all([600, 820, 1440, 1920].flatMap((width) => ['/activecampaign-einrichten/', '/en/activecampaign-setup/'].map(async (url) => {
+      const p = await br.newPage({ viewport: { width, height: 900 } });
+      await p.goto(srv.url + url, { waitUntil: 'load' });
+      const [a, b] = await p.$$eval('.svc-pkg', (c) => c.map((x) => { const r = x.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
+      assert.ok(b.t >= a.b && Math.abs(a.l - b.l) < 1 && Math.abs(a.r - b.r) < 1, `${url} @${width}: one below the other, the same width`);
+      await p.close();
+    })));
+  } finally { await br.close(); await srv.close(); }
 });

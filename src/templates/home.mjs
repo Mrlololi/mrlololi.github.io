@@ -102,7 +102,7 @@ function launchStops(t) {
 <h2 id="line-title" data-enter="lines">${accent(L.h2)}</h2>
 <p class="lead">${esc(L.line)}</p>
 </div>
-${launchLine(t)}
+${launchLine(t, { short: true })}
 <p class="ll__more">${esc(L.more)} ${['spam', 'activecampaign'].map((k) => `<a class="text-link" href="${pageOf(t, k)}">${esc(t.services.pages.find((x) => x.key === k).short)}</a>`).join(' ')}</p>
 <div class="kib card" id="ki">
 <h3 class="kib__title">${accent(K.h3)}</h3>

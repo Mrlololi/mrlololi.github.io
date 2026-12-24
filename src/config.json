@@ -36,6 +36,7 @@
   "github_dpf_checked": "2026-10-15: dataprivacyframework.gov/list shows GitHub (San Francisco, CA) Active for the EU-U.S. DPF, Non-HR data",
   "cloudflare_dpf_checked": "2026-10-21: dataprivacyframework.gov/participant/5666 Cloudflare, Inc.: EU-U.S. DPF Active (re-certification under review), next due 09/15/2027",
   "google_dpf_checked": "2026-10-21: dataprivacyframework.gov/participant/5780 Google LLC: EU-U.S. DPF Active, next due 09/13/2027",
+  "zoom_dpf_checked": "2026-12-24: dataprivacyframework.gov/list Zoom (San Jose, CA), covered entity Zoom Communications, Inc.: EU-U.S. DPF Active, HR and Non-HR data, next due 12/16/2027",
   "notes": {
     "holiday": {
       "about": "v8.2: shown next to every «innerhalb von 48 Stunden» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «phone»: behind the phone hours, hidden the same way.",

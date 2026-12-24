@@ -15,13 +15,14 @@ const text = (h) => h.replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
-test('length: at most 2060 words (DE) and 2250 (EN), closed answers and form labels included', () => {
+test('length: at most 2061 words (DE) and 2253 (EN), closed answers and form labels included', () => {
   // v9 (Claudia: simple) stood at 1065 and 1175. v10.1 (Iva 23.12.2026: «больше фокус на тех услугах сверху, что делается, что я
   // использую в лончах») takes the services in detail onto the page: five lists, six stops of a launch, six steps, seven answers.
   // About 200 of the words are the closed details of the form, 60 are for screen readers. The number is a ceiling for the next changes, not a goal.
+  // 24.12.2026: 2060 -> 2061 and 2250 -> 2253, what added it: one button, «Alle sechs ansehen» / «Show all six» (3 words each; on phones it hides about 100 others).
   for (const [f] of HOMES) {
     const n = text(main(by[f])).split(' ').filter((x) => /[\p{L}\d]/u.test(x)).length;
-    assert.ok(n <= (f === 'index.html' ? 2060 : 2250), `${f}: ${n} words`);
+    assert.ok(n <= (f === 'index.html' ? 2061 : 2253), `${f}: ${n} words`);
   }
 });
 

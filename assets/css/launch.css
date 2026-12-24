@@ -155,6 +155,15 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 .ll__risk { margin-top: var(--space-2); font-weight: 700; line-height: 1.4; }
 .ll__test { line-height: 1.4; }
 .ll__tools { font-size: var(--step--1); line-height: 1.45; color: var(--ink-soft); }
+/* Home on phones: two stops, then the button; the line runs out towards it. Printed, all six are there. */
+.ll__all { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--target); margin-top: var(--space-2); padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 700 var(--step-0)/1.4 var(--font-body); text-align: left; }
+.ll__all[hidden] { display: none; }
+.ll__all::after { content: "+"; color: var(--lav-ink); font-size: 1.5em; line-height: 1; }
+@media screen and (max-width: 767.98px) {
+  .ll--short { padding-bottom: var(--space-3); }
+  .ll--short .ll__stop:nth-child(n+3) { display: none; }
+  .ll--short .ll__stop:nth-child(2)::before { bottom: 0; background: linear-gradient(var(--l), transparent); }
+}
 @media (min-width: 1100px) {
   .ll { padding: var(--space-6) var(--space-5) var(--space-5); }
   .ll__list { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }

@@ -1,6 +1,8 @@
 /* The course booking demo (23.12.2026): /kursanmeldung/ and /en/course-booking/ only, inlined through page.css.
    Left the customer's phone, right the studio's side; one below the other on phones. Tokens only. */
-.kd { display: grid; gap: var(--space-5); padding: var(--space-5) var(--space-4); background: var(--card); }
+/* --screen (24.12.2026): the phone is as tall as its tallest booking step needs, measured in both languages, so nothing jumps
+   from step to step and no empty stretch stays under the dates. Longer text (large system font, a long name) makes it grow. */
+.kd { --screen: 26rem; display: grid; gap: var(--space-5); padding: var(--space-5) var(--space-4); background: var(--card); }
 .kd__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .kd__modes { display: none; }
 .js .kd__modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 26rem); gap: var(--space-1); padding: var(--space-1); border-radius: 28px; background: var(--peach-tint); border: 1px solid var(--wire); }
@@ -12,7 +14,11 @@
 .kd__h { font-size: var(--step-1); }
 
 .kd__phone { width: min(100%, 21rem); margin-inline: auto; padding: 0.7rem; border-radius: 2.4rem; background: var(--ink); box-shadow: 0 18px 40px rgb(43 42 51 / 0.18); }
-.kd__screen { display: flex; flex-direction: column; gap: var(--space-3); height: 27.5rem; padding: var(--space-5) var(--space-4) var(--space-4); border-radius: 1.8rem; background: linear-gradient(180deg, var(--peach-tint), var(--card) 45%); overflow-y: auto; font-size: 1rem; line-height: 1.4; }
+.kd__screen { display: flex; flex-direction: column; gap: var(--space-3); min-height: var(--screen); padding: var(--space-5) var(--space-4) var(--space-4); border-radius: 1.8rem; background: linear-gradient(180deg, var(--peach-tint), var(--card) 45%); overflow: hidden; font-size: 1rem; line-height: 1.4; }
+/* By e-mail the newest messages stay in view. A finger always moves the page, never the chat; a mouse can scroll back. */
+.kd[data-mode="alt"] .kd__screen { height: var(--screen); }
+@media (pointer: fine) { .kd[data-mode="alt"] .kd__screen { overflow-y: auto; } }
+@media (max-width: 359.98px) { .kd { --screen: 31.5rem; } }
 .kd__course { display: flex; justify-content: space-between; gap: var(--space-3); font: 750 1.3rem/1.15 var(--font-display); }
 .kd__price { flex: none; }
 .kd__screen p { margin: 0; }
@@ -66,15 +72,16 @@
 .kd__note { margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
 @media (min-width: 600px) { .kd__desk { padding: var(--space-5); } }
 @media (min-width: 900px) { .kd__see { display: none; } }
+@media (max-width: 899.98px) { .kd__done { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-4); } .kd__done > p:not(.kd__big) { grid-column: 1 / -1; } .kd__big { font-size: 1.35rem; } }
 @media (min-width: 900px) {
   .kd { padding: var(--space-6); }
   .kd__grid { grid-template-columns: 21rem minmax(0, 1fr); gap: var(--space-7); }
   .kd__phone { width: 21rem; }
-  .kd__screen { height: 34.6rem; }
-  .kd__desk { min-height: 36rem; }
+  .kd__desk { min-height: 30rem; }
   .kd__side--desk { grid-template-rows: auto 1fr; }
   .kd__desk { align-content: space-between; padding: var(--space-6); }
 }
+@media (min-width: 900px) and (max-width: 1023.98px) { .kd__desk { min-height: 36rem; } }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="paused"]) .kd.is-live :is(.kd__in, .kd__msg:last-child, .kd__list li.is-new, .kd__log li) { animation: kd-in 0.4s var(--ease-soft) both; }
   html:not([data-motion="paused"]) .kd.is-live .kd__log li { animation-delay: calc(var(--i, 0) * 0.45s + 0.3s); }
