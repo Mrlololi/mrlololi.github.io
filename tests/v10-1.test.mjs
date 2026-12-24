@@ -163,3 +163,34 @@ test('in a browser: the button shows all six, by finger and by key, nothing jump
     })));
   } finally { await br.close(); await srv.close(); }
 });
+
+// 24.12.2026: at 200 % the phone number stood 17 px outside the page, the chat of the demo was cut and «gebucht» broke letter by letter.
+test('in a browser: with a system font of 200 % nothing leaves the page and every step of the demo is readable', { timeout: 60000 }, async () => {
+  const srv = await startServer({ root: fileURLToPath(new URL('..', import.meta.url)) });
+  const br = await chromium.launch();
+  try {
+    await Promise.all([['/', 360], ['/en/', 360], ['/launch-technik/', 360], ['/kursanmeldung/', 360], ['/kursanmeldung/', 390], ['/en/course-booking/', 360]].map(async ([url, width]) => {
+      const ctx = await br.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+      const p = await ctx.newPage();
+      const cdp = await ctx.newCDPSession(p);
+      const look = async (step) => {
+        await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
+        await p.waitForTimeout(60);
+        const s = await p.evaluate(() => {
+          const k = document.querySelector('.kd__screen');
+          return { root: getComputedStyle(document.documentElement).fontSize, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, cut: k ? [k.scrollHeight - k.clientHeight, k.scrollWidth - k.clientWidth] : [0, 0], big: document.querySelector('.kd.is-live .kd__big')?.offsetWidth ?? 999 };
+        });
+        assert.ok(s.root === '32px' && s.over <= 0 && s.cut.every((x) => x <= 1) && s.big > 200, `${url} @${width} ${step}: ${JSON.stringify(s)}`);
+      };
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
+      await p.goto(srv.url + url, { waitUntil: 'load' });
+      if (await p.locator('.kd').count()) {
+        const hit = (q) => p.locator(q).first().evaluate((e) => e.click());
+        await p.locator('.kd').scrollIntoViewIfNeeded();
+        await p.waitForSelector('.kd.is-live');
+        for (const q of ['.kd__opt', '.kd__btn', '.kd__btn', '.kd__mode[data-to=alt]', ...Array(5).fill('.kd__screen .kd__btn')]) { await hit(q); await look(q); }
+      } else await look('page');
+      await ctx.close();
+    }));
+  } finally { await br.close(); await srv.close(); }
+});

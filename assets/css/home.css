@@ -118,7 +118,7 @@
 @media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } .contact9__head .i { width: 2rem; height: 2rem; } }
 
 /* Large system font: one column, narrower buttons, so no word pushes the page wide. */
-@media (max-width: 19em) { .faq10__ask { grid-template-columns: minmax(0, 1fr); } .sv .btn, .faq10__ask .btn { max-width: 100%; padding-inline: var(--space-3); overflow-wrap: anywhere; } }
+@media (max-width: 19em) { .faq10__ask { grid-template-columns: minmax(0, 1fr); } .faq10__ask .btn { max-width: 100%; padding-inline: var(--space-3); overflow-wrap: anywhere; } }
 /* Large text (200 %): long words break instead of pushing the page wide; the figures go when the margin is gone. */
 main h2, .a9__text, .step, .voice, .contact9__head, .contact__main, .contact__main > *, .contact__card, .contact__after { min-width: 0; overflow-wrap: anywhere; }
 

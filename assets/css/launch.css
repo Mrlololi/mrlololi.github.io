@@ -210,3 +210,5 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 .day__step p { color: var(--ink-soft); text-wrap: pretty; }
 .day__know { display: grid; gap: var(--space-3); background: var(--card); }
 .day__know h3 { font-size: var(--step-1); }
+/* Reader's own font at about 200 %: the buttons of the service cards stay inside the card, on / and /launch-technik/. */
+@media (max-width: 19em) { .sv .btn { max-width: 100%; padding-inline: var(--space-3); overflow-wrap: anywhere; } }
