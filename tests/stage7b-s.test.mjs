@@ -60,8 +60,8 @@ test('3. identity line in every footer, home title and description (23.12.2026: 
     assert.ok(h.includes(`<p class="site-footer__who">${lang === 'en' ? en.identity : de.identity}</p>`), f);
   }
   assert.equal(de.identity, ID_DE);
-  assert.match(by['index.html'], /<title>Technik für Kurse: Anmeldung, Zahlung, E-Mails \| mrlololi<\/title>/);
-  assert.match(by['en/index.html'], /<title>Tech for courses: registration, payment, emails \| mrlololi<\/title>/);
+  assert.match(by['index.html'], /<title>Technik für Kurs-Launches und Kursbuchung \| Iva Tsatskrialashvili<\/title>/);
+  assert.match(by['en/index.html'], /<title>Tech for course launches and booking \| Iva Tsatskrialashvili<\/title>/);
   assert.ok(de.meta.description.endsWith('Iva Tsatskrialashvili, Graz.') && de.meta.description.length <= 160, de.meta.description.length);
   assert.ok(en.meta.description.endsWith('Iva Tsatskrialashvili, Graz.') && en.meta.description.length <= 160);
   assert.match(by['impressum/index.html'], /<\/address>\n<p class="doc__owner">Inhaber: Iva Tsatskrialashvili \(er\/ihm\)<\/p>/);
@@ -80,13 +80,12 @@ test('4. form sources in the new order (DE and EN), the letter option still pres
 });
 
 test('5. the crediting rule under Launch-Generalprobe (home short, /activecampaign-einrichten/ in full, 23.12.2026), ongoing support on request (Stage P)', () => {
-  assert.ok(by['index.html'].includes('Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
-  assert.ok(by['en/index.html'].includes('Credited in full if you book the fixes or a launch setup with me before the launch.'));
-  assert.ok(by['activecampaign-einrichten/index.html'].includes('Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
-  assert.ok(by['en/activecampaign-setup/index.html'].includes('I credit the €490 in full if you book the fixes or a launch setup with me before the launch.'));
+  const plain = (f) => by[f].replace(/<[^>]+>/g, '');
+  for (const f of ['index.html', 'launch-technik/index.html', 'activecampaign-einrichten/index.html']) assert.ok(plain(f).includes('Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'), f);
+  for (const f of ['en/index.html', 'en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.match(plain(f), /I credit the amount if you book the fixes or a [Ll]aunch setup with me before the launch, up to the price of the new order\./, f);
   for (const [f, h] of Object.entries(by)) assert.ok(!/Auf Empfehlung einer Kundin|If a client referred you/.test(h), `${f}: no second rule for referrals`);
-  assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
-  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Für Bestandskund:innen biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
+  assert.equal(de.pricing.hourly, 'Begleitung nach dem Projekt auf Anfrage.');
+  assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Nach dem Projekt biete ich laufende Pflege und Anpassungen auf Anfrage an.')));
 });
 
 test('6. IndexNow: key in config, key file at both roots, a server-to-server payload; robots.txt blocks no AI or search bot', () => {

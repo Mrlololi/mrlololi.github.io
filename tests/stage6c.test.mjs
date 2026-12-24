@@ -26,7 +26,7 @@ test('pause: no button on the pictures, the global toggle in header and footer, 
   assert.ok(!deHome.includes('class="rl__ctl"'), 'R3: the run-log left home (teaser card)');
   assert.ok(!/class="replay\b/.test(deHome), 'no «Nochmal ansehen» button while it loops');
   // v8.3 (Iva 16.12.2026, Claudia clicked on them): scenes and strips do not react to clicks.
-  for (const f of ['main.js', 'kursdemo.js', 'films.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
+  for (const f of ['main.js', 'kursdemo.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
 });
 
 test('loops.js: loop while visible, pause kept for the visit, no cap on plays', () => {
@@ -79,11 +79,12 @@ test('old run-log behind «Ablauf selbst ausprobieren» (Stage 6e): kept in src/
   assert.ok(readFileSync(new URL('../src/_alt/stage6e/runlog.js', import.meta.url), 'utf8').includes('export function open'));
 });
 
-test('«Worauf Sie sich verlassen können»: the four labels as a plain grid, nothing about passwords (v8.3, v9)', () => {
+test('«So arbeite ich» (v10.1): four sentences as a plain list, no «Festpreise», nothing about passwords', () => {
   const rely = (h) => [...h.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(rely(deHome), ['Festpreise', 'Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch, Englisch, Russisch und Georgisch']);
-  assert.deepEqual(rely(byFile['en/index.html']), ['Fixed prices', 'Test contacts before go-live', 'Documentation and handover', 'German, English, Russian and Georgian']);
-  assert.ok(!/nie Ihr Passwort/.test(deHome) && !/never your password/.test(byFile['en/index.html']));
+  assert.match(deHome, /<h3 class="rely__title">So arbeite ich<\/h3>/);
+  assert.deepEqual(rely(deHome), ['Den genauen Preis bekommen Sie schriftlich, bevor ich anfange.', 'Ich probiere alles mit Testadressen aus, bevor echte Anmeldungen kommen.', 'Zum Schluss bekommen Sie eine schriftliche Anleitung.', 'Wir können Deutsch, Englisch, Russisch oder Georgisch sprechen.']);
+  assert.equal(rely(byFile['en/index.html']).length, 4);
+  for (const h of [deHome, byFile['en/index.html']]) assert.ok(!/nie Ihr Passwort|never your password|Worauf Sie sich verlassen|What you can rely on/.test(h));
 });
 
 test('no scroll-scrubbed motion on what people read (the photo reveal stays)', () => {

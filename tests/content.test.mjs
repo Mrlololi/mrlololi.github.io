@@ -21,9 +21,10 @@ for (const [name, t] of [['de', de], ['en', en]]) {
   test(`${name}: section item counts match CONTENT.md`, () => {
     assert.equal(t.problems.items.length, 3);
     assert.equal(t.pricing.groups.length, 3);
-    assert.deepEqual(t.pricing.groups.map((g) => g.items.length), [2, 4, 1]); // 23.12.2026: «Kursanmeldung online»
-    assert.equal(t.process.steps.length, 4);
-    assert.equal(t.faq.items.length, 13); // Stage 6f: «anderes Tool», «Setup aufräumen»; 6h: AVV, «krank»; 23.12.2026: agencies
+    assert.deepEqual(t.pricing.groups.map((g) => g.items.length), [4, 2, 2]); // v10.1: launch (with «Kleine Reparatur»), on site, the rest
+    assert.deepEqual(t.v10.process.parts.map((p) => p.steps.length), [3, 3]); // v10.1: free, then after the yes
+    assert.equal(t.v10.faq.length, 7); // v10.1
+    assert.equal(t.v10.line.stops.length, 6);
     assert.equal(t.about.path.length, 4);
     assert.equal(t.hero.flow.nodes.length, 4);
     assert.equal(t.about.paragraphs.length, 2); // Stage 6: two short paragraphs
@@ -58,14 +59,14 @@ for (const [name, t] of [['de', de], ['en', en]]) {
 
 test('de: hero copy is verbatim', () => {
   assert.equal(de.hero.h1, 'Die Technik hinter Ihrem *Kurs-Launch.*'); // Stage 6 brief
-  assert.equal(de.contact.h2, 'Erzählen Sie mir, *was hakt.*');
+  assert.equal(de.contact.h2, 'Erzählen Sie mir, was *ansteht.*');
   assert.equal(de.lang, 'de');
   assert.equal(de.locale, 'de-AT');
 });
 
 test('en: hero copy is verbatim', () => {
   assert.equal(en.hero.h1, 'The tech behind your *course launch.*'); // Stage 6
-  assert.equal(en.contact.h2, "Tell me *what's not working.*");
+  assert.equal(en.contact.h2, "Tell me what's *coming up.*");
   assert.equal(en.lang, 'en');
   assert.equal(en.locale, 'en-GB');
 });
@@ -80,20 +81,11 @@ test('en: German quotes keep the original plus a translation', () => {
   assert.equal(en.refs.quote4.lang, 'en');
 });
 
-test('prices as decided by Iva (Stage P, Preise 2027, 02.12.2026)', () => {
-  const prices = (t) => t.pricing.groups.flatMap((g) => g.items.map((i) => i.price));
-  assert.deepEqual(prices(de), ['290 € fix', '490 € fix', 'ab 2.000 €', '990 € fix', '990 € fix', 'Festpreis nach kurzem Gespräch', 'Auf Anfrage']);
-  assert.deepEqual(prices(en), ['€290 fixed', '€490 fixed', 'from €2,000', '€990 fixed', '€990 fixed', 'Fixed price after a short call', 'On request']);
-  // v8.2 f (Iva 16.12.2026): the price anchor, v8.3 what it covers stands under it.
-  const launch = (t) => t.pricing.groups.flatMap((g) => g.items).find((i) => i.id === 'launch');
-  assert.equal(launch(de).priceSub, 'Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang.');
-  assert.equal(launch(en).priceSub, 'Complete setup: emails, automations, payment, course access.');
-  assert.equal(de.pricing.groups[1].note, undefined);
-  assert.equal(de.pricing.hourly, 'Begleitung für Bestandskund:innen auf Anfrage.');
-  assert.deepEqual(de.pricing.groups[1].items.map((i) => i.id), ['launch', 'kurse', 'website', 'ki']);
-  assert.ok(de.pricing.groups[1].items.every((i) => i.extra === undefined));
-  assert.equal(de.faq.items[0].q, 'Muss ich mich mit Technik auskennen?');
-  // v8.3 (Iva 16.12.2026): one password question, merged with the data question.
-  assert.equal(de.faq.items[4].q, 'Brauchen Sie meine Passwörter?');
-  assert.equal(de.faq.items[4].a, 'Nein. Ich bekomme einen eigenen Zugang, wo ein Tool das kennt. Sonst arbeiten wir gemeinsam per Bildschirmfreigabe. Nach Projektende entfernen Sie meinen Zugang, und ich lösche die Kopien Ihrer Daten, die bei mir liegen.');
+test('prices as decided by Iva (23.12.2026): «ab» at every amount, Quick-Fix and the small repair without one', () => {
+  const prices = (t) => t.pricing.groups.flatMap((g) => g.items.map((i) => [i.id, i.price]));
+  assert.deepEqual(prices(de), [['launch', 'ab 2.000 €'], ['check', 'ab 490 €'], ['quick', 'Den Preis nenne ich Ihnen, bevor ich anfange.'], ['klein', 'Den Preis nenne ich Ihnen, bevor ich anfange.'], ['kurse', 'ab 990 €'], ['website', 'ab 990 €'], ['ki', 'Preis nach kurzem Gespräch'], ['support', 'Auf Anfrage']]);
+  assert.deepEqual(prices(en), [['launch', 'from €2,000'], ['check', 'from €490'], ['quick', 'I tell you the price before I start.'], ['klein', 'I tell you the price before I start.'], ['kurse', 'from €990'], ['website', 'from €990'], ['ki', 'Price after a short call'], ['support', 'On request']]);
+  // What an «ab» price covers stands right under it (OGH 4 Ob 163/08m, v101/pravo.md).
+  for (const t of [de, en]) for (const it of t.pricing.groups.flatMap((g) => g.items)) assert.equal(/\d/.test(it.price), Boolean(it.priceSub), it.id);
+  assert.equal(de.pricing.hourly, 'Begleitung nach dem Projekt auf Anfrage.');
 });

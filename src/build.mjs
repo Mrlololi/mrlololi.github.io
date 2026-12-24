@@ -7,8 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import config from './config.json' with { type: 'json' };
 import de from './content/de.mjs';
 import en from './content/en.mjs';
-import { layout } from './templates/layout.mjs';
-import { home, HOME_FAQ } from './templates/home.mjs';
+import { layout, minifyCss } from './templates/layout.mjs';
+import { home, homeFaq } from './templates/home.mjs';
 import { impressum, privacy, notFound, thanksPage } from './templates/legal.mjs';
 import { robots, sitemap, cname, manifest, faqLd, llmsTxt } from './templates/seo.mjs';
 import { servicePage, serviceLd, serviceTitle } from './templates/service.mjs';
@@ -22,7 +22,9 @@ import { musterberichtPage, musterberichtLd, musterberichtCss } from './template
 export { sitemap, cname, llmsTxt };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const homeCss = readFileSync(path.join(root, 'assets/css/home.css'), 'utf8'); // v9: rules of the home page alone
+// v10.1: the services in detail stand on the home pages and on /launch-technik/ (assets/css/launch.css).
+const launchCss = minifyCss(readFileSync(path.join(root, 'assets/css/launch.css'), 'utf8'));
+const homeCss = `${launchCss}${minifyCss(readFileSync(path.join(root, 'assets/css/home.css'), 'utf8'))}`; // v9: rules of the home page alone
 const fileFor = (p) => (p.endsWith('/') ? `${p.slice(1)}index.html` : p.slice(1));
 
 // Dates come from config.page_dates (change them only with the page's content), never from the build day.
@@ -35,10 +37,9 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
   const qualitaet = Boolean(protokoll);
   for (const [t, other] of [[de, en], [en, de]]) {
     const ctx = { t, other, config: cfg, ratgeber, qualitaet };
-    const homeFaq = HOME_FAQ.map((i) => [t.faq.items[i].q, t.faq.items[i].a]);
     out.push({
       file: fileFor(t.paths.home),
-      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, css: homeCss, ld: [faqLd(homeFaq, t.lang)] }, main: home(t, cfg) }),
+      html: layout({ ...ctx, page: { key: 'home', path: t.paths.home, altPath: other.paths.home, ...t.meta, css: homeCss, ld: [faqLd(homeFaq(t, cfg), t.lang)] }, main: home(t, cfg) }),
     });
     out.push({
       file: fileFor(t.paths.legal),
@@ -60,7 +61,7 @@ export function pages(cfg = config, { articles = loadArticles(), live = {}, prot
         file: fileFor(s.path),
         html: layout({
           ...ctx,
-          page: { key: 'service', path: s.path, altPath: twin.path, title: serviceTitle(s), description: s.description, ogImage: `/assets/og/${t.lang}-${s.key}.png`, ld: serviceLd(t, cfg, s), ...(s.example === 'kurse' ? { css: kursDemoCss } : {}) },
+          page: { key: 'service', path: s.path, altPath: twin.path, title: serviceTitle(s), description: s.description, ogImage: `/assets/og/${t.lang}-${s.key}.png`, ld: serviceLd(t, cfg, s), ...(s.example === 'kurse' ? { css: kursDemoCss } : s.key === 'launch' ? { css: launchCss } : {}) },
           main: servicePage(t, cfg, s, { live: { ...live, qualitaet } }),
         }),
       });

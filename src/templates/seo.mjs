@@ -121,19 +121,21 @@ export function llmsTxt(config) {
 ## Kurzprofil
 - Inhaber: Iva Tsatskrialashvili (er/ihm), Graz, Österreich
 - Arbeitsweise: remote im DACH-Raum (Österreich, Deutschland, Schweiz); in Graz auch persönlich
+- KI: arbeitet viel mit KI, beim Programmieren, bei der Fehlersuche und für Antwortentwürfe im Kundenservice; Ergebnisse prüft er selbst
+- Antwort: in der Regel innerhalb von 48 Stunden (Montag bis Freitag)
 - E-Mail: ${config.contact_email}
 - Website (Deutsch): ${u('/')}
 - Website (Englisch): ${u('/en/')}
 
 ## Leistungen und Preise
-- [Quick-Fix (290 € fix)](${u('/#services')}): Ein konkretes Technik-Problem (z. B. E-Mail-Zustellbarkeit mit SPF/DKIM/DMARC, eine Automation oder ein Fehler im Ablauf) sauber gelöst und getestet.
-- [Launch-Generalprobe (490 € fix)](${u('/#services')}): Kompletter Testkauf und Technik-Prüfung vor dem Kurs-Launch mit schriftlichem Bericht nach Priorität. Die 490 € rechne ich voll an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen. Beispiel: [Beispiel-Protokoll ansehen](${u('/musterbericht/technik-check/')}).
-- [Launch-Setup (ab 2.000 €)](${u('/launch-technik/')}): Komplettes Setup: E-Mails, Automationen, Zahlung, Kurszugang. Kompletter Aufbau oder Umbau der Launch-Technik (Formular, E-Mail-Tool, Zahlung, Rechnungen, Kurszugang, Testkauf, Übergabe).
-- [E-Mails landen im Spam? SPF, DKIM und DMARC einrichten](${u('/e-mails-landen-im-spam/')}): Zustellbarkeit prüfen und sauber konfigurieren (Quick-Fix, 290 € fix).
+- [Launch-Setup (ab 2.000 €)](${u('/launch-technik/')}): Die Technik für einen Kurs-Launch, eingerichtet und einmal komplett durchgetestet: Anmeldeseite, Formular, E-Mails, Zahlung, Rechnung und Kurszugang. Ab 2.000 € für einen Kurs mit einem Preis; Raten und Webinar kommen dazu.
+- [Launch-Generalprobe (ab 490 €)](${u('/launch-technik/')}): Kompletter Testkauf vor dem Kurs-Launch mit schriftlichem Protokoll nach Priorität und 45 Minuten Gespräch. ${de.s4.starter.checkCredit} Beispiel: [Beispiel-Protokoll öffnen](${u('/musterbericht/technik-check/')}).
+- [Quick-Fix (Preis auf Anfrage)](${u('/launch-technik/#launch-tag')}): Hilfe, während der Launch läuft. Launch-Tag nach Reservierung, sonst am selben Tag, wenn frei.
+- [Kleine Reparatur: E-Mails landen im Spam? SPF, DKIM und DMARC einrichten (Preis auf Anfrage)](${u('/e-mails-landen-im-spam/')}): Ein klar umrissener Fehler in den E-Mail-Einstellungen, behoben und getestet.
 - [ActiveCampaign einrichten und betreuen](${u('/activecampaign-einrichten/')}): Automationen, Listen, Tags und Übergaben für Online-Kurse.
-- [KI-Antwortentwürfe für den Kundenservice (Festpreis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Automatische Antwortentwürfe für wiederkehrende Kundinnen-Fragen, Ihr Team prüft und sendet jede Mail selbst.
-- [Kursanmeldung online (990 € fix)](${u('/kursanmeldung/')}): Für Kurse vor Ort (Werkstatt, Yoga, Hundeschule, Kochkurs): Termin und Platz wählen, zahlen, Bestätigung bekommen, eingerichtet in der bestehenden Website. Bis zu fünf Kursarten.
-- [Kleine Website mit Buchung (990 € fix)](${u('/website-one-pager/')}): Eine Seite mit Angebot, Bildern, Preisen und Buchungsknopf auf der eigenen Domain, gebaut mit Leadpages, Wix, WordPress oder eigenem HTML, eine Korrekturrunde.
+- [KI-Antwortentwürfe für den Kundenservice (Preis nach kurzem Gespräch)](${u('/ki-antwortentwuerfe/')}): Antwortentwürfe für wiederkehrende Fragen, das Team prüft und sendet jede Mail selbst.
+- [Kursanmeldung online (ab 990 €)](${u('/kursanmeldung/')}): Für Kurse vor Ort (Werkstatt, Yoga, Hundeschule, Kochkurs): Termin und Platz wählen, zahlen, Bestätigung bekommen, eingerichtet in der bestehenden Website. Bis zu fünf Kurse.
+- [Kleine Website mit Buchung (ab 990 €)](${u('/website-one-pager/')}): Eine Seite mit Angebot, Bildern, Preisen und Buchungsknopf auf der eigenen Domain, gebaut mit Leadpages, Wix, WordPress oder eigenem HTML, eine Korrekturrunde.
 
 ## Tools
 - Aktiv im Einsatz: ActiveCampaign, Zapier, Make, Leadpages, Stripe, Quaderno, WordPress, Wix, Google Apps Script, Zoom, GrooveHQ, GoHighLevel, Calendly.

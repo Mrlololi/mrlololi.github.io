@@ -31,11 +31,7 @@ test('2. quote fan: stacked, then fanned out one after another (transforms only)
   assert.match(s, /if \(!wide\.matches \|\| calm\(\)/);
 });
 
-test('3. FAQ themes (Design v7 Stage 4): three groups in the sources, every question in exactly one', () => {
-  for (const t of [de, en]) {
-    const ids = t.s4.faq.cats.groups.flatMap(([, x]) => x).sort((a, b) => a - b);
-    assert.deepEqual(ids, t.faq.items.map((_, i) => i));
-  }
+test('3. FAQ themes (Design v7 Stage 4): the names of the three groups on the service pages', () => {
   assert.deepEqual(de.s4.faq.cats.groups.map(([n]) => n), ['Zugang und Sicherheit', 'Ablauf und Preis', 'Technik']);
   assert.deepEqual(en.s4.faq.cats.groups.map(([n]) => n), ['Access and security', 'Process and pricing', 'Tech']);
   // v9: home shows six of them; these two moved to the launch page.

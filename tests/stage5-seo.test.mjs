@@ -195,9 +195,10 @@ test('prices on the service pages match pricing.groups and never introduce unkno
     const h = byFile[s.file];
     const home = byFile[fileOf(s.t.paths.home)];
     const pk = items(s.t);
-    const homePrices = [...home.matchAll(/<p class="offer__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    const homePrices = [...home.matchAll(/<p class="sv__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     for (const id of s.packages) {
       const price = pk[id].price;
+      if (!/\d/.test(price)) { assert.ok(h.includes(`<span class="svc-price__word">${pk[id].priceShort ?? price}</span>`), `${s.path}: ${price}`); continue; }
       if (HOME_CARDS.has(id)) assert.ok(homePrices.some((p) => p === price || p.startsWith(`${price} `)), `home shows ${price}`);
       assert.ok(h.includes(`<span class="svc-price__value">${price}</span>`), `${s.path} shows ${price}`);
     }
@@ -280,9 +281,10 @@ test('service pages: structure (problem, what I do, steps, example, 3 to 6 FAQ, 
   const enBox = explain(by(en, 'spam'));
   assert.ok(enBox && enBox.includes('>In short</h3>') && /Since 2024 Gmail and Yahoo/.test(enBox) && /since 2025 Microsoft/.test(enBox));
   for (const k of ['activecampaign', 'ki', 'website']) assert.ok(!by(de, k).includes('<aside class="svc-explain"'), k);
-  // Stage 6h / v8 Phase 2: /launch-technik/ has its «Gut zu wissen» cards with unified launch-day wording (availability stays once above the form).
-  assert.match(by(de, 'launch'), /<h3 id="svc-explain">Gut zu wissen<\/h3>\n<ul class="svc-facts__list" role="list"><li class="svc-fact"><strong>Enthalten:<\/strong>[\s\S]*?<strong>Launch-Tag:<\/strong> <span>Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar\. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher\./);
-  assert.match(by(en, 'launch'), /<h3 id="svc-explain">Good to know<\/h3>[\s\S]*?<strong>Launch day:<\/strong> <span>On request, I am available on launch day in an agreed time window\. I bill this window separately by effort, and you know the price beforehand\./);
+  // v10.1: /launch-technik/ has the facts about Launch-Setup, and the launch day as a section of its own.
+  assert.match(by(de, 'launch'), /<h3 id="svc-explain">Gut zu wissen zum Launch-Setup<\/h3>\n<ul class="svc-facts__list" role="list"><li class="svc-fact"><strong>Enthalten:<\/strong>/);
+  assert.match(by(en, 'launch'), /<h3 id="svc-explain">Good to know about Launch setup<\/h3>/);
+  for (const t of [de, en]) for (const [k, x] of t.v10.day.steps) assert.ok(by(t, 'launch').includes(`<h3 class="day__name">${k}</h3>`), `${t.lang}: ${x}`);
   // ActiveCampaign page names the three countries once.
   const ac = by(de, 'activecampaign').replace(/<[^>]+>/g, ' ');
   assert.equal((ac.match(/Österreich, Deutschland und der Schweiz/g) || []).length, 1);
@@ -304,20 +306,18 @@ test('service pages: own OG image, canonical, hreflang and x-default (DE)', () =
 });
 
 /* ---------- Home page links ---------- */
-test('home: the offers link «Mehr zu …» to their service page; the home title stays', () => {
+test('home: Launch-Setup, course booking and small website lead to their page; the home title stays', () => {
   for (const t of [de, en]) {
     const h = byFile[fileOf(t.paths.home)];
-    for (const [id, key] of Object.entries(t.services.byPackage).filter(([id]) => ['quick', 'launch', 'kurse', 'website'].includes(id))) {
-      const p = t.services.pages.find((x) => x.key === key);
-      const card = tag(h, new RegExp(`(<div class="offer" id="pkg-${id}">[\\s\\S]*?</div>\\n</div>)`));
-      assert.ok(card, `${t.lang} ${id}`);
-      // 23.12.2026: the course booking is tried out, its link goes to the demo of its page.
-      const [href, words] = id === 'kurse' ? [`${p.path}#svc-example`, t.v9.entries.local.tryIt] : [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`];
-      assert.ok(card.includes(`offer__more" href="${href}">${words}</a>`), `${t.lang} ${id}`);
+    const page = (key) => t.services.pages.find((x) => x.key === key).path;
+    for (const [id, href, words] of [['launch', page('launch'), t.v10.services.launch.more], ['kurse', `${page('kurse')}#svc-example`, t.v10.local.kurse.more], ['website', page('website'), t.v10.local.website.more]]) {
+      const card = tag(h, new RegExp(`(<li class="sv sv--${id} card" id="pkg-${id}">[\\s\\S]*?<div class="sv__actions">[\\s\\S]*?</div>)`));
+      assert.ok(card && card.includes(`<a class="text-link" href="${href}">${words}</a>`), `${t.lang} ${id}`);
     }
     assert.equal(unesc(titleOf(h)), t.meta.title, 'home title stays');
+    assert.ok(t.meta.title.length <= 65, `${t.meta.title.length}`);
   }
-  assert.deepEqual(Object.keys(de.services.byPackage).sort(), ['check', 'ki', 'kurse', 'launch', 'quick', 'support', 'website']);
+  assert.deepEqual(Object.keys(de.services.byPackage).sort(), ['check', 'ki', 'klein', 'kurse', 'launch', 'quick', 'support', 'website']);
 });
 
 test('footer: a «Leistungen» column with every service page on every page', () => {

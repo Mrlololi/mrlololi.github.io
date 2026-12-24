@@ -75,7 +75,8 @@ if (process.argv.includes('--only-tools')) { await browser.close(); await server
 // Stage 5: one card per service page, assets/og/<lang>-<key>.png (--only-pages skips the home cards).
 await mkdir(path.join(repoRoot, 'assets/og'), { recursive: true });
 for (const t of process.argv.includes('--only-home') ? [] : [de, en]) {
-  const prices = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it.price]));
+  // Only a real amount or the short KI line goes on the card; «Den Preis nenne ich Ihnen, bevor ich anfange.» (spam page) stays off.
+  const prices = Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((it) => [it.id, it.price.length < 34 ? it.price : '']));
   for (const s of t.services.pages) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.goto(`${server.url}/404.html`);

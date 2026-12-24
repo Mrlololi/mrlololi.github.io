@@ -20,7 +20,7 @@ export const KI_EXAMPLES = {
       marks: [
         { text: "kein login bekommen", type: "anliegen", reason: "Das eigentliche Anliegen: Sie kommt nicht in den gekauften Kurs.", action: "Der Entwurf kündigt an, den Zugang neu zu schicken." },
         { text: "die rechnung fehlt", type: "fehlt", reason: "Zweites Problem: Die Rechnung ist nicht angekommen.", action: "Der Entwurf kündigt an, die Rechnung gleich mitzuschicken." },
-        { text: "echt ärgerlich", type: "stimmung", reason: "Die Kundin ist verärgert, das soll die Antwort ernst nehmen.", action: "Der Entwurf entschuldigt sich kurz und bleibt ruhig." },
+        { text: "echt ärgerlich", type: "stimmung", reason: "Anna ist verärgert, das soll die Antwort ernst nehmen.", action: "Der Entwurf entschuldigt sich kurz und bleibt ruhig." },
         { text: "bis morgen", type: "dringlichkeit", reason: "Klare Frist: Sie braucht beides bis morgen.", action: "Das Ticket wird als dringend markiert und kommt nach oben." },
       ],
       drafts: {
@@ -28,7 +28,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Anna, danke für deine Nachricht und sorry für den Ärger. Deinen Zugang schicke ich dir gleich neu, die Rechnung lege ich bei. Melde dich gern bei Fragen.",
         locker: "Hi Anna! Sorry für das Chaos. Zugang schick ich dir gleich neu, die Rechnung kommt mit. Schreib einfach, wenn noch was fehlt.",
       },
-      system: "Tags «Login» und «Rechnung fehlt» setzen, Ticket als dringend markieren, Entwurf zur Freigabe ablegen.",
+      system: "Tags „Login“ und „Rechnung fehlt“ setzen, Ticket als dringend markieren, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "spam",
@@ -48,7 +48,7 @@ export const KI_EXAMPLES = {
         du: "Hallo Jonas, danke für deine Nachricht. Einen neuen Link zum Zurücksetzen bekommst du gleich in einer eigenen Mail. Bitte schau auch im Spam nach und markiere unseren Absender dort als sicher.",
         locker: "Hi Jonas! Neuer Link ist gleich unterwegs. Schau kurz im Spam und markier uns als sicher, dann klappt es künftig direkt.",
       },
-      system: "Tag «Passwort» setzen, neuen Link zum Zurücksetzen vorbereiten, Entwurf wartet auf Freigabe.",
+      system: "Tag „Passwort“ setzen, neuen Link zum Zurücksetzen vorbereiten, Entwurf wartet auf Freigabe.",
     },
     {
       id: "aufzeichnung",
@@ -69,7 +69,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Sabine, danke für deinen Hinweis und deine Geduld. Die Aufzeichnung hätte längst online sein sollen, das tut uns leid. Wir prüfen, woran es hängt, und schicken dir den direkten Link, sobald sie verfügbar ist.",
         locker: "Hi Sabine! Da hast du recht, die Aufzeichnung fehlt noch, sorry. Wir kümmern uns und schicken dir den Link, sobald sie oben ist.",
       },
-      system: "Tag «Aufzeichnung» setzen, Aufgabe zum Hochladen fürs Team anlegen, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Aufzeichnung“ setzen, Aufgabe zum Hochladen fürs Team anlegen, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "gesperrt",
@@ -89,7 +89,7 @@ export const KI_EXAMPLES = {
         du: "Hallo Lukas, danke für deine Nachricht, und sorry, dass du warten musstest. Modul 4 wird frei, sobald Modul 3 im System als abgeschlossen gilt. Wir prüfen das jetzt und schalten Modul 4 von Hand frei, falls es dort hängt.",
         locker: "Hi Lukas! Sorry fürs Warten. Wir schauen gleich nach, warum Modul 4 noch zu ist, und schalten es frei, falls es hängt.",
       },
-      system: "Tag «Freischaltung» setzen, Lernfortschritt zur Prüfung verlinken, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Freischaltung“ setzen, Lernfortschritt zur Prüfung verlinken, Entwurf zur Freigabe ablegen.",
     },
 
     // ---------- Tab 1: Zahlung & Rechnung ----------
@@ -112,7 +112,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Petra, keine Sorge, das lässt sich schnell lösen. Den Link zum Hinterlegen deiner neuen Karte schicken wir dir gleich. Sobald die Karte eingetragen ist, wird die Rate erneut eingezogen. Wir sorgen dafür, dass dein Zugang bis dahin aktiv bleibt.",
         locker: "Hi Petra! Keine Panik, das kriegen wir hin. Den Link für die neue Karte schicken wir dir gleich, und wir schauen, dass dein Zugang bis Freitag läuft.",
       },
-      system: "Tag «Zahlung fehlgeschlagen» setzen, Ticket als dringend markieren, Link zum Aktualisieren der Karte in den Entwurf einfügen.",
+      system: "Tag „Zahlung fehlgeschlagen“ setzen, Ticket als dringend markieren, Link zum Aktualisieren der Karte in den Entwurf einfügen.",
     },
     {
       id: "doppelt",
@@ -132,7 +132,7 @@ export const KI_EXAMPLES = {
         du: "Lieber Markus, das tut uns leid, eine doppelte Abbuchung darf nicht passieren. Wir prüfen beide Buchungen sofort. Wurde der Betrag tatsächlich zweimal eingezogen, erstatten wir die zweite Zahlung vollständig. Nenn uns bitte noch das Datum der Abbuchungen.",
         locker: "Hi Markus! Sorry, das sollte nicht passieren. Wir prüfen beide Buchungen jetzt. Schick uns kurz das Datum, dann geht es schneller.",
       },
-      system: "Tag «Doppelte Zahlung» setzen, Ticket als dringend an die Buchhaltung leiten, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Doppelte Zahlung“ setzen, Ticket als dringend an die Buchhaltung leiten, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "uid",
@@ -152,7 +152,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Katharina, danke für deine Nachricht. Gern stellen wir die Rechnung auf deine Firma aus. Sende uns bitte Firmenname, Anschrift und UID-Nummer, dann bekommst du die korrigierte Rechnung noch vor Monatsende.",
         locker: "Hi Katharina! Klar, machen wir. Schick uns Firmenname, Anschrift und UID, dann kommt die neue Rechnung vor Monatsende.",
       },
-      system: "Tag «Rechnung» setzen, Fälligkeit auf Monatsende stellen, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Rechnung“ setzen, Fälligkeit auf Monatsende stellen, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "gutschein",
@@ -172,7 +172,7 @@ export const KI_EXAMPLES = {
         du: "Hallo Mia, danke für den Hinweis, das ist ärgerlich. Wir prüfen den Code HERBST20 gleich. Für welchen Kurs möchtest du ihn einlösen? Dann können wir genau sagen, woran es liegt.",
         locker: "Hi Mia! Sorry, das nervt. Wir checken HERBST20. Für welchen Kurs wolltest du ihn nutzen?",
       },
-      system: "Tag «Gutschein» setzen, Einstellungen des Codes zur Prüfung verlinken, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Gutschein“ setzen, Einstellungen des Codes zur Prüfung verlinken, Entwurf zur Freigabe ablegen.",
     },
 
     // ---------- Tab 2: Storno & Erstattung ----------
@@ -194,7 +194,7 @@ export const KI_EXAMPLES = {
         du: "Lieber Thomas, danke für deine Nachricht. Hiermit bestätigen wir den Eingang deines Widerrufs. Wir prüfen jetzt deine Bestellung und melden uns mit den nächsten Schritten zur Erstattung.",
         locker: "Hi Thomas! Dein Widerruf ist angekommen. Wir prüfen die Bestellung und melden uns mit den nächsten Schritten.",
       },
-      system: "Tag «Widerruf» setzen, Frist zur Prüfung anzeigen, Entwurf mit Eingangsbestätigung zur Freigabe ablegen.",
+      system: "Tag „Widerruf“ setzen, Frist zur Prüfung anzeigen, Entwurf mit Eingangsbestätigung zur Freigabe ablegen.",
     },
     {
       id: "kuendigen",
@@ -214,7 +214,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Elif, danke für deine Nachricht und das schöne Feedback. Wir haben deine Kündigung erhalten und schicken dir die Bestätigung mit dem genauen Datum, bis zu dem dein Zugang läuft. Du bist jederzeit wieder willkommen.",
         locker: "Hi Elif! Danke dir, das freut uns sehr. Die Bestätigung mit deinem letzten Zugangstag kommt gleich. Komm gern wieder!",
       },
-      system: "Tag «Kündigung» setzen, Enddatum des Abos zur Prüfung anzeigen, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Kündigung“ setzen, Enddatum des Abos zur Prüfung anzeigen, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "teilerstattung",
@@ -234,7 +234,7 @@ export const KI_EXAMPLES = {
         du: "Lieber Stefan, danke, dass du das ansprichst. Wir prüfen, welche Coaching-Termine für dein Paket geplant waren und warum noch keiner stattgefunden hat. Danach melden wir uns mit einem konkreten Vorschlag: neue Termine oder eine anteilige Erstattung.",
         locker: "Hi Stefan! Gut, dass du das sagst. Wir schauen, was mit deinen Coachings los ist, und melden uns mit einem Vorschlag.",
       },
-      system: "Tag «Erstattung» setzen, zur Entscheidung ans Team weiterleiten, Entwurf wartet auf Freigabe.",
+      system: "Tag „Erstattung“ setzen, zur Entscheidung ans Team weiterleiten, Entwurf wartet auf Freigabe.",
     },
     {
       id: "upgrade",
@@ -255,7 +255,7 @@ export const KI_EXAMPLES = {
         du: "Hallo Felix, gut, dass du fragst. Bitte kauf noch nicht über den normalen Checkout. Wir schicken dir heute noch einen eigenen Upgrade-Link, bei dem nur die Differenz berechnet wird.",
         locker: "Hi Felix! Stopp, noch nicht kaufen. Du kriegst heute noch einen Upgrade-Link, da zahlst du nur die Differenz.",
       },
-      system: "Tag «Upgrade» setzen, Ticket als dringend markieren, Entwurf mit Platz für den Upgrade-Link zur Freigabe ablegen.",
+      system: "Tag „Upgrade“ setzen, Ticket als dringend markieren, Entwurf mit Platz für den Upgrade-Link zur Freigabe ablegen.",
     },
 
     // ---------- Tab 3: Termine & Live ----------
@@ -277,7 +277,7 @@ export const KI_EXAMPLES = {
         du: "Lieber Reto, danke für deine frühe Nachricht. Wir prüfen, ob im nächsten Workshop noch ein Platz frei ist, und melden uns mit dem Termin. Bis dahin bleibt deine Buchung unverändert.",
         locker: "Hi Reto! Danke, dass du so früh Bescheid gibst. Wir schauen nach einem Platz im nächsten Workshop und melden uns.",
       },
-      system: "Tag «Umbuchung» setzen, nächsten Workshop-Termin zur Prüfung anzeigen, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Umbuchung“ setzen, nächsten Workshop-Termin zur Prüfung anzeigen, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "zeitzone",
@@ -296,7 +296,7 @@ export const KI_EXAMPLES = {
         du: "Hallo Hannah, gute Frage. Die 19 Uhr in der Einladung sind mitteleuropäische Zeit. Dein Kalender rechnet das automatisch um, die 13 Uhr gelten also für dich in New York. Wir ergänzen die Zeitzone künftig in der Einladung.",
         locker: "Hi Hannah! Dein Kalender hat recht: 19 Uhr bei uns sind 13 Uhr in New York. Bis bald im Call!",
       },
-      system: "Tag «Live-Termin» setzen, Zeitzone in der Einladungsvorlage zur Korrektur vormerken, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Live-Termin“ setzen, Zeitzone in der Einladungsvorlage zur Korrektur vormerken, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "zoom",
@@ -316,7 +316,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Birgit, den Zoom-Link zum Workshop schicke ich dir sofort noch einmal. Die Einladung ist vielleicht im Spam gelandet, schau später gern nach. Bis gleich!",
         locker: "Hi Birgit! Den Zoom-Link schick ich dir sofort noch mal. Bis gleich!",
       },
-      system: "Tag «Zoom-Link» setzen, Ticket als sehr dringend markieren, Entwurf mit Workshop-Link sofort zur Freigabe vorlegen.",
+      system: "Tag „Zoom-Link“ setzen, Ticket als sehr dringend markieren, Entwurf mit Workshop-Link sofort zur Freigabe vorlegen.",
     },
     {
       id: "verpasst",
@@ -337,7 +337,7 @@ export const KI_EXAMPLES = {
         du: "Lieber Daniel, das tut uns leid, die Erinnerung hätte ankommen müssen. Wir prüfen, warum sie diesmal fehlte, und schicken dir heute noch freie Termine, zuerst aus dieser Woche.",
         locker: "Hi Daniel! Sorry, da ist bei uns was schiefgelaufen. Freie Termine kommen heute noch, zuerst aus dieser Woche.",
       },
-      system: "Tag «Coaching» setzen, Versand der Erinnerung prüfen lassen, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Coaching“ setzen, Versand der Erinnerung prüfen lassen, Entwurf zur Freigabe ablegen.",
     },
 
     // ---------- Tab 4: Kurs & Zertifikat ----------
@@ -359,7 +359,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Franziska, danke für den Hinweis und entschuldige den Fehler. Wir stellen das Zertifikat auf Franziska Lechner neu aus und schicken es dir noch diese Woche. Stimmt die Schreibweise so?",
         locker: "Hi Franziska! Sorry für den Tippfehler. Das neue Zertifikat auf Lechner kommt noch diese Woche.",
       },
-      system: "Tag «Zertifikat» setzen, Namen im Kundenkonto prüfen lassen, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Zertifikat“ setzen, Namen im Kundenkonto prüfen lassen, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "zertifikat",
@@ -379,7 +379,7 @@ export const KI_EXAMPLES = {
         du: "Hallo Tobias, danke für deine Nachricht und herzlichen Glückwunsch zum Abschluss. Das Zertifikat wird automatisch erstellt, sobald alle Lektionen als erledigt markiert sind. Wir prüfen das bei dir und schicken es dir dann direkt.",
         locker: "Hi Tobias! Glückwunsch! Wir schauen kurz nach, ob alle Lektionen abgehakt sind, und schicken dir dein Zertifikat.",
       },
-      system: "Tag «Zertifikat» setzen, Lernfortschritt zur Prüfung verlinken, Entwurf zur Freigabe ablegen.",
+      system: "Tag „Zertifikat“ setzen, Lernfortschritt zur Prüfung verlinken, Entwurf zur Freigabe ablegen.",
     },
     {
       id: "ablauf",
@@ -399,7 +399,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Monika, danke für deine Nachricht, wir verstehen den Ärger, gerade nach einer Krankheit. Wir prüfen deine Bestellung und die Laufzeit und melden uns noch vor Ablauf mit einer Lösung.",
         locker: "Hi Monika! Verstehen wir total, gute Besserung noch. Wir schauen uns deine Laufzeit an und melden uns vor Ablauf.",
       },
-      system: "Tag «Laufzeit» setzen, Ticket als dringend markieren, Entscheidung über Verlängerung ans Team geben, Entwurf wartet auf Freigabe.",
+      system: "Tag „Laufzeit“ setzen, Ticket als dringend markieren, Entscheidung über Verlängerung ans Team geben, Entwurf wartet auf Freigabe.",
     },
     {
       id: "uebertragen",
@@ -419,7 +419,7 @@ export const KI_EXAMPLES = {
         du: "Liebe Sophie, danke, dass du so früh Bescheid gibst. Wir prüfen, ob der Platz übertragen werden kann. Dafür brauchen wir Leas vollen Namen und ihre E-Mail-Adresse.",
         locker: "Hi Sophie! Danke für die frühe Info. Schick uns Leas Namen und E-Mail, dann prüfen wir die Übertragung.",
       },
-      system: "Tag «Übertragung» setzen, Entwurf mit Rückfrage zur Freigabe ablegen.",
+      system: "Tag „Übertragung“ setzen, Entwurf mit Rückfrage zur Freigabe ablegen.",
     },
   ],
 

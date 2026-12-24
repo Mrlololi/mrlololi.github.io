@@ -193,7 +193,7 @@
     }
   ],
   "prices": {
-    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (290 € Quick-Fix, 490 € Launch-Generalprobe, from 16.12.2026 also «ab 2.000 €» Launch-Setup, from 23.12.2026 990 € Kursanmeldung online and Kleine Website mit Buchung). Old prices (190, 45, 90, 590, 1.190) fail. An allow entry with «amounts» lets only these amounts pass on its pages, one without lets the whole page pass.",
+    "about": "Stage P (02.12.2026): Every «… €» amount in visible text must equal a current package price (since v10.1, 23.12.2026: «ab 490 €» Launch-Generalprobe, «ab 2.000 €» Launch-Setup, «ab 990 €» Kursanmeldung online and Kleine Website mit Buchung; Quick-Fix has no amount). Old prices (290, 190, 45, 90, 590, 1.190) fail. An allow entry with «amounts» lets only these amounts pass on its pages, one without lets the whole page pass.",
     "hourly": null,
     "allow": [
       {

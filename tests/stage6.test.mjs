@@ -18,11 +18,11 @@ const main = (h) => h.slice(h.indexOf('<main'), h.indexOf('</main>'));
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const ldOf = (h) => JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
-test('home: block order of v9; no diagram, problem cards, tools strip, video, chooser, demo or run log', () => {
+test('home: block order of v10.1; no diagram, problem cards, tools strip, video, chooser, demo or run log', () => {
   for (const h of [deHome, enHome].map((x) => x.slice(x.indexOf('<main')))) {
     assert.ok(!/id="ki-demo"|class="kidemo|id="ki-rechner"|id="finder"|class="chat\b|id="signup"|class="ribbon|class="trows|class="notdo"/.test(h));
     assert.ok(!/id="problems"|id="video"|data-video|tools__list|class="marquee|data-wf16|class="pc card|ref card|class="path"/.test(h), 'v9: these left the page');
-    const order = ['hero-title', 'id="services"', 'id="references"', 'id="about"', 'id="process"', 'id="projects"', 'id="faq"', 'id="contact"'];
+    const order = ['hero-title', 'id="services"', 'id="launch-linie"', 'id="vor-ort"', 'id="references"', 'id="about"', 'id="process"', 'id="faq"', 'id="contact"'];
     const at = order.map((k) => h.indexOf(k));
     assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `order ${at}`);
   }
@@ -42,11 +42,10 @@ test('hero (v9): photo, H1, one sentence, one primary button, the prices link, o
   assert.ok(deHome.includes('<p class="lead">Für alle, die Kurse anbieten, online oder vor Ort: Ich richte Anmeldung, Zahlung und Bestätigung ein und teste alles, bevor es losgeht.</p>'));
 });
 
-test('nav: Leistungen, Ausprobieren, Über mich, Kontakt (EN alike, R7; short label Iva 16.12.2026)', () => {
-  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Ausprobieren', 'Über mich', 'Kontakt']);
-  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'Try it', 'About', 'Contact']);
-  assert.match(deHome, /<li><a href="#projects">Ausprobieren<\/a><\/li>/);
-  assert.match(deHome, /<section class="section projects[^"]*" id="projects"/);
+test('nav: Leistungen, Ablauf, Über mich, Kontakt (EN alike, v10.1)', () => {
+  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Ablauf', 'Über mich', 'Kontakt']);
+  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'How it works', 'About', 'Contact']);
+  assert.match(deHome, /<li><a href="#process">Ablauf<\/a><\/li>/);
 });
 
 // Stage 6g: one <video> with both files in data attributes (video.js picks one by orientation);
@@ -101,23 +100,23 @@ test('VideoObject on the DE and EN launch pages, not on home (v9): every require
   for (const h of [deHome, enHome]) assert.ok(!ldOf(h)['@graph'].some((n) => n['@type'] === 'VideoObject'), 'no VideoObject without a video');
 });
 
-test('offers on home (v9): Quick-Fix in the first entry, Generalprobe and Launch-Setup in the second, course booking and small website in the third, one button each, no check marks, small print', () => {
-  const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="references"'));
-  const [fix, launch, local] = ['entry--fix', 'entry--launch', 'entry--local'].map((x, i, a) => s.slice(s.indexOf(x), a[i + 1] ? s.indexOf(a[i + 1]) : undefined));
-  assert.deepEqual([...fix.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['quick']);
-  assert.deepEqual([...launch.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['check', 'launch']);
-  assert.deepEqual([...local.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['kurse', 'website']);
-  assert.deepEqual([...local.matchAll(/<p class="offer__price">([^<]+)<\/p>/g)].map((m) => m[1].replace(/\u00a0/g, ' ')), ['990 € fix', '990 € fix']);
-  assert.equal((s.match(/class="btn btn--sm btn--primary" href="\/\?paket=(quick|check|launch|kurse|website)#contact">Anfragen<span class="sr-only">: /g) || []).length, 5);
-  assert.ok(!/item__bullets|access-line|Eigener Zugang|Passwor|30-Tage-Zusage|in den ersten 30 Tagen|more__fold/.test(s));
-  assert.match(launch, /<p class="offer__price">ab 2\.000 €<\/p>\n<p class="offer__line">Komplettes Setup: <span class="nowrap">E-Mails<\/span>, Automationen, Zahlung, Kurszugang\.<\/p>/);
-  assert.ok(!/id="pkg-(ki|support)"/.test(s), 'no KI or Betreuung on home');
-  assert.match(s, /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG/);
-  assert.ok(!/Garantie/.test(text(s)));
+test('services on home (v10.1): Launch-Setup, Generalprobe, Quick-Fix in the order of a launch, then the two for courses on site; one button each, what I do as a list, small print', () => {
+  const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="launch-linie"'));
+  const l = deHome.slice(deHome.indexOf('id="vor-ort"'), deHome.indexOf('id="references"'));
+  const ids = (h) => [...h.matchAll(/<li class="sv sv--\w+ card" id="pkg-(\w+)">/g)].map((m) => m[1]);
+  assert.deepEqual(ids(s), ['launch', 'check', 'quick']);
+  assert.deepEqual(ids(l), ['kurse', 'website']);
+  assert.deepEqual([...s.matchAll(/<p class="sv__time">([^<]+)<\/p>/g)].map((m) => m[1]), ['4 bis 6 Wochen vorher', '2 bis 3 Wochen vorher', 'Während des Launches']);
+  assert.deepEqual([...(s + l).matchAll(/<p class="sv__price">([^<]+)<\/p>/g)].map((m) => m[1]), ['ab 2.000 €', 'ab 490 €', 'ab 990 €', 'ab 990 €']);
+  assert.deepEqual([...(s + l).matchAll(/<a class="btn btn--primary" href="\/\?paket=(\w+)#contact">/g)].map((m) => m[1]), ['launch', 'check', 'quick', 'kurse', 'website']);
+  assert.equal(((s + l).match(/<ul class="sv__list"/g) || []).length, 5);
+  assert.ok(!/item__bullets|access-line|30-Tage-Zusage|in den ersten 30 Tagen|more__fold/.test(s));
+  assert.match(s, /Keine Umsatzsteuer, weil ich Kleinunternehmer bin \(§ 6 Abs\. 1 Z 27 UStG\)/);
+  assert.ok(!/Garantie/.test(text(s + l)));
 });
 
 test('«Nicht sicher, was passt?» once, under the offers; two quotes with their names (v9)', () => {
-  assert.equal(deHome.split('Nicht sicher, was passt? Lassen Sie uns kurz sprechen.').length - 1, 1);
+  assert.equal(deHome.split('Nicht sicher, was passt?').length - 1, 1);
   assert.ok(!deHome.includes('class="ctastrip"'));
   const refs = deHome.slice(deHome.indexOf('id="references"'), deHome.indexOf('id="about"'));
   assert.deepEqual([...refs.matchAll(/<li class="voice card voice--(\w+)">/g)].map((m) => m[1]), ['claudia', 'alex']);
@@ -136,22 +135,14 @@ test('about (v9): one paragraph of at most five sentences, photo, two chips; no 
   }
 });
 
-test('FAQ on home (v9): six questions, only the first open, no groups, no mascot speech; every other question lives on a service page', () => {
+test('FAQ on home (v10.1): seven questions, each its own card with a picture, the first one about a launch that is running; the way to ask is the last card', () => {
   for (const [h, t] of [[deHome, de], [enHome, en]]) {
     const f = h.slice(h.indexOf('id="faq"'), h.indexOf('id="contact"'));
-    const shown = [...f.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
-    assert.equal(shown.length, 6);
-    assert.deepEqual([...f.matchAll(/<details[^>]* id="([^"]+)" open>/g)].map((m) => m[1]), ['faq-5']);
-    assert.match(f, /<a class="faq9__ask" href="#contact">[\s\S]*?avatar-44\.jpg[\s\S]*?<\/a>/);
+    const shown = [...f.matchAll(/<details class="faq10__item" id="faq-\d"( open)?>\n<summary><svg class="i i--32[^>]*>[\s\S]*?<\/svg><span>([^<]+)<\/span><\/summary>/g)];
+    assert.deepEqual(shown.map((m) => m[2].replace(/&#39;/g, "'")), t.v10.faq.map(([q]) => q));
+    assert.deepEqual(shown.map((m) => Boolean(m[1])), [true, false, false, false, false, false, false], 'the first one open, the script opens all on wide windows');
+    assert.ok(f.indexOf('class="faq10__ask"') > f.lastIndexOf('<details'));
     assert.ok(!/faq__group|faq-reader|faq__logik|faq__chat/.test(f));
-    const rest = t.faq.items.map((x) => x.q).filter((q) => !shown.some((s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&') === q));
-    const services = all.filter((p) => p.html.includes('class="svc-')).map((p) => p.html.replace(/&#39;/g, "'").replace(/&amp;/g, '&')).join('\n');
-    // 23.12.2026: the launch-day question gave its place to the agencies. Its answer stands as a fact on the launch page.
-    const launchDay = t.faq.items[6].q;
-    assert.ok(rest.includes(launchDay));
-    const fact = t.services.pages.find((p) => p.key === 'launch').explain.parts.find(([k]) => ['Launch-Tag', 'Launch day'].includes(k));
-    assert.ok(services.includes(`<strong>${fact[0]}:</strong> <span>${fact[1]}</span>`), `${t.lang}: launch day`);
-    for (const q of rest.filter((x) => x !== launchDay)) assert.ok(services.includes(`<summary>${q}</summary>`), `${t.lang}: ${q}`);
   }
   assert.ok(!/\.faq__list[^{]*\{[^}]*overflow/.test(css), 'no scroll container');
 });
@@ -166,14 +157,14 @@ test('contact: the address stays visible under «E-Mail öffnen», «Text kopier
   assert.match(c, /<textarea readonly rows="6"><\/textarea>/);
 });
 
-test('404: one page, noindex, both languages, link cards to home, every service, projects, contact', () => {
+test('404: one page, noindex, both languages, link cards to home, every service, how it works, contact', () => {
   const h = byFile['404.html'];
   assert.match(h, /<meta name="robots" content="noindex">/);
   assert.match(h, /<h1>Hier ist die Leitung unterbrochen\.<\/h1>/);
   assert.match(h, /Diese Seite gibt es nicht \(mehr\)\. Kein Problem, hier geht es weiter:/);
   assert.match(h, /<section class="nf__in nf__alt" lang="en"[^>]*>\n<h2 id="nf-alt">The line is broken here\.<\/h2>/);
   for (const t of [de, en]) {
-    const hrefs = [t.paths.home, ...t.services.pages.map((p) => p.path), `${t.paths.home}#projects`, `${t.paths.home}#contact`];
+    const hrefs = [t.paths.home, ...t.services.pages.map((p) => p.path), `${t.paths.home}#process`, `${t.paths.home}#contact`];
     for (const href of hrefs) assert.ok(h.includes(`<a class="nf__card card" href="${href}">`), href);
   }
   assert.ok(!h.includes('/ratgeber/'), 'Ratgeber only when live');

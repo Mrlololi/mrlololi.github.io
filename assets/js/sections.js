@@ -37,7 +37,7 @@ function once(el, share, fn) {
 function processSteps() {
   const wrap = document.querySelector('.steps-wrap');
   if (!wrap) return;
-  demo(wrap, { duration: 3200, rest: 2500 });
+  demo(wrap, { duration: 4300, rest: 2500 }); // two parts, one line after the other
 }
 
 /* ---------- Über mich: the timeline line draws in 2 s; each dot comes on as it passes ---------- */

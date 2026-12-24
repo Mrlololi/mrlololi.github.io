@@ -98,14 +98,15 @@ test('KI data: 20 examples in 5 tabs, DE and EN, every highlight found in its ma
   assert.equal(KI_EXAMPLES.de[0].body, de.ki.mail, 'example 1 is the approved Anna mail');
 });
 
-test('process: «So können wir zusammenarbeiten», a line and three pictograms (v9)', () => {
+test('process (v10.1): «So läuft es ab», six steps in two parts, a line and three pictograms each', () => {
   const p = section(DE, 'process');
-  assert.match(p, /So können wir <em class="accent">zusammenarbeiten<\/em>/);
-  assert.match(p, /<span class="steps__line" aria-hidden="true"><span><\/span><\/span>/);
-  // Stage 7b: the four pictos come from the icon module, inline at 40 px with their tone.
-  assert.equal((p.match(/<svg class="step__icon i i--40 tone-(pink|blue|pist)" data-icon="(calendar|price-offer|key)" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g) || []).length, 3);
-  assert.ok(!/pi--/.test(p), 'no old pi-- hooks');
-  assert.match(section(EN, 'process'), /How we can work <em class="accent">together<\/em>/);
+  assert.match(p, /So läuft es <em class="accent">ab<\/em>/);
+  assert.equal((p.match(/<span class="steps__line" aria-hidden="true"><span><\/span><\/span>/g) || []).length, 2);
+  assert.deepEqual([...p.matchAll(/<h3 class="stepsrow__label"[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Kostenlos und unverbindlich', 'Nach Ihrer Zusage']);
+  assert.deepEqual([...p.matchAll(/<span class="step__n" aria-hidden="true">(\d)<\/span>/g)].map((m) => m[1]), ['1', '2', '3', '4', '5', '6']);
+  assert.equal((p.match(/<svg class="step__icon i i--40 tone-(pink|blue|pist)" data-icon="(mail|calendar|price-offer|blocks|form|key)" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g) || []).length, 6);
+  assert.match(p, /<h4 class="step__title">Antwort in 48 Stunden<\/h4>\n<p>Samstag, Sonntag und Feiertage zählen nicht mit\./);
+  assert.match(section(EN, 'process'), /How it <em class="accent">works<\/em>/);
 });
 
 test('contact: brief builder with a live preview, mailto, Iva bubble, Graz time, the note only after the click', () => {
@@ -117,17 +118,17 @@ test('contact: brief builder with a live preview, mailto, Iva bubble, Graz time,
   assert.match(c, /<p class="brief__body">Hallo Iva,<br><br>Viele Grüße<\/p>/);
   // Stage 6f: without JS the form posts natively; only the live preview needs JS.
   assert.match(css, /html:not\(\.js\) \.brief__preview \{ display: none; \}/);
-  assert.match(c, /<p class="contact__bubble"[^>]*>Erzählen Sie mir, was hakt\.<\/p>/);
-  // Stage 6f: «2 Werktage» once in the contact block (the lead), not again on the card.
-  assert.ok(!/Antwort innerhalb von 2 Werktagen/.test(c));
-  assert.equal((c.replace(/<template[\s\S]*?<\/template>/, '').replace(/data-text="[^"]*"/g, '').match(/zwei Werktagen|2 Werktagen/g) || []).length, 1);
+  assert.match(c, /<p class="contact__bubble"[^>]*>Worum geht es bei Ihnen\?<\/p>/);
+  // v10.1 (Iva 23.12.2026): 48 hours, in the lead and as the first step beside the form; no «Werktage».
+  assert.equal((c.replace(/<template[\s\S]*?<\/template>/, '').replace(/data-text="[^"]*"/g, '').match(/48 Stunden/g) || []).length, 2);
+  assert.ok(!/Werktag/.test(c));
   assert.match(c, /<time class="contact__time"/);
   assert.match(c, /<div class="contact__thanks" role="status"><\/div>/, 'empty until the click');
-  assert.match(c, /<template id="contact-thanks">[\s\S]*data-scene="contact"[\s\S]*Danke! Sobald Ihre Mail da ist, melde ich mich innerhalb von zwei Werktagen\.[\s\S]*<\/template>/);
+  assert.match(c, /<template id="contact-thanks">[\s\S]*data-scene="contact"[\s\S]*Danke! Sobald Ihre Mail da ist, antworte ich in der Regel innerhalb von 48 Stunden \(Montag bis Freitag\)\.[\s\S]*<\/template>/);
   // The success panel (Kontaktformular 30.10.2026) stays hidden until the form was sent.
   const outside = c.replace(/<template[\s\S]*?<\/template>/, '').replace(/<div class="contact__done"[\s\S]*?<\/div>/, '');
   assert.ok(!outside.includes('class="mascot'), 'no mascot next to the buttons before the click');
-  assert.match(section(EN, 'contact'), /Thank you! Once your email arrives, I'll reply within two working days\./);
+  assert.match(section(EN, 'contact'), /Thank you! Once your email arrives, I reply within 48 hours as a rule \(Monday to Friday\)\./);
 });
 
 /* ---------- mascots: exactly these places ---------- */

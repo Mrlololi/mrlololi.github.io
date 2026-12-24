@@ -1,5 +1,5 @@
 import { esc, fill, absUrl, formatDate } from './util.mjs';
-import { packagesOf } from './service.mjs';
+import { packagesOf } from './launch.mjs';
 
 // Stage 5: Ratgeber (DE only). Built only with config.ratgeber_live: true and at least one article.
 

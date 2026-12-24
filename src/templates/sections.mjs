@@ -1,131 +1,6 @@
-import { esc, accent, extLink, fill, absUrl, note, holiday, dates, phoneLine } from './util.mjs';
+import { esc, accent, extLink, fill, absUrl, note, holiday, phoneLine, hoursText, telHref } from './util.mjs';
 import { mascotScene } from './mascots.mjs';
-import { ctaStrip } from './pricing.mjs';
 import { briefMail } from '../../assets/js/pure.js';
-import { icon } from '../../assets/js/kit/icons.mjs';
-
-// Stage 7b: the four step pictograms come from the icon module (design system 3.6), written inline at
-// 40 px with their tones so their one moving part (class m) can play once per round (main.css, process).
-const STEP_ICONS = ['calendar', 'offer', 'blocks', 'key'];
-const stepIcon = (i) => icon(STEP_ICONS[i], { size: 40, inline: true }).replace('class="i ', 'class="step__icon i '); // the step's class beside the icon classes
-
-// «So können wir zusammenarbeiten» (moved up under the prices, text unchanged), closed by the «Nicht sicher,
-// was passt?» strip. Stage 6c: the line draws again, each number fills when the line reaches it and
-// its pictogram moves; it loops while visible (loops.js) with its pause button. HTML: line full.
-export function processSteps(t) {
-  const steps = t.process.steps
-    .map(
-      (s, i) => `<li class="step">
-<span class="step__n" aria-hidden="true">${i + 1}</span>
-<div class="step__card card">
-${stepIcon(i)}
-<h3 class="step__title">${esc(s.title)}</h3>
-<p>${esc(s.text)}</p>
-</div>
-</li>`
-    )
-    .join('\n');
-  return `<section class="section process bg-blue edge" id="process" aria-labelledby="process-title">
-<div class="wrap">
-<div class="section__head">
-<h2 id="process-title" data-enter="lines">${accent(t.process.h2)}</h2>
-</div>
-<div class="steps-wrap demo" data-demo="process">
-<span class="steps__line" aria-hidden="true"><span></span></span>
-<ol class="steps" role="list">
-${steps}
-</ol>
-</div>
-${ctaStrip(t)}
-</div>
-</section>`;
-}
-
-// «Logik, Lösung, Live: so arbeite ich.»: the first two letters of the three words in their ink.
-function brandLine(text) {
-  const cls = ['tl-pink', 'tl-blue', 'tl-pist'];
-  let w = 0;
-  return esc(text).replace(/\p{L}+/gu, (word) => (w < 3 ? `<span class="${cls[w++]}">${word.slice(0, 2)}</span>${word.slice(2)}` : word));
-}
-
-// Stage 6 / Design v7 Stage 4 (MRL-08): double-layer portrait card with two static truth plates
-// («Graz · Österreich» and «DE & EN»), no tilt, no floating on phones.
-export function about(t) {
-  const s = t.s4.about;
-  const plates = (s.plates || []).map((p) => `<li class="about__plate">${esc(p)}</li>`).join('');
-  return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
-<div class="wrap about__grid">
-<div class="about__photo" data-enter>
-<span class="about__layer" aria-hidden="true"></span>
-<div class="about__frame card">
-<div class="about__mask">
-<picture>
-<source type="image/avif" srcset="/assets/img/about-340.avif 340w, /assets/img/about-680.avif 680w" sizes="(min-width: 960px) 24rem, (min-width: 800px) 21rem, 11rem">
-<source type="image/webp" srcset="/assets/img/about-340.webp 340w, /assets/img/about-680.webp 680w" sizes="(min-width: 960px) 24rem, (min-width: 800px) 21rem, 11rem">
-<img src="/assets/img/about-340.jpg" srcset="/assets/img/about-340.jpg 340w, /assets/img/about-680.jpg 680w" sizes="(min-width: 960px) 24rem, (min-width: 800px) 21rem, 11rem" width="340" height="425" loading="lazy" decoding="async" alt="${esc(t.about.photoAlt)}">
-</picture>
-</div>
-<ul class="about__plates" role="list">${plates}</ul>
-</div>
-</div>
-<div class="about__text">
-<h2 id="about-title" data-enter="lines">${accent(t.about.h2)}</h2>
-<p class="about__line">${brandLine(s.line)}</p>
-${t.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n')}
-<div class="aboutrow demo" data-demo="about" role="group" aria-labelledby="aboutrow-label">
-<p class="aboutrow__label" id="aboutrow-label">${esc(t.s6.e.aboutLabel)}</p>
-<ul class="aboutrow__chips" role="list">${t.s6.e.aboutRow.map((x) => `<li class="trust">${esc(x)}</li>`).join('')}</ul>
-</div>
-<ol class="path" role="list" aria-label="${esc(t.about.pathLabel)}">
-${t.about.path.map((stop, i) => `<li class="path__stop"><span class="path__label">${esc(stop)}</span><p class="path__story" id="path-story-${i + 1}">${esc(s.stories[i])}</p></li>`).join('\n')}
-</ol>
-</div>
-</div>
-</section>`;
-}
-
-// FAQ (Design v7 Stage 4, CHOICE 9 A + C): small round photo of Iva with «Antworten von Iva» on top,
-// the 12 questions split into 3 themes, all collapsed to one line each (<details>). No mascot speech,
-// zero JS required.
-export function faq(t) {
-  const s = t.s4.faq;
-  const groups = s.cats.groups
-    .map(
-      ([name, ids], gIdx) => `<div class="faq__group" data-group="${gIdx + 1}">
-<h3 class="faq__group-title">${esc(name)}</h3>
-<div class="faq__items">
-${ids
-  .map((i) => {
-    const f = t.faq.items[i];
-    return `<details class="faq__item" id="faq-${i + 1}" data-cat="${gIdx + 1}">
-<summary>${esc(f.q)}</summary>
-<div class="faq__a"><p>${esc(f.a)}</p></div>
-</details>`;
-  })
-  .join('\n')}
-</div>
-</div>`
-    )
-    .join('\n');
-  return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
-<div class="wrap faq__wrap">
-<div class="faq__head">
-<div class="faq__head-main">
-<div class="faq__byline">
-<picture><source type="image/avif" srcset="/assets/img/avatar-44.avif 1x, /assets/img/avatar-88.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-44.webp 1x, /assets/img/avatar-88.webp 2x"><img src="/assets/img/avatar-44.jpg" srcset="/assets/img/avatar-88.jpg 2x" width="44" height="44" loading="lazy" decoding="async" alt=""></picture>
-<p class="faq__byline-text">${esc(s.byline)}</p>
-</div>
-<h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
-<p class="faq__intro">${esc(s.intro)}</p>
-</div>
-<a class="faq__more text-link" href="#contact">${esc(s.missing)}</a>
-</div>
-<div class="faq__list">
-${groups}
-</div>
-</div>
-</section>`;
-}
 
 // Kontakt (Stage 4). Left: a fill-in brief («Ich verkaufe [..] über [..]. Es hakt bei [..]. Start: [..].»)
 // with a live preview of what arrives. Kontaktformular 30.10.2026: name, e-mail, optional text and consent
@@ -133,8 +8,10 @@ ${groups}
 // «E-Mail öffnen» and «Text kopieren» show only when sending fails. Right: Iva's photo with a speech
 // bubble, Graz time, LinkedIn and Malt, and «Was nach dem Klick passiert».
 // Stage 6f (4.11.2026): «Mir geht es um» (package, preselected by ?paket=), «Wann passt es Ihnen?»,
-// the next step under the button, an error summary. Without JS the form posts natively to the hook
-// (nojs=1, Make answers 302 to /danke/); with JS a click before contact.js has loaded does nothing.
+// the next step under the button, an error summary. A click before contact.js has loaded does nothing.
+// 24.12.2026 (spam): bots read the form's address out of the HTML and post to it without opening the page.
+// So the page carries no address any more: data-z holds it reversed in base64, contact.js reads it when
+// a visitor sends. No filter on words or links, no captcha. Without JS: e-mail and phone instead of the form.
 // The same form, without the preview, closes every service page (compact).
 // The four choices carry the payload's field names, so the native (no JS) post matches the JSON one.
 const PAYLOAD = { what: 'was', via: 'plattform', issue: 'problem', start: 'start' };
@@ -142,9 +19,11 @@ const PAYLOAD = { what: 'was', via: 'plattform', issue: 'problem', start: 'start
 // Stage 6h: ?quelle=<code> (e.g. the QR code in a letter: ?quelle=brief-nov#contact) goes into the hidden
 // field, only [a-z0-9-], at most 40 characters; «brief…» preselects «Brief per Post». It runs inline,
 // so it works before contact.js has loaded; without JS the field stays empty. No cookies, no storage.
+const hidden = (url) => Buffer.from([...url].reverse().join('')).toString('base64');
+
 const QUELLE = `<script>(function(){var q=(new URLSearchParams(location.search).get('quelle')||'').toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(q))return;var f=document.getElementById('contact-form');f.elements.quelle.value=q;if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}})();</script>`;
 
-export function contactForm(t, config, { page, paket = '', compact = false, ask = '' } = {}) {
+export function contactForm(t, config, { page, paket = '', compact = false, ask = '', hints = null, example = '' } = {}) {
   const c = t.s4.contact;
   const email = config.contact_email;
   const subjectOnly = `mailto:${email}?subject=${t.contact.subject}`;
@@ -161,15 +40,15 @@ export function contactForm(t, config, { page, paket = '', compact = false, ask 
   const errs = Object.entries(f.errors).map(([k, v]) => ` data-err-${k.toLowerCase()}="${esc(v)}"`).join('');
   const field = (key, type, attrs) => `<div class="field"><label for="cf-${key}">${esc(f[key])}</label><input id="cf-${key}" name="${key}" type="${type}" ${attrs} aria-describedby="cf-${key}-err"><p class="field__err" id="cf-${key}-err" hidden></p></div>`;
   const items = t.pricing.groups.flatMap((g) => g.items);
-  const pkgOptions = [`<option value="">${esc(f.paketOpen)}</option>`, ...items.map((it) => `<option value="${it.id}"${it.id === paket ? ' selected' : ''}>${esc(it.name)}</option>`)].join('');
+  const pkgOptions = [`<option value="">${esc(f.paketOpen)}</option>`, ...items.map((it) => `<option value="${it.id}"${it.id === paket ? ' selected' : ''}>${esc(it.formName ?? it.name)}</option>`)].join('');
   const preview = compact ? '' : `<div class="brief__preview">
 <p class="brief__preview-title">${esc(c.preview)}</p>
 <p class="brief__body">${esc(mail.body).replace(/\n/g, '<br>')}</p>
 </div>`;
   // The service pages stay without mascots (Stage 5): the compact form's panels have none.
   const thanks = `<div class="thanks">${compact ? '' : mascotScene('contact', [[2, 'wave']])}<div class="thanks__text"><p>${esc(c.thanks)}${holiday(config, t.lang)}</p></div></div>`;
-  return `<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" action="${esc(config.contact_hook)}" method="post" onsubmit="return window.__cfReady===true" data-endpoint="${esc(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-summary-one="${esc(f.summaryOne)}" data-summary-many="${esc(f.summaryMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
-<input type="hidden" name="nojs" value="1">
+  return `<noscript><p class="contact__nojs">${fill(esc(f.nojs), { email: `<a href="${esc(subjectOnly)}">${esc(email)}</a>`, phone: `<a href="${telHref(config)}">${esc(config.phone)}</a>` })}</p></noscript>
+<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" method="post" onsubmit="return window.__cfReady===true" data-z="${hidden(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-summary-one="${esc(f.summaryOne)}" data-summary-many="${esc(f.summaryMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
 <input type="hidden" name="lang" value="${t.lang}">
 <input type="hidden" name="page" value="${esc(absUrl(config, page))}">
 <input type="hidden" name="quelle" value="">
@@ -178,7 +57,9 @@ export function contactForm(t, config, { page, paket = '', compact = false, ask 
 <div class="contact__fields">
 ${field('name', 'text', 'autocomplete="name" maxlength="120" required')}
 ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="false" required')}
-<div class="field field--wide"><label for="cf-text">${esc(ask || f.text)}</label><textarea id="cf-text" name="text" rows="2" maxlength="3000" required aria-describedby="cf-text-err"></textarea><p class="field__err" id="cf-text-err" hidden></p></div>
+<div class="field field--wide"><label for="cf-text">${esc(ask || f.text)}</label>
+<div class="field__hint" id="cf-text-hint"><p>${esc(f.hintLead)}</p><ul>${(hints ?? f.hints).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<textarea id="cf-text" name="text" rows="5" maxlength="3000" required placeholder="${esc(example || f.placeholder)}" aria-describedby="cf-text-hint cf-text-err"></textarea><p class="field__err" id="cf-text-err" hidden></p></div>
 </div>
 <details class="cf-more faq__item">
 <summary class="cf-more__sum">${esc(f.more)}</summary>
@@ -196,6 +77,7 @@ ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="fals
 <div class="contact__fields contact__fields--hp">
 <div class="hp" aria-hidden="true"><label for="cf-website">${esc(f.honeypot)}</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 </div>
+<p class="contact__running" data-running="${esc(c.fields.start[1][0])}" role="status" hidden>${fill(esc(f.running), { hours: `<a href="${telHref(config)}">${esc(config.phone)}</a>, ${hoursText(t, config)}` })}</p>
 <div class="contact__submit">
 <button class="btn btn--primary contact__send" type="submit">${esc(f.submit)}</button>
 <p class="contact__info small">${fill(esc(f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
@@ -230,7 +112,6 @@ export function contact(t, config) {
 <h2 class="contact__title" id="contact-title" data-enter="lines">${accent(t.contact.h2)}</h2>
 <p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)}</p>
 <p class="contact__free">${esc(t.contact.free)}</p>
-${dates(t)}
 ${contactForm(t, config, { page: t.paths.home })}
 </div>
 <div class="contact__side">

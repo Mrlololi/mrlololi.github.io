@@ -109,7 +109,7 @@ function nfLinks(t, ratgeber) {
     [t.paths.home, n.home],
     ...t.services.pages.map((p) => [p.path, p.short]),
     ...(ratgeber && t.ratgeber ? [[t.ratgeber.path, t.ratgeber.h1]] : []),
-    [`${t.paths.home}#projects`, n.projects],
+    [`${t.paths.home}#process`, n.process],
     [`${t.paths.home}#contact`, n.contact],
   ];
   return `<ul class="nf__links" role="list" aria-label="${esc(n.label)}">

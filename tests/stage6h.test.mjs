@@ -21,7 +21,7 @@ test('1. Datenschutz #post (DE/EN) with all its sub-headings, the link to the e-
   assert.match(d, /<h2 data-enter="lines">Kontaktaufnahme mit Unternehmen per Post \(Direktwerbung\)<\/h2>/);
   for (const h of ['Quelle', 'Entwurf zum Brief', 'Rechtsgrundlage', 'Empfänger', 'Speicherdauer', 'Widerspruch']) assert.ok(d.includes(`<strong>${h}:</strong>`), h);
   for (const x of ['für die meine Leistungen passen könnten, einen Brief.', 'WKO Firmen A-Z, das Unternehmensprofil bei Google und Zeitungsartikel', 'ist für Suchmaschinen gesperrt und wird nach 60 Tagen gelöscht, auf Wunsch sofort', 'Art. 6 Abs. 1 lit. f DSGVO, Erwägungsgrund 47', 'höchstens einmal in 12 Monaten', 'Google Ireland Ltd.', 'EU-US Data Privacy Framework (Art. 45 DSGVO)', 'Sperrvermerk (Firma, Domain, Datum)', 'Art. 21 Abs. 2 DSGVO', 'die ich bis 4. November 2026 per E-Mail kontaktiert habe']) assert.ok(d.includes(x), x);
-  assert.match(d, /gelten die Fristen unter «<a href="#email">Kontakt per E-Mail<\/a>»/);
+  assert.match(d, /gelten die Fristen unter „<a href="#email">Kontakt per E-Mail<\/a>“/);
   assert.match(d, /per E-Mail an <a href="mailto:hello@mrlololi\.com">hello@mrlololi\.com<\/a> oder per Post/);
   assert.ok(!/Anthropic/.test(d));
   const e = section(byFile['en/privacy/index.html'], 'post');
@@ -46,39 +46,39 @@ test('2. honest numbers: «vereinfachtes Beispiel» at the counters, assumptions
   const walk = (d) => { for (const n of readdirSync(d)) { if (['node_modules', '.git', '_alt', 'stage6h.test.mjs'].includes(n)) continue; const p = path.join(d, n); if (statSync(p).isDirectory()) walk(p); else if (/\.(mjs|js|html|json|md)$/.test(n) && /AVV mit allen Anbietern/i.test(readFileSync(p, 'utf8'))) hits.push(p); } };
   walk(root);
   assert.deepEqual(hits, []);
-  assert.ok(de.faq.items.some((x) => x.q === 'Gibt es einen Auftragsverarbeitungsvertrag?' && x.a === 'Ja. Vor Projektstart schließen wir einen AVV nach Art. 28 DSGVO (Muster der WKO), inklusive der Unterauftragsverarbeiter.'));
-  assert.ok(en.faq.items.some((x) => x.q === 'Is there a data processing agreement?'));
+  assert.ok(launch.includes('<summary>Gibt es einen Auftragsverarbeitungsvertrag?</summary>\n<p>Ja. Vor Projektstart schließen wir einen AVV nach Art. 28 DSGVO (Muster der WKO), inklusive der Unterauftragsverarbeiter.</p>'));
+  assert.ok(byFile['en/course-launch-tech/index.html'].includes('<summary>Is there a data processing agreement?</summary>'));
 });
 
 test('3. showcase: no playground projects on home (they stay on /Webprojekte/)', () => {
   for (const h of [deHome, enHome]) {
-    const p = h.slice(h.indexOf('id="projects"'), h.indexOf('id="faq"'));
-    assert.ok(p.length > 200 && !/Spielwiese|Playground|Language Starter|GeoAPP|KittyCats|kittycats/.test(p));
+    assert.ok(!/Spielwiese|Playground|Language Starter|GeoAPP|KittyCats|kittycats/.test(h));
   }
   assert.ok(de.s6.projects.items.some((x) => x.key === 'geoapp' && x.home === false), 'kept in the sources');
   assert.ok(!de.s6.projects.items.some((x) => x.key === 'kittycats'), 'Stage 7a: KittyCats gone from the sources');
 });
 
-test('4. Launch-Generalprobe on home: own button, report link only with a URL; the line about the date once above the contact form', () => {
-  const part = (h) => h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
+test('4. Launch-Generalprobe on home: own button, the report tile only with a URL', () => {
+  const part = (h) => h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-quick"'));
   const c = part(deHome);
-  assert.match(c, /<a class="btn btn--sm btn--primary" href="\/\?paket=check#contact">Anfragen<span class="sr-only">: Launch-Generalprobe<\/span><\/a>/);
+  assert.match(c, /<a class="btn btn--primary" href="\/\?paket=check#contact">Generalprobe anfragen<\/a>/);
   assert.ok(!/20-Minuten-Gespräch|Termine im/.test(c));
-  // 23.12.2026: no promised dates, the form asks for the customer's own (tests/dezember-r1.test.mjs has the whole rule).
-  for (const [h, t] of [[deHome, de], [enHome, en]]) assert.equal(h.split(`<p class="contact__when">${t.contact.when}</p>`).length - 1, 1);
-  assert.match(c, /<a class="text-link offer__more" href="\/musterbericht\/technik-check\/">Beispiel-Protokoll ansehen<\/a>/);
+  assert.match(c, /<a class="sv__report" href="\/musterbericht\/technik-check\/">/);
   const build = (url) => part(pages({ ...config, check_report_url: url }, { live: {} }).find((x) => x.file === 'index.html').html);
-  assert.ok(!/offer__more|href=""/.test(build('')), 'no report link while the URL is empty');
-  assert.match(build('https://example.com/bericht.pdf'), /offer__more" href="https:\/\/example\.com\/bericht\.pdf">Beispiel-Protokoll ansehen<\/a>/);
-  assert.match(enHome, /<a class="btn btn--sm btn--primary" href="\/en\/\?paket=check#contact">[^<]+<span class="sr-only">: [^<]+<\/span>/);
+  assert.ok(!/sv__report|href=""/.test(build('')), 'no report tile while the URL is empty');
+  assert.match(build('https://example.com/bericht.pdf'), /<a class="sv__report" href="https:\/\/example\.com\/bericht\.pdf">/);
+  assert.match(enHome, /<a class="btn btn--primary" href="\/en\/\?paket=check#contact">[^<]+<\/a>/);
 });
 
-test('4. launch day: unified FAQ answer (DE/EN, no hourly rate, no «Cart Close») and «Gut zu wissen» on /launch-technik/', () => {
-  const a = de.faq.items.find((x) => x.q === 'Sind Sie am Launch-Tag erreichbar?').a;
-  assert.equal(a, 'Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar, zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende. Dieses Fenster rechne ich gesondert nach Aufwand ab, den Preis kennen Sie vorher. Außerhalb dieses Fensters antworte ich bis 15 Uhr am nächsten Werktag. Pannen fangen wir möglichst vorher ab: mit Testkontakten, Testkäufen und einer Notfallkarte mit fertigen Antworten für Ihre Kundinnen.');
-  assert.ok(Object.values(byFile).every((h) => !h.includes('Cart Close')));
-  assert.match(en.faq.items.find((x) => x.q === 'Are you available on launch day?').a, /On request, I am available on launch day in an agreed time window[\s\S]*you know the price beforehand/);
-  assert.match(byFile['launch-technik/index.html'], /<strong>Launch-Tag:<\/strong> <span>Auf Wunsch bin ich am Launch-Tag in einem vereinbarten Zeitfenster erreichbar\.[^<]*bis 15 Uhr am nächsten Werktag\./);
+test('4. launch day (v10.1): one section «Den Launch-Tag reservieren» on /launch-technik/ with the example of two windows and the emergency card, the price known before, no hourly rate', () => {
+  for (const [f, t, bits] of [['launch-technik/index.html', de, ['Zum Beispiel zwei Stunden ab Verkaufsstart und die letzten zwei Stunden vor Verkaufsende.', 'eine Notfallkarte mit fertigen Antworten', 'Den Preis für das Zeitfenster kennen Sie vorher.', 'Wie lange eine Reparatur dauert, kann ich nicht versprechen.']], ['en/course-launch-tech/index.html', en, ['two hours from the start of sales', 'an emergency card with ready-made answers', 'You know the price of the slot in advance.']]]) {
+    const h = byFile[f];
+    const d = h.slice(h.indexOf('id="launch-tag"'), h.indexOf('</section>', h.indexOf('id="launch-tag"')));
+    for (const b of bits) assert.ok(d.includes(b), `${f}: ${b}`);
+    assert.equal((d.match(/<li class="day__step card">/g) || []).length, t.v10.day.steps.length);
+    assert.ok(d.includes('?paket=quick#svc-form'), f);
+  }
+  assert.ok(Object.values(byFile).every((h) => !/Cart Close|nach Aufwand|by effort|24\/7/.test(h)));
 });
 
 test('5. contact form: «Wie sind Sie auf mich aufmerksam geworden?», hidden quelle, the inline script, no storage', () => {
@@ -102,34 +102,34 @@ test('6. one positioning line: hero, meta and OG description for everyone who ru
     assert.ok(t.v9.hero.lead.endsWith(does), `${t.lang}: the first screen says the same`);
     for (const x of ['name="description"', 'property="og:description"']) assert.ok(h.includes(`<meta ${x} content="${attr(t.meta.description)}">`), `${t.lang}: ${x}`);
   }
-  assert.equal(de.s6.pricing.cards.check.line, 'Ich teste Ihren Launch wie eine Käuferin, bevor er live geht.');
+  assert.equal(de.s6.pricing.cards.check.line, 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.');
   assert.ok(deHome.slice(deHome.indexOf('<footer')).replace(/<[^>]+>/g, '').includes('Logik, Lösung, Live'), 'the brand slogan stays (footer)');
 });
 
 test('7. launch facts on /launch-technik/ after the package, «krank» FAQ, no hourly rate anywhere (Stage P)', () => {
   for (const [file, labels, when] of [
-    ['launch-technik/index.html', ['Enthalten', 'Nicht enthalten', 'Zeitplan', 'Zahlung', 'Launch-Tag'], 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
-    ['en/course-launch-tech/index.html', ['Included', 'Not included', 'Timing', 'Payment', 'Launch day'], 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
+    ['launch-technik/index.html', ['Enthalten', 'Nicht enthalten', 'Zeitplan', 'Zahlung'], 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
+    ['en/course-launch-tech/index.html', ['Included', 'Not included', 'Timing', 'Payment'], 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
   ]) {
     const h = byFile[file];
     const box = h.slice(h.indexOf('<aside class="svc-explain svc-facts"'), h.indexOf('</aside>', h.indexOf('<aside class="svc-explain svc-facts"')));
-    assert.ok(h.indexOf('class="svc-pkgs"') > 0 && h.indexOf('class="svc-pkgs"') < h.indexOf('<aside class="svc-explain svc-facts"'), 'right after the package');
+    assert.ok(h.indexOf('class="svs svs--full"') > 0 && h.indexOf('class="svs svs--full"') < h.indexOf('<aside class="svc-explain svc-facts"'), 'right after the services');
     assert.ok(!section(h, 'problem').includes('svc-explain'), 'not in the problem block any more');
     let at = 0;
     for (const l of labels) { const i = box.indexOf(`<strong>${l}:</strong>`); assert.ok(i > at, l); at = i; }
     assert.ok(box.includes(when));
   }
   const d = byFile['launch-technik/index.html'];
-  assert.match(d, /Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Tools\./);
+  assert.match(d, /Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Programme\./);
   assert.match(d, /50 % bei Auftrag, 50 % nach dem Livegang\. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen\./);
-  assert.match(d, /Tests mit Testkontakten bis in den Kurs, schriftliche Dokumentation und Übergabe\./); // v8 Phase 2: launch-day window sits only under «Launch-Tag» (no contradiction)
+  assert.match(d, /Tests mit Testadressen bis in den Kurs, schriftliche Anleitung und Übergabe\./); // v8 Phase 2: launch-day window sits only under «Launch-Tag» (no contradiction)
   // R4 (December release): «Und wenn Sie ausfallen?».
   for (const [t, q, x] of [[de, 'Und wenn Sie ausfallen?', 'Alles, was ich einrichte, ist ab dem ersten Tag in Ihrem Konto dokumentiert. Damit kann auch jemand anderer weiterarbeiten.'], [en, 'And if you are unavailable?', 'Everything I set up is documented in your account from the first day. Someone else can carry on with it too.']]) {
-    assert.equal(t.faq.items.find((y) => y.q === q)?.a, x);
+    assert.equal(t.services.pages.find((p) => p.key === 'launch').faq.find(([y]) => y === q)?.[1], x);
   }
   assert.ok(d.includes('Und wenn Sie ausfallen?') && byFile['en/course-launch-tech/index.html'].includes('And if you are unavailable?') && !d.includes('krank'));
   for (const h of Object.values(byFile)) assert.ok(!/ab 5 Stunden|from 5 hours|45\s?€|€\s?45/i.test(h));
-  assert.equal(de.s6.pricing.ongoing, 'Begleitung für Bestandskund:innen auf Anfrage.');
+  assert.equal(de.s6.pricing.ongoing, 'Begleitung nach dem Projekt auf Anfrage.');
   assert.equal(en.s6.pricing.ongoing, 'Ongoing support for existing clients on request.');
-  assert.ok(d.includes('Begleitung für Bestandskund:innen</option>') && byFile['en/course-launch-tech/index.html'].includes('Ongoing support for existing clients</option>'), 'v9: still a choice in the form');
+  assert.ok(d.includes('Begleitung nach dem Projekt</option>') && byFile['en/course-launch-tech/index.html'].includes('Ongoing support for existing clients</option>'), 'v9: still a choice in the form');
 });

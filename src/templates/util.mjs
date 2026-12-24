@@ -26,6 +26,9 @@ export const keepHyphenated = (s) => esc(s).replace(/(\S+-\S+)/g, '<span class="
 // Escaped text with one *accent* turned into the italic serif <em> (Stage 2 headings).
 export const accent = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em class="accent">$1</em>');
 
+// Running text where short hyphenated words («E-Mail», «Danke-Seite») never break at their hyphen (v10.1).
+export const prose = (s) => esc(s).replace(/(?<![\p{L}-])\p{L}{1,9}-\p{L}{1,9}(?![\p{L}-])/gu, '<span class="nowrap">$&</span>');
+
 // Big headlines: accent plus hyphenated words that never break at their hyphen.
 export const headline = (s) => accent(s).replace(/(^|\s)([^\s<>*]+-[^\s<>*]+)/g, '$1<span class="nowrap">$2</span>');
 
@@ -45,7 +48,7 @@ export function note(config, key, lang, now = new Date()) {
   return n && (!n.from || n.from <= day) && day <= n.until ? n[lang] || '' : '';
 }
 
-// v8.2: the holiday line (it follows every «innerhalb von zwei Werktagen»). .hol hides itself once the holidays
+// v8.2: the holiday line (it follows every «innerhalb von 48 Stunden»). .hol hides itself once the holidays
 // are over (html.no-hol, set in the head), also on a page that was built before.
 export const holiday = (config, lang, now) => { const h = note(config, 'holiday', lang, now); return h ? ` <span class="hol">${esc(h.replace(/(\d\.?) (?=[A-Z])/g, '$1\u00a0'))}</span>` : ''; };
 export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
@@ -55,10 +58,10 @@ export const holidayScript = (config, now) => note(config, 'holiday', 'de', now)
 export const telHref = (config) => `tel:${config.phone.replace(/[^+\d]/g, '')}`;
 export const phoneLine = (t, config) => {
   const late = note(config, 'holiday', t.lang) && config.notes.holiday.phone[t.lang];
-  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a>, <span class="tel__h">${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}</span></li>`;
+  return `<li class="tel">${esc(t.contact.phone.label)}: <a href="${telHref(config)}">${esc(config.phone)}</a><span class="sr-only">,</span> <span class="tel__h">${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}</span></li>`;
 };
-// When a package can start, next to its price (Quick-Fix).
-export const when = (config, it) => esc(it.when);
-
-// 23.12.2026: one line above every form instead of dates per package. No promised start dates on the site.
-export const dates = (t) => `<p class="contact__when">${esc(t.contact.when)}</p>`;
+// v10.1: the hours inside a sentence («Rufen Sie an, …»), with the same holiday note as the phone line.
+export const hoursText = (t, config) => {
+  const late = note(config, 'holiday', t.lang) && config.notes.holiday.phone[t.lang];
+  return `${esc(t.contact.phone.hours)}${late ? `<span class="hol">, <span class="nowrap">${esc(late)}</span></span>` : ''}`;
+};

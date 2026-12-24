@@ -4,12 +4,12 @@
 // Stage 6: «Text kopieren» copies the brief (when the clipboard is not available, the text appears in
 // a read-only field). The Graz time ticks each minute.
 // Kontaktformular 30.10.2026: «Anfrage senden» posts the brief, name, e-mail, optional text and
-// consent as JSON to the Make scenario (form data-endpoint), with keepalive and a 10 s timeout. On
+// consent as JSON to the Make scenario (address in data-z, see target), with keepalive and a 10 s timeout. On
 // success the form gives way to a panel with Live; on failure the form stays filled and the mailto
 // actions appear. No cookies, no other request.
 // Stage 6f (4.11.2026): the same form closes the service pages. window.__cfReady tells the inline
-// onsubmit guard that JS handles the form (before that a click does nothing; without JS the form posts
-// natively with nojs=1, which this file removes). ?paket=<id> preselects «Mir geht es um» and brings
+// onsubmit guard that JS handles the form (before that a click does nothing; without JS the page shows
+// e-mail and phone instead). ?paket=<id> preselects «Mir geht es um» and brings
 // the form into view with the focus on the name. «Wann passt es Ihnen?» goes as termin; the package
 // goes as the first line of text. On an invalid submit an error summary links to the fields.
 // Stage 6h: «Wie sind Sie auf mich aufmerksam geworden?» goes as gefunden, the ?quelle= code (set by
@@ -22,9 +22,9 @@ export function init() {
   const f = document.querySelector('.contact__form');
   const section = f?.closest('section');
   if (!section) return;
-  f.querySelector('input[name="nojs"]')?.remove();
   f.noValidate = true;
   builder(section);
+  running(section);
   form(section);
   forPackage(section);
   preselect(section);
@@ -49,6 +49,14 @@ function preselect(section) {
   // v8.1: to the heading, just below the header (the form starts right under it).
   (section.querySelector('#svc-form') || section).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   section.querySelector('#cf-name').focus({ preventScroll: true });
+}
+
+// v10.1: «Start: läuft gerade» shows the note to call as well (the form is answered within 48 hours, too slow for that).
+function running(section) {
+  const note = section.querySelector('.contact__running');
+  const start = section.querySelector('#brief-start');
+  if (!note || !start) return;
+  start.addEventListener('change', () => { note.hidden = start.value !== note.dataset.running; });
 }
 
 // v8.2: after «Anfragen» on a package the form says what is asked («Ihre Anfrage: …»); it
@@ -148,7 +156,7 @@ function builder(section) {
 function form(section) {
   const f = section.querySelector('.contact__form');
   const done = section.querySelector('.contact__done');
-  if (!f || !done || !f.dataset.endpoint) return;
+  if (!f || !done || !f.dataset.z) return;
   const send = f.querySelector('.contact__send');
   const alt = f.querySelector('.contact__alt');
   const failed = f.querySelector('.contact__failed');
@@ -238,7 +246,7 @@ function form(section) {
     send.disabled = true;
     send.textContent = f.dataset.sending;
     f.setAttribute('aria-busy', 'true');
-    const ok = await post(f.dataset.endpoint, payload);
+    const ok = await post(target(f), payload);
     f.removeAttribute('aria-busy');
     send.disabled = false;
     send.textContent = label;
@@ -255,6 +263,9 @@ function form(section) {
     }
   });
 }
+
+// The address is not in the HTML as such, so bots that only read pages find nothing to post to.
+const target = (f) => [...atob(f.dataset.z)].reverse().join('');
 
 // One POST with keepalive; a browser that refuses keepalive for this request gets it once without.
 async function post(url, payload) {

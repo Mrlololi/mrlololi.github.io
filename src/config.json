@@ -38,7 +38,7 @@
   "google_dpf_checked": "2026-10-21: dataprivacyframework.gov/participant/5780 Google LLC: EU-U.S. DPF Active, next due 09/13/2027",
   "notes": {
     "holiday": {
-      "about": "v8.2: shown next to every «innerhalb von zwei Werktagen» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «phone»: behind the phone hours, hidden the same way.",
+      "about": "v8.2: shown next to every «innerhalb von 48 Stunden» on builds from 15.12 to 03.01; a page built then hides it by itself after «until» (html.no-hol, layout.mjs). «phone»: behind the phone hours, hidden the same way.",
       "from": "2026-12-15",
       "until": "2027-01-03",
       "de": "Anfragen vom 21. Dezember bis 3. Januar beantworte ich ab 4. Januar.",

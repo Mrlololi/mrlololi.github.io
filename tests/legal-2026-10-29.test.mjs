@@ -27,10 +27,16 @@ test('phone directly under the e-mail on both legal pages, as a tel: link', () =
 // stands in every contact block too, always as the same link; the hours and the structured data: tests/v10.test.mjs.
 test('phone: in the Impressum and in the contact blocks, the same link everywhere, never as plain text', () => {
   for (const { file, html: h } of all) {
-    const links = h.match(/<a [^>]*href="tel:[^>]*>[^<]*<\/a>/g) || [];
-    assert.equal(links.length, LEGAL.includes(file) || h.includes('id="contact-form"') ? 1 : 0, file);
+    // v10.1: once more in the hidden note of the form («läuft gerade»), in the first answer of the home page and beside Quick-Fix
+    // (with the number, so it can be read on a computer too). 24.12.2026: once more in the line for browsers without JavaScript.
+    const page = h.replace(/<script[\s\S]*?<\/script>/g, '');
+    const links = (page.match(/<a (?:class="tel__n" )?href="tel:[^>]*>[^<]*<\/a>/g) || []).map((a) => a.replace('class="tel__n" ', ''));
+    const faq = h.includes('class="faq10"') ? 1 : 0;
+    const quick = h.includes('id="pkg-quick"') ? 1 : 0;
+    assert.equal(links.length, h.includes('id="contact-form"') ? 3 + faq : LEGAL.includes(file) ? 1 : 0, file);
+    assert.equal((h.match(/<a class="text-link sv__call" href="tel:\+4367763461404">/g) || []).length, quick, file);
     for (const a of links) assert.equal(a, '<a href="tel:+4367763461404">+43 677 634 614 04</a>', file);
-    assert.equal((h.match(/677 634/g) || []).length, links.length, file);
+    assert.equal((page.match(/677 634/g) || []).length, links.length + quick, file);
   }
 });
 
@@ -46,10 +52,11 @@ test('Offenlegung gemäß § 25 MedienG: owner unchanged, business and editorial
 });
 
 test('tax line: short on home, the reverse charge in the fine print of the service pages and in the Impressum (Iva 16.12.2026)', () => {
-  const RC = /Bei Unternehmen mit gültiger UID in einem anderen EU-Mitgliedstaat geht die Steuerschuld auf den Leistungsempfänger über \(Reverse Charge\)\./;
-  assert.match(html('index.html'), /Kleinunternehmer gemäß § 6 Abs\. 1 Z 27 UStG, keine Umsatzsteuer\./);
+  const RC = /Sitzt Ihr Unternehmen in einem anderen EU-Land, führen Sie die Umsatzsteuer dort selbst ab \(Reverse Charge\)\./;
+  assert.match(html('index.html'), /Keine Umsatzsteuer, weil ich Kleinunternehmer bin \(§ 6 Abs\. 1 Z 27 UStG\)\./);
   assert.doesNotMatch(html('index.html'), RC);
-  for (const f of ['impressum', 'launch-technik', 'activecampaign-einrichten', 'e-mails-landen-im-spam', 'ki-antwortentwuerfe', 'website-one-pager']) assert.match(html(`${f}/index.html`), RC, f);
+  assert.match(html('impressum/index.html'), /geht die Steuerschuld auf den Leistungsempfänger über \(Reverse Charge\)\./);
+  for (const f of ['launch-technik', 'activecampaign-einrichten', 'e-mails-landen-im-spam', 'ki-antwortentwuerfe', 'website-one-pager']) assert.match(html(`${f}/index.html`), RC, f);
 });
 
 test('legal date 29.10.2026 and sitemap lastmod for Impressum and legal notice', () => {

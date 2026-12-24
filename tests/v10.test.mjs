@@ -42,7 +42,9 @@ test('phone: the structured data say the same number and the same hours as the p
 
 test('one crediting rule (16.12.2026) on every page, no old one left; no «running meter»', () => {
   for (const [f, h] of Object.entries(by)) assert.ok(!/bei Auftrag angerechnet|Bei Auftrag eines|innerhalb von 30 Tagen nach|within 30 days|15\. März|laufende Uhr|meter running/.test(h), f);
-  assert.ok(by['musterbericht/technik-check/index.html'].includes('Voll angerechnet, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen.'));
+  // v10.1: credited up to the price of the new order, never «voll».
+  for (const [f, h] of Object.entries(by)) assert.ok(!/[Vv]oll angerechnet|rechne ich voll an|[Cc]redited in full|in full if you book/.test(h), f);
+  assert.ok(by['musterbericht/technik-check/index.html'].includes('Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'));
 });
 
 test('headings: widths in em, never in ch (the «0» of the fallback is narrower, so the box jumped when the font came)', () => {
@@ -50,7 +52,7 @@ test('headings: widths in em, never in ch (the «0» of the fallback is narrower
 });
 
 test('EN says what DE says: working day, someone else, first the mail and then the draft', () => {
-  assert.ok(by['launch-technik/index.html'].includes('bis 15 Uhr am nächsten Werktag') && by['en/course-launch-tech/index.html'].includes('by 3 pm the next working day'));
+  assert.ok(by['launch-technik/index.html'].includes('Außerhalb des Zeitfensters antworte ich in der Regel am nächsten Werktag.') && by['en/course-launch-tech/index.html'].includes('Outside the slot I usually reply on the next working day.'));
   assert.ok(by['en/course-launch-tech/index.html'].includes('Someone else can carry on with it too.'));
   assert.ok(by['ki-antwortentwuerfe/index.html'].includes('Zuerst die Kundenmail, dann der Entwurf.') && by['en/ai-reply-drafts/index.html'].includes('First the customer email, then the draft.'));
 });
