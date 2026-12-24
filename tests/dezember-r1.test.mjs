@@ -35,11 +35,13 @@ test('2. contradictions: launch day reachability (no hourly rate), no 20-minute 
   // v10.1: the launch day is a section of its own; its price is known before, no word of hours or effort.
   assert.ok(l.includes('id="launch-tag"') && l.includes('Den Preis für das Zeitfenster kennen Sie vorher.') && !/nach Aufwand/.test(l));
   for (const [f, h] of Object.entries(by)) assert.ok(!h.includes('20-Minuten-Gespräch'), `${f}: 30 minutes everywhere`);
-  assert.equal(text(by['index.html']).split('Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen').length - 1, 1, 'once, in the Launch-Generalprobe offer');
+  // v10.2 (24.12.2026): one short line in the offer on home, inside the same rule (a setup always costs more, so no «höchstens»).
+  assert.equal(text(by['index.html']).split('Angerechnet, wenn Sie vor dem Launch ein Launch-Setup buchen.').length - 1, 1, 'once, in the Launch-Generalprobe offer');
+  assert.equal((text(by['index.html']).match(/[Aa]ngerechnet|rechne ich an/g) || []).length, 1);
   // One rule, not two: wherever crediting is explained, the condition is the same.
   assert.equal(de.s4.starter.checkCredit, 'Den Betrag der Generalprobe rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.');
   assert.equal(de.s4.starter.creditShort, 'Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.');
-  assert.equal(de.v10.services.check.small, de.s4.starter.creditShort, 'the same words on home');
+  assert.equal(de.v10.services.check.small, de.s4.starter.creditShort, 'the same words on /launch-technik/');
   for (const f of ['launch-technik/index.html', 'activecampaign-einrichten/index.html', 'musterbericht/technik-check/index.html']) assert.ok(text(by[f]).replace(/\u00a0/g, ' ').replace(/ +/g, ' ').includes('wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'), f);
   assert.ok(!all.includes('Auf Empfehlung einer Kundin: Der Technik-Check'), 'no separate referral line anywhere');
   assert.equal(de.s4.starter.checkReferral, undefined);
@@ -52,7 +54,7 @@ test('3. no promised start dates or deadlines: the hints of every form ask for t
     for (const [f, h] of Object.entries(by)) {
       if (!h.includes(`<html lang="${t.lang}">`)) continue;
       assert.ok(!h.includes('contact__when"'), f);
-      assert.equal((h.match(/<div class="field__hint" id="cf-text-hint">/g) || []).length, h.includes('id="contact-form"') ? 1 : 0, f);
+      assert.equal((h.match(/<div class="field__hint" id="cf-text-hint">/g) || []).length, h.includes('id="contact-form"') && !/^(en\/)?index\.html$/.test(f) ? 1 : 0, f); // v10.2: the short form of home has none
     }
   }
   assert.ok(de.s4.contact.form.hints[0].includes('wann ist der Launch oder Kurs?') && en.s4.contact.form.hints[0].includes('when is the launch or class?'));
@@ -71,12 +73,15 @@ test('3. no promised start dates or deadlines: the hints of every form ask for t
 
 test('4. tax and B2B line under the prices (DE, EN), no «Endpreise» beside «ab»; 6. Quick-Fix without an amount', () => {
   // v10.1 (v101/pravo.md): the exact price in writing, the reason for no VAT, businesses only.
-  assert.ok(by['index.html'].includes('<p>Den genauen Preis bekommen Sie schriftlich, bevor ich anfange. Keine Umsatzsteuer, weil ich Kleinunternehmer bin (§ 6 Abs. 1 Z 27 UStG). Für Unternehmen und Selbstständige.</p>'));
-  assert.match(by['en/index.html'], /<p>You get the exact price in writing before I start\.[^<]*For businesses and the self-employed\.<\/p>/);
+  // v10.2 (Iva 24.12.2026): on home one line; the full words stay on the service pages.
+  assert.ok(by['index.html'].includes('<p class="fine entries__fine">Keine Umsatzsteuer (Kleinunternehmer). Für Unternehmen und Selbstständige.</p>'));
+  assert.ok(by['en/index.html'].includes('<p class="fine entries__fine">No VAT (small business). For businesses and the self-employed.</p>'));
+  assert.ok(by['launch-technik/index.html'].includes('<p>Den genauen Preis bekommen Sie schriftlich, bevor ich anfange. Keine Umsatzsteuer, weil ich Kleinunternehmer bin (§ 6 Abs. 1 Z 27 UStG). Für Unternehmen und Selbstständige.'));
+  assert.match(by['en/course-launch-tech/index.html'], /<p>You get the exact price in writing before I start\.[^<]*For businesses and the self-employed\./);
   for (const [f, h] of Object.entries(by)) assert.ok(!/Endpreis|Prices are final/.test(h), f);
   const h = by['index.html'];
-  const q = text(h.slice(h.indexOf('id="pkg-quick"'), h.indexOf('</li>\n</ul>', h.indexOf('id="pkg-quick"'))));
-  assert.ok(q.includes('Ich helfe, wenn etwas hakt') && q.includes('Den Preis nenne ich Ihnen, bevor ich anfange.'));
+  const q = text(h.slice(h.indexOf('id="pkg-quick"'), h.indexOf('</article>', h.indexOf('id="pkg-quick"'))));
+  assert.ok(q.includes('Preis vorab') && q.includes('Ein klar umrissener Fehler: behoben, getestet und dokumentiert.'));
   assert.ok(!/€|Woche einplanen|24\/7|Notfall|SOS/.test(q), q);
 });
 

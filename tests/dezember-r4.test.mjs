@@ -26,7 +26,7 @@ test('required are only name, e-mail and one sentence; everything else folds int
     for (const id of ['brief-what', 'brief-via', 'brief-issue', 'brief-start', 'cf-paket', 'cf-termin', 'cf-gefunden']) assert.ok(more.includes(`id="${id}"`), `${f} ${id}`);
   }
   // 23.12.2026: the pages about spam, KI, courses and small websites ask their own question, with the same field.
-  for (const [f, ask] of [['index.html', de.s4.contact.form.text], ['launch-technik/index.html', de.s4.contact.form.text], ...de.services.pages.filter((p) => p.formText).map((p) => [`${p.path.slice(1)}index.html`, p.formText])]) assert.ok(form(f).includes(`<label for="cf-text">${ask}</label>`), f);
+  for (const [f, ask] of [['index.html', de.v9.contact.ask], ['launch-technik/index.html', de.s4.contact.form.text], ...de.services.pages.filter((p) => p.formText).map((p) => [`${p.path.slice(1)}index.html`, p.formText])]) assert.ok(form(f).includes(`<label for="cf-text">${ask}</label>`), f);
   assert.deepEqual(de.services.pages.filter((p) => p.formText).map((p) => p.key), ['spam', 'ki', 'kurse', 'website']);
   // Design v7 Stage 4 (UX-07): the preview sits cleanly inside «Mehr Details (freiwillig)».
   assert.ok(form('index.html').includes('<div class="brief__preview">\n<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an</p>'));
@@ -49,7 +49,7 @@ test('the new options, each with its own sentence (DE and EN)', () => {
 test('the consent box became one honest information line under submit; the key goes on for the Make scenario; the Datenschutz text matches (v8 Phase 3)', () => {
   const c = form('index.html');
   assert.ok(!c.includes('type="checkbox"'));
-  assert.ok(c.includes('<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der <a class="contact__privacy" href="/datenschutz/#form">Datenschutzerklärung</a>.</p>'));
+  assert.ok(c.includes('<p class="contact__info small">Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der <a class="contact__privacy" href="/datenschutz/#form">Datenschutzerklärung</a>.</p>'));
   assert.ok(c.includes('<input type="hidden" name="consent" value="true">'));
   assert.ok(js.includes('consent: true,'));
   const p = by['datenschutz/index.html'];

@@ -506,7 +506,7 @@ html:not(.js) .mascot-btn { display: none; }
 .step { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-4); align-items: start; background: none; border: 0; padding: 0; }
 .step__n {
   position: relative; z-index: 1; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin-bottom: var(--space-2);
-  border-radius: var(--radius-pill); background: var(--pink);
+  border-radius: 14px; background: var(--pink); border: 2px solid var(--ink);
   font-family: var(--font-display); font-weight: 750; font-size: 1.25rem; line-height: 1; transition: background-color 0.35s ease;
 }
 .step:nth-child(2) .step__n { background: var(--blue); }

@@ -1,34 +1,20 @@
-/* v10.1 (Iva 23.12.2026): the services in the order of a launch and the launch as a line of days. Inlined on the home pages and
-   on /launch-technik/ and its English twin (src/build.mjs). Tokens only. Markup: src/templates/launch.mjs. */
+/* v10.1 (Iva 23.12.2026): the services in the order of a launch and the launch as a line of days. Inlined on /launch-technik/ and
+   its English twin (src/build.mjs). Tokens only. Markup: src/templates/launch.mjs. The rules of the v10.1 home page, which
+   showed the same cards: src/_alt/v10-1/launch.css. */
 
 /* ---------- The service cards ---------- */
-.jumps { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-bottom: var(--space-5); }
 .sv p, .sv li, .sv dd { text-wrap: pretty; }
-.svs__title { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; line-height: 1.2; }
-.svs__head { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
 .svs { position: relative; }
 .svs__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-/* Home (Iva 24.12.2026, picture 3): two groups, each under its own words. Before the launch two cards close together, each with
-   its red edge; the help during the launch stands apart with the blue one. No sheet behind them, no line across. */
-.svs:not(.svs--full) { --near: var(--space-4); display: grid; gap: var(--space-6); }
-.svs__group { --c: var(--pink-ink); display: grid; grid-template-columns: minmax(0, 1fr); }
-.svs__group--during { --c: var(--blue-ink); }
-.svs__label { justify-self: start; padding-bottom: var(--space-3); font-weight: 700; color: var(--c); }
-.svs__group > .svs__list { gap: var(--near); }
-.svs__group--before .sv { --c: var(--pink-ink); }
 .sv { --c: var(--pink-ink); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--c); overflow-wrap: anywhere; scroll-margin-top: calc(var(--head-b) + var(--space-5)); }
 .sv--check { --c: var(--lav-ink); }
 .sv--quick { --c: var(--blue-ink); }
-.sv--kurse, .sv--website { --c: var(--peach-ink); }
 .sv:target { outline: 3px solid var(--ink); outline-offset: 3px; }
 .sv__head { display: grid; gap: var(--space-1); align-content: start; }
 .sv__time, .sv__name { justify-self: start; }
-.sv__head:has(.sv__mascot) .sv__time { max-width: calc(100% - 3.75rem); }
 .sv__time { font-weight: 700; color: var(--c); }
 .sv__name { font-size: var(--step-2); line-height: 1.15; }
 .sv__line2 { font-weight: 700; }
-.sv__mascot { position: absolute; top: 0.25rem; right: var(--space-4); }
-.sv__mascot .mascot { display: block; width: 3.5rem; height: 3.75rem; overflow: visible; }
 .sv__cost { display: grid; gap: var(--space-1); align-content: start; }
 .sv__price { font-family: var(--font-display); font-size: 1.625rem; font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
 .sv__sub { font-size: var(--step--1); line-height: 1.4; color: var(--ink-soft); }
@@ -39,11 +25,9 @@
 .sv__list { display: grid; gap: var(--space-2); }
 .sv__list li { position: relative; padding-left: 1.25rem; line-height: 1.45; }
 .sv__list li::before { content: ""; position: absolute; left: 0.125rem; top: 0.5em; width: 0.5rem; height: 0.5rem; border-radius: var(--radius-pill); background: var(--c); }
-.sv__body { display: contents; }
 .sv__extra { display: grid; gap: var(--space-4); align-content: start; }
 .sv__gets { line-height: 1.5; }
 .sv__gets .sv__k { display: block; }
-.svt { display: none; }
 .sv__fold > summary { list-style: none; }
 .sv__fold > summary::-webkit-details-marker { display: none; }
 .sv__ways { display: grid; gap: var(--space-3); }
@@ -70,58 +54,16 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 .sv__facts { display: grid; gap: var(--space-3); align-content: start; }
 .sv__facts dt { font-weight: 700; }
 .sv__facts dd { margin: 0; color: var(--ink-soft); line-height: 1.5; }
-.svs__else { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin-top: var(--space-5); }
-.svs__fine { margin-top: var(--space-2); }
 .pv { display: block; width: 100%; height: auto; border-radius: var(--radius-field); background: var(--lav-tint); font-family: var(--font-body); }
 
-/* The red and the blue line: along the top of the cards and over the gaps. */
 @media (max-width: 767.98px) {
   .sv__fold { border-bottom: 1px solid var(--line); }
   .sv__fold[open] { padding-bottom: var(--space-3); }
-  .sv:has(> .sv__fold, > .sv__body > .sv__fold) .sv__result { padding-bottom: 0; border: 0; }
   .sv__fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--target); border-top: 1px solid var(--line); cursor: pointer; }
   .sv__fold > summary::after { content: "+"; color: var(--lav-ink); font-size: 1.5em; line-height: 1; }
   .sv__fold[open] > summary::after { content: "\2212"; }
 }
 @media (min-width: 768px) { .js .sv__fold > summary { pointer-events: none; } .js .sv__sub--m { display: none; } }
-@media (max-width: 599.98px) { .sv { padding: var(--space-5) var(--space-4); } .jumps { display: grid; } .jumps li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); } }
-/* Tablets: one card per row, the text in two halves. */
-@media (min-width: 768px) and (max-width: 1099.98px) {
-  .svs:not(.svs--full) .sv { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto; column-gap: var(--space-6); padding: var(--space-6); }
-  .svs:not(.svs--full) :is(.sv__head, .sv__cost, .sv__result, .sv__actions, .sv__small) { grid-column: 1; }
-  .svs:not(.svs--full) .sv__result { align-self: start; padding: 0; border: 0; }
-  .svs:not(.svs--full) .sv__actions { align-self: start; }
-  .svs:not(.svs--full) .sv__does { grid-area: 1 / 2 / 4; }
-  .svs:not(.svs--full) .sv__extra { grid-area: 4 / 2 / 6; }
-}
-/* The two cards for courses on site: side by side from tablets on, their rows line up. */
-@media (min-width: 768px) {
-  .svs__list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
-  .svs__list--two .sv { grid-row: span 6; grid-template-rows: subgrid; }
-}
-@media (min-width: 1100px) {
-  /* Three cards of the same width: two in the red group, one in the blue one. Rows line up over both groups (subgrid). */
-  .svs:not(.svs--full) { --gap: 2.5rem; --near: var(--space-3); grid-template-columns: calc((100% - var(--gap) - var(--near)) / 3 * 2 + var(--near)) minmax(0, 1fr); grid-template-rows: auto repeat(6, auto); gap: 0 var(--gap); }
-  .svs__group { grid-row: span 7; grid-template-rows: subgrid; }
-  .svs__group > .svs__list { grid-row: span 6; grid-template-rows: subgrid; }
-  .svs__group--before > .svs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .svs:not(.svs--full) .sv { grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--space-4); padding: var(--space-5); }
-  .svs:not(.svs--full) :is(.sv__actions), .svs__list--two .sv__actions { flex-direction: column; align-items: flex-start; align-self: start; }
-  /* No empty stretch: list and extra form one part, the list of tools and the sample report take the height that is left. */
-  .sv__body { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-5); }
-  .svs:not(.svs--full) :is(.sv--launch, .sv--check) .sv__extra { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
-  .svs:not(.svs--full) .sv--quick .sv__extra { align-content: stretch; }
-  .svs:not(.svs--full) .sv--quick .sv__list { gap: var(--space-3); } /* takes part of the height, so the two boxes below stay full */
-  .svs:not(.svs--full) .sv__mascot { top: -0.5rem; } /* looks over the edge of the card, clear of «Launch-Generalprobe» up to 1599 px (24.12.2026) */
-  .svs:not(.svs--full) .sv__report { grid-template: minmax(8rem, 1fr) auto / minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-3); }
-  .svs:not(.svs--full) .sv__report .pv { height: 0; min-height: 100%; }
-  .svs:not(.svs--full) .sv__report-t { padding-inline: var(--space-2); }
-  .svt { display: grid; align-content: center; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-field); background: var(--pink-tint, var(--sec-paper)); }
-  .svt dl { display: grid; gap: var(--space-1); margin: 0; }
-  .svt dl > div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: var(--space-2); font-size: var(--step--1); line-height: 1.4; }
-  .svt dt { color: var(--ink-soft); }
-  .svt dd { margin: 0; font-weight: 700; }
-}
 
 /* ---------- /launch-technik/: one service per row, three columns ---------- */
 .svs--full .sv { gap: var(--space-4) var(--space-6); padding: var(--space-6); }
@@ -134,7 +76,7 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 @media (min-width: 960px) { .svs--full .sv { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sv__more { grid-column: auto; } }
 
 /* ---------- The launch as a line of days ---------- */
-.launchline .lead, #svc-line + .svc-text { text-wrap: balance; }
+#svc-line + .svc-text { text-wrap: balance; }
 .ll { padding: var(--space-5); background: var(--card); }
 .ll__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-5); font-size: var(--step--1); color: var(--ink-soft); }
 .ll__legend > span, .ll__risk, .ll__test { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); align-items: start; }
@@ -157,15 +99,6 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
 .ll__risk { margin-top: var(--space-2); font-weight: 700; line-height: 1.4; }
 .ll__test { line-height: 1.4; }
 .ll__tools { font-size: var(--step--1); line-height: 1.45; color: var(--ink-soft); }
-/* Home on phones: two stops, then the button; the line runs out towards it. Printed, all six are there. */
-.ll__all { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--target); margin-top: var(--space-2); padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 700 var(--step-0)/1.4 var(--font-body); text-align: left; }
-.ll__all[hidden] { display: none; }
-.ll__all::after { content: "+"; color: var(--lav-ink); font-size: 1.5em; line-height: 1; }
-@media screen and (max-width: 767.98px) {
-  .ll--short { padding-bottom: var(--space-3); }
-  .ll--short .ll__stop:nth-child(n+3) { display: none; }
-  .ll--short .ll__stop:nth-child(2)::before { bottom: 0; background: linear-gradient(var(--l), transparent); }
-}
 @media (min-width: 1100px) {
   .ll { padding: var(--space-6) var(--space-5) var(--space-5); }
   .ll__list { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
@@ -178,32 +111,6 @@ a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
   .ll__tools { padding-top: var(--space-3); border-top: 1px solid var(--line); }
   .ll__tools strong { display: block; }
 }
-
-.ll__more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-5); margin-top: var(--space-3); }
-/* KI: a few sentences and the link to the proof. No picture (Iva 23.12.2026: drawn buttons look like something to press). */
-.kib { display: grid; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); padding: var(--space-5); background: var(--card); }
-.kib__title { font-size: var(--step-2); }
-.kib__text { display: grid; gap: var(--space-2); max-width: 46rem; }
-@media (min-width: 768px) { .kib { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); align-items: baseline; } }
-
-/* Courses on site: the picture on the left, the two services beside it. */
-.vorort__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-.vorort__side { display: grid; gap: var(--space-4); align-content: start; }
-.vorort__foot { display: grid; gap: var(--space-3); align-content: start; }
-.vorort__side .tk9 { margin-top: var(--space-2); }
-@media (max-width: 767.98px) { .vorort__side .tk9 { display: none; } } /* phones: straight to the two services; the sample booking is one tap away in the card */
-@media (min-width: 1100px) {
-  .vorort__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); grid-template-rows: auto 1fr; column-gap: var(--space-7); }
-  .vorort__main { grid-area: 1 / 2 / 3; }
-}
-.tk9 { display: grid; gap: var(--space-4); align-content: center; max-width: 30rem; padding: var(--space-5) var(--space-4) var(--space-3); border-radius: var(--radius-card); background: var(--card); }
-.tk9__card { position: relative; display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-5); border-radius: 14px; background: var(--peach); color: var(--ink);
-  -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
-.tk9__name { font: 750 var(--step-1)/1.15 var(--font-display); }
-.tk9__left { font-weight: 700; color: var(--peach-ink); }
-.tk9__steps { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-weight: 700; }
-.tk9__step { display: inline-flex; align-items: center; gap: var(--space-2); }
-.tk9__step .tick { flex: none; width: 1.35rem; height: 1.35rem; }
 
 /* ---------- /launch-technik/: the launch day as a booking ---------- */
 .day { display: grid; gap: var(--space-3); }

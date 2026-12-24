@@ -58,16 +58,16 @@ test('3. showcase: no playground projects on home (they stay on /Webprojekte/)',
   assert.ok(!de.s6.projects.items.some((x) => x.key === 'kittycats'), 'Stage 7a: KittyCats gone from the sources');
 });
 
-test('4. Launch-Generalprobe on home: own button, the report tile only with a URL', () => {
-  const part = (h) => h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-quick"'));
+test('4. Launch-Generalprobe on home: own button, the link to the report only with a URL (v10.2: a link again, the tile stands on /launch-technik/)', () => {
+  const part = (h) => h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
   const c = part(deHome);
-  assert.match(c, /<a class="btn btn--primary" href="\/\?paket=check#contact">Generalprobe anfragen<\/a>/);
+  assert.match(c, /<a class="btn btn--sm btn--primary" href="\/\?paket=check#contact">Anfragen<span class="sr-only">: Launch-Generalprobe<\/span><\/a>/);
   assert.ok(!/20-Minuten-Gespräch|Termine im/.test(c));
-  assert.match(c, /<a class="sv__report" href="\/musterbericht\/technik-check\/">/);
+  assert.match(c, /<a class="text-link offer__more" href="\/musterbericht\/technik-check\/">/);
   const build = (url) => part(pages({ ...config, check_report_url: url }, { live: {} }).find((x) => x.file === 'index.html').html);
-  assert.ok(!/sv__report|href=""/.test(build('')), 'no report tile while the URL is empty');
-  assert.match(build('https://example.com/bericht.pdf'), /<a class="sv__report" href="https:\/\/example\.com\/bericht\.pdf">/);
-  assert.match(enHome, /<a class="btn btn--primary" href="\/en\/\?paket=check#contact">[^<]+<\/a>/);
+  assert.ok(!/offer__more|href=""/.test(build('')), 'no link while the URL is empty');
+  assert.match(build('https://example.com/bericht.pdf'), /<a class="text-link offer__more" href="https:\/\/example\.com\/bericht\.pdf">/);
+  assert.match(enHome, /<a class="btn btn--sm btn--primary" href="\/en\/\?paket=check#contact">[^<]+</);
 });
 
 test('4. launch day (v10.1): one section «Den Launch-Tag reservieren» on /launch-technik/ with the example of two windows and the emergency card, the price known before, no hourly rate', () => {
@@ -102,7 +102,7 @@ test('6. one positioning line: hero, meta and OG description for everyone who ru
     assert.ok(t.v9.hero.lead.endsWith(does), `${t.lang}: the first screen says the same`);
     for (const x of ['name="description"', 'property="og:description"']) assert.ok(h.includes(`<meta ${x} content="${attr(t.meta.description)}">`), `${t.lang}: ${x}`);
   }
-  assert.equal(de.s6.pricing.cards.check.line, 'Ich spiele den ganzen Kauf durch, bevor Ihr Launch live geht.');
+  assert.equal(de.s6.pricing.cards.check.line, 'Ich spiele den ganzen Kauf durch, bevor Sie live gehen.');
   assert.ok(deHome.slice(deHome.indexOf('<footer')).replace(/<[^>]+>/g, '').includes('Logik, Lösung, Live'), 'the brand slogan stays (footer)');
 });
 

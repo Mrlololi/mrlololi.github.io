@@ -17,9 +17,9 @@ const bare = (h) => h.replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>|<style
 
 test('1) Launch-Setup: «ab 2.000 €» and what it covers, never «nach Erstgespräch»; the FAQ explains the price once', () => {
   for (const [f, price, sub, faq] of [
-    ['index.html', 'ab 2.000 €', 'Für einen Kurs mit einem Preis. Raten und Webinar kommen dazu.', null],
+    ['index.html', 'ab 2.000 €', 'Komplett-Setup: E-Mails, Automationen, Zahlung, Kurszugang.', null],
     ['launch-technik/index.html', 'ab 2.000 €', 'Raten, mehrere Preise, ein Webinar oder der Umzug von einem anderen Programm kommen dazu.', 'Ab 2.000 € für einen Kurs mit einer Anmeldeseite und einem Preis. Raten, mehrere Preise oder ein Webinar kommen dazu. Den genauen Preis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich.'],
-    ['en/index.html', 'from €2,000', 'For one course with one price. Instalments and a webinar are extra.', null],
+    ['en/index.html', 'from €2,000', 'Complete setup: emails, automations, payment, course access.', null],
     ['en/course-launch-tech/index.html', 'from €2,000', 'Instalments, several prices, a webinar or a move from another tool are extra.', 'From €2,000 for one course with one sign-up page and one price. Instalments, several prices or a webinar are extra. You get the exact price in writing after the free intro call.'],
   ]) {
     assert.ok(by[f].includes(price) && by[f].replace(/<span class="nowrap">([^<]+)<\/span>/g, '$1').includes(sub), f);
@@ -40,7 +40,7 @@ test('2) 3) 4) 7) no 20 minutes, no 30-day promise, the password in one question
     assert.ok(asked <= 1, `${p.file}: ${asked} mentions of the password`);
   }
   assert.ok(by['index.html'].includes('Ihre Passwörter brauche ich nicht.') && by['en/index.html'].includes("I don't need your passwords."));
-  assert.ok(by['index.html'].includes('Gespräch, 30 Minuten</h4>') && by['index.html'].includes('Das Erstgespräch dauert 30 Minuten und ist kostenlos.'));
+  assert.ok(by['index.html'].includes('Kostenloses Erstgespräch, 30 Minuten.</h3>') && by['index.html'].includes('<p class="contact__free">Kostenloses Erstgespräch, 30 Minuten.</p>'));
   for (const f of ['launch-technik/index.html', 'e-mails-landen-im-spam/index.html', 'activecampaign-einrichten/index.html', 'ki-antwortentwuerfe/index.html', 'website-one-pager/index.html']) assert.ok(by[f].includes('Kostenloses Erstgespräch, 30 Minuten</h3>'), f);
 });
 
@@ -52,7 +52,7 @@ test('5) 6) in the browser: a click on a picture, a card, the steps or a small f
       const page = await br.newPage({ viewport: { width, height: 864 } });
       await page.goto(srv.url + url, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
-      for (const sel of url === '/' ? ['.h9__photo', '.sv__result', '.ll__list', '.kib__text', '.voice', '.steps', '.rely', '.acc'] : ['.kidemo__grid']) {
+      for (const sel of url === '/' ? ['.h9__photo', '.entry__cases', '.vor__ticket', '.voice__photo', '.steps', '.rely', '.facts', '.acc'] : ['.kidemo__grid']) {
         const el = page.locator(sel).first();
         await el.scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);
@@ -67,11 +67,11 @@ test('5) 6) in the browser: a click on a picture, a card, the steps or a small f
       assert.deepEqual(kept, { tap: 0, paused: [] }, `${url} @${width}`);
       if (url === '/' && width === 1440) {
         // The mascots keep their jump (Iva: «пусть прыгают»).
-        const m = page.locator('.sv__mascot').first();
+        const m = page.locator('.entry__mascot').first();
         await m.scrollIntoViewIfNeeded();
         await page.waitForTimeout(600);
         await m.click();
-        const jumps = await page.waitForFunction(() => document.querySelector('.sv__mascot svg[data-jumping]') || document.querySelector('.sv__mascot svg')?.getAnimations({ subtree: true }).length > 0, null, { timeout: 2000 }).then(() => true, () => false);
+        const jumps = await page.waitForFunction(() => document.querySelector('.entry__mascot svg[data-jumping]') || document.querySelector('.entry__mascot svg')?.getAnimations({ subtree: true }).length > 0, null, { timeout: 2000 }).then(() => true, () => false);
         assert.ok(jumps, 'the mascot answers the click');
       }
       await page.close();

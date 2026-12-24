@@ -11,12 +11,12 @@ const count = (html, re) => (html.match(re) || []).length;
 test('hero: H1, CTAs to contact and to the offers (v9)', () => {
   assert.match(de, /<h1[^>]*>Sie geben Kurse\. <br>Ich mache die <em class="accent">Technik\.<\/em><\/h1>/);
   assert.match(de, /<a class="btn btn--primary" href="#contact">Kostenloses Erstgespräch, 30 Minuten<\/a>/);
-  assert.match(de, /<a class="text-link" href="#services">Leistungen ansehen<\/a>/);
+  assert.match(de, /<a class="text-link" href="#services">Preise ansehen<\/a>/);
   assert.match(en, /<h1[^>]*>You run courses\. <br>I take care of the <em class="accent">tech\.<\/em><\/h1>/);
 });
 
-test('process: two numbered lists of three steps (v10.1)', () => {
-  for (const h of [de, en]) { assert.equal(count(h, /<li class="step">/g), 6); assert.match(h, /<ol class="steps" role="list" start="4">/); }
+test('process: one numbered list of three steps (v9, back with v10.2)', () => {
+  for (const h of [de, en]) { assert.equal(count(h, /<li class="step">/g), 3); assert.equal(count(h, /<ol class="steps" role="list">/g), 1); }
 });
 
 test('references: quotes typographic, on the English page in English and marked as translated (v9.2); the case site link on its service page', () => {
@@ -25,16 +25,16 @@ test('references: quotes typographic, on the English page in English and marked 
   assert.match(de, /„Iva hat unsere Landing Pages/);
   assert.match(de, /Prozent gestiegen\.“/);
   assert.equal(count(en, /<blockquote lang="de">/g), 0);
-  assert.equal(count(en, /\(translated from German\)/g), 2);
+  assert.equal(count(en, /\(translated\)/g), 2);
 });
 
-test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: no second photo; phones get a closer crop), four plain labels, no timeline (v9)', () => {
+test('about: the Hallstatt photo 1x/2x (Stage 6g 1a: no second photo; phones get a closer crop), three plain labels (v10.2: without «Festpreise»), no timeline', () => {
   assert.match(de, /<source type="image\/avif" srcset="\/assets\/img\/about-340\.avif 340w, \/assets\/img\/about-680\.avif 680w"/);
   assert.match(de, /<img src="\/assets\/img\/about-340\.jpg"[^>]*width="340" height="425"[^>]*loading="lazy"[^>]*alt="Iva Tsatskrialashvili/);
   assert.ok(!de.includes('/portrait-'), 'the CV photo is gone');
   assert.ok(!/about__second|class="path"/.test(de));
   assert.match(de, /<source media="\(max-width: 799\.98px\)" type="image\/avif" srcset="\/assets\/img\/about-m-400\.avif 400w, \/assets\/img\/about-m-640\.avif 640w"/);
-  assert.equal((de.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].match(/<li><svg class="i i--24"/g) || []).length, 4);
+  assert.equal((de.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].match(/<li><svg class="i i--24"/g) || []).length, 3);
   assert.equal(count(de, /Graz · Österreich/g), 1);
   assert.ok(!/DE &amp; EN|class="trust"/.test(de));
 });

@@ -35,6 +35,7 @@ export const ICONS = {
   key: { tone: 'pist', body: `<g class="m"><circle cx="8" cy="12" r="4" ${F}/><path d="M12 12h9M18 12v3M21 12v2.5"/></g>` },
   // Phone menu tiles (v8.1 point 10, Iva 15.12.2026: variant B, centred).
   sliders: { tone: 'pink', body: `<path d="M4 7h10.5M19.5 7h.5M4 12h16M4 17h7M16 17h4"/><circle class="m" cx="17" cy="7" r="2.5" ${F}/><circle cx="13.5" cy="17" r="2.5"/>` },
+  tap: { tone: 'blue', body: `<path class="m" d="M8.5 12.5V5.25a1.75 1.75 0 0 1 3.5 0V10.5l5 1.1a2.5 2.5 0 0 1 1.9 2.85L18 20.5H10.5L6.2 15.6c-1.1-1.4.7-3.1 2.3-1.9z" ${F}/>` },
   // v10.1: beside «Jetzt anrufen».
   phone: { tone: 'blue', body: `<rect x="6.5" y="2.5" width="11" height="19" rx="2.5" ${F}/><path class="m" d="M10.5 18.25h3"/>` },
   person: { tone: 'lav', body: `<circle class="m" cx="12" cy="8" r="4" ${F}/><path d="M4.5 20.5c.7-4 3.6-6 7.5-6s6.8 2 7.5 6"/>` },

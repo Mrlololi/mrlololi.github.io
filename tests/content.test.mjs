@@ -22,8 +22,8 @@ for (const [name, t] of [['de', de], ['en', en]]) {
     assert.equal(t.problems.items.length, 3);
     assert.equal(t.pricing.groups.length, 3);
     assert.deepEqual(t.pricing.groups.map((g) => g.items.length), [4, 2, 2]); // v10.1: launch (with «Kleine Reparatur»), on site, the rest
-    assert.deepEqual(t.v10.process.parts.map((p) => p.steps.length), [3, 3]); // v10.1: free, then after the yes
-    assert.equal(t.v10.faq.length, 7); // v10.1
+    // v10.2 (24.12.2026): three steps and three tiles as in v9, the seven questions of v10.1, three facts, three promises.
+    assert.deepEqual([t.v9.process.steps, t.v9.tryIt.items, t.v9.faq, t.v9.about.facts, t.v9.about.rely].map((x) => x.length), [3, 3, 7, 3, 3]);
     assert.equal(t.v10.line.stops.length, 6);
     assert.equal(t.about.path.length, 4);
     assert.equal(t.hero.flow.nodes.length, 4);

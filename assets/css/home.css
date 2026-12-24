@@ -13,102 +13,172 @@
   .h9__text { gap: var(--space-5); }
 }
 
-/* Proof: logo, the quote as the main thing, photo and name, one quiet line with the link (Iva 17.12.2026). */
-.voices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } /* wide: the rows of both cards line up (subgrid) */
-.voice { display: grid; gap: var(--space-4); align-content: start; justify-items: start; padding: var(--space-5); background: var(--card); }
-.voice .ref__logo, .voice .ref__logo img { display: block; height: 3.75rem; width: auto; }
-.voice--claudia .ref__logo, .voice--claudia .ref__logo img { height: 3rem; }
-.voice--claudia .voice__logo { margin-block: 0.375rem; }
-.voice__logo { position: relative; display: block; }
+/* Two entries: something is broken / a launch is coming. */
+.entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; padding: var(--space-5); background: var(--card); border-top: 4px solid var(--blue-ink); container-type: inline-size; }
+.entry--launch { border-top-color: var(--pink-ink); }
+.entry__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.entry__title { font-size: var(--step-2); }
+.entry__mascot { flex: none; display: grid; place-items: center; min-width: var(--target); min-height: var(--target); }
+.entry__mascot .mascot { display: block; width: 3.5rem; height: auto; overflow: visible; }
+.entry__cases { display: grid; }
+.entry__cases li { padding-block: var(--space-3); border-bottom: 1px solid var(--line); text-wrap: balance; }
+.entry__cases li:first-child { border-top: 1px solid var(--line); }
+.entry__offers { display: grid; gap: var(--space-5); }
+.offer { display: grid; gap: var(--space-2); align-content: start; border-radius: var(--radius-card); padding: var(--space-4) var(--space-5); background: var(--blue-tint); }
+.entry--launch .offer { background: var(--pink-tint); }
+.offer__name { font-size: var(--step-1); }
+.offer__price { font-family: var(--font-display); font-size: var(--step-2); font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
+.offer__line { color: var(--ink-soft); }
+.offer__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); margin-top: auto; padding-top: var(--space-1); }
+.offer__more { font-size: var(--step--1); }
+.offer:target { outline: 3px solid var(--ink); outline-offset: 3px; }
+.offer__credit { font-size: var(--step--1); color: var(--ink-soft); }
+.entries__else { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin-top: var(--space-5); }
+.entries__fine { margin-top: var(--space-1); }
+
+/* v10.2 (Iva 24.12.2026): one narrow strip for courses on site. The ticket on the left is a picture, nothing to click. */
+.vor { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: center; margin-top: var(--space-5); padding: var(--space-5) var(--space-4); background: var(--card); border-top: 4px solid var(--peach-ink); scroll-margin-top: calc(var(--head-b) + var(--space-5)); }
+.vor__ticket { position: relative; display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-5); background: var(--peach); font-size: var(--step--1); line-height: 1.35;
+  --hole: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; -webkit-mask: var(--hole); mask: var(--hole); }
+.vor__course { font: 750 var(--step-1)/1.15 var(--font-display); }
+.vor__left { font-weight: 700; color: var(--peach-ink); }
+.vor__tag { position: absolute; top: var(--space-3); right: var(--space-5); }
+.vor__text { display: grid; gap: var(--space-1); }
+.vor__title { font-size: var(--step-1); line-height: 1.2; }
+.vor__actions { display: grid; justify-items: start; gap: var(--space-1); }
+.vor__actions .text-link { margin: 0; }
+@media (min-width: 600px) {
+  .vor { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); padding: var(--space-5); }
+  .vor__ticket { grid-row: 1 / 4; }
+}
+@media (min-width: 960px) {
+  .vor { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto auto; padding: var(--space-4) var(--space-6); }
+  .vor__ticket { grid-row: auto; }
+  .vor__actions { gap: 0; }
+}
+@media (min-width: 960px) {
+  .entries { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .entry { grid-template-rows: auto auto 1fr; padding: var(--space-6); }
+  .entry--fix:has(.sig9) { grid-template-rows: auto auto auto 1fr; gap: var(--space-4); }
+  .entry__offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .entry--launch { grid-template-rows: auto 1fr auto; }
+  .offer { display: flex; flex-direction: column; }
+  .entry .offer__actions { gap: 0; }
+}
+
+/* Proof (v10.2, Iva 24.12.2026): the photo on the left, the quote beside it over the whole width, under it the name and the
+   link, the client's logo small in the bottom right corner. Side by side both cards share their lines (subgrid). */
+.voices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.voice { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; grid-template-areas: "photo name name" "said said said" "more more logo"; gap: var(--space-4) var(--space-5); align-items: center; padding: var(--space-5); background: var(--card); }
+.voice :is(.voice__in, .voice__foot) { display: contents; }
+.voice__photo { grid-area: photo; }
+.voice__photo img { display: block; width: 96px; height: 96px; border-radius: var(--radius-pill); object-fit: cover; }
+.voice blockquote { grid-area: said; align-self: start; }
+.voice .quote blockquote p { font-size: var(--step-1); line-height: 1.35; text-wrap: pretty; }
+.voice__name { grid-area: name; font-size: var(--step--1); line-height: 1.4; color: var(--ink-soft); }
+.voice__more { grid-area: more; justify-self: start; }
+.voice__logo { grid-area: logo; position: relative; display: flex; align-items: center; min-height: 2.75rem; justify-self: end; }
+.voice .ref__logo, .voice .ref__logo img { display: block; height: 2.75rem; width: auto; }
+.voice--claudia .ref__logo, .voice--claudia .ref__logo img { height: 2.25rem; }
 .voice__logo::after { display: none; }
 .voice__logo:is(:hover, :focus-visible)::after { /* built only now: the drawing costs nothing while the page loads */
   --up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M4 2h6v6' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E");
   display: block; position: absolute; top: 0; left: calc(100% + var(--space-1)); width: 0.875rem; height: 0.875rem; margin: 0; background: var(--ink); -webkit-mask-image: var(--up); mask-image: var(--up);
 }
-.voice .quote { display: grid; gap: var(--space-5); align-content: space-between; padding: 0; border: 0; background: none; }
-.voice .quote blockquote p { font-size: var(--step-2); line-height: 1.3; text-wrap: balance; }
-@media (min-width: 80rem) { .voice .quote blockquote p { max-width: 33rem; } :lang(de) .voice--claudia .quote blockquote p { max-width: 26rem; } } /* four lines each, EN three */
-.voice__project { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); font-size: var(--step--1); color: var(--ink-soft); }
-@media (min-width: 800px) { .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; } .voice { padding: var(--space-6); grid-row: span 3; grid-template-rows: subgrid; } }
+@media (min-width: 600px) {
+  .voices { grid-auto-rows: 1fr; }
+  .voice { grid-template-areas: "photo said said" "photo name name" "photo more logo"; grid-template-rows: auto auto 1fr; gap: 0 var(--space-5); align-items: start; }
+  .voice__name { margin-top: var(--space-3); }
+  .voice__logo { align-self: end; margin-top: var(--space-2); }
+}
+@media (min-width: 80rem) { /* side by side: three lines each, EN two */
+  .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-rows: auto; }
+  .voice { grid-row: span 3; grid-template-rows: subgrid; }
+  .voice .quote blockquote p { font-size: 1.1875rem; line-height: 1.45; }
+}
 
-/* About: photo and one paragraph. */
-.a9 { display: grid; gap: var(--space-5); align-items: center; }
+/* About: photo, one paragraph from the top edge of the photo on, three large facts under it, beside it the short list. */
+.a9 { display: grid; gap: var(--space-5); align-items: start; }
 .a9__photo { position: relative; }
 .a9__place { position: absolute; left: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-3); border-radius: var(--radius-tag); background: var(--card); color: var(--ink); font-size: var(--step--1); font-weight: 700; }
 .a9__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-big); box-shadow: var(--shadow-raised); }
 .a9__text { display: grid; gap: var(--space-4); }
 .a9__text > p { max-width: 41rem; }
-@media (min-width: 800px) { .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); column-gap: var(--space-8); } .a9 .a9__photo { grid-row: 1 / 3; } .a9 .a9__text { align-self: end; } .a9 .a9__rely { align-self: start; } }
-/* Wide: the content reaches the right edge. the list stands beside the text in a quiet card. */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--space-3) var(--space-4); max-width: 41rem; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.facts li { display: grid; align-content: start; font-size: var(--step--1); line-height: 1.35; }
+.facts__a { font: 750 var(--step-1)/1.2 var(--font-display); }
+.a9__rely { display: grid; gap: var(--space-4); }
+.rely__title { font-size: var(--step-0); }
+.rely { display: grid; gap: var(--space-3); }
+.rely li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; line-height: 1.35; }
+@media (min-width: 800px) {
+  .a9 { grid-template-columns: min(21rem, 38vw) minmax(0, 1fr); column-gap: var(--space-8); }
+  .a9 .a9__photo { grid-row: 1 / 3; }
+  .a9 .facts__a { font-size: var(--step-2); }
+}
+/* Wide: the content reaches the right edge, the list stands beside the text in a quiet card. */
 @media (min-width: 80rem) {
   .a9 { grid-template-columns: min(21rem, 30%) minmax(0, 1fr) min(17rem, 25%); column-gap: var(--space-7); }
   .a9 .a9__photo { grid-row: auto; }
-  .a9 :is(.a9__photo, .a9__text) { align-self: center; }
-  .a9 .a9__rely { align-self: stretch; display: grid; align-content: center; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-big); background: var(--paper); }
-  .a9 .rely { grid-template-columns: minmax(0, 1fr); margin: 0; gap: var(--space-5); }
-  .a9 .rely__title { margin: 0; font-size: var(--step-1); }
-  .a9 .a9__rely li { font-size: var(--step-0); }
-}
-/* heading and list keep a distance in every layout */
-.a9__rely { display: grid; gap: var(--space-4); }
-.rely__title { font-size: var(--step-0); margin-top: var(--space-2); }
-.rely { margin-bottom: var(--space-3); display: grid; gap: var(--space-3); }
-@media (min-width: 600px) { .rely { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); } }
-.rely li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; line-height: 1.4; }
-
-/* Six steps in two parts: free, then after the yes. Each part has its own line (the red one, the blue one). */
-.steps-wrap { display: grid; gap: var(--space-6); }
-.stepsrow__label { margin-bottom: var(--space-3); font-size: var(--step-1); }
-.stepsrow__in { position: relative; }
-.stepsrow .step p { font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
-.stepsrow .steps__line span { background: var(--pink-ink); }
-.stepsrow--2 .steps__line span { background: var(--blue-ink); }
-.stepsrow .step .step__n { background: var(--pink); }
-.stepsrow--2 .step .step__n { background: var(--lav); }
-@media (max-width: 767.98px) { /* phones: the line ends at the last number of its part */
-  .stepsrow .step__icon, .stepsrow .steps__line { display: none; }
-  .stepsrow .step { position: relative; }
-  .stepsrow .step:not(:last-child)::before { content: ""; position: absolute; left: calc(1.375rem - 1.5px); top: 2.75rem; bottom: calc(-1 * var(--space-4)); width: 3px; background: var(--pink-ink); }
-  .stepsrow--2 .step:not(:last-child)::before { background: var(--blue-ink); }
-}
-@media (min-width: 768px) { .stepsrow .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stepsrow .steps__line { right: calc(33.333% - 1.375rem); } }
-@media (prefers-reduced-motion: no-preference) {
-  .steps-wrap[data-play="run"] .stepsrow .steps__line span { animation-duration: 1.7s; }
-  .steps-wrap[data-play="run"] .stepsrow--2 .steps__line span { animation-delay: 1.9s; }
-  .steps-wrap[data-play="run"] .stepsrow--2 .step:nth-child(1) .step__n { animation-delay: 1.95s; }
-  .steps-wrap[data-play="run"] .stepsrow--2 .step:nth-child(2) .step__n { animation-delay: 2.75s; }
-  .steps-wrap[data-play="run"] .stepsrow--2 .step:nth-child(3) .step__n { animation-delay: 3.6s; }
+  .a9 .a9__text { align-self: stretch; align-content: space-between; grid-template-rows: auto 1fr auto; }
+  .a9 .a9__rely { align-self: stretch; align-content: center; padding: var(--space-5); border-radius: var(--radius-big); background: var(--paper); }
+  .a9 .rely { gap: var(--space-5); }
+  .a9 .rely__title { font-size: var(--step-1); }
 }
 
-/* Questions: one card each instead of one long white sheet (Iva 23.12.2026). Wide: two columns, every answer open, the way to
-   ask is the eighth card. Phones: the cards fold, the first one is open. */
-.faq10 { display: grid; gap: var(--space-3); }
-.faq10__item, .faq10__ask { border: var(--surface-line); border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-soft); }
-.faq10__item summary { display: flex; align-items: center; gap: var(--space-3); min-height: 3.5rem; padding: var(--space-3) var(--space-4); cursor: pointer; list-style: none; font-family: var(--font-display); font-size: var(--step-0); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
-.faq10__item summary::-webkit-details-marker { display: none; }
-.faq10__item summary > span { flex: 1; min-width: 0; text-wrap: balance; }
-.faq10__item summary::after { content: "+"; flex: none; color: var(--lav-ink); font-size: 1.5em; line-height: 1; }
-.faq10__item[open] summary::after { content: "\2212"; }
-.faq10__item summary:focus-visible { outline: none; }
-.faq10__item:has(> summary:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.faq10__a { padding: 0 var(--space-4) var(--space-4); color: var(--ink-soft); }
-.faq10__ask { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start; padding: var(--space-5) var(--space-4); background: var(--lav-tint); }
-.faq10__ask img { display: block; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-pill); object-fit: cover; }
-.faq10__q { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
-.faq10__ask p + p { margin-top: var(--space-2); }
-.faq10__ask .btn { margin-top: var(--space-3); }
-@media (min-width: 900px) {
-  .faq10 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
-  .faq10__item summary { padding: var(--space-5) var(--space-5) var(--space-2); font-size: var(--step-1); }
-  .js .faq10__item summary { cursor: default; pointer-events: none; }
-  .js .faq10__item summary::after { content: none; }
-  .faq10__a { padding: 0 var(--space-5) var(--space-5) calc(var(--space-5) + 2rem + var(--space-3)); }
-  .faq10__ask { padding: var(--space-5); gap: var(--space-5); align-items: center; }
-  .faq10__ask img { width: 4.5rem; height: 4.5rem; }
+/* Three steps instead of four. */
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .steps__line { right: calc(33.333% - 1.375rem); } }
+
+/* Three tiles: a drawn preview on top, name and line under it (beside it on tablets). */
+.tiles { display: grid; gap: var(--space-5); }
+.tile { display: grid; gap: var(--space-4); align-content: start; height: 100%; padding: var(--space-3) var(--space-3) var(--space-5); color: var(--ink); text-decoration: none; background: var(--card); }
+.pv { display: block; width: 100%; height: auto; border-radius: var(--radius-field); background: var(--lav-tint); font-family: var(--font-body); }
+.tile__text { display: grid; gap: var(--space-1); padding-inline: var(--space-2); }
+.tile__name { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: 1.25; }
+.tile__line { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.45; }
+.tile:hover .tile__name { text-decoration: underline; }
+
+/* The films (kit/film.js): the drawing is the last frame; data-film="start" holds the first one, "run" moves each part
+   at its time (--at). Only colour, opacity and transforms, nothing changes its size. */
+.fx { transform-box: fill-box; transform-origin: center; }
+.fx--gone { opacity: 0; }
+.fx--draw { transform-origin: left; }
+[data-film] :is(.fx, .fx--tick circle, .fx--turn text) { transition: opacity 0.45s ease, transform 0.45s var(--ease-soft), fill 0.45s ease; }
+[data-film="run"] :is(.fx, .fx--tick circle, .fx--turn text) { transition-delay: var(--at); }
+[data-film="start"] :is(.fx--in, .fx--pop, .fx--slide) { opacity: 0; }
+[data-film="start"] .fx--pop { transform: scale(0.92); }
+[data-film="start"] .fx--slide { transform: translateX(24px); }
+[data-film="start"] .fx--draw { transform: scaleX(0); }
+[data-film="start"] .fx--gone { opacity: 1; }
+[data-film="start"] .fx--turn text { fill: var(--ink); }
+[data-film="start"] .fx--tick circle { fill: var(--wire); }
+@media (min-width: 600px) { .tile { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: center; padding: var(--space-3); } }
+@media (min-width: 1100px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { grid-template-columns: minmax(0, 1fr); align-items: start; padding-bottom: var(--space-5); } }
+
+/* The phone number moves to the next line as a whole and breaks only when the text is very large. */
+.tel__n { display: inline-block; }
+a.tel__n { padding-block: 0.75rem; margin-block: -0.75rem; }
+/* Questions: one card, one column, both on the left edge of every other section (Iva 17.12.2026). */
+.faq__wrap { grid-template-columns: minmax(0, 47.5rem); }
+.faq9 .faq__a p { max-width: none; padding-right: var(--space-5); }
+.faq9__ask { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.faq9__ask .text-link { color: var(--lav-ink); text-decoration: underline; min-height: 0; }
+.faq9__ask picture { flex: none; }
+.faq9__ask img { display: block; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); object-fit: cover; }
+.faq9__card { display: none; }
+@media (min-width: 1100px) { /* beside the questions: the way to ask, up to the right edge */
+  .faq__wrap { grid-template-columns: minmax(0, 47.5rem) minmax(18rem, 1fr); column-gap: var(--space-7); align-items: start; }
+  .faq__head { grid-column: 1 / -1; }
+  .faq9__ask { display: none; }
+  .faq9__card { display: grid; gap: var(--space-3); justify-items: start; position: sticky; top: calc(var(--header-h) + var(--space-7)); padding: var(--space-6); background: var(--card); }
+  .faq9__card img { display: block; width: 4.5rem; height: 4.5rem; border-radius: var(--radius-pill); object-fit: cover; }
+  .faq9__q { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
+  .faq9__card .btn { margin-top: var(--space-2); }
 }
 
 /* Small figures inside the content: beside a heading or a line, in the free corner of a card. Static, no clicks. */
-.services .section__head, .a9__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.services .section__head, .projects .section__head, .a9__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
 .acc { display: inline-flex; flex: none; gap: var(--space-3); pointer-events: none; }
 .acc .i { opacity: 0.8; }
 .acc .i:nth-child(even) { transform: translateY(0.3rem); }
@@ -117,10 +187,8 @@
 .contact9__head .i { width: 2.5rem; height: 2.5rem; --i-stroke: 1.4; }
 @media (max-width: 799.98px) { .acc { gap: var(--space-2); } .acc .i { width: 1.625rem; height: 1.625rem; } .contact9__head .i { width: 2rem; height: 2rem; } }
 
-/* Large system font: one column, narrower buttons, so no word pushes the page wide. */
-@media (max-width: 19em) { .faq10__ask { grid-template-columns: minmax(0, 1fr); } .faq10__ask .btn { max-width: 100%; padding-inline: var(--space-3); overflow-wrap: anywhere; } }
 /* Large text (200 %): long words break instead of pushing the page wide; the figures go when the margin is gone. */
-main h2, .a9__text, .step, .voice, .contact9__head, .contact__main, .contact__main > *, .contact__card, .contact__after { min-width: 0; overflow-wrap: anywhere; }
+main h2, .entry__title, .tile__text, .a9__text, .facts li, .offer, .vor > *, .step, .voice, .contact9__head, .contact__main, .contact__main > *, .contact__card, .contact__after { min-width: 0; overflow-wrap: anywhere; }
 
 /* Wide screens: a few figures beside the content, low contrast. The margin ends 1rem before the content. */
 .rim { display: none; }
@@ -132,4 +200,45 @@ main h2, .a9__text, .step, .voice, .contact9__head, .contact__main, .contact__ma
   /* The strong clouds of v8.1 go: calm section colours. */
   main > .section.edge { background-image: none; }
   main > .bg-hero { background-image: var(--sec-hero); }
+}
+
+/* «Formular, ActiveCampaign, Zahlung, Kurs offen» in the launch card: four stops, two by two, the
+   mascots on theirs. The colour of a stop and its line come from the stop. */
+.fl9 { --m: 3.5rem; --n: 2.25rem; display: grid; grid-template-columns: auto minmax(0.375rem, 1fr) auto; align-items: end; margin: 0; padding: var(--space-3); border-radius: var(--radius-card); background: var(--sec-paper); }
+.fl9__stop { --c: var(--pink); --t: var(--pink-tint); --k: var(--pink-ink); --at: 0.2s; display: grid; }
+.fl9__stop--2 { --c: var(--blue); --t: var(--blue-tint); --k: var(--blue-ink); --at: 1.3s; }
+.fl9__stop--3 { --c: var(--lav); --t: var(--lav-tint); --k: var(--lav-ink); --at: 2.4s; grid-area: 3 / 3; }
+.fl9__stop--4 { --c: var(--pist); --t: var(--pist-tint); --k: var(--pist-ink); --at: 3.5s; grid-area: 3 / 1; padding-top: var(--space-4); } /* room for its hop, clear of the stop above */
+.fl9 .mascot-spot { position: relative; inset: auto; justify-self: center; width: var(--m); margin-bottom: -0.2rem; }
+.fl9 .mascot-btn { bottom: 0.25rem; }
+.fl9__node { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--n); padding-inline: var(--space-2); white-space: nowrap; border: 1.5px solid var(--k); border-radius: var(--radius-field); background: var(--c); font-size: var(--step--1); font-weight: 700; line-height: 1.2; }
+.fl9 .tick circle { fill: var(--k); }
+.fl9__wire { --at: 0.6s; height: 3px; margin-bottom: calc(var(--n) / 2 - 1.5px); background: var(--wire); }
+.fl9__wire > span { display: block; height: 100%; background: var(--blue-ink); transform-origin: left; }
+.fl9__wire--2 { --at: 1.7s; grid-area: 2 / 3 / 4; justify-self: center; align-self: stretch; width: 3px; height: auto; min-height: 3.25rem; margin-bottom: var(--n); }
+.fl9__wire--2 > span { background: var(--lav-ink); transform-origin: top; }
+.fl9__wire--3 { --at: 2.8s; grid-area: 3 / 2; }
+.fl9__wire--3 > span { background: var(--done); transform-origin: right; }
+[data-film] :is(.fl9__node, .fl9__wire > span, .tick circle) { transition: background-color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, transform 0.7s var(--ease-io); }
+[data-film="run"] :is(.fl9__node, .fl9__wire > span, .fl9__node circle) { transition-delay: var(--at); }
+[data-film="start"] .fl9__node { background: var(--t); border-color: var(--c); }
+[data-film="start"] .fl9__node circle { fill: var(--wire); }
+[data-film="start"] .fl9__wire > span { transform: scaleX(0); }
+[data-film="start"] .fl9__wire--2 > span { transform: scaleY(0); }
+@media (min-width: 960px) {
+  .fl9 { --m: 5.5rem; --n: 2.75rem; grid-template-columns: auto minmax(0.375rem, 14rem) auto; grid-template-rows: auto 1fr auto; justify-content: center; } /* beside the counter there is room for the loop */
+  .fl9 .fl9__node { min-width: 8.5rem; padding-inline: var(--space-3); }
+}
+@media (max-width: 599.98px) { .entry { padding: var(--space-5) var(--space-4); } .fl9 { padding-inline: var(--space-2); } }
+@media (max-width: 359.98px) { .fl9 .tick { display: none; } }
+/* «0/47 -> 47/47 angekommen» in the card «Etwas funktioniert nicht». */
+.sig9 { padding: 0; border: 0; gap: var(--space-2); font-size: 0.8125rem; font-weight: 700; }
+.sig9 .sig__count { margin-top: var(--space-2); }
+/* Very large text: the stops stand in one column, without the lines. */
+@container (max-width: 15rem) {
+  .fl9, .sig9 .sig { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .fl9 > * { grid-area: auto; }
+  .fl9__wire, .sig9 .sig__pipe { display: none; }
+  .fl9__node, .sig9 .sig__retry { white-space: normal; }
+  .sig9 .sig__count { flex-wrap: wrap; }
 }

@@ -29,7 +29,7 @@ test('home quotes (v9): Claudia and Alexandra once each, with photo and logo; th
       : ['Iva revised and optimised our landing pages. As a result, the conversion rate rose by 70 to 80 per cent.', 'Should I need support with a website again, I will definitely work with Iva Tsatskrialashvili again.'];
     assert.ok(refs.includes(claudia), `${label}: Claudia quote`);
     assert.ok(refs.includes(alexandra), `${label}: Alexandra quote`);
-    for (const x of ['claudia-photo-56.jpg', 'alexandra-photo-56.jpg', 'claudia-logo-135.png', 'alexandra-logo-107.png']) assert.equal(html.split(x).length - 1, 1, `${label}: ${x} once`);
+    for (const x of ['claudia-photo-96.jpg', 'alexandra-photo-96.jpg', 'claudia-logo-135.png', 'alexandra-logo-107.png']) assert.equal(html.split(x).length - 1, 1, `${label}: ${x} once`);
     assert.ok(!/cmx[^"]*logo/i.test(html), `${label}: no CMX logo`);
   }
 });
@@ -45,7 +45,7 @@ test('references on home: no long cards, no support-teams line; the header never
 test('floating CTA present on both homes; one quiet footnote under the offers (v9)', () => {
   for (const [label, html] of [['DE', de], ['EN', en]]) {
     assert.match(html, /<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>/, `${label}: floating sticky CTA`);
-    const fine = html.match(/<div class="fine svs__fine">[\s\S]*?<\/div>/g) || [];
+    const fine = html.match(/<p class="fine entries__fine">[\s\S]*?<\/p>/g) || [];
     assert.ok(fine.length === 1 && !/<strong|<b>/.test(fine[0]), label);
     assert.ok(!/Reverse Charge|reverse charge|Was ich nicht mache|Begleitung für Bestandskund/.test(html.slice(html.indexOf('id="services"'), html.indexOf('id="contact"'))), `${label}: only on the service pages and in the Impressum`);
   }

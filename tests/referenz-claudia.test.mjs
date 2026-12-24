@@ -40,18 +40,18 @@ test('every quote is made of her nine sentences only, in her order, «[…]» be
   assert.equal(c.longQuote.text, `${S[0]} ${S[1]} ${S[2]} […] ${S[4]} […] ${S[6]}`);
 });
 
-test('the home card (v9.2): logo, her quote with photo and name, one project line, link to the full case; no 70 to 80 % outside a quote', () => {
-  const card = by['index.html'].match(/<li class="voice card voice--claudia">[\s\S]*?<\/li>/)[0];
-  assert.ok(card.includes('<picture class="ref__logo">') && card.includes('class="quote__photo"'));
+test('the home card (v10.2, Iva 24.12.2026): photo, her quote, name, link to the full case, logo; no 70 to 80 % outside a quote', () => {
+  const card = by['index.html'].match(/<li class="voice voice--claudia card">[\s\S]*?<\/li>/)[0];
+  assert.ok(card.includes('<picture class="ref__logo">') && card.includes('class="voice__photo"'));
   assert.ok(text(card).includes(`${S[4]} ${S[5]}`));
-  assert.ok(card.includes('<span>Projekt: Launch-Technik für Online-Nähkurse</span>') && !/voice__result|<svg/.test(card), 'one quiet line, no icon');
+  assert.ok(card.includes('<span class="voice__name">Claudia Witticke, Online-Nähkurse</span>') && !/voice__result|<svg/.test(card), 'one quiet line, no icon');
   assert.ok(card.includes('<a class="text-link voice__more" href="/launch-technik/">Zum Projekt'));
   for (const f of SHOWS) assert.ok(!/\b70\b[^<]{0,12}\b80\b/.test(text(by[f].replace(/<blockquote[\s\S]*?<\/blockquote>|<p class="quote__translation">[\s\S]*?<\/p>/g, ''))), f);
 });
 
 test('Claudia once on home (v9), the /launch-technik/ case (list, long quote, two shots), the /activecampaign-einrichten/ card, «Über mich»', () => {
   const h = by['index.html'];
-  assert.equal((h.match(/claudia-photo-56\.jpg/g) || []).length, 1, 'Claudia photo once');
+  assert.equal((h.match(/claudia-photo-96\.jpg/g) || []).length, 1, 'Claudia photo once');
   const l = text(by['launch-technik/index.html']);
   for (const x of c.changes) assert.ok(l.includes(x), x);
   assert.equal(c.changes.length, 6);
@@ -67,7 +67,7 @@ test('nothing she did not select: forbidden words absent on every page that show
     const t = text(by[f]);
     for (const w of ['seit April', 'since April', 'Laufende Zusammenarbeit', 'Ongoing work', 'Ecamm', 'So' + 'mba', 'wartet nicht auf Anweisungen', S[3]]) assert.ok(!t.includes(w), `${f}: ${w}`);
     // «laufend» and «Mitgliederbereich» occur in the general package texts; inside her blocks never.
-    const blocks = [...by[f].matchAll(/<(li|article) class="[^"]*(?:ref--claudia|svc-case--claudia|svc-case--short)[\s\S]*?<\/\1>|<figure class="quote quote--claudia[\s\S]*?<\/figure>/g)].map((m) => text(m[0])).join(' ');
+    const blocks = [...by[f].matchAll(/<(li|article) class="[^"]*(?:ref--claudia|svc-case--claudia|svc-case--short)[\s\S]*?<\/\1>|<figure class="quote quote--claudia[\s\S]*?<\/figure>|<li class="voice voice--claudia[\s\S]*?<\/li>/g)].map((m) => text(m[0])).join(' ');
     assert.ok(blocks.length > 100, `${f}: her blocks found`);
     for (const w of ['laufend', 'Laufend', 'Mitgliederbereich', 'members area', 'seit', 'heute', 'zwei Fehler', 'Gutscheinkauf']) assert.ok(!blocks.includes(w), `${f}: «${w}» in her block`);
   }

@@ -31,8 +31,8 @@ test('phone: in the Impressum and in the contact blocks, the same link everywher
     // (with the number, so it can be read on a computer too). 24.12.2026: once more in the line for browsers without JavaScript.
     const page = h.replace(/<script[\s\S]*?<\/script>/g, '');
     const links = (page.match(/<a (?:class="tel__n" )?href="tel:[^>]*>[^<]*<\/a>/g) || []).map((a) => a.replace('class="tel__n" ', ''));
-    const faq = h.includes('class="faq10"') ? 1 : 0;
-    const quick = h.includes('id="pkg-quick"') ? 1 : 0;
+    const faq = h.includes('class="faqs faq9"') ? 1 : 0;
+    const quick = h.includes('<li class="sv sv--quick') ? 1 : 0; // v10.2: only on the launch pages
     assert.equal(links.length, h.includes('id="contact-form"') ? 3 + faq : LEGAL.includes(file) ? 1 : 0, file);
     assert.equal((h.match(/<a class="text-link sv__call" href="tel:\+4367763461404">/g) || []).length, quick, file);
     for (const a of links) assert.equal(a, '<a href="tel:+4367763461404">+43 677 634 614 04</a>', file);
@@ -53,7 +53,8 @@ test('Offenlegung gemäß § 25 MedienG: owner unchanged, business and editorial
 
 test('tax line: short on home, the reverse charge in the fine print of the service pages and in the Impressum (Iva 16.12.2026)', () => {
   const RC = /Sitzt Ihr Unternehmen in einem anderen EU-Land, führen Sie die Umsatzsteuer dort selbst ab \(Reverse Charge\)\./;
-  assert.match(html('index.html'), /Keine Umsatzsteuer, weil ich Kleinunternehmer bin \(§ 6 Abs\. 1 Z 27 UStG\)\./);
+  assert.match(html('index.html'), /Keine Umsatzsteuer \(Kleinunternehmer\)\. Für Unternehmen und Selbstständige\./); // v10.2 (Iva 24.12.2026)
+  assert.match(html('launch-technik/index.html'), /Keine Umsatzsteuer, weil ich Kleinunternehmer bin \(§ 6 Abs\. 1 Z 27 UStG\)\./);
   assert.doesNotMatch(html('index.html'), RC);
   assert.match(html('impressum/index.html'), /geht die Steuerschuld auf den Leistungsempfänger über \(Reverse Charge\)\./);
   for (const f of ['launch-technik', 'activecampaign-einrichten', 'e-mails-landen-im-spam', 'ki-antwortentwuerfe', 'website-one-pager']) assert.match(html(`${f}/index.html`), RC, f);

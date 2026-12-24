@@ -99,12 +99,13 @@ test('performance hints: three font preloads incl. the accent, module preloads, 
 
 test('wording: new strings exist in DE and EN alike', () => {
   for (const t of [de, en]) {
-    for (const x of [t.v10.services.launch, t.v10.services.check, t.v10.services.quick, t.v10.local.kurse, t.v10.local.website]) assert.ok(x.does.length >= 5 && x.result && x.button);
-    assert.deepEqual([t.v10.line.stops.length, t.v10.faq.length, t.v10.day.steps.length, t.v10.day.facts.length], [6, 7, 5, 5]);
+    for (const x of [t.v10.services.launch, t.v10.services.check, t.v10.services.quick]) assert.ok(x.does.length >= 5 && x.result && x.button);
+    assert.deepEqual(Object.keys(t.v9.entries), ['h2', 'fix', 'launch', 'local', 'fine']); // v10.2
+    assert.deepEqual([t.v10.line.stops.length, t.v9.faq.length, t.v10.day.steps.length, t.v10.day.facts.length], [6, 7, 5, 5]);
     assert.ok(t.contact.free.includes('30'));
     assert.ok(!/Cart-Open|cart open|\(DSGVO\)\.|\(GDPR\)\.|Strecke/.test(JSON.stringify(t)));
   }
-  assert.match(deHome, /<p class="contact__free">Das Erstgespräch dauert 30 Minuten und ist kostenlos\.<\/p>/);
+  assert.match(deHome, /<p class="contact__free">Kostenloses Erstgespräch, 30 Minuten\.<\/p>/);
   assert.match(enHome, /subject=Enquiry%20via%20mrlololi\.com/);
 });
 

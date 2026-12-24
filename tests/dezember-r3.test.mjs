@@ -11,17 +11,17 @@ import { scan, RULES } from '../src/qa/wortfilter.mjs';
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 const home = by['index.html'];
 
-test('1. home: no run-log, no Language Starter, no GeoAPP, no «Zum Ausprobieren» (v10.1); the KI demo stays on its page', () => {
+test('1. home: no run-log, no Language Starter, no GeoAPP; three drawn tiles under «Zum Ausprobieren» (back with v10.2, 24.12.2026); the KI demo stays on its page', () => {
   for (const h of [home, by['en/index.html']].map((x) => x.slice(x.indexOf('<main')))) {
     assert.ok(!h.includes('<li class="rl__step') && !h.includes('class="vtabs') && !h.includes('rl-teaser'));
-    assert.ok(!/Language Starter|GeoAPP|class="tile|Ausprobieren|Try it/.test(h));
-    assert.ok(!h.includes('href="/werkzeuge/ein-kauf/"'), 'Ein Kauf is reached from /launch-technik/');
+    assert.ok(!/Language Starter|GeoAPP/.test(h));
+    assert.deepEqual([...h.matchAll(/<a class="tile card" href="([^"]+)"/g)].map((m) => m[1].replace(/^https:\/\/mrlololi\.com/, '')), ['/werkzeuge/ein-kauf/', '/musterbericht/technik-check/', '/Webprojekte/ki-kundenservice/']);
   }
   assert.ok(by['ki-antwortentwuerfe/index.html'].includes('id="ki-demo"'), 'the KI demo stays');
 });
 
 test('2. reference Claudia Witticke (approved 25.11.2026): her quote on home links the full case on /launch-technik/, no video link', () => {
-  const card = home.match(/<li class="voice card voice--claudia">[\s\S]*?<\/li>/)[0];
+  const card = home.match(/<li class="voice voice--claudia card">[\s\S]*?<\/li>/)[0];
   assert.ok(card.includes('href="/launch-technik/"') && !/Ablauf im Video ansehen|href="#video"/.test(card));
   assert.ok(by['launch-technik/index.html'].includes('svc-case--claudia'));
   assert.ok(by['launch-technik/index.html'].includes('<h3>Launch-Technik für die Online-Nähkurse von Claudia Witticke</h3>'));

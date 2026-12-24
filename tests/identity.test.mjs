@@ -111,9 +111,10 @@ test('tagline: Lo / Lö / Li (DE) and Lo / Lo / Li (EN) coloured, the rest ink',
   assert.deepEqual([...new Set([...dark.matchAll(/<path fill="(#\w+)"/g)].map((m) => m[1]))], ['#FFFFFF', '#F4C9D3', '#BFD8EE', '#CFE3C2']);
 });
 
-test('v10.1: one small mascot per launch service (Logik plans, Live rehearses, Lösung repairs), all three in the footer, with every part', () => {
+test('v9: one small mascot per entry (Lösung repairs, Live starts), all three in the footer, with every part', () => {
   for (const h of [de, en]) {
-    assert.deepEqual([...h.matchAll(/<span class="mscene mscene--(sv-\w+) sv__mascot" data-scene="\1" aria-hidden="true"><svg [^>]*data-mascot="(\d)"/g)].map((m) => [m[1], m[2]]), [['sv-launch', '0'], ['sv-check', '2'], ['sv-quick', '1']]);
+    assert.deepEqual([...h.matchAll(/<span class="mscene mscene--(entry-\w+) entry__mascot" data-scene="\1" aria-hidden="true"><svg [^>]*data-mascot="(\d)"/g)].map((m) => [m[1], m[2]]), [['entry-fix', '1'], ['entry-launch', '2']]);
+    assert.equal((h.match(/class="mascot-btn"/g) || []).length, 3, 'v9.2: the three stand on the launch flow and answer a tap');
     for (const n of [0, 1, 2]) assert.ok(h.slice(h.indexOf('<footer')).includes(`data-mascot="${n}"`), `footer ${n}`);
   }
   for (const part of ['shadow', 'rig', 'legs', 'body', 'belly', 'eyes', 'mouth', 'accessory', 'arms']) assert.ok(de.includes(`data-part="${part}"`), part);
@@ -141,9 +142,9 @@ test('mascots v2: hexagon, ball, teardrop; two-tone belly clipped to the body; g
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('mascot weight: the three mascots of the services plus the mascot JS stay within 15 KB gzip; no Lottie, Rive or three.js', () => {
-  const svgs = [...de.matchAll(/<span class="mscene[^"]*sv__mascot"[\s\S]*?<\/svg><\/span>/g)].map((m) => m[0]).join('');
-  assert.equal((svgs.match(/<svg /g) || []).length, 3);
+test('mascot weight: the two entry mascots plus the mascot JS stay within 15 KB gzip; no Lottie, Rive or three.js', () => {
+  const svgs = [...de.matchAll(/<span class="mscene[^"]*entry__mascot"[\s\S]*?<\/svg><\/span>/g)].map((m) => m[0]).join('');
+  assert.equal((svgs.match(/<svg /g) || []).length, 2);
   const js = ['kit/mascot-art.js', 'kit/mascot-react.js', 'mascots.js'].map((f) => readFileSync(file(`assets/js/${f}`), 'utf8')).join('');
   const kb = gzipSync(svgs + js, { level: 9 }).length / 1024;
   assert.ok(kb <= 15, `${kb.toFixed(1)} KB`);
@@ -173,14 +174,14 @@ const SNAP = () => [...document.querySelectorAll('.mascot')].map((s) => [s, s.qu
 
 test('reduced motion: mascots stay still in their pose; a click only swaps the face', { timeout: 60000 }, async () => {
   await withPage({ reducedMotion: 'reduce' }, async (page) => {
-    await page.locator('.sv__mascot').first().scrollIntoViewIfNeeded();
+    await page.locator('.entry__mascot').first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(2500); // main.js, mascots.js and (would-be) GSAP have had their chance
     const a = await page.evaluate(SNAP);
     await page.waitForTimeout(1200);
     assert.equal(await page.evaluate(SNAP), a, 'nothing moved');
     assert.equal(await page.evaluate(() => document.querySelectorAll('.mascot[data-moving="true"]').length), 0);
     const after = await page.evaluate(async () => {
-      const spot = document.querySelector('.sv__mascot');
+      const spot = document.querySelector('.entry__mascot');
       spot.click();
       await new Promise((r) => setTimeout(r, 50));
       const svg = spot.querySelector('.mascot');

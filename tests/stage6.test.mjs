@@ -18,11 +18,13 @@ const main = (h) => h.slice(h.indexOf('<main'), h.indexOf('</main>'));
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const ldOf = (h) => JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
-test('home: block order of v10.1; no diagram, problem cards, tools strip, video, chooser, demo or run log', () => {
+test('home: block order of v10.2; no diagram, problem cards, tools strip, video, chooser, demo or run log', () => {
   for (const h of [deHome, enHome].map((x) => x.slice(x.indexOf('<main')))) {
     assert.ok(!/id="ki-demo"|class="kidemo|id="ki-rechner"|id="finder"|class="chat\b|id="signup"|class="ribbon|class="trows|class="notdo"/.test(h));
     assert.ok(!/id="problems"|id="video"|data-video|tools__list|class="marquee|data-wf16|class="pc card|ref card|class="path"/.test(h), 'v9: these left the page');
-    const order = ['hero-title', 'id="services"', 'id="launch-linie"', 'id="vor-ort"', 'id="references"', 'id="about"', 'id="process"', 'id="faq"', 'id="contact"'];
+    // Iva 24.12.2026: the order of the live page; the strip right under the two cards, no «Wo ein Launch hängen bleiben kann», no «Und KI?».
+    const order = ['hero-title', 'id="services"', 'id="vor-ort"', 'id="references"', 'id="about"', 'id="process"', 'id="projects"', 'id="faq"', 'id="contact"'];
+    assert.ok(!/id="launch-linie"|class="ll |Und <em class="accent">KI|And <em class="accent">AI/.test(h));
     const at = order.map((k) => h.indexOf(k));
     assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), `order ${at}`);
   }
@@ -42,10 +44,10 @@ test('hero (v9): photo, H1, one sentence, one primary button, the prices link, o
   assert.ok(deHome.includes('<p class="lead">Für alle, die Kurse anbieten, online oder vor Ort: Ich richte Anmeldung, Zahlung und Bestätigung ein und teste alles, bevor es losgeht.</p>'));
 });
 
-test('nav: Leistungen, Ablauf, Über mich, Kontakt (EN alike, v10.1)', () => {
-  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Ablauf', 'Über mich', 'Kontakt']);
-  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'How it works', 'About', 'Contact']);
-  assert.match(deHome, /<li><a href="#process">Ablauf<\/a><\/li>/);
+test('nav: Leistungen, Ausprobieren, Über mich, Kontakt (EN alike; as on the live page, v10.2)', () => {
+  assert.deepEqual(de.nav.map((n) => n.label), ['Leistungen', 'Ausprobieren', 'Über mich', 'Kontakt']);
+  assert.deepEqual(en.nav.map((n) => n.label), ['Services', 'Try it', 'About', 'Contact']);
+  assert.match(deHome, /<li><a href="#projects">Ausprobieren<\/a><\/li>/);
 });
 
 // Stage 6g: one <video> with both files in data attributes (video.js picks one by orientation);
@@ -100,28 +102,26 @@ test('VideoObject on the DE and EN launch pages, not on home (v9): every require
   for (const h of [deHome, enHome]) assert.ok(!ldOf(h)['@graph'].some((n) => n['@type'] === 'VideoObject'), 'no VideoObject without a video');
 });
 
-test('services on home (v10.1): Launch-Setup, Generalprobe, Quick-Fix in the order of a launch, then the two for courses on site; one button each, what I do as a list, small print', () => {
-  const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="launch-linie"'));
-  const l = deHome.slice(deHome.indexOf('id="vor-ort"'), deHome.indexOf('id="references"'));
-  const ids = (h) => [...h.matchAll(/<li class="sv sv--\w+ card" id="pkg-(\w+)">/g)].map((m) => m[1]);
-  assert.deepEqual(ids(s), ['launch', 'check', 'quick']);
-  assert.deepEqual(ids(l), ['kurse', 'website']);
-  assert.deepEqual([...s.matchAll(/<p class="sv__time">([^<]+)<\/p>/g)].map((m) => m[1]), ['4 bis 6 Wochen vorher', '2 bis 3 Wochen vorher', 'Während des Launches']);
-  assert.deepEqual([...(s + l).matchAll(/<p class="sv__price">([^<]+)<\/p>/g)].map((m) => m[1]), ['ab 2.000 €', 'ab 490 €', 'ab 990 €', 'ab 990 €']);
-  assert.deepEqual([...(s + l).matchAll(/<a class="btn btn--primary" href="\/\?paket=(\w+)#contact">/g)].map((m) => m[1]), ['launch', 'check', 'quick', 'kurse', 'website']);
-  assert.equal(((s + l).match(/<ul class="sv__list"/g) || []).length, 5);
-  assert.ok(!/item__bullets|access-line|30-Tage-Zusage|in den ersten 30 Tagen|more__fold/.test(s));
-  assert.match(s, /Keine Umsatzsteuer, weil ich Kleinunternehmer bin \(§ 6 Abs\. 1 Z 27 UStG\)/);
-  assert.ok(!/Garantie/.test(text(s + l)));
+test('services on home (v10.2, Iva 24.12.2026): two cards with Quick-Fix, Generalprobe, Launch-Setup, one button each; then the strip for courses on site; one fine line', () => {
+  const s = deHome.slice(deHome.indexOf('id="services"'), deHome.indexOf('id="references"'));
+  assert.deepEqual([...s.matchAll(/<h3 class="entry__title">([^<]+)<\/h3>/g)].map((m) => m[1]), ['Etwas funktioniert nicht', 'Ihr Launch steht bevor']);
+  assert.deepEqual([...s.matchAll(/<div class="offer" id="pkg-(\w+)">/g)].map((m) => m[1]), ['quick', 'check', 'launch']);
+  assert.deepEqual([...s.matchAll(/<p class="(?:vor__price )?offer__price">([^<]+)<\/p>/g)].map((m) => m[1]), ['Preis vorab', 'ab 490 €', 'ab 2.000 €', 'ab 990 €']);
+  assert.deepEqual([...s.matchAll(/<a class="btn btn--sm btn--primary" href="([^"]+)">/g)].map((m) => m[1]), ['/?paket=quick#contact', '/?paket=check#contact', '/?paket=launch#contact', '/kursanmeldung/#svc-example']);
+  assert.equal((s.match(/entry__mascot/g) || []).length, 2, 'one mascot per card');
+  assert.ok(s.includes('class="fixdemo fixdemo--signup') && s.includes('class="fl9"'), 'both animations');
+  assert.ok(!/sv__list|item__bullets|access-line|30-Tage-Zusage|\b(30|60) Tage/.test(s));
+  assert.equal((s.match(/<p class="fine/g) || []).length, 1);
+  assert.ok(!/Garantie/.test(text(s)));
 });
 
 test('«Nicht sicher, was passt?» once, under the offers; two quotes with their names (v9)', () => {
   assert.equal(deHome.split('Nicht sicher, was passt?').length - 1, 1);
   assert.ok(!deHome.includes('class="ctastrip"'));
   const refs = deHome.slice(deHome.indexOf('id="references"'), deHome.indexOf('id="about"'));
-  assert.deepEqual([...refs.matchAll(/<li class="voice card voice--(\w+)">/g)].map((m) => m[1]), ['claudia', 'alex']);
+  assert.deepEqual([...refs.matchAll(/<li class="voice voice--(\w+) card">/g)].map((m) => m[1]), ['claudia', 'alex']);
   assert.match(refs, /Claudia Witticke, Online-Nähkurse/);
-  assert.match(refs, /Alexandra Fry, Geschäftsführerin FRY-CPC GmbH, Bern/);
+  assert.match(refs.replace(/<[^>]+>/g, ''), /Alexandra Fry, Geschäftsführerin FRY-CPC GmbH, Bern/);
 });
 
 test('about (v9): one paragraph of at most five sentences, photo, two chips; no timeline, tool rows or projects link', () => {
@@ -135,14 +135,15 @@ test('about (v9): one paragraph of at most five sentences, photo, two chips; no 
   }
 });
 
-test('FAQ on home (v10.1): seven questions, each its own card with a picture, the first one about a launch that is running; the way to ask is the last card', () => {
+test('FAQ on home (v10.2): an accordion with the seven questions of v10.1, only the first open, answers of one or two sentences; the way to ask is there', () => {
   for (const [h, t] of [[deHome, de], [enHome, en]]) {
     const f = h.slice(h.indexOf('id="faq"'), h.indexOf('id="contact"'));
-    const shown = [...f.matchAll(/<details class="faq10__item" id="faq-\d"( open)?>\n<summary><svg class="i i--32[^>]*>[\s\S]*?<\/svg><span>([^<]+)<\/span><\/summary>/g)];
-    assert.deepEqual(shown.map((m) => m[2].replace(/&#39;/g, "'")), t.v10.faq.map(([q]) => q));
-    assert.deepEqual(shown.map((m) => Boolean(m[1])), [true, false, false, false, false, false, false], 'the first one open, the script opens all on wide windows');
-    assert.ok(f.indexOf('class="faq10__ask"') > f.lastIndexOf('<details'));
-    assert.ok(!/faq__group|faq-reader|faq__logik|faq__chat/.test(f));
+    const shown = [...f.matchAll(/<details class="faq__item" id="faq-\d"( open)?>\n<summary>([^<]+)<\/summary>/g)];
+    assert.deepEqual(shown.map((m) => m[2].replace(/&#39;/g, "'")), t.v9.faq.map(([q]) => q));
+    assert.deepEqual(shown.map((m) => Boolean(m[1])), [true, false, false, false, false, false, false], 'only the first one open');
+    for (const [q, a] of t.v9.faq) assert.ok((a.replace(/\{\w+\}/g, 'x').match(/[.!?](\s|$)/g) || []).length <= 2, `${q}: at most two sentences`);
+    assert.ok(f.includes('class="faq9__card card"') && f.includes('class="faq9__ask"'));
+    assert.ok(!/faq__group|faq-reader|faq__logik|faq__chat|faq10/.test(f));
   }
   assert.ok(!/\.faq__list[^{]*\{[^}]*overflow/.test(css), 'no scroll container');
 });

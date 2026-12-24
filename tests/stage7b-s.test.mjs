@@ -81,8 +81,9 @@ test('4. form sources in the new order (DE and EN), the letter option still pres
 
 test('5. the crediting rule under Launch-Generalprobe (home short, /activecampaign-einrichten/ in full, 23.12.2026), ongoing support on request (Stage P)', () => {
   const plain = (f) => by[f].replace(/<[^>]+>/g, '');
-  for (const f of ['index.html', 'launch-technik/index.html', 'activecampaign-einrichten/index.html']) assert.ok(plain(f).includes('Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'), f);
-  for (const f of ['en/index.html', 'en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.match(plain(f), /I credit the amount if you book the fixes or a [Ll]aunch setup with me before the launch, up to the price of the new order\./, f);
+  assert.ok(plain('index.html').includes('Angerechnet, wenn Sie vor dem Launch ein Launch-Setup buchen.') && plain('en/index.html').includes('Credited if you book a setup before launch.')); // v10.2: one short line
+  for (const f of ['launch-technik/index.html', 'activecampaign-einrichten/index.html']) assert.ok(plain(f).includes('Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'), f);
+  for (const f of ['en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.match(plain(f), /I credit the amount if you book the fixes or a [Ll]aunch setup with me before the launch, up to the price of the new order\./, f);
   for (const [f, h] of Object.entries(by)) assert.ok(!/Auf Empfehlung einer Kundin|If a client referred you/.test(h), `${f}: no second rule for referrals`);
   assert.equal(de.pricing.hourly, 'Begleitung nach dem Projekt auf Anfrage.');
   assert.ok(de.services.pages.find((p) => p.key === 'activecampaign').faq.some(([, a]) => a.includes('Nach dem Projekt biete ich laufende Pflege und Anpassungen auf Anfrage an.')));

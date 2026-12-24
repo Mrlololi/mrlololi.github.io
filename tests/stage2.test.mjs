@@ -22,7 +22,7 @@ test('accent: *x* becomes an italic serif em, everything escaped', () => {
 
 test('headings carry exactly one accent each', () => {
   assert.match(de, /<h1 id="hero-title">Sie geben Kurse\. <br>Ich mache die <em class="accent">Technik\.<\/em><\/h1>/);
-  for (const id of ['services-title', 'line-title', 'local-title', 'refs-title', 'about-title', 'process-title', 'faq-title', 'contact-title']) {
+  for (const id of ['services-title', 'refs-title', 'about-title', 'process-title', 'projects-title', 'faq-title', 'contact-title']) {
     for (const html of [de, en]) {
       const h = html.match(new RegExp(`<h2[^>]*id="${id}"[^>]*>([\\s\\S]*?)</h2>`))[1];
       assert.equal(count(h, /<em class="accent">/g), 1, id);
@@ -33,7 +33,7 @@ test('headings carry exactly one accent each', () => {
     for (const h of [p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], p.html.match(/<h2[^>]*id="svc-contact-title"[^>]*>([\s\S]*?)<\/h2>/)[1]]) assert.equal(count(h, /<em class="accent">/g), 1, `${p.file}: ${h}`);
   }
   assert.match(de, /Wobei brauchen Sie <em class="accent">Hilfe\?<\/em>/);
-  assert.match(de, /Erzählen Sie mir, was <em class="accent">ansteht\.<\/em>/);
+  assert.match(de, /Erzählen Sie mir, was <em class="accent">hakt\.<\/em>/);
   for (const html of [de, en]) assert.ok(!/\*[^*\s<][^*<]*\*/.test(body(html)), 'no raw asterisks left');
 });
 

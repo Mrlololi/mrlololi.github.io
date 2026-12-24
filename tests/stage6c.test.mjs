@@ -79,12 +79,13 @@ test('old run-log behind «Ablauf selbst ausprobieren» (Stage 6e): kept in src/
   assert.ok(readFileSync(new URL('../src/_alt/stage6e/runlog.js', import.meta.url), 'utf8').includes('export function open'));
 });
 
-test('«So arbeite ich» (v10.1): four sentences as a plain list, no «Festpreise», nothing about passwords', () => {
+test('«Worauf Sie sich verlassen können» (v10.2, Iva 24.12.2026): the short list of the live page without «Festpreise», nothing about passwords', () => {
   const rely = (h) => [...h.match(/<ul class="rely"[\s\S]*?<\/ul>/)[0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.match(deHome, /<h3 class="rely__title">So arbeite ich<\/h3>/);
-  assert.deepEqual(rely(deHome), ['Den genauen Preis bekommen Sie schriftlich, bevor ich anfange.', 'Ich probiere alles mit Testadressen aus, bevor echte Anmeldungen kommen.', 'Zum Schluss bekommen Sie eine schriftliche Anleitung.', 'Wir können Deutsch, Englisch, Russisch oder Georgisch sprechen.']);
-  assert.equal(rely(byFile['en/index.html']).length, 4);
-  for (const h of [deHome, byFile['en/index.html']]) assert.ok(!/nie Ihr Passwort|never your password|Worauf Sie sich verlassen|What you can rely on/.test(h));
+  assert.match(deHome, /<h3 class="rely__title">Worauf Sie sich verlassen können<\/h3>/);
+  assert.deepEqual(rely(deHome), ['Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch, Englisch, Russisch, Georgisch']);
+  assert.equal(rely(byFile['en/index.html']).length, 3);
+  assert.deepEqual([...deHome.matchAll(/<strong class="facts__a">([^<]+)<\/strong> <span>([^<]+)<\/span>/g)].map((m) => `${m[1]} ${m[2]}`), ['seit 2023 im Online-Marketing', '4 Sprachen', 'Gewerbe in Österreich']);
+  for (const h of [deHome, byFile['en/index.html']]) assert.ok(!/nie Ihr Passwort|never your password|Festpreis|[Ff]ixed price/.test(h));
 });
 
 test('no scroll-scrubbed motion on what people read (the photo reveal stays)', () => {

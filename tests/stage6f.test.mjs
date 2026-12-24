@@ -33,7 +33,7 @@ test('1. Somba is gone everywhere (content, pages, tests, scripts)', () => {
   walk(root);
   assert.deepEqual(hits, []);
   assert.deepEqual(de.s4.contact.fields.via[1], ['Leadpages', 'WordPress', 'Wix', 'Digistore24', 'CopeCart', 'ablefy', 'Kajabi', 'Memberspot', 'Skool', 'eine eigene Website', 'ein anderes Tool', 'noch offen']);
-  assert.ok(de.v10.faq.some(([q, a]) => q === 'Ich arbeite mit anderen Programmen. Geht das auch?' && a.includes('zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot')));
+  assert.ok(de.v9.faq.some(([q, a]) => q === 'Ich arbeite mit anderen Programmen. Geht das auch?' && a.includes('zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot')));
   assert.ok(!/Circle|Skool/.test(JSON.stringify(de.s6.pricing.cards) + JSON.stringify(de.pricing.groups)), 'no platform names in the package bullets');
 });
 
@@ -70,7 +70,9 @@ test('3. «Anfragen» links to /?paket=<id>#contact everywhere; no package mailt
     assert.ok(deHome.includes(`<option value="${id}">`), `DE select option ${id}`);
     assert.ok(enHome.includes(`<option value="${id}">`), `EN select option ${id}`);
   }
-  assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="launch">Launch-Setup<\/option><option value="check">Launch-Generalprobe<\/option><option value="quick">Quick-Fix: Launch-Tag reservieren<\/option><option value="klein">Kleine Reparatur, eilt nicht<\/option>/);
+  assert.match(deHome, /<label for="cf-paket">Mir geht es um<\/label><select class="field__select" id="cf-paket" name="paket"><option value="">Weiß ich noch nicht<\/option><option value="launch">Launch-Setup<\/option><option value="check">Launch-Generalprobe<\/option><option value="quick">Quick-Fix<\/option><option value="klein">Kleine Reparatur, eilt nicht<\/option>/);
+  // v10.2: on home Quick-Fix is the repair, on the launch page the reserved launch day.
+  assert.match(byFile['launch-technik/index.html'], /<option value="quick"[^>]*>Quick-Fix: Launch-Tag reservieren<\/option>/);
   assert.match(deHome, /<option value="support">Begleitung nach dem Projekt<\/option>/);
   assert.match(enHome, /<option value="check">Launch rehearsal<\/option>/);
   assert.match(js('contact.js'), /new URLSearchParams\(location\.search\)\.get\('paket'\)/);
@@ -110,7 +112,7 @@ test('4. next step: CTA text, preferred time, «So kommt Ihre Anfrage bei mir an
   assert.match(deHome, /<p class="brief__preview-title">So kommt Ihre Anfrage bei mir an<\/p>/);
   assert.ok(!/class="brief__meta"|<span>An:<\/span>/.test(deHome), 'no mail headers');
   assert.match(deHome, /<h3 class="contact__after-title">So geht es weiter<\/h3>/);
-  for (const s of de.s4.contact.after.steps) assert.ok(deHome.includes(s), s);
+  for (const s of de.v9.contact.after) assert.ok(deHome.includes(s), s); // v10.2: the three steps of the live page
   assert.match(css, /\.section\[id\] \{ scroll-margin-top: calc\(-1 \* var\(--section\)\)/);
   assert.match(deHome, /<div class="contact__errsum" role="alert" tabindex="-1" hidden>/);
 });

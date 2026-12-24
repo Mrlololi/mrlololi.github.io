@@ -56,7 +56,7 @@ export default {
   // v10.1 (Iva 23.12.2026): «How it works» instead of «Try it».
   nav: [
     { label: 'Services', href: '#services' },
-    { label: 'How it works', href: '#process' },
+    { label: 'Try it', href: '#projects' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -67,7 +67,7 @@ export default {
     lead: 'I test your launch before your customers do. I connect your form, email tool, payments and course platform and test the whole path before sales open.',
     primary: 'Request a free call',
     floatCta: 'Request a free call',
-    secondary: 'See services',
+    secondary: 'See pricing',
     micro: '30 minutes · reply within 48 hours as a rule (Mon-Fri)',
     trust: 'From Graz, working remotely · Online marketing since 2023 · Registered business in Austria',
     report: 'See a sample report (in German)',
@@ -434,31 +434,72 @@ export default {
       primary: 'Free intro call, 30 minutes',
       photoAlt: 'Iva Tsatskrialashvili in Hallstatt, the church by the lake in the background',
     },
+    // v10.2 (Iva 24.12.2026): the home page of v9 again, with the first screen and the prices of v10.1. At most 800 words.
+    entries: {
+      h2: 'What do you need *help* with?',
+      fix: {
+        title: 'Something is not working',
+        cases: ['The confirmation email lands in spam.', 'After the purchase, course access is missing.', "Sign-ups don't reach your list."],
+        price: 'Price upfront', // Quick fix never shows an amount
+        line: 'One clearly defined fault: fixed, tested and documented.',
+      },
+      launch: { title: 'Your launch is coming up', line: 'Complete setup: emails, automations, payment, course access.', credit: 'Credited if you book a setup before launch.' },
+      local: { h3: 'You run classes on site?', line: 'Your customers book by themselves: choose a place, pay, done.', button: 'See a sample booking', more: 'Small website with booking' },
+      fine: 'No VAT (small business). For businesses and the self-employed.',
+    },
     talk: 'Free intro call',
-    proof: { h2: 'What *clients* say', more: 'See the project', project: 'Project:', translated: 'translated from German' },
+    proof: { h2: 'What *clients* say', more: 'See the project', translated: 'translated' },
     about: {
       h2: 'Briefly about *me*',
       photoAlt: 'Iva Tsatskrialashvili sitting on a railing in Hallstatt',
-      text: "I'm Iva Tsatskrialashvili (he/him) and I live in Graz, Austria. I studied information technology and now study marketing and sales part-time. Since 2023 I have worked for clients in Germany, Switzerland and Austria, first for online shops, in 2026 also for the online course creator Claudia Witticke. My business is registered in Austria: proper invoices and one person who is responsible.",
-      workLabel: 'How I work',
-      work: ['You get the exact price in writing before I start.', 'I try everything with test addresses before real sign-ups arrive.', 'At the end you get written instructions.', 'We can speak German, English, Russian or Georgian.'],
+      text: "I'm Iva Tsatskrialashvili (he/him), based in Graz, Austria. I studied IT and now study marketing and sales part-time. Since 2023 I have worked for clients in Germany, Switzerland and Austria, first for online shops, in 2026 also for the online course creator Claudia Witticke. My business is registered in Austria: proper invoices, one person responsible.",
+      facts: [['since 2023', 'in online marketing'], ['4', 'languages'], ['Registered', 'business in Austria']],
+      relyLabel: 'What you can rely on',
+      rely: ['Test contacts before go-live', 'Documentation and handover', 'German, English, Russian, Georgian'],
       place: 'Graz · Austria',
     },
+    process: {
+      h2: 'How we can work *together*',
+      steps: [
+        ['Free intro call, 30 minutes.', "You tell me what's not working. I say honestly whether I can help."],
+        ['Quote with an exact price.', 'In writing, before work begins.'],
+        ['Build and test.', 'I work in your accounts, test everything and hand over written instructions.'],
+      ],
+    },
+    tryIt: {
+      h2: 'Try it *yourself*',
+      items: [
+        { key: 'ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: What if one part is missing? (in German)', text: 'Switch off a step and see what buyers experience.', alt: 'Drawing: six steps of a purchase, the access step is switched off, below it «Access missing»', draw: { tag: 'Example', missing: 'Access missing', steps: ['Order', 'Payment', 'Invoice', 'Tag', 'Access', 'Email'] } },
+        { key: 'musterbericht', href: '/musterbericht/technik-check/', name: 'Sample report: Launch rehearsal (in German)', text: '12 findings for a fictional online school.', alt: 'Drawing: a report with three findings, priority high, medium and low, marked as a fictional example', draw: { tag: 'Fictional example', risk: ['high', 'medium', 'low'], found: ['Confirmation in spam', 'No thank-you page', 'No reply template'] } },
+        { key: 'ki', external: true, path: 'ki-kundenservice/', name: 'AI in customer service (in German)', text: 'AI drafts for customer emails. A person approves, nothing is sent automatically.', alt: 'Drawing: a customer email becomes a draft reply, a person approves it before it is sent', draw: { tag: 'Example', draft: 'Draft', question: 'Where is my access?', approve: 'Approved by a person' } },
+      ],
+    },
+    // The form of the home page: short, one question. The service pages keep their own questions (formText, formHints).
+    contact: {
+      h2: "Tell me *what's not working.*",
+      ask: 'What is going wrong? One sentence is enough.',
+      free: 'Free intro call, 30 minutes.',
+      info: 'Your enquiry reaches me by email via Make and Gmail, without cookies or tracking. More in the {link}.',
+      bubble: "Tell me what's not working.",
+      after: ['I read your request myself.', 'I suggest two or three times: Zoom, phone or in Graz.', 'In the call we clear everything up. You know the price before we start.'],
+      quick: 'Quick fix', // the package in the form: here it is the repair, not the reserved launch day
+    },
+    // The answers of v10.1, at most two sentences each.
+    faq: [
+      ['My launch is running and something is broken. What now?', "Call me instead of sending the form: {phone}, {hours}. If I'm free, I help the same day."],
+      ['When should I contact you before the launch?', "For a launch setup four to six weeks ahead, for a rehearsal two to three. If it's tighter, ask anyway."],
+      ['What does “from” mean? What do I pay?', 'The price depends on how many pages, prices and tools are involved. The quote states an exact amount, and it stands.'],
+      ['I use other tools. Does that work?', 'Many can be connected, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. I look at your tool first and say honestly whether I can help.'],
+      ["You work with AI. What about my customers' data?", 'We agree in writing first what may go into an AI tool. For tests I use invented names and addresses.'],
+      ["You work alone. What if you're unavailable?", 'Everything is in your own accounts and written down, so someone else can continue.'],
+      ['What do you need from me?', "Texts, prices and dates, plus my own access to your tools. I don't need your passwords."],
+    ],
   },
 
   // v10.1 (Iva 23.12.2026, after the talk with Claudia): the services on top and in detail, in the order of a launch.
   // «full» holds what stands only on /en/course-launch-tech/.
   v10: {
     services: {
-      h2: 'What do you need *help* with?',
-      jumps: [
-        ['Something broken right now?', 'Go to Quick fix', '#pkg-quick'],
-        ['You run classes on site?', 'Go to online booking', '#vor-ort'],
-      ],
-      groups: { before: 'Your launch is coming up', during: 'Your launch is running' },
-      h3: 'Your online launch',
-      line: 'Three ways, depending on when it starts.',
-      tools: 'Tools I work with',
       does: 'What I do',
       gets: 'You get',
       facts: 'For whom, tools, next',
@@ -517,7 +558,6 @@ export default {
           ['Next', "After the launch we look at the cause calmly, so it doesn't come back next time."],
         ],
       },
-      unsure: ['Not sure what fits?', 'Book a free intro call'],
     },
     line: {
       h2: 'Where a launch *can get stuck*',
@@ -525,8 +565,6 @@ export default {
       risk: 'What can happen',
       test: 'What I check before',
       tools: 'Tools',
-      more: 'More about:',
-      all: 'Show all six',
       stops: [
         { icon: 'form', day: 'Weeks before', name: 'Sign-up', risk: 'The sign-up never reaches your list.', test: 'A test sign-up on a phone and a computer', tools: 'Leadpages, WordPress, Wix, ActiveCampaign' },
         { icon: 'mail', day: 'Right after', name: 'Confirmation', risk: 'The email lands in spam.', test: 'Three mailboxes: Gmail, GMX, Outlook', tools: 'ActiveCampaign, domain records (SPF, DKIM, DMARC)' },
@@ -536,55 +574,9 @@ export default {
         { icon: 'receipt', day: 'Last day and after', name: 'Sales close and instalments', risk: 'The buy button stays open, or an instalment fails unnoticed.', test: 'Buy button closed, a reminder when an instalment fails', tools: 'Stripe, ActiveCampaign' },
       ],
     },
-    ki: {
-      h3: 'And *AI?*',
-      text: 'I work with AI a lot and know it well. I use it for programming and for finding faults. For your customer service I can set up draft replies. I check the results myself, and a person approves whatever goes to your customers.',
-      link: 'See AI reply drafts',
-    },
     local: {
-      h2: 'Your classes *on site*',
-      line: 'Fewer emails back and forth, and you see right away who is coming.',
-      ticket: { alt: 'Example: pottery class on Saturday 13 March. Place chosen, paid, confirmation sent.', tag: 'Example', course: 'Pottery class', date: 'Sat 13 March, 10 am', left: '2 places left', steps: ['Place chosen', 'Paid', 'Confirmation sent'] },
-      kurse: {
-        result: 'Your customers book by themselves: choose a place, pay, get the confirmation.',
-        does: ['Enter up to five courses with dates and free places', 'Payment or deposit to your own account', 'Confirmation right away, reminder before the class', 'Built into your current website', 'Test booking on a phone and a computer'],
-        gets: 'A finished booking, a list of who is coming and written instructions.',
-        button: 'Ask about online booking',
-        more: 'See a sample booking',
-      },
-      website: {
-        result: 'One page with your offer, your pictures and prices and a booking button.',
-        does: ['Shorten and arrange your texts and pictures', 'One page with up to five sections, for phone and computer', 'A booking button that leads to your calendar', 'Your domain, legal notice, privacy page and cookie notice', 'One round of corrections'],
-        gets: 'A finished page on your domain and a call in which I show you how to change texts and prices yourself.',
-        button: 'Ask about a website',
-        more: 'More about the small website',
-      },
-      agencies: ['For agencies and web designers:', 'You design, I set up booking, payment and emails. Your clients stay your clients.'],
+      ticket: { tag: 'Example', course: 'Pottery class', date: 'Sat 13 March, 10 am', left: '2 places left' },
     },
-    process: {
-      h2: 'How it *works*',
-      parts: [
-        { label: 'Free and without obligation', steps: [
-          ['Reply within 48 hours', "Saturdays, Sundays and public holidays don't count. You get a first assessment and two or three times to choose from."],
-          ['A call, 30 minutes', 'On Zoom, by phone or in Graz. I tell you honestly whether I can help.'],
-          ['A quote with a schedule', 'What I do, what it costs and what I need from you by when. Only then do you decide.'],
-        ] },
-        { label: 'After you say yes', steps: [
-          ['Build', 'I work in your own accounts, with my own access. That way everything stays with you.'],
-          ['Test', 'Sign up, buy, get into the course. In the last week before the launch we no longer change forms or automations.'],
-          ['Handover', 'You get written instructions and know where to look yourself.'],
-        ] },
-      ],
-    },
-    faq: [
-      ['My launch is running and something is broken. What now?', "Call me instead of sending the form: {phone}, {hours}. If I'm free, I help the same day. My time is only firmly set aside if you reserved your launch day in advance.", 'phone'],
-      ['How early should I get in touch before the launch?', 'For a Launch setup four to six weeks ahead, at least three. For a rehearsal two to three weeks, so there is time for fixes. If it is tighter, ask anyway: I tell you straight away whether it can work.', 'calendar'],
-      ['What does “from” mean? What do I pay in the end?', 'The price depends on how many pages, prices and tools are involved. The quote states an exact amount, and that amount stands. If something new comes up later, you know the price before I do it.', 'price-offer'],
-      ['I use other tools. Does that work?', 'Many connect via ActiveCampaign, Zapier or Make, for example Digistore24, CopeCart, ablefy, Kajabi or Memberspot. I look at your tool first and tell you honestly whether I can help.', 'blocks'],
-      ["You work with AI. What about my customers' data?", 'What may go into an AI tool, we agree in writing before the start. For tests I use invented names and test addresses. I check what the AI suggests before it reaches you.', 'sliders'],
-      ['You work alone. What if you are unavailable?', 'Everything is in your own accounts and written down, so someone else can continue. To have time for you, I support no more than one launch per week.', 'person'],
-      ['What do you need from me?', "Texts, prices and dates, plus my own access to your tools. I don't need your passwords. If a tool doesn't allow a second login, we work together via screen sharing. After the project you remove my access and I delete the copies of your data that I hold.", 'key'],
-    ],
     day: {
       h2: '*Reserve* your launch day',
       line: 'Fast help only works if access is already in place. That is why we prepare the day in advance.',
@@ -877,7 +869,7 @@ export default {
       copy: 'Copy',
       copied: 'Copied',
       photoAlt: 'Iva Tsatskrialashvili',
-      after: { title: 'What happens next', steps: ['Reply within 48 hours (Monday to Friday) with two or three suggested times.', 'A call, 30 minutes, free: Zoom, phone or in Graz.', 'A quote with price and schedule. Only then do you decide.'] },
+      after: { title: 'What happens next' }, // the steps: v9.contact.after
     },
     projects: {
       hub: { centre: 'Your launch', parts: ['Checkout', 'Email tool', 'Course platform', 'Payment provider'] },
@@ -1027,7 +1019,7 @@ export default {
       moreHint: 'One-pager, AI, Support',
       cards: {
         klein: { line: 'One clearly defined fault in your email settings: fixed, tested and written down.', bullets: [] },
-        check: { line: 'I run through the whole purchase before your launch goes live.', bullets: ['Complete test purchase in test mode, all the way into the course.', 'I fix one or two small items right away. Otherwise I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.'] },
+        check: { line: 'I run through the whole purchase before you go live.', bullets: ['Complete test purchase in test mode, all the way into the course.', 'I fix one or two small items right away. Otherwise I change nothing without your approval.', 'List with priorities, effort and prices, 45-minute review call.'] },
       },
       ongoing: 'Ongoing support for existing clients on request.',
       flow: ['Form', 'Payment', 'Access', 'Emails'],

@@ -195,7 +195,7 @@ test('prices on the service pages match pricing.groups and never introduce unkno
     const h = byFile[s.file];
     const home = byFile[fileOf(s.t.paths.home)];
     const pk = items(s.t);
-    const homePrices = [...home.matchAll(/<p class="sv__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    const homePrices = [...home.matchAll(/<p class="(?:vor__price )?offer__price">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     for (const id of s.packages) {
       const price = pk[id].price;
       if (!/\d/.test(price)) { assert.ok(h.includes(`<span class="svc-price__word">${pk[id].priceShort ?? price}</span>`), `${s.path}: ${price}`); continue; }
@@ -310,10 +310,11 @@ test('home: Launch-Setup, course booking and small website lead to their page; t
   for (const t of [de, en]) {
     const h = byFile[fileOf(t.paths.home)];
     const page = (key) => t.services.pages.find((x) => x.key === key).path;
-    for (const [id, href, words] of [['launch', page('launch'), t.v10.services.launch.more], ['kurse', `${page('kurse')}#svc-example`, t.v10.local.kurse.more], ['website', page('website'), t.v10.local.website.more]]) {
-      const card = tag(h, new RegExp(`(<li class="sv sv--${id} card" id="pkg-${id}">[\\s\\S]*?<div class="sv__actions">[\\s\\S]*?</div>)`));
-      assert.ok(card && card.includes(`<a class="text-link" href="${href}">${words}</a>`), `${t.lang} ${id}`);
-    }
+    // v10.2 (Iva 24.12.2026): the launch in its offer, the two for courses on site in the strip under the cards.
+    const L = t.v9.entries.local;
+    const strip = h.slice(h.indexOf('id="vor-ort"'), h.indexOf('class="entries__else"'));
+    assert.ok(h.slice(h.indexOf('id="pkg-launch"'), h.indexOf('</article>', h.indexOf('id="pkg-launch"'))).includes(`<a class="text-link offer__more" href="${page('launch')}">`), t.lang);
+    assert.ok(strip.includes(`<a class="btn btn--sm btn--primary" href="${page('kurse')}#svc-example">${L.button}</a>`) && strip.includes(`<a class="text-link offer__more" href="${page('website')}">${L.more}</a>`), t.lang);
     assert.equal(unesc(titleOf(h)), t.meta.title, 'home title stays');
     assert.ok(t.meta.title.length <= 65, `${t.meta.title.length}`);
   }

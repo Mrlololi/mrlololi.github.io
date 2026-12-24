@@ -42,7 +42,9 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», the note for a running
     call: document.querySelector('.contact__running').getClientRects().length > 0,
   }));
   // v10.1: three hints above the field, whatever is preselected; the note to call only when the launch is running.
-  const quiet = { hints: 3, call: false };
+  // v10.2 (24.12.2026): the short form of home has no hints, the service pages keep them.
+  const quiet = { hints: 0, call: false };
+  const quietPage = { hints: 3, call: false };
   const send = async ({ page, posts }) => {
     await page.fill('#cf-name', 'Anna');
     await page.fill('#cf-email', 'anna@example.com');
@@ -76,13 +78,13 @@ test('a) c) e) in the browser: payload, «Ihre Anfrage», the note for a running
     await c.ctx.close();
 
     const d = await open('/launch-technik/?paket=check#svc-form');
-    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', ...quiet });
+    assert.deepEqual(await state(d.page), { line: 'Ihre Anfrage: Launch-Generalprobe', ...quietPage });
     await d.ctx.close();
 
     // The two new packages arrive in the form too, from home and from their own page.
     for (const [url, line] of [['/?paket=kurse#contact', 'Ihre Anfrage: Kursanmeldung online'], ['/website-one-pager/?paket=website#svc-form', 'Ihre Anfrage: Kleine Website mit Buchung']]) {
       const k = await open(url);
-      assert.deepEqual(await state(k.page), { line, ...quiet });
+      assert.deepEqual(await state(k.page), { line, ...(url.startsWith('/?') ? quiet : quietPage) });
       assert.ok((await send(k)).text.includes(line.split(': ')[1]), url);
       await k.ctx.close();
     }
