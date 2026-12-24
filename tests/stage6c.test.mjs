@@ -26,7 +26,7 @@ test('pause: no button on the pictures, the global toggle in header and footer, 
   assert.ok(!deHome.includes('class="rl__ctl"'), 'R3: the run-log left home (teaser card)');
   assert.ok(!/class="replay\b/.test(deHome), 'no «Nochmal ansehen» button while it loops');
   // v8.3 (Iva 16.12.2026, Claudia clicked on them): scenes and strips do not react to clicks.
-  for (const f of ['main.js', 'kursdemo.js', 'films.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
+  for (const f of ['main.js', 'kursdemo.js', 'sections.js', 'kidemo.js', 'notfound.js', 'runlog.js']) assert.ok(!/\btap: (?!false)/.test(js(f)), f);
 });
 
 test('loops.js: loop while visible, pause kept for the visit, no cap on plays', () => {

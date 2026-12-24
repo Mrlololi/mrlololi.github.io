@@ -38,7 +38,6 @@ const mascots = document.querySelector('.mascot') ? import('./mascots.js').then(
 // Resolves to { gsap, ScrollTrigger, refresh } once the animation code is there, or null.
 const motion = home ? loadMotion() : Promise.resolve(null);
 const ctx = { motion, reduceMotion, locale };
-lazy('.svs', () => import('./films.js'));
 lazy('.svc-spam', () => import('./spam.js'));
 lazy('[data-kd]', () => import('./kursdemo.js'));
 lazy('[data-video]', () => import('./video.js'));

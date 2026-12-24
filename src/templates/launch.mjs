@@ -38,14 +38,6 @@ ${preview({ key: 'musterbericht', alt: c.exampleAlt, draw: c.exampleDraw })}
 <span class="sv__report-t"><span class="sv__report-n">${esc(c.example[0])}</span><span class="sv__report-l">${esc(c.example[1])}</span></span>
 </a>` : '');
 
-// The two lines of the site, red and blue: they run along the top of the cards and, instead of bending down into the
-// corner, rise over the gap to the next card (Iva 23.12.2026). Drawn for three cards side by side; below that width each
-// card has its own coloured top edge.
-const BRIDGE = `<svg class="sv__bridge" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-<path class="sv__line sv__line--a" pathLength="1" d="M22 78H262C338 78 344 6 400 6S462 78 538 78H600"/>
-<path class="sv__line sv__line--b" pathLength="1" d="M600 78H662C738 78 744 6 800 6S862 78 938 78H1178"/>
-</svg>`;
-
 const MASCOT = { launch: [0, 'think'], check: [2, 'joy'], quick: [1, 'idle'] };
 
 // The three launch services. full: the page /launch-technik/ (more facts, no links to itself); H: the heading level.
@@ -76,10 +68,19 @@ ${full ? `${actions}\n${small}` : ''}${full ? `${col[1]}${list(v.does, c.does)}`
 ${full ? '' : '</div>\n'}${full ? `${col[2]}\n${facts(v.facts, c.full)}` : `${actions}\n${small}`}
 </li>`;
   };
-  return `<div class="svs${full ? ' svs--full' : ''}">${full ? '' : `\n${BRIDGE}`}
-<ul class="svs__list" role="list">
-${['launch', 'check', 'quick'].map(card).join('\n')}
+  // Home (Iva 24.12.2026): the two services before a launch belong together, with a small gap between them, under one red edge;
+  // the help during the launch stands apart under the blue one. The red line over all three cards (23.12.) is gone.
+  const group = (key, ids) => `<div class="svs__group svs__group--${key}">
+<p class="svs__label" id="svs-${key}">${esc(v.groups[key])}</p>
+<ul class="svs__list" role="list" aria-labelledby="svs-${key}">
+${ids.map(card).join('\n')}
 </ul>
+</div>`;
+  return `<div class="svs${full ? ' svs--full' : ''}">
+${full ? `<ul class="svs__list" role="list">
+${['launch', 'check', 'quick'].map(card).join('\n')}
+</ul>` : `${group('before', ['launch', 'check'])}
+${group('during', ['quick'])}`}
 ${FOLD}
 </div>`;
 }

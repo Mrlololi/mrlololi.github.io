@@ -11,7 +11,7 @@ import en from '../src/content/en.mjs';
 const by = Object.fromEntries(pages(config, { live: {} }).map((p) => [p.file, p.html]));
 const HOMES = [['index.html', de], ['en/index.html', en]];
 const main = (h) => h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-const text = (h) => h.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const text = (h) => h.replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
@@ -33,7 +33,9 @@ test('v10.1: the services in the order of a launch, each with time, name, price 
     assert.deepEqual([...s.matchAll(/<p class="sv__time">([^<]+)<\/p>/g)].map((m) => m[1]), [v.launch.time, v.check.time, v.quick.time]);
     assert.equal((s.match(/sv__mascot/g) || []).length, 3, 'one small mascot per service');
     assert.equal((s.match(/class="btn btn--primary"/g) || []).length, 3);
-    assert.match(s, /<svg class="sv__bridge"[^>]*aria-hidden="true"/);
+    // Iva 24.12.2026: setup and rehearsal belong together, the help during the launch stands apart. No line over the cards.
+    assert.deepEqual([...s.matchAll(/<p class="svs__label" id="svs-(\w+)">([^<]+)<\/p>\n<ul class="svs__list" role="list" aria-labelledby="svs-\1">([\s\S]*?)\n<\/ul>\n<\/div>/g)].map((m) => [m[2], (m[3].match(/id="pkg-/g) || []).length]), [[v.groups.before, 2], [v.groups.during, 1]]);
+    assert.doesNotMatch(s, /sv__bridge/);
     assert.match(s, new RegExp(`<a class="text-link" href="#pkg-quick">${v.jumps[0][1]}</a>`));
     const L = t.v10.local.ticket;
     assert.match(by[f], new RegExp(`<figure class="tk9" role="img" aria-label="${L.tag}: [\\s\\S]*?<figcaption class="fd-note">${L.tag}</figcaption>\\n</figure>`), f);

@@ -452,11 +452,12 @@ export default {
     services: {
       h2: 'What do you need *help* with?',
       jumps: [
-        ['Your launch is running and something is broken?', 'Go to Quick fix', '#pkg-quick'],
+        ['Something broken right now?', 'Go to Quick fix', '#pkg-quick'],
         ['You run classes on site?', 'Go to online booking', '#vor-ort'],
       ],
+      groups: { before: 'Your launch is coming up', during: 'Your launch is running' },
       h3: 'Your online launch',
-      line: 'Three ways, depending on how much time is left.',
+      line: 'Three ways, depending on when it starts.',
       tools: 'Tools I work with',
       does: 'What I do',
       gets: 'You get',
@@ -499,7 +500,7 @@ export default {
       },
       quick: {
         time: 'During the launch',
-        sub: 'Help while your launch is running',
+        sub: 'I help when something breaks',
         result: 'First I look for a way to keep sign-ups and purchases going. Then I fix the cause.',
         does: ['Narrow it down: what has stopped, since when, who is affected', 'A temporary solution so things keep moving', 'Fix the cause and test it', 'Catch up: find everyone who got no email or no access', 'A short note on what happened and what I changed'],
         ways: [

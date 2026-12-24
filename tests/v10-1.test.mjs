@@ -35,7 +35,7 @@ test('Quick-Fix: help while the launch is running, a start is promised and never
   for (const f of ['index.html', 'launch-technik/index.html']) {
     const h = by[f];
     const q = read(h.slice(h.indexOf('<li class="sv sv--quick'), h.indexOf('</li>\n</ul>', h.indexOf('id="pkg-quick"'))));
-    for (const s of ['Während des Launches', 'Hilfe, während Ihr Launch läuft', 'Launch-Tag reserviert', 'Nicht reserviert', 'Montag bis Donnerstag, 14 bis 18 Uhr', 'Wenn ich frei bin, helfe ich am selben Tag.']) assert.ok(q.includes(s), `${f}: ${s}`);
+    for (const s of ['Während des Launches', 'Ich helfe, wenn etwas hakt', 'Launch-Tag reserviert', 'Nicht reserviert', 'Montag bis Donnerstag, 14 bis 18 Uhr', 'Wenn ich frei bin, helfe ich am selben Tag.']) assert.ok(q.includes(s), `${f}: ${s}`);
   }
   for (const [f, x] of files) assert.ok(!/innerhalb einer Woche|within one week|24\/7|Soforthilfe|\bSOS\b|garantiert/.test(x), f);
 });

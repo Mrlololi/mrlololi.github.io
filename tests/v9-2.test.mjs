@@ -61,43 +61,17 @@ test('3 and 1 (v10.1): three equal service cards, their parts and buttons on one
         const of = (s, k) => [...document.querySelectorAll(s)].map((e) => Math.round(e.getBoundingClientRect()[k]));
         const spread = (a) => Math.max(...a) - Math.min(...a);
         const S = '#services .sv', L = '#vor-ort .sv';
-        const b = document.querySelector('.sv__bridge').getBoundingClientRect();
-        const head = document.querySelector('.svs__head p:last-child'); const range = document.createRange(); range.selectNodeContents(head);
+        const x = [...document.querySelectorAll(S)].map((e) => e.getBoundingClientRect());
         return { over: document.documentElement.scrollWidth - innerWidth, card: spread(of(S, 'height')), top: spread(of(S, 'top')), parts: Math.max(...['.sv__name', '.sv__result', '.sv__does', '.btn'].map((x) => spread(of(`${S} ${x}`, 'top')))), local: spread(of(L, 'height')) + spread(of(`${L} .btn`, 'top')), voice: spread(of('.voice', 'height')),
-          bridge: b.height > 0, foot: Math.round(b.bottom - document.querySelector(S).getBoundingClientRect().top), text: range.getBoundingClientRect().right <= b.left + b.width * 0.215, hyphens: getComputedStyle(document.querySelector('.faq10__a p')).hyphens };
+          near: Math.round(x[1].left - x[0].right), apart: Math.round(x[2].left - x[1].right), wide: spread(of(S, 'width')), hyphens: getComputedStyle(document.querySelector('.faq10__a p')).hyphens };
       });
       const at = `${path} ${width}: ${JSON.stringify(r)}`;
-      assert.ok(r.over <= 0 && r.hyphens === 'manual' && r.bridge === width >= 1100, at);
-      // The red and the blue line stand on the upper edge of the cards and rise beside the text, never through it.
-      if (width >= 1100) assert.ok(r.card <= 1 && r.top <= 1 && r.parts <= 1 && r.local <= 1 && Math.abs(r.foot) <= 4 && r.text, at);
+      assert.ok(r.over <= 0 && r.hyphens === 'manual', at);
+      // Iva 24.12.2026: the first two cards stand a little apart on one sheet, the third one clearly apart.
+      if (width >= 1100) assert.ok(r.card <= 1 && r.top <= 1 && r.parts <= 1 && r.local <= 1 && r.wide <= 2 && r.near >= 20 && r.near <= 28 && r.apart >= r.near + 16, at);
       if (width >= 960) assert.ok(r.voice <= 1, at);
       await close();
     }
-  }
-});
-
-test('6: the red and the blue line draw themselves in view and rest, nothing shifts', { timeout: 60000 }, async () => {
-  const { page, close } = await open({});
-  await page.evaluate(() => { window.cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
-  for (const [sel, film] of [['.svs__head', '.sv__bridge']]) {
-    await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await page.waitForFunction((s) => document.querySelector(s).dataset.film === 'run', film, { timeout: 8000 });
-    await page.waitForFunction((s) => [...document.querySelectorAll(s)].every((e) => e.dataset.film === 'end'), film, { timeout: 12000 });
-  }
-  assert.ok(await page.evaluate(() => window.cls) < 0.001);
-  await close();
-});
-
-test('6: reduced motion and «Bewegung pausieren» show the finished pictures only', { timeout: 60000 }, async () => {
-  for (const o of [{ reducedMotion: 'reduce' }, { init: () => localStorage.setItem('motion-paused', '1') }]) {
-    const { page, close } = await open(o);
-    for (const sel of ['.svs']) {
-      await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await page.waitForTimeout(1200);
-      const bad = await page.locator(sel).evaluate((e) => [...e.querySelectorAll('.sv__bridge')].filter((x) => x.dataset.film && x.dataset.film !== 'end').length);
-      assert.equal(bad, 0, `${sel} ${JSON.stringify(o)}`);
-    }
-    await close();
   }
 });
 

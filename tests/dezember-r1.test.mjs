@@ -76,7 +76,7 @@ test('4. tax and B2B line under the prices (DE, EN), no «Endpreise» beside «a
   for (const [f, h] of Object.entries(by)) assert.ok(!/Endpreis|Prices are final/.test(h), f);
   const h = by['index.html'];
   const q = text(h.slice(h.indexOf('id="pkg-quick"'), h.indexOf('</li>\n</ul>', h.indexOf('id="pkg-quick"'))));
-  assert.ok(q.includes('Hilfe, während Ihr Launch läuft') && q.includes('Den Preis nenne ich Ihnen, bevor ich anfange.'));
+  assert.ok(q.includes('Ich helfe, wenn etwas hakt') && q.includes('Den Preis nenne ich Ihnen, bevor ich anfange.'));
   assert.ok(!/€|Woche einplanen|24\/7|Notfall|SOS/.test(q), q);
 });
 

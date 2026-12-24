@@ -461,11 +461,12 @@ export default {
     services: {
       h2: 'Wobei brauchen Sie *Hilfe?*',
       jumps: [
-        ['Ihr Launch läuft gerade und etwas geht nicht?', 'Direkt zum Quick-Fix', '#pkg-quick'],
+        ['Ihr Launch hakt gerade?', 'Direkt zum Quick-Fix', '#pkg-quick'],
         ['Sie geben Kurse vor Ort?', 'Zur Kursanmeldung', '#vor-ort'],
       ],
+      groups: { before: 'Ihr Launch steht bevor', during: 'Ihr Launch läuft' },
       h3: 'Ihr Online-Launch',
-      line: 'Drei Wege, je nachdem, wie viel Zeit bis dahin noch ist.',
+      line: 'Drei Wege, je nachdem, wann es losgeht.',
       tools: 'Womit ich arbeite',
       does: 'Das mache ich',
       gets: 'Sie bekommen',
@@ -508,7 +509,7 @@ export default {
       },
       quick: {
         time: 'Während des Launches',
-        sub: 'Hilfe, während Ihr Launch läuft',
+        sub: 'Ich helfe, wenn etwas hakt',
         result: 'Zuerst suche ich einen Weg, damit Anmeldungen und Käufe weiterlaufen. Dann behebe ich die Ursache.',
         does: ['Eingrenzen: was geht nicht, seit wann, wen betrifft es', 'Zwischenlösung, damit es weitergeht', 'Ursache beheben und testen', 'Nachholen: alle finden, die keine E-Mail oder keinen Zugang bekommen haben', 'Kurze Notiz, was war und was ich geändert habe'],
         ways: [
