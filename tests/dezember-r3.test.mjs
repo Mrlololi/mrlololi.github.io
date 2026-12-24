@@ -11,11 +11,12 @@ import { scan, RULES } from '../src/qa/wortfilter.mjs';
 const by = Object.fromEntries(pages(config, { articles: [] }).map((p) => [p.file, p.html]));
 const home = by['index.html'];
 
-test('1. home: no run-log, no Language Starter, no GeoAPP; three drawn tiles under «Zum Ausprobieren» (back with v10.2, 24.12.2026); the KI demo stays on its page', () => {
+test('1. home: no run-log, no Language Starter, no GeoAPP; no tiles since v10.3 (25.12.2026), each example is linked where it belongs; the KI demo stays on its page', () => {
   for (const h of [home, by['en/index.html']].map((x) => x.slice(x.indexOf('<main')))) {
     assert.ok(!h.includes('<li class="rl__step') && !h.includes('class="vtabs') && !h.includes('rl-teaser'));
     assert.ok(!/Language Starter|GeoAPP/.test(h));
-    assert.deepEqual([...h.matchAll(/<a class="tile card" href="([^"]+)"/g)].map((m) => m[1].replace(/^https:\/\/mrlololi\.com/, '')), ['/werkzeuge/ein-kauf/', '/musterbericht/technik-check/', '/Webprojekte/ki-kundenservice/']);
+    assert.ok(!/class="tile|projects-title/.test(h));
+    for (const id of ['pkg-check', 'vor-ort', 'ki']) assert.match(h.slice(h.indexOf(`id="${id}"`)), /^[\s\S]*?href="\/(musterbericht\/technik-check|kursanmeldung|en\/course-booking|ki-antwortentwuerfe|en\/ai-reply-drafts)\//, id);
   }
   assert.ok(by['ki-antwortentwuerfe/index.html'].includes('id="ki-demo"'), 'the KI demo stays');
 });

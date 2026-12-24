@@ -61,8 +61,8 @@ test('one gender rule (v101/gender.json): neutral first, no colon form, nobody i
   for (const [f, x] of files) if (!f.startsWith('en/')) assert.ok(!/\p{L}:innen|\p{L}\*innen|Käuferin|Ihre Kundin\b|eine Kundin\b|Teilnehmerin/u.test(x), `${f}: ${(x.match(/.{20}(:innen|Käuferin|Ihre Kundin|eine Kundin).{10}/) || [])[0]}`);
 });
 
-test('KI (Iva 23.12.2026; the block «Und KI?» left home with v10.2): said on the KI page with what follows from it, on home one tile where a person approves; never «Experte»', () => {
-  assert.ok(by['ki-antwortentwuerfe/index.html'].includes('Deshalb weiß ich auch, wo sie danebenliegt') && by['index.html'].includes('Ein Mensch gibt frei, nichts geht automatisch raus.'));
+test('KI (Iva 23.12.2026; the block «Und KI?» is back on home with v10.3, 25.12.2026): said on the KI page with what follows from it, on home that a person approves; never «Experte»', () => {
+  assert.ok(by['ki-antwortentwuerfe/index.html'].includes('Deshalb weiß ich auch, wo sie danebenliegt') && by['index.html'].includes('was an Ihre Kundschaft geht, gibt ein Mensch frei.'));
   for (const [f, x] of files) assert.ok(!/KI-Expert|KI-Spezialist|AI expert|AI specialist/i.test(x), f);
 });
 
@@ -90,7 +90,7 @@ test('cards that are no links do not look like links: no pointer, no hover on se
   for (const f of ['launch', 'home']) {
     const css = readFileSync(new URL(`../assets/css/${f}.css`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of css.matchAll(/([^{}]+):hover/g)) assert.match(m[1], /sv__report|voice__logo|\.tile/, `${f}: ${m[1].trim()}`);
-    for (const m of css.matchAll(/([^{}]+)\{[^}]*cursor: pointer/g)) assert.match(m[1], /summary/, `${f}: ${m[1].trim()}`);
+    for (const m of css.matchAll(/([^{}]+)\{[^}]*cursor: pointer/g)) assert.match(m[1], /summary|^\s*\.film__pic\s*$/, `${f}: ${m[1].trim()}`); // v10.3 (Iva 25.12.2026): a tap on a small film plays it again
   }
 });
 

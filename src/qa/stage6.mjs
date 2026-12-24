@@ -24,7 +24,7 @@ import { chromium } from './browsers.mjs';
 import { startServer } from './serve.mjs';
 
 const PAGES = ['/', '/en/', '/ki-antwortentwuerfe/', '/en/ai-reply-drafts/', '/launch-technik/', '/diese-seite-gibt-es-nicht/'];
-const SHOW_ALL = '#references,#projects,#about,#faq{content-visibility:visible!important}';
+const SHOW_ALL = '#references,#services,#about,#faq{content-visibility:visible!important}';
 
 async function walk(page) {
   const h = await page.evaluate(() => document.body.scrollHeight);
@@ -181,13 +181,13 @@ export async function checkStage6(browser, base) {
     // (no addStyleTag here: it waits for a load event that never comes without JS)
     const r = await page.evaluate(() => ({
       attrs: document.querySelectorAll('[data-play]').length,
-      offers: [...document.querySelectorAll('.offer, .vor')].filter((o) => o.getBoundingClientRect().height > 60).length,
+      cards: [...document.querySelectorAll('.sv, .vor')].filter((o) => o.getBoundingClientRect().height > 60).length,
       steps: [...document.querySelectorAll('.steps .step')].filter((o) => getComputedStyle(o).opacity === '1').length,
-      faq: [...document.querySelectorAll('#faq .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length,
+      faq: [...document.querySelectorAll('#faq .faq10__item')].filter((x) => x.getBoundingClientRect().height > 0).length,
       photo: document.querySelector('.hero img').getBoundingClientRect().width > 200,
     }));
     check('no JS: no demo state set', r.attrs === 0, String(r.attrs));
-    check('no JS (v10.2): photo, three offers and the strip, three steps and seven questions are there', r.photo && r.offers === 4 && r.steps === 3 && r.faq === 7, JSON.stringify(r));
+    check('no JS (v10.3): photo, three cards and the strip, three steps and seven questions are there', r.photo && r.cards === 4 && r.steps === 3 && r.faq === 7, JSON.stringify(r));
     await page.close();
     await ctx.close();
   }
@@ -269,6 +269,7 @@ export async function checkStage6(browser, base) {
     }
   }
   // Design v7 Stage 0 (R6 rule), v8.1 (Iva 15.12.2026): below 800 px no scene loops; each plays once in view, then its end frame.
+  // v10.3 (Iva 25.12.2026): the three small films of the cards have no data-demo, so each goes by the name of its figure, and its end frame counts too.
   for (const w of [360, 390]) {
     for (const p of ['/', '/ki-antwortentwuerfe/', '/diese-seite-gibt-es-nicht/']) {
       const page = await browser.newPage({ viewport: { width: w, height: 844 } });
@@ -276,7 +277,7 @@ export async function checkStage6(browser, base) {
       await page.evaluate(() => {
         window.__sceneRuns = [];
         document.addEventListener('demo:run', (e) => {
-          if (e.target.dataset.demo !== 'tools') window.__sceneRuns.push(e.target.dataset.demo || e.target.className);
+          if (e.target.dataset.demo !== 'tools') window.__sceneRuns.push(e.target.dataset.demo || e.target.closest('.film')?.className || e.target.className);
         }, true);
       });
       await walk(page);
@@ -285,7 +286,8 @@ export async function checkStage6(browser, base) {
       await page.waitForTimeout(8000);
       const ph = await page.evaluate(() => ({
         runs: window.__sceneRuns,
-        states: [...document.querySelectorAll('[data-demo]')].filter((d) => d.dataset.demo !== 'tools').map((d) => `${d.dataset.demo || d.className}:${d.dataset.play || 'none'}`),
+        states: [...document.querySelectorAll('[data-demo]')].filter((d) => d.dataset.demo !== 'tools').map((d) => `${d.dataset.demo || d.className}:${d.dataset.play || 'none'}`)
+          .concat([...document.querySelectorAll('.film__pic')].map((d) => `${d.closest('.film').className}:${d.dataset.film || 'never started'}`)),
       }));
       const allEnd = ph.states.every((s) => s.endsWith(':end') || s.endsWith(':none'));
       check(`phone ${p} @${w}: no scene loops below 800 px, each at most once, every scene on end frame`, new Set(ph.runs).size === ph.runs.length && allEnd, JSON.stringify(ph));
@@ -378,7 +380,7 @@ export async function checkStage6(browser, base) {
     await page.waitForTimeout(400);
     const refAlign = await page.evaluate(() => {
       const b = [...document.querySelectorAll('.voices > .voice')].map((c) => c.getBoundingClientRect());
-      const slack = [...document.querySelectorAll('.voice, .entry, .offer, .vor, .tile, .steps .step')].map((c) => {
+      const slack = [...document.querySelectorAll('.voice, .sv, .vor, .kib, .steps .step, .faq10__item, .faq10__ask')].map((c) => {
         const inner = [...c.querySelectorAll('*')].filter((e) => !e.closest('.sr-only, .voice__corner') && (!e.children.length || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) && e.getBoundingClientRect().height);
         const gaps = inner.map((e) => e.getBoundingClientRect()).sort((x, y) => x.top - y.top);
         let y = c.getBoundingClientRect().top; let max = 0;
@@ -390,22 +392,21 @@ export async function checkStage6(browser, base) {
     check('quotes @1440: two cards side by side and level; no card or tile on home has an empty stretch over 64 px', refAlign.n === 2 && refAlign.top <= 2 && refAlign.apart >= 12 && Math.max(...refAlign.slack) <= 64, JSON.stringify(refAlign));
     await page.close();
   }
-  // v9: three tiles lead to /werkzeuge/ein-kauf/ (where the run-log lives, tested in
-  // tests/werkzeug-ein-kauf.test.mjs and gate 4) and to the sample report.
+  // v10.3 (25.12.2026): no row of tiles; each example is linked where it belongs (rehearsal, courses on site, «Und KI?»).
   for (const w of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
     const files = [];
     page.on('request', (r) => { if (/runlog\.js/.test(r.url())) files.push(r.url()); });
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.evaluate(() => document.querySelector('.tiles').scrollIntoView({ block: 'center' }));
-    await page.waitForTimeout(1200);
-    const r = await page.evaluate(() => {
-      const t = document.querySelector('.tiles');
-      const box = t.getBoundingClientRect();
-      return { links: [...t.querySelectorAll('a')].map((a) => a.getAttribute('href')), visible: box.height > 0 && getComputedStyle(t).visibility === 'visible', inside: box.right <= innerWidth + 1, tabs: !!document.querySelector('.vtabs, .rl') };
-    });
-    check(`tiles @${w}: the tool, the sample report and the KI demo, inside the viewport`, r.visible && r.inside && !r.tabs && r.links.join() === '/werkzeuge/ein-kauf/,/musterbericht/technik-check/,https://mrlololi.com/Webprojekte/ki-kundenservice/', JSON.stringify(r));
-    check(`tiles @${w}: runlog.js is not loaded on home`, files.length === 0, files.join(' '));
+    const seen = [];
+    for (const [sel, href] of [['.sv--check', '/musterbericht/technik-check/'], ['.vor', '/kursanmeldung/#svc-example'], ['.kib', '/ki-antwortentwuerfe/']]) {
+      await page.evaluate((q) => document.querySelector(q).scrollIntoView({ block: 'center' }), sel);
+      await page.waitForTimeout(400);
+      seen.push(await page.evaluate(([q, h]) => { const a = document.querySelector(`${q} a[href="${h}"]`); const b = a?.getBoundingClientRect(); return Boolean(a && b.height > 0 && b.right <= innerWidth + 1 && getComputedStyle(a).visibility === 'visible'); }, [sel, href]));
+    }
+    const old = await page.evaluate(() => !!document.querySelector('.tiles, .vtabs, .rl'));
+    check(`examples @${w}: the report in the rehearsal, the booking in the strip, the KI page in «Und KI?», inside the viewport`, seen.every(Boolean) && !old, JSON.stringify({ seen, old }));
+    check(`home @${w}: runlog.js is not loaded`, files.length === 0, files.join(' '));
     await page.close();
   }
   // Reduced motion: the tool page shows its run-log at rest (nothing plays) and the switches work.
@@ -421,20 +422,20 @@ export async function checkStage6(browser, base) {
     check('run-log (tool page), reduced motion: nothing plays, one step off, a switch moves it', r.running === 0 && r.pressed === 1 && after === 'zahlung', JSON.stringify({ ...r, after }));
     await ctx.close();
   }
-  // FAQ (v10.2): the accordion of v9 with the seven questions of v10.1, only the first open (Iva 24.12.2026), no mascot speech.
+  // FAQ (v10.3): the look of v10.1 in two columns, folded, only the first open (Iva 25.12.2026), no mascot speech.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.locator('#faq').scrollIntoViewIfNeeded();
     const faqInit = await page.evaluate(() => ({
-      items: document.querySelectorAll('#faq .faq__item').length,
-      open: document.querySelectorAll('#faq .faq__item[open]').length,
+      items: document.querySelectorAll('#faq .faq10__item').length,
+      open: document.querySelectorAll('#faq .faq10__item[open]').length,
       mascots: document.querySelectorAll('#faq .mascot, #faq .faq__chat').length,
     }));
     await page.locator('#faq summary').nth(3).click();
-    const opened = await page.evaluate(() => document.querySelectorAll('#faq .faq__item')[3].querySelector('.faq__a p').checkVisibility() && document.querySelectorAll('#faq .faq__item[open] .faq__a p')[1]?.textContent || '');
-    check('FAQ (v10.2): seven questions, the first open, the others open natively, no mascot speech', faqInit.items === 7 && faqInit.open === 1 && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
-    const listFits = await page.evaluate(() => { const l = document.querySelector('.faq9'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
+    const opened = await page.evaluate(() => document.querySelectorAll('#faq .faq10__item')[3].querySelector('.faq10__a p').checkVisibility() && document.querySelectorAll('#faq .faq10__item[open] .faq10__a p')[1]?.textContent || '');
+    check('FAQ (v10.3): seven questions, the first open, the others open natively, no mascot speech', faqInit.items === 7 && faqInit.open === 1 && faqInit.mascots === 0 && opened.length > 20, JSON.stringify({ faqInit, opened: opened.slice(0, 30) }));
+    const listFits = await page.evaluate(() => { const l = document.querySelector('.faq10'); return l.scrollHeight <= l.clientHeight + 1 && getComputedStyle(l).overflowY !== 'auto'; });
     check('FAQ: every question visible (no inner scroll box)', listFits, String(listFits));
     await page.close();
   }
@@ -861,8 +862,8 @@ export async function checkStage6(browser, base) {
     await page.locator('#faq').scrollIntoViewIfNeeded();
     // One focus ring: no outline on the summary, a 3 px ring on the rounded question.
     await page.focus('#faq-3 > summary'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
-    const ring = await page.evaluate(() => { const sm = document.activeElement; const it = sm.closest('.faq__item'); return { id: it?.id, summary: getComputedStyle(sm).outlineStyle, item: getComputedStyle(it).outlineStyle + ' ' + getComputedStyle(it).outlineWidth, radius: getComputedStyle(it).borderTopLeftRadius }; });
-    check('FAQ: one rounded focus ring on the question (none on the summary)', ring.id === 'faq-3' && ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '16px', JSON.stringify(ring));
+    const ring = await page.evaluate(() => { const sm = document.activeElement; const it = sm.closest('.faq10__item'); return { id: it?.id, summary: getComputedStyle(sm).outlineStyle, item: getComputedStyle(it).outlineStyle + ' ' + getComputedStyle(it).outlineWidth, radius: getComputedStyle(it).borderTopLeftRadius }; });
+    check('FAQ: one rounded focus ring on the question (none on the summary)', ring.id === 'faq-3' && ring.summary === 'none' && ring.item === 'solid 3px' && ring.radius === '20px', JSON.stringify(ring)); // v10.3 (25.12.2026): each question is a card of its own, --radius-card (it was 16px in the one box of v10.2)
     await page.close();
     const ph = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await ph.goto(base + '/', { waitUntil: 'load' });
@@ -874,7 +875,7 @@ export async function checkStage6(browser, base) {
     const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const np = await nj.newPage();
     await np.goto(base + '/', { waitUntil: 'load' });
-    const nojs = await np.evaluate(() => ({ items: [...document.querySelectorAll('#faq .faq__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
+    const nojs = await np.evaluate(() => ({ items: [...document.querySelectorAll('#faq .faq10__item')].filter((x) => x.getBoundingClientRect().height > 0).length }));
     check('FAQ without JS: all seven questions visible', nojs.items === 7, JSON.stringify(nojs));
     await nj.close();
   }

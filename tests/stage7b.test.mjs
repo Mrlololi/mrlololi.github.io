@@ -113,8 +113,8 @@ const built = () => {
 };
 
 test('3. icon module: the eleven ids of 7b, drawing rules, one fill shape, at most one moving part', () => {
-  // + cross (Werkzeug «Ein Kauf», design system 3.6 row updated).
-  assert.deepEqual(Object.keys(ICONS).sort(), ['blocks', 'calendar', 'card', 'check', 'cross', 'form', 'key', 'mail', 'mail-star', 'offer', 'person', 'phone', 'price-offer', 'receipt', 'sliders', 'speech', 'tag', 'tap', 'unlock'].sort());
+  // + cross (Werkzeug «Ein Kauf», design system 3.6 row updated). v10.3 (25.12.2026): «speech» and «tap» are used nowhere any more (src/_alt/v10-2/).
+  assert.deepEqual(Object.keys(ICONS).sort(), ['blocks', 'calendar', 'card', 'check', 'cross', 'form', 'key', 'mail', 'mail-star', 'offer', 'person', 'phone', 'price-offer', 'receipt', 'sliders', 'tag', 'unlock'].sort());
   for (const [id, e] of Object.entries(ICONS)) {
     assert.ok(!/<polygon|<polyline/.test(e.body), `${id}: no polygon (never a triangle)`);
     assert.ok((e.body.match(/style="fill: var\(--i-fill, none\)"/g) || []).length <= 1, `${id}: at most one fill shape`);

@@ -79,9 +79,8 @@ test('4. form sources in the new order (DE and EN), the letter option still pres
   assert.ok(by['index.html'].includes("if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}"));
 });
 
-test('5. the crediting rule under Launch-Generalprobe (home short, /activecampaign-einrichten/ in full, 23.12.2026), ongoing support on request (Stage P)', () => {
+test('5. the crediting rule under Launch-Generalprobe (not on home since v10.3, 25.12.2026), ongoing support on request (Stage P)', () => {
   const plain = (f) => by[f].replace(/<[^>]+>/g, '');
-  assert.ok(plain('index.html').includes('Angerechnet, wenn Sie vor dem Launch ein Launch-Setup buchen.') && plain('en/index.html').includes('Credited if you book a setup before launch.')); // v10.2: one short line
   for (const f of ['launch-technik/index.html', 'activecampaign-einrichten/index.html']) assert.ok(plain(f).includes('Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.'), f);
   for (const f of ['en/course-launch-tech/index.html', 'en/activecampaign-setup/index.html']) assert.match(plain(f), /I credit the amount if you book the fixes or a [Ll]aunch setup with me before the launch, up to the price of the new order\./, f);
   for (const [f, h] of Object.entries(by)) assert.ok(!/Auf Empfehlung einer Kundin|If a client referred you/.test(h), `${f}: no second rule for referrals`);
@@ -111,9 +110,10 @@ test('6. IndexNow: key in config, key file at both roots, a server-to-server pay
   }
 });
 
-test('7. internal links: home footer links all five service pages; home body links launch and spam (Stage P)', () => {
+test('7. internal links: home footer links all five service pages; home body links launch; spam is linked from the footer and the launch page (v10.3, 25.12.2026)', () => {
   const body = (h) => h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-  for (const p of ['/launch-technik/', '/e-mails-landen-im-spam/']) assert.ok(body(by['index.html']).includes(`href="${p}"`), p);
+  assert.ok(body(by['index.html']).includes('href="/launch-technik/"'));
+  assert.ok(by['index.html'].includes('href="/e-mails-landen-im-spam/"') && body(by['launch-technik/index.html']).includes('href="/e-mails-landen-im-spam/"'));
   for (const p of de.services.pages) assert.ok(by['index.html'].includes(`href="${p.path}"`), p.path);
   for (const p of en.services.pages) assert.ok(by['en/index.html'].includes(`href="${p.path}"`), p.path);
 });

@@ -15,12 +15,12 @@ const text = (h) => h.replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\
 const section = (h, id) => { const a = h.search(new RegExp(`<section class="[^"]*" id="${id}"`)); return h.slice(a, h.indexOf('</section>', a)); };
 const css = readFileSync(new URL('../assets/css/home.css', import.meta.url), 'utf8');
 
-test('length: at most 1060 words (DE) and 1120 (EN) in the HTML, closed answers, form options and screen reader words included', () => {
-  // v10.2 (Iva 24.12.2026: «главная не длиннее 800 слов»): v10.1 stood at 2061 and 2253. What people see is counted in a
-  // browser (tests/v10-2.test.mjs, at most 800); here everything in the HTML, as a ceiling for the next changes.
+test('length: at most 1150 words (DE) and 1260 (EN) in the HTML, closed answers, form options and screen reader words included', () => {
+  // v10.3 (Iva 25.12.2026: «900 to 1,050 words»): v10.1 stood at 2061 and 2253, v10.2 at 1060 and 1120. New: four points in each of
+  // the three cards, «Und KI?», the hint in the form. What people see is counted in a browser (tests/v10-3.test.mjs).
   for (const [f] of HOMES) {
     const n = text(main(by[f])).split(' ').filter((x) => /[\p{L}\d]/u.test(x)).length;
-    assert.ok(n <= (f === 'index.html' ? 1060 : 1120), `${f}: ${n} words`);
+    assert.ok(n <= (f === 'index.html' ? 1150 : 1260), `${f}: ${n} words`);
   }
 });
 
@@ -29,7 +29,7 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
   for (const [f] of HOMES) {
     const m = main(by[f]);
     const parts = m.split(/(?=<section class=")/).slice(1);
-    assert.equal(parts.length, 8); // v10.2: the launch line and «Kurse vor Ort» are no sections of their own
+    assert.equal(parts.length, 7); // v10.3: «Zum Ausprobieren» left the page
     let edges = 0; let inside = 0;
     for (const p of parts) {
       const e = (p.match(/class="rim__fig /g) || []).length;
@@ -41,7 +41,7 @@ test('small figures: hand-placed, few, never a pattern, hidden from screen reade
     assert.ok(edges + inside <= 60, `${f}: ${edges} + ${inside}`);
     assert.ok(!/img\/edges|img\/breit|rim--[abc]/.test(m), 'no variants, no large objects');
     for (const x of m.match(/<(a|button)\b[\s\S]*?<\/\1>/g)) assert.ok(!/rim__fig|class="acc/.test(x));
-    assert.equal((m.match(/<span class="rim" aria-hidden="true">/g) || []).length, 8);
+    assert.equal((m.match(/<span class="rim" aria-hidden="true">/g) || []).length, 7);
     const hero = parts[0];
     assert.ok(!hero.includes('rim__fig--r'), 'none beside the photo');
   }
@@ -74,5 +74,5 @@ test('moved, not lost: the questions that left home are on a service page in bot
 test('home: title with launch, booking and the name (v10.1), the first picture is loaded first, home.css only on home', () => {
   assert.match(by['index.html'], /<title>Technik für Kurs-Launches und Kursbuchung \| Iva Tsatskrialashvili<\/title>/);
   for (const [f] of HOMES) assert.equal((by[f].match(/fetchpriority="high"/g) || []).length, 1, f);
-  for (const [f, h] of Object.entries(by)) assert.equal(h.includes('.faq9__card{'), HOMES.some(([x]) => x === f), f);
+  for (const [f, h] of Object.entries(by)) assert.equal(h.includes('.faq10__col{'), HOMES.some(([x]) => x === f), f);
 });

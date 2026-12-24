@@ -29,15 +29,14 @@ test('1. Wortfilter: frequency words on every page, inflected forms listed; the 
   assert.deepEqual(g.allow, ['Häufige Fragen', 'welche Fragen oft kommen']);
 });
 
-test('2. contradictions: launch day reachability (no hourly rate), no 20-minute line, one crediting rule, once on home (23.12.2026)', () => {
+test('2. contradictions: launch day reachability (no hourly rate), no 20-minute line, one crediting rule, none on home (25.12.2026)', () => {
   const l = by['launch-technik/index.html'];
   assert.ok(!l.includes('Begleitung am Launch-Tag'));
   // v10.1: the launch day is a section of its own; its price is known before, no word of hours or effort.
   assert.ok(l.includes('id="launch-tag"') && l.includes('Den Preis für das Zeitfenster kennen Sie vorher.') && !/nach Aufwand/.test(l));
   for (const [f, h] of Object.entries(by)) assert.ok(!h.includes('20-Minuten-Gespräch'), `${f}: 30 minutes everywhere`);
-  // v10.2 (24.12.2026): one short line in the offer on home, inside the same rule (a setup always costs more, so no «höchstens»).
-  assert.equal(text(by['index.html']).split('Angerechnet, wenn Sie vor dem Launch ein Launch-Setup buchen.').length - 1, 1, 'once, in the Launch-Generalprobe offer');
-  assert.equal((text(by['index.html']).match(/[Aa]ngerechnet|rechne ich an/g) || []).length, 1);
+  // v10.3 (25.12.2026, Iva: «Each card only: time, name, one line, price, four points»): the rule stands on /launch-technik/ only.
+  assert.ok(!/[Aa]ngerechnet|rechne ich an/.test(text(by['index.html'])) && !/[Cc]redit/.test(text(by['en/index.html'])));
   // One rule, not two: wherever crediting is explained, the condition is the same.
   assert.equal(de.s4.starter.checkCredit, 'Den Betrag der Generalprobe rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.');
   assert.equal(de.s4.starter.creditShort, 'Den Betrag rechne ich an, wenn Sie vor dem Launch die Korrekturen oder ein Launch-Setup bei mir buchen, höchstens bis zum Preis des neuen Auftrags.');
@@ -54,7 +53,7 @@ test('3. no promised start dates or deadlines: the hints of every form ask for t
     for (const [f, h] of Object.entries(by)) {
       if (!h.includes(`<html lang="${t.lang}">`)) continue;
       assert.ok(!h.includes('contact__when"'), f);
-      assert.equal((h.match(/<div class="field__hint" id="cf-text-hint">/g) || []).length, h.includes('id="contact-form"') && !/^(en\/)?index\.html$/.test(f) ? 1 : 0, f); // v10.2: the short form of home has none
+      assert.equal((h.match(/<div class="field__hint" id="cf-text-hint">/g) || []).length, h.includes('id="contact-form"') && !/^(en\/)?index\.html$/.test(f) ? 1 : 0, f); // home has one line instead of the list
     }
   }
   assert.ok(de.s4.contact.form.hints[0].includes('wann ist der Launch oder Kurs?') && en.s4.contact.form.hints[0].includes('when is the launch or class?'));
@@ -80,8 +79,8 @@ test('4. tax and B2B line under the prices (DE, EN), no «Endpreise» beside «a
   assert.match(by['en/course-launch-tech/index.html'], /<p>You get the exact price in writing before I start\.[^<]*For businesses and the self-employed\./);
   for (const [f, h] of Object.entries(by)) assert.ok(!/Endpreis|Prices are final/.test(h), f);
   const h = by['index.html'];
-  const q = text(h.slice(h.indexOf('id="pkg-quick"'), h.indexOf('</article>', h.indexOf('id="pkg-quick"'))));
-  assert.ok(q.includes('Preis vorab') && q.includes('Ein klar umrissener Fehler: behoben, getestet und dokumentiert.'));
+  const q = text(h.slice(h.indexOf('id="pkg-quick"'), h.indexOf('</li>\n</ul>\n</div>', h.indexOf('id="pkg-quick"'))));
+  assert.ok(q.includes('Preis vorab') && q.includes('Ich helfe, wenn etwas hakt'));
   assert.ok(!/€|Woche einplanen|24\/7|Notfall|SOS/.test(q), q);
 });
 

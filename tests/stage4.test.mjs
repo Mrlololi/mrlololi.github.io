@@ -98,14 +98,14 @@ test('KI data: 20 examples in 5 tabs, DE and EN, every highlight found in its ma
   assert.equal(KI_EXAMPLES.de[0].body, de.ki.mail, 'example 1 is the approved Anna mail');
 });
 
-test('process (v9, back with v10.2): «So können wir zusammenarbeiten», three steps on one line, a pictogram each; «Angebot mit genauem Preis»', () => {
+test('process (v10.3, Iva 25.12.2026): «So läuft es ab», three steps on one line, a pictogram each; «Angebot mit genauem Preis»', () => {
   const p = section(DE, 'process');
-  assert.match(p, /So können wir <em class="accent">zusammenarbeiten<\/em>/);
+  assert.match(p, /So läuft es <em class="accent">ab<\/em>/);
   assert.equal((p.match(/<span class="steps__line" aria-hidden="true"><span><\/span><\/span>/g) || []).length, 1);
   assert.deepEqual([...p.matchAll(/<span class="step__n" aria-hidden="true">(\d)<\/span>/g)].map((m) => m[1]), ['1', '2', '3']);
   assert.equal((p.match(/<svg class="step__icon i i--40 tone-(pink|blue|pist)" data-icon="(calendar|price-offer|key)" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g) || []).length, 3);
   assert.deepEqual([...p.matchAll(/<h3 class="step__title">([^<]+)<\/h3>/g)].map((m) => m[1]), ['Kostenloses Erstgespräch, 30 Minuten.', 'Angebot mit genauem Preis.', 'Umsetzung und Test.']);
-  assert.match(section(EN, 'process'), /How we can work <em class="accent">together<\/em>/);
+  assert.match(section(EN, 'process'), /How it <em class="accent">works<\/em>/);
 });
 
 test('contact: brief builder with a live preview, mailto, Iva bubble, Graz time, the note only after the click', () => {
@@ -117,9 +117,9 @@ test('contact: brief builder with a live preview, mailto, Iva bubble, Graz time,
   assert.match(c, /<p class="brief__body">Hallo Iva,<br><br>Viele Grüße<\/p>/);
   // Stage 6f: without JS the form posts natively; only the live preview needs JS.
   assert.match(css, /html:not\(\.js\) \.brief__preview \{ display: none; \}/);
-  assert.match(c, /<p class="contact__bubble"[^>]*>Erzählen Sie mir, was hakt\.<\/p>/);
-  // v10.1 (Iva 23.12.2026): 48 hours, no «Werktage». v10.2: once, in the lead; the three steps beside the form are the live ones.
-  assert.equal((c.replace(/<template[\s\S]*?<\/template>/, '').replace(/data-text="[^"]*"/g, '').match(/48 Stunden/g) || []).length, 1);
+  assert.match(c, /<p class="contact__bubble"[^>]*>Worum geht es bei Ihnen\?<\/p>/);
+  // v10.1 (Iva 23.12.2026): 48 hours, no «Werktage». v10.3: twice, in the lead and in the first of the three steps.
+  assert.equal((c.replace(/<template[\s\S]*?<\/template>/, '').replace(/data-text="[^"]*"/g, '').match(/48 Stunden/g) || []).length, 2);
   assert.ok(!/Werktag/.test(c));
   assert.match(c, /<time class="contact__time"/);
   assert.match(c, /<div class="contact__thanks" role="status"><\/div>/, 'empty until the click');

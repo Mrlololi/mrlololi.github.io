@@ -23,12 +23,13 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
   assert.match(c, /<label for="cf-name">Ihr Name<\/label><input id="cf-name" name="name" type="text" autocomplete="name"[^>]* required aria-describedby="cf-name-err">/);
   assert.match(c, /<label for="cf-email">Ihre E-Mail-Adresse<\/label><input id="cf-email" name="email" type="email" autocomplete="email"[^>]* required aria-describedby="cf-email-err">/);
   // R4 (December release): the one required sentence; the consent box became an information line (lit. b).
-  assert.match(c, /<label for="cf-text">Was hakt\? Ein Satz reicht\.<\/label>\n<textarea id="cf-text" name="text" rows="3" maxlength="3000" required aria-describedby="cf-text-err"><\/textarea>/);
+  // v10.3 (25.12.2026, Iva: no «Ein Satz reicht»): the question of v10.1 with one line of hints.
+  assert.match(c, /<label for="cf-text">Worum geht es\?<\/label>\n<p class="field__hint" id="cf-text-hint">Was verkaufen Sie, wann ist der Launch oder Kurs, welche Programme verwenden Sie\?<\/p>\n<textarea id="cf-text" name="text" rows="3" maxlength="3000" required aria-describedby="cf-text-hint cf-text-err"><\/textarea>/);
   assert.match(LAUNCH, /<label for="cf-text">Worum geht es\?<\/label>\n<div class="field__hint" id="cf-text-hint"><p>Damit Ihnen meine Antwort gleich weiterhilft:<\/p><ul>(<li>[^<]+<\/li>){3}<\/ul><\/div>\n<textarea id="cf-text" name="text" rows="5" maxlength="3000" required placeholder="z\. B\. [^"]+" aria-describedby="cf-text-hint cf-text-err"><\/textarea>/);
   assert.match(c, /<input type="hidden" name="consent" value="true">/);
   assert.ok(!c.includes('type="checkbox"'), 'no consent box');
   // v8 Phase 3 (Sichtprüfung 14): one honest line under the submit button matching Datenschutz.
-  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
+  assert.match(c, /<button class="btn btn--primary contact__send" type="submit">Anfrage senden<\/button>\n<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich\. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking\. Mehr in der <a class="contact__privacy" href="\/datenschutz\/#form">Datenschutzerklärung<\/a>\.<\/p>/);
   assert.match(LAUNCH, /<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich\. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking\. Mehr in der </);
   assert.ok(!/gesendet oder gespeichert/.test(c), 'the old note is gone (the run-log demo keeps its own «Nur eine Vorschau»)');
   assert.match(c, /data-sending="Wird gesendet…"/);
@@ -37,7 +38,7 @@ test('form: the brief builder stays, then name, e-mail, optional text, consent, 
 test('form (EN): the same fields and lines in English, privacy link to /en/privacy/', () => {
   const c = contact('en/index.html');
   assert.match(c, /data-lang="en"/);
-  for (const s of ['Your name', 'Your email address', 'What is going wrong? One sentence is enough.', 'More details (optional)', 'Send request', 'Your enquiry reaches me by email via Make and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
+  for (const s of ['Your name', 'Your email address', 'What is it about?', 'What do you sell, when is the launch or class, which tools do you use?', 'More details (optional)', 'Send request', 'Your enquiry reaches me by email via Make and Gmail, without cookies or tracking.']) assert.ok(c.includes(s), s);
   assert.match(c, /<a class="contact__privacy" href="\/en\/privacy\/#form">privacy policy<\/a>/);
   assert.ok(!/sent or stored/.test(c));
 });

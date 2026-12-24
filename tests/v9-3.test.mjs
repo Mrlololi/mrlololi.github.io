@@ -19,31 +19,31 @@ test('1: both logos are links to the client, new tab, said to screen readers; «
   }
 });
 
-// v10.2 (Iva 24.12.2026: «FAQ: аккордеон как на живом сайте»): the accordion of v9.3 with the card beside it is back.
+// v10.3 (Iva 25.12.2026): the look of v10.1, folded; the way to ask is the last card of the second column.
 test('2: the contact card has the existing words and the holiday line', () => {
   for (const [f, words] of [['index.html', ['Frage nicht dabei?', 'Schreiben Sie mir, ich antworte in der Regel innerhalb von 48 Stunden (Montag bis Freitag).', 'Kostenloses Erstgespräch']], ['en/index.html', ['Question not here?', 'Write to me, as a rule I reply within 48 hours (Monday to Friday).', 'Free intro call']]]) {
-    const card = by[f].match(/<div class="faq9__card card">[\s\S]*?<\/div>/)[0];
+    const card = by[f].match(/<div class="faq10__ask">[\s\S]*?<\/div>\n<\/div>/)[0];
     for (const w of words) assert.ok(card.includes(w), `${f}: ${w}`);
-    assert.ok(card.includes('<a class="btn btn--primary" href="#contact">'), f);
+    assert.ok(card.includes('<a class="btn btn--primary btn--sm" href="#contact">'), f);
     assert.equal(card.includes('class="hol"'), new Date().toISOString().slice(0, 10) <= config.notes.holiday.until, f);
   }
 });
 
-test('1 and 2 in the browser: arrow on hover and focus; the questions (v10.2): one column, only the first open; beside it the card from 1100 px on, below that one line at the end of the list', { timeout: 120000 }, async () => {
+test('1 and 2 in the browser: arrow on hover and focus; the questions (v10.3): two columns from 900 px on, below that one, only the first open; the card to ask closes the list', { timeout: 120000 }, async () => {
   const server = await startServer({ root });
   const browser = await chromium.launch();
   try {
-    for (const path of ['/', '/en/']) for (const width of [320, 390, 1099, 1100, 1280, 1920]) {
+    for (const path of ['/', '/en/']) for (const width of [320, 390, 899, 900, 1280, 1920]) {
       const page = await browser.newPage({ viewport: { width, height: 864 }, reducedMotion: 'reduce' });
       await page.goto(server.url.replace(/\/$/, '') + path);
       const r = await page.evaluate(() => {
-        const q = [...document.querySelectorAll('.faq9 .faq__item')];
-        const card = document.querySelector('.faq9__card'); const line = document.querySelector('.faq9__ask'); const list = document.querySelector('.faq9').getBoundingClientRect(); const c = card.getBoundingClientRect();
-        return { over: document.documentElement.scrollWidth - innerWidth, open: q.map((d) => d.open).join() === 'true,false,false,false,false,false,false', cols: new Set(q.map((d) => Math.round(d.getBoundingClientRect().left))).size, card: card.offsetHeight > 0, line: line.offsetHeight > 0, beside: c.left >= list.right };
+        const q = [...document.querySelectorAll('.faq10 .faq10__item')];
+        const card = document.querySelector('.faq10__ask').getBoundingClientRect(); const last = q.at(-1).getBoundingClientRect();
+        return { over: document.documentElement.scrollWidth - innerWidth, open: q.map((d) => d.open).join() === 'true,false,false,false,false,false,false', cols: new Set(q.map((d) => Math.round(d.getBoundingClientRect().left))).size, card: card.height > 0 && card.top >= last.bottom && Math.abs(card.left - last.left) < 1 };
       });
       const at = `${path} ${width}: ${JSON.stringify(r)}`;
-      const wide = width >= 1100;
-      assert.ok(r.over <= 0 && r.open && r.cols === 1 && r.card === wide && r.line === !wide && (!wide || r.beside), at);
+      const wide = width >= 900;
+      assert.ok(r.over <= 0 && r.open && r.cols === (wide ? 2 : 1) && r.card, at);
       if (width === 1280) {
         const shown = (i) => page.locator('.voice__logo').nth(i).evaluate((e) => new Promise((ok) => { setTimeout(() => ok(getComputedStyle(e, '::after').display), 200); }));
         assert.equal(await shown(0), 'none');

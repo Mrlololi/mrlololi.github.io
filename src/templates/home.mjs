@@ -1,13 +1,11 @@
-// v9 «Einfach» (Iva 16.12.2026 after Claudia's feedback): a simple home page with two entries. v10.2 (Iva 24.12.2026): the
-// same page again after v10.1 had grown to twice its length; new are the first screen, the prices, one narrow strip for
-// courses on site, the quotes beside a larger photo, three facts under «Kurz über mich» and shorter answers. At most 800
-// visible words (tests/v10-2.test.mjs). The page before: src/_alt/v10-1/.
-import { esc, quoted, accent, fill, headline, extLink, holiday, hoursText, telHref } from './util.mjs';
-import { mascotScene } from './mascots.mjs';
+// v9 «Einfach» (Iva 16.12.2026 after Claudia's feedback): a simple home page. v10.3 (Iva 25.12.2026) is the middle between
+// v10.1 (too long) and v10.2 (too close to the page before): the services in the order of a launch as in v10.1, in two groups,
+// but each card short and with the small moving picture of v9; «So arbeite ich», «Und KI?», questions in two columns; no
+// «Zum Ausprobieren». 900 to 1,050 visible words (tests/v10-3.test.mjs). The pages before: src/_alt/v10-1/ and v10-2/.
+import { esc, prose, quoted, accent, fill, headline, extLink, holiday, hoursText, telHref } from './util.mjs';
 import { caseLogo } from './references.mjs';
 import { contact } from './sections.mjs';
-import { preview } from './previews.mjs';
-import { flowFilm, signupFilm } from './flow.mjs';
+import { loopFilm, gapFilm } from './flow.mjs';
 import { icon } from '../../assets/js/kit/icons.mjs';
 
 // Small figures (Iva 16.12.2026): a few hand-placed details from our own icons, never a pattern, no clicks, static.
@@ -19,7 +17,6 @@ const EDGES = {
   references: [['calendar', 'l', 24, 24, 32, -7], ['mail', 'l', 68, 62, 32, 9], ['tag', 'r', 60, 36, 32, 8], ['blocks', 'r', 26, 80, 32, -5]],
   about: [['card', 'l', 58, 30, 32, 8], ['unlock', 'l', 22, 74, 24, -8], ['form', 'r', 30, 22, 32, -5], ['key', 'r', 66, 68, 32, -12]],
   process: [['receipt', 'l', 30, 34, 32, 6], ['tag', 'l', 70, 80, 24, -8], ['mail', 'r', 56, 56, 32, 8]],
-  projects: [['calendar', 'l', 64, 50, 32, 6], ['card', 'r', 26, 34, 32, -8], ['unlock', 'r', 70, 78, 24, 8]],
   faq: [['key', 'l', 26, 46, 32, 10], ['form', 'r', 62, 66, 32, -6]],
   contact: [['mail', 'l', 60, 16, 32, -8], ['blocks', 'l', 22, 44, 32, 5], ['tag', 'l', 66, 74, 24, 9], ['receipt', 'r', 30, 22, 32, 7], ['unlock', 'r', 68, 50, 32, -7], ['card', 'r', 24, 84, 32, 8]],
 };
@@ -59,20 +56,8 @@ ${heroPhoto(h.photoAlt)}
 </section>`;
 }
 
-// One offer: name, price, one sentence, «Anfragen» (opens the form with the package chosen) and one small link.
 const packages = (t) => Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((x) => [x.id, x]));
 const servicePage = (t, key) => t.services.pages.find((x) => x.key === key);
-function offer(t, it, { line, price = it.price, credit = '', link }) {
-  return `<div class="offer" id="pkg-${it.id}">
-<h4 class="offer__name">${esc(it.name)}</h4>
-<p class="offer__price">${esc(price)}</p>
-<p class="offer__line">${esc(line).replace(/E-Mails/g, '<span class="nowrap">E-Mails</span>')}</p>${credit ? `
-<p class="offer__credit">${esc(credit)}</p>` : ''}
-<div class="offer__actions">
-<a class="btn btn--sm btn--primary" href="${esc(`${t.paths.home}?paket=${it.id}#contact`)}">${esc(t.pricing.cta)}<span class="sr-only">: ${esc(it.name)}</span></a>
-${link[0] ? `<a class="text-link offer__more" href="${esc(link[0])}">${esc(link[1])}</a>\n` : ''}</div>
-</div>`;
-}
 
 // v10.2: one narrow strip for courses on site. Left a course ticket (a picture, nothing to click), then one sentence, the
 // price and the way to the sample booking.
@@ -83,38 +68,54 @@ function local(t) {
 <p class="vor__ticket" role="img" aria-label="${esc(`${k.tag}: ${k.course}, ${k.date}, ${k.left}`)}"><span class="vor__course">${esc(k.course)}</span><span>${esc(k.date)}</span><span class="vor__left">${esc(k.left)}</span><span class="vor__tag">${esc(k.tag)}</span></p>
 <div class="vor__text"><h3 class="vor__title">${esc(v.h3)}</h3>
 <p>${esc(v.line)}</p></div>
-<p class="vor__price offer__price">${esc(packages(t).kurse.price)}</p>
+<p class="vor__price sv__price">${esc(packages(t).kurse.price)}</p>
 <div class="vor__actions"><a class="btn btn--sm btn--primary" href="${esc(servicePage(t, 'kurse').path)}#svc-example">${esc(v.button)}</a>
-<a class="text-link offer__more" href="${esc(servicePage(t, 'website').path)}">${esc(v.more)}</a></div>
+<a class="text-link" href="${esc(servicePage(t, 'website').path)}">${esc(v.more)}</a></div>
 </div>`;
 }
 
-function entries(t, config) {
+// One launch service: the small film, when, name, one line, price, four points, one button (opens the form with the package
+// chosen) and one link.
+function card(t, id, film, link) {
+  const c = t.v9.entries[id];
+  const it = packages(t)[id];
+  return `<li class="sv sv--${id} card" id="pkg-${id}">
+${film}
+<div class="sv__head"><p class="sv__time">${esc(c.time)}</p>
+<h3 class="sv__name">${esc(it.name)}</h3>
+<p class="sv__line2">${esc(c.line)}</p></div>
+<p class="sv__price">${esc(c.price ?? it.price)}</p>
+<ul class="sv__list" role="list">${c.does.map((x) => `<li>${prose(x)}</li>`).join('')}</ul>
+<div class="sv__actions"><a class="btn btn--primary" href="${esc(`${t.paths.home}?paket=${id}#contact`)}">${esc(c.button)}</a>
+${link}</div>
+</li>`;
+}
+
+// Two groups (Iva 24.12.2026, picture 3; confirmed 25.12.): before the launch two cards close together, each with its red
+// edge; the help during the launch stands apart with the blue one. Where «Zum Ausprobieren» was, old links (#projects) land here.
+function services(t, config) {
   const v = t.v9.entries;
-  const it = packages(t);
-  const page = (key) => { const p = servicePage(t, key); return [p.path, p.moreLabel ?? `${t.services.ui.more} ${p.short}`]; };
-  const head = (title, scene, member) => `<div class="entry__head"><h3 class="entry__title">${esc(title)}</h3>${mascotScene(scene, [member], 'entry__mascot')}</div>`;
+  const more = (id, href) => (!href ? '' : `<a class="text-link" href="${esc(href)}">${esc(v[id].more)}</a>`);
+  const group = (key, cards) => `<div class="svs__group svs__group--${key}">
+<p class="svs__label" id="svs-${key}">${esc(v.groups[key])}</p>
+<ul class="svs__list" role="list" aria-labelledby="svs-${key}">
+${cards.join('\n')}
+</ul>
+</div>`;
   return `<section class="section services bg-pink edge" id="services" aria-labelledby="services-title">
-<div class="wrap">
+<div class="wrap" id="projects">
 <div class="section__head">
 <h2 id="services-title" data-enter="lines">${accent(v.h2)}</h2>
 ${accents(['card', 'unlock', 'mail-star'])}
 </div>
-<div class="entries" id="pricing">
-<article class="entry entry--fix card">
-${head(v.fix.title, 'entry-fix', [1, 'idle'])}
-<ul class="entry__cases" role="list">${v.fix.cases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${signupFilm(t)}
-${offer(t, it.quick, { line: v.fix.line, price: v.fix.price, link: page('spam') })}
-</article>
-<article class="entry entry--launch card">
-${head(v.launch.title, 'entry-launch', [2, 'joy'])}
-${flowFilm(t)}
-<div class="entry__offers">
-${offer(t, it.check, { line: t.s6.pricing.cards.check.line, credit: v.launch.credit, link: [config.check_report_url, t.s4.starter.checkReport] })}
-${offer(t, it.launch, { line: v.launch.line, link: page('launch') })}
-</div>
-</article>
+<div class="svs" id="pricing">
+${group('before', [
+    card(t, 'launch', loopFilm(t, 'setup', v.launch.film), more('launch', servicePage(t, 'launch').path)),
+    card(t, 'check', loopFilm(t, 'test', v.check.film), more('check', config.check_report_url)),
+  ])}
+${group('during', [
+    card(t, 'quick', gapFilm(t, v.quick.film), `<a class="text-link" href="${telHref(config)}">${esc(v.quick.more)} <span class="tel__n">${esc(config.phone)}</span></a>`),
+  ])}
 </div>
 ${local(t)}
 <p class="entries__else">${esc(t.s6.cta.text)} <a class="text-link" href="#contact">${esc(t.v9.talk)}</a></p>
@@ -157,13 +158,14 @@ ${card({ key: 'alex', url: config.case1_url, logo: caseLogo('alexandra-logo', 10
 </section>`;
 }
 
-// «Worauf Sie sich verlassen können»: a calm list, no buttons. v10.2: three large facts under the text.
-const RELY_ICONS = ['person', 'offer', 'speech'];
+// «So arbeite ich»: a calm list, no buttons. Under the text three large facts (v10.2), under everything one card «Und KI?»
+// (v10.3, Iva 25.12.2026).
+const WORK_ICONS = ['price-offer', 'mail', 'offer'];
 function about(t) {
   const v = t.v9.about;
   const sizes = '21rem';
-  const rely = `<div class="a9__rely"><h3 class="rely__title">${esc(v.relyLabel)}</h3>
-<ul class="rely" role="list">${v.rely.map((x, i) => `<li>${icon(RELY_ICONS[i], { size: 24 })}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;
+  const work = `<div class="a9__rely"><h3 class="rely__title">${esc(v.workLabel)}</h3>
+<ul class="rely" role="list">${v.work.map((x, i) => `<li>${icon(WORK_ICONS[i], { size: 24 })}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;
   return `<section class="section about bg-peach edge" id="about" aria-labelledby="about-title">
 <div class="wrap a9">
 <div class="a9__photo" data-enter><picture>
@@ -180,7 +182,10 @@ ${accents(['receipt', 'tag'])}
 <p>${esc(v.text)}</p>
 <ul class="facts" role="list">${v.facts.map(([a, b]) => `<li><strong class="facts__a">${esc(a)}</strong> <span>${esc(b)}</span></li>`).join('')}</ul>
 </div>
-${rely}
+${work}
+<div class="kib card" id="ki"><h3 class="kib__title">${accent(v.ki.h3)}</h3>
+<div class="kib__text"><p>${esc(v.ki.text)}</p>
+<p><a class="text-link" href="${esc(servicePage(t, 'ki').path)}">${esc(v.ki.link)}</a></p></div></div>
 </div>
 </section>`;
 }
@@ -209,57 +214,37 @@ ${icon(STEP_ICONS[i], { size: 40, inline: true }).replace('class="i ', 'class="s
 </section>`;
 }
 
-function tryIt(t, config) {
-  const p = t.v9.tryIt;
-  const tile = (it) => `<li><a class="tile card" href="${esc(it.external ? `${config.projects_url}${it.path}` : it.href)}"${it.external ? ' target="_blank" rel="noopener"' : ''}>
-${preview(it)}
-<span class="tile__text"><span class="tile__name">${esc(it.name)}</span><span class="tile__line">${esc(it.text)}</span>${it.external ? `<span class="sr-only"> ${esc(t.ui.newTab)}</span>` : ''}</span>
-</a></li>`;
-  return `<section class="section projects bg-lav edge" id="projects" aria-labelledby="projects-title">
-<div class="wrap">
-<div class="section__head">
-<h2 id="projects-title" data-enter="lines">${accent(p.h2)}</h2>
-${accents(['tap', 'sliders'])}
-</div>
-<ul class="tiles" role="list" data-enter="stagger">
-${p.items.map(tile).join('\n')}
-</ul>
-</div>
-</section>`;
-}
-
 // The questions as plain text for the structured data (the same words as on the page).
 export const homeFaq = (t, config) => t.v9.faq.map(([q, a]) => [q, fill(a, { hours: t.contact.phone.hours, phone: config.phone })]);
+// The seven questions, each in its own card with a small picture (v10.1), folded, the first one open (Iva 25.12.2026). From 900 px
+// on two columns that open on their own; the way to ask is the last card.
 function faq(t, config) {
-  // One soft card, one column (Iva 17.12.2026), the first question open, at the end the way to ask. From 1100 px the
-  // way to ask is a small card beside the questions instead (Iva 17.12.2026, v9.3).
   const hours = hoursText(t, config);
   const phone = `<a class="tel__n" href="${telHref(config)}">${esc(config.phone)}</a>`;
-  const item = ([question, a], n) => `<details class="faq__item" id="faq-${n + 1}"${n === 0 ? ' open' : ''}>
-<summary>${esc(question)}</summary>
-<div class="faq__a"><p>${fill(esc(a), { hours, phone })}</p></div>
+  const item = ([q, a, ico], n) => `<details class="faq10__item" id="faq-${n + 1}"${n === 0 ? ' open' : ''}>
+<summary>${icon(ico, { size: 32 })}<span>${esc(q)}</span></summary>
+<div class="faq10__a"><p>${fill(prose(a), { hours, phone })}</p></div>
 </details>`;
-  const [q, link] = t.s4.faq.ask;
-  const face = (a, b, size) => {
-    const pic = (x) => `srcset="/assets/img/avatar-${a}.${x} 1x, /assets/img/avatar-${b}.${x} 2x"`;
-    return `<picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-${a}.jpg" srcset="/assets/img/avatar-${b}.jpg 2x" width="${size}" height="${size}" loading="lazy" decoding="async" alt=""></picture>`;
-  };
+  const pic = (x) => `srcset="/assets/img/avatar-88.${x} 1x, /assets/img/avatar-128.${x} 2x"`;
+  const items = t.v9.faq.map(item);
   return `<section class="section faq bg-paper edge" id="faq" aria-labelledby="faq-title">
-<div class="wrap faq__wrap">
-<div class="faq__head">
+<div class="wrap">
+<div class="section__head">
 <h2 id="faq-title" data-enter="lines">${accent(t.faq.h2)}</h2>
 </div>
-<div class="faqs faq9">
-<div class="faqs__card">
-${t.v9.faq.map(item).join('\n')}
-<a class="faq9__ask" href="#contact">${face(44, 88, 44)}<span>${esc(q)} <span class="text-link">${esc(link)}</span></span></a>
+<div class="faq10">
+<div class="faq10__col">
+${items.slice(0, 4).join('\n')}
 </div>
-</div>
-<div class="faq9__card card">
-${face(88, 128, 72)}
-<p class="faq9__q">${esc(q)}</p>
+<div class="faq10__col">
+${items.slice(4).join('\n')}
+<div class="faq10__ask">
+<picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-88.jpg" srcset="/assets/img/avatar-128.jpg 2x" width="72" height="72" loading="lazy" decoding="async" alt=""></picture>
+<div><p class="faq10__q">${esc(t.s4.faq.ask[0])}</p>
 <p>${esc(t.s4.faq.askLine)}${holiday(config, t.lang)}</p>
-<a class="btn btn--primary" href="#contact">${esc(t.v9.talk)}</a>
+<a class="btn btn--primary btn--sm" href="#contact">${esc(t.v9.talk)}</a></div>
+</div>
+</div>
 </div>
 </div>
 </section>`;
@@ -268,11 +253,10 @@ ${face(88, 128, 72)}
 export function home(t, config) {
   return withEdges([
     hero(t),
-    entries(t, config),
+    services(t, config),
     proof(t, config),
     about(t),
     steps(t),
-    tryIt(t, config),
     faq(t, config),
     contact(t, config).replace(/<h2 class="contact__title"[\s\S]*?<\/h2>/, (h2) => `<div class="contact9__head">${h2}\n${accents(['mail-star'])}</div>`),
     `<a class="float-cta btn btn--primary btn--sm" href="#contact" data-float-cta hidden>${esc(t.hero.floatCta || t.hero.primary)}</a>`,

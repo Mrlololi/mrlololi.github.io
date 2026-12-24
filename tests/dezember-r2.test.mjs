@@ -43,23 +43,23 @@ test('1. ActiveCampaign: small repair + Generalprobe; spam: Generalprobe only (n
   }
 });
 
-test('2. home: «Preise ansehen» beside the button of the first screen; the report is a link in the offer of the rehearsal (v9, back with v10.2)', () => {
+test('2. home: «Preise ansehen» beside the button of the first screen; the report is a link in the offer of the rehearsal (v9; the card of v10.3)', () => {
   for (const [f, more, report] of [['index.html', 'Preise ansehen', 'Beispiel-Protokoll öffnen'], ['en/index.html', 'See pricing', 'Open a sample report (in German)']]) {
     const h = by[f];
     assert.ok(h.includes('<p class="hero__proof">'));
     assert.match(h, new RegExp(`<a class="btn btn--primary" href="#contact">[^<]+</a>\\n<a class="text-link" href="#services">${more}</a>`));
-    const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
-    assert.ok(c.includes(`<a class="text-link offer__more" href="${R}">${report}</a>`), f);
+    const c = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-quick"'));
+    assert.ok(c.includes(`<a class="text-link" href="${R}">${report}</a>`), f);
     // The whole tile on the launch page is one link and says so: ink frame, underlined words, an arrow (launch.css).
     const l = by[f === 'index.html' ? 'launch-technik/index.html' : 'en/course-launch-tech/index.html'];
     assert.match(l, new RegExp(`<a class="sv__report" href="${R}">\\n<svg class="pv" data-pv="musterbericht"[\\s\\S]*?<span class="sv__report-n">${report.replace(' (in German)', '')}</span>`), f);
   }
 });
 
-test('3. Launch-Generalprobe: one sentence and «ab 490 €» on home; what I do in five points and the crediting rule on /launch-technik/; no access line, no «Lesezugriff»', () => {
+test('3. Launch-Generalprobe: one line and «ab 490 €» on home; what I do in five points and the crediting rule on /launch-technik/; no access line, no «Lesezugriff»', () => {
   const h = by['index.html'];
-  const o = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-launch"'));
-  assert.ok(o.includes('Ich spiele den ganzen Kauf durch, bevor Sie live gehen.') && o.includes('<p class="offer__price">ab 490 €</p>'));
+  const o = h.slice(h.indexOf('id="pkg-check"'), h.indexOf('id="pkg-quick"'));
+  assert.ok(o.includes('Ich teste, was schon steht') && o.includes('<p class="sv__price">ab 490 €</p>'));
   const l = by['launch-technik/index.html'];
   const c = l.slice(l.indexOf('id="pkg-check"'), l.indexOf('id="pkg-quick"'));
   assert.ok(c.includes('Ich kaufe Ihren Kurs zur Probe, bevor es Ihre Kundschaft tut.') && c.includes('<p class="sv__price">ab 490 €</p>'));

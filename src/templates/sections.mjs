@@ -14,6 +14,7 @@ import { briefMail } from '../../assets/js/pure.js';
 // a visitor sends. No filter on words or links, no captcha. Without JS: e-mail and phone instead of the form.
 // The same form, without the preview, closes every service page (compact).
 // v10.2 (Iva 24.12.2026): short, the form of the home page: one question without the list of hints and without an example.
+// v10.3 (Iva 25.12.2026): there the hint is one line (hint).
 // names: other names for the packages in the select ({ quick: 'Quick-Fix' }).
 // The four choices carry the payload's field names, so the native (no JS) post matches the JSON one.
 const PAYLOAD = { what: 'was', via: 'plattform', issue: 'problem', start: 'start' };
@@ -25,7 +26,7 @@ const hidden = (url) => Buffer.from([...url].reverse().join('')).toString('base6
 
 const QUELLE = `<script>(function(){var q=(new URLSearchParams(location.search).get('quelle')||'').toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(q))return;var f=document.getElementById('contact-form');f.elements.quelle.value=q;if(q.indexOf('brief')===0){var o=[].find.call(f.elements.gefunden.options,function(x){return x.hasAttribute('data-letter')});if(o)o.selected=true;}})();</script>`;
 
-export function contactForm(t, config, { page, paket = '', compact = false, ask = '', hints = null, example = '', short = false, names = {}, info = '' } = {}) {
+export function contactForm(t, config, { page, paket = '', compact = false, ask = '', hints = null, example = '', short = false, hint = '', names = {} } = {}) {
   const c = t.s4.contact;
   const email = config.contact_email;
   const subjectOnly = `mailto:${email}?subject=${t.contact.subject}`;
@@ -59,9 +60,10 @@ export function contactForm(t, config, { page, paket = '', compact = false, ask 
 <div class="contact__fields">
 ${field('name', 'text', 'autocomplete="name" maxlength="120" required')}
 ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="false" required')}
-<div class="field field--wide"><label for="cf-text">${esc(ask || f.text)}</label>${short ? '' : `
+<div class="field field--wide"><label for="cf-text">${esc(ask || f.text)}</label>${short ? `
+<p class="field__hint" id="cf-text-hint">${esc(hint)}</p>` : `
 <div class="field__hint" id="cf-text-hint"><p>${esc(f.hintLead)}</p><ul>${(hints ?? f.hints).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`}
-<textarea id="cf-text" name="text" rows="${short ? 3 : 5}" maxlength="3000" required${short ? '' : ` placeholder="${esc(example || f.placeholder)}"`} aria-describedby="${short ? '' : 'cf-text-hint '}cf-text-err"></textarea><p class="field__err" id="cf-text-err" hidden></p></div>
+<textarea id="cf-text" name="text" rows="${short ? 3 : 5}" maxlength="3000" required${short ? '' : ` placeholder="${esc(example || f.placeholder)}"`} aria-describedby="cf-text-hint cf-text-err"></textarea><p class="field__err" id="cf-text-err" hidden></p></div>
 </div>
 <details class="cf-more faq__item">
 <summary class="cf-more__sum">${esc(f.more)}</summary>
@@ -82,7 +84,7 @@ ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="fals
 <p class="contact__running" data-running="${esc(c.fields.start[1][0])}" role="status" hidden>${fill(esc(f.running), { hours: `<a href="${telHref(config)}">${esc(config.phone)}</a>, ${hoursText(t, config)}` })}</p>
 <div class="contact__submit">
 <button class="btn btn--primary contact__send" type="submit">${esc(f.submit)}</button>
-<p class="contact__info small">${fill(esc(info || f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
+<p class="contact__info small">${fill(esc(f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
 </div>
 <div class="contact__alt">
 <p class="contact__failed" role="alert" tabindex="-1" hidden>${fill(esc(f.failed), { email: `<a href="${esc(subjectOnly)}">${esc(email)}</a>` })}</p>
@@ -104,7 +106,7 @@ ${QUELLE}
 <template id="contact-thanks">${thanks}</template>`;
 }
 
-// The contact section of the home page (its own words: t.v9.contact).
+// The contact section of the home page (its own words: t.v9.contact; the rest as in v10.1).
 export function contact(t, config) {
   const c = t.s4.contact;
   const v = t.v9.contact;
@@ -113,15 +115,15 @@ export function contact(t, config) {
   return `<section class="section contact bg-pink edge" id="contact" aria-labelledby="contact-title">
 <div class="wrap contact__grid">
 <div class="contact__main">
-<h2 class="contact__title" id="contact-title" data-enter="lines">${accent(v.h2)}</h2>
+<h2 class="contact__title" id="contact-title" data-enter="lines">${accent(t.contact.h2)}</h2>
 <p class="lead">${esc(t.contact.text)}${holiday(config, t.lang)}</p>
-<p class="contact__free">${esc(v.free)}</p>
-${contactForm(t, config, { page: t.paths.home, ask: v.ask, short: true, names: { quick: v.quick }, info: v.info })}
+<p class="contact__free">${esc(t.contact.free)}</p>
+${contactForm(t, config, { page: t.paths.home, ask: v.ask, short: true, hint: v.hint, names: { quick: v.quick } })}
 </div>
 <div class="contact__side">
 <div class="contact__card">
 <div class="contact__who"><picture><source type="image/avif" srcset="/assets/img/avatar-88.avif 1x, /assets/img/avatar-128.avif 2x"><source type="image/webp" srcset="/assets/img/avatar-88.webp 1x, /assets/img/avatar-128.webp 2x"><img src="/assets/img/avatar-88.jpg" srcset="/assets/img/avatar-128.jpg 2x" width="64" height="64" loading="lazy" decoding="async" alt="${esc(c.photoAlt)}"></picture>
-<p class="contact__bubble" data-text="${esc(v.bubble)}">${esc(v.bubble)}</p></div>
+<p class="contact__bubble" data-text="${esc(c.bubble)}">${esc(c.bubble)}</p></div>
 <p class="contact__time-row"><time class="contact__time" hidden data-label="${esc(c.time)}" data-locale="${t.locale}"></time></p>
 <ul class="contact__links" role="list">
 <li><a href="${esc(subjectOnly)}">${esc(email)}</a></li>

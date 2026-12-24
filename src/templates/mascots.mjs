@@ -13,11 +13,12 @@ const HERO = [
 
 // node: only the mascot next to that flow node (the hero puts each right after its node button,
 // so the Tab order follows the picture top to bottom).
-export function heroMascots(t, node) {
+// suffix: the same mascot stands twice on the page (its belly clipPath needs its own id).
+export function heroMascots(t, node, suffix = '') {
   return HERO.filter((h) => node == null || h.node === node).map(({ i, node, emo }) => {
     const m = MASCOTS[i];
     const name = t.brand.mascotNames?.[i] || m.name;
-    return `<span class="mascot-spot mascot-spot--${m.key}" data-node="${node}" data-scene="hero">${mascotSvg(i, emo, `class="mascot" data-base="${emo}" aria-hidden="true" focusable="false"`)}<button class="mascot-btn" type="button" aria-label="${esc(fill(t.brand.mascotJump, { name }))}"></button></span>`;
+    return `<span class="mascot-spot mascot-spot--${m.key}" data-node="${node}" data-scene="hero">${mascotSvg(i, emo, `class="mascot" data-base="${emo}" aria-hidden="true" focusable="false"`, suffix)}<button class="mascot-btn" type="button" aria-label="${esc(fill(t.brand.mascotJump, { name }))}"></button></span>`;
   }).join('');
 }
 

@@ -31,10 +31,10 @@ test('phone: in the Impressum and in the contact blocks, the same link everywher
     // (with the number, so it can be read on a computer too). 24.12.2026: once more in the line for browsers without JavaScript.
     const page = h.replace(/<script[\s\S]*?<\/script>/g, '');
     const links = (page.match(/<a (?:class="tel__n" )?href="tel:[^>]*>[^<]*<\/a>/g) || []).map((a) => a.replace('class="tel__n" ', ''));
-    const faq = h.includes('class="faqs faq9"') ? 1 : 0;
-    const quick = h.includes('<li class="sv sv--quick') ? 1 : 0; // v10.2: only on the launch pages
+    const faq = h.includes('class="faq10"') ? 1 : 0;
+    const quick = h.includes('id="pkg-quick"') ? 1 : 0; // v10.3: beside Quick-Fix on home again, and on the launch pages
     assert.equal(links.length, h.includes('id="contact-form"') ? 3 + faq : LEGAL.includes(file) ? 1 : 0, file);
-    assert.equal((h.match(/<a class="text-link sv__call" href="tel:\+4367763461404">/g) || []).length, quick, file);
+    assert.equal((h.match(/<a class="text-link(?: sv__call)?" href="tel:\+4367763461404">/g) || []).length, quick, file);
     for (const a of links) assert.equal(a, '<a href="tel:+4367763461404">+43 677 634 614 04</a>', file);
     assert.equal((page.match(/677 634/g) || []).length, links.length + quick, file);
   }

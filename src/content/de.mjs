@@ -58,7 +58,7 @@ export default {
   // v10.1 (Iva 23.12.2026): «Ablauf» instead of «Ausprobieren», the section «Zum Ausprobieren» is gone.
   nav: [
     { label: 'Leistungen', href: '#services' },
-    { label: 'Ausprobieren', href: '#projects' },
+    { label: 'Ablauf', href: '#process' },
     { label: 'Über mich', href: '#about' },
     { label: 'Kontakt', href: '#contact' },
   ],
@@ -442,16 +442,36 @@ export default {
       primary: 'Kostenloses Erstgespräch, 30 Minuten',
       photoAlt: 'Iva Tsatskrialashvili in Hallstatt, im Hintergrund die Kirche am See',
     },
-    // v10.2 (Iva 24.12.2026): the home page of v9 again, with the first screen and the prices of v10.1. At most 800 words.
+    // v10.3 (Iva 25.12.2026): three services in the order of a launch, in two groups, each with a small moving picture and four
+    // points. 900 to 1,050 words on the whole page. The long lists stand on /launch-technik/ (v10.services).
     entries: {
       h2: 'Wobei brauchen Sie *Hilfe?*',
-      fix: {
-        title: 'Etwas funktioniert nicht',
-        cases: ['Die Bestätigungsmail landet im Spam.', 'Nach dem Kauf fehlt der Kurszugang.', 'Anmeldungen kommen nicht in der Liste an.'],
-        price: 'Preis vorab', // Quick-Fix never shows an amount
-        line: 'Ein klar umrissener Fehler: behoben, getestet und dokumentiert.',
+      groups: { before: 'Ihr Launch steht bevor', during: 'Ihr Launch läuft' },
+      launch: {
+        time: '4 bis 6 Wochen vorher',
+        line: 'Ich baue die Technik auf',
+        does: ['Anmeldeseite, Formular und Danke-Seite', 'E-Mails von der Bestätigung bis zur letzten Erinnerung', 'Zahlung, Rechnung und Kurszugang', 'Testkauf von der Anmeldung bis in den Kurs'],
+        button: 'Launch-Setup anfragen',
+        more: 'Alles zum Launch-Setup',
+        film: 'Beispiel: Formular, ActiveCampaign, Zahlung und Kurs offen werden nacheinander aufgebaut und verbunden',
       },
-      launch: { title: 'Ihr Launch steht bevor', line: 'Komplett-Setup: E-Mails, Automationen, Zahlung, Kurszugang.', credit: 'Angerechnet, wenn Sie vor dem Launch ein Launch-Setup buchen.' },
+      check: {
+        time: '2 bis 3 Wochen vorher',
+        line: 'Ich teste, was schon steht',
+        does: ['Anmelden am Handy und am Computer', 'Nachsehen, wo jede E-Mail landet', 'Kaufen im Testmodus, auch mit abgelehnter Karte', 'Protokoll mit allem, was noch zu tun ist'],
+        button: 'Generalprobe anfragen',
+        more: 'Beispiel-Protokoll öffnen',
+        film: 'Beispiel: Ein Test läuft durch Formular, ActiveCampaign, Zahlung und Kurs offen, jeder Teil bekommt seinen Haken',
+      },
+      quick: {
+        time: 'Während des Launches',
+        line: 'Ich helfe, wenn etwas hakt',
+        price: 'Preis vorab', // Quick-Fix never shows an amount
+        does: ['Eingrenzen, was nicht geht und seit wann', 'Zwischenlösung, damit es weitergeht', 'Ursache beheben und testen', 'Alle finden, die keine E-Mail oder keinen Zugang bekommen haben'],
+        button: 'Quick-Fix anfragen',
+        more: 'Anrufen:',
+        film: 'Beispiel: Zwischen Formular und CRM fehlt ein Stück der Verbindung. Danach ist sie geschlossen, und alle 47 Anmeldungen kommen an',
+      },
       local: { h3: 'Sie geben Kurse vor Ort?', line: 'Ihre Kundschaft bucht selbst: Platz wählen, zahlen, fertig.', button: 'Beispiel-Buchung ansehen', more: 'Kleine Website mit Buchung' },
       fine: 'Keine Umsatzsteuer (Kleinunternehmer). Für Unternehmen und Selbstständige.',
     },
@@ -462,45 +482,36 @@ export default {
       photoAlt: 'Iva Tsatskrialashvili sitzt auf einem Geländer in Hallstatt',
       text: 'Ich bin Iva Tsatskrialashvili (er/ihm) und lebe in Graz. Ich habe Informationstechnologie studiert und studiere jetzt berufsbegleitend Marketing & Sales. Seit 2023 arbeite ich für Unternehmen in Deutschland, der Schweiz und Österreich, zuerst für Onlineshops, 2026 auch für die Online-Kursanbieterin Claudia Witticke. Mein Gewerbe ist in Österreich angemeldet: ordentliche Rechnungen, ein fester Ansprechpartner.',
       facts: [['seit 2023', 'im Online-Marketing'], ['4', 'Sprachen'], ['Gewerbe', 'in Österreich']],
-      relyLabel: 'Worauf Sie sich verlassen können',
-      rely: ['Testkontakte vor dem Livegang', 'Dokumentation und Übergabe', 'Deutsch, Englisch, Russisch, Georgisch'],
+      workLabel: 'So arbeite ich',
+      work: ['Den genauen Preis bekommen Sie schriftlich, bevor ich anfange.', 'Ich probiere alles mit Testadressen aus, bevor echte Anmeldungen kommen.', 'Zum Schluss bekommen Sie eine schriftliche Anleitung.'],
+      ki: { h3: 'Und *KI?*', text: 'Ich arbeite viel mit KI und kenne mich gut damit aus. Ergebnisse prüfe ich selbst, und was an Ihre Kundschaft geht, gibt ein Mensch frei.', link: 'KI-Antwortentwürfe ansehen' },
       place: 'Graz · Österreich',
     },
     process: {
-      h2: 'So können wir *zusammenarbeiten*',
+      h2: 'So läuft es *ab*',
       steps: [
         ['Kostenloses Erstgespräch, 30 Minuten.', 'Sie erzählen, was hakt. Ich sage ehrlich, ob ich helfen kann.'],
         ['Angebot mit genauem Preis.', 'Sie bekommen es schriftlich, bevor die Arbeit beginnt.'],
         ['Umsetzung und Test.', 'Ich arbeite in Ihren Konten, teste alles und übergebe Ihnen eine schriftliche Anleitung.'],
       ],
     },
-    tryIt: {
-      h2: 'Zum *Ausprobieren*',
-      items: [
-        { key: 'ein-kauf', href: '/werkzeuge/ein-kauf/', name: 'Ein Kauf: Was, wenn ein Teil fehlt?', text: 'Schalten Sie einen Schritt aus und sehen Sie, was Ihre Kundschaft erlebt.', alt: 'Zeichnung: sechs Schritte eines Kaufs, der Schritt Zugang ist ausgeschaltet, darunter „Zugang fehlt“', draw: { tag: 'Beispiel', missing: 'Zugang fehlt', steps: ['Bestellung', 'Zahlung', 'Rechnung', 'Tag', 'Zugang', 'Mail'] } },
-        { key: 'musterbericht', href: '/musterbericht/technik-check/', name: 'Beispiel-Protokoll: Launch-Generalprobe', text: 'Ein Beispielbericht mit 12 Befunden für eine erfundene Online-Schule.', alt: 'Zeichnung: Protokoll mit drei Befunden, Priorität hoch, mittel und niedrig, gekennzeichnet als fiktives Beispiel', draw: { tag: 'Fiktives Beispiel', risk: ['hoch', 'mittel', 'niedrig'], found: ['Bestätigung im Spam', 'Danke-Seite fehlt', 'Antwortvorlage fehlt'] } },
-        { key: 'ki', external: true, path: 'ki-kundenservice/', name: 'KI im Kundenservice', text: 'KI-Entwürfe für Kundenmails. Ein Mensch gibt frei, nichts geht automatisch raus.', alt: 'Zeichnung: Eine Kundenmail wird zum Antwortentwurf, vor dem Senden steht die Freigabe durch einen Menschen', draw: { tag: 'Beispiel', draft: 'Entwurf', question: 'Wo ist mein Zugang?', approve: 'Freigabe durch einen Menschen' } },
-      ],
-    },
-    // The form of the home page: short, one question. The service pages keep their own questions (formText, formHints).
+    // The form of the home page: one question with a hint in one line. The service pages keep their own questions (formText,
+    // formHints). The heading, the free call and the line under the button are those of v10.1 (t.contact, s4.contact.form).
     contact: {
-      h2: 'Erzählen Sie mir, was *hakt.*',
-      ask: 'Was hakt? Ein Satz reicht.',
-      free: 'Kostenloses Erstgespräch, 30 Minuten.',
-      info: 'Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der {link}.',
-      bubble: 'Erzählen Sie mir, was hakt.',
-      after: ['Ich lese Ihre Anfrage selbst.', 'Ich schlage Ihnen zwei, drei Termine vor: Zoom, Telefon oder in Graz.', 'Im Gespräch klären wir alles, den Preis erfahren Sie vor dem Start.'],
+      ask: 'Worum geht es?',
+      hint: 'Was verkaufen Sie, wann ist der Launch oder Kurs, welche Programme verwenden Sie?',
+      after: ['Antwort innerhalb von 48 Stunden (Montag bis Freitag), mit zwei, drei Terminvorschlägen.', 'Gespräch, 30 Minuten, kostenlos: Zoom, Telefon oder in Graz.', 'Angebot mit Preis und Ablaufplan. Erst dann entscheiden Sie.'],
       quick: 'Quick-Fix', // the package in the form: here it is the repair, not the reserved launch day
     },
-    // The answers of v10.1, at most two sentences each.
+    // The answers of v10.1, at most two sentences each; the third word is the icon.
     faq: [
-      ['Mein Launch läuft schon, und etwas geht nicht. Was jetzt?', 'Rufen Sie an, statt das Formular zu schicken: {phone}, {hours}. Wenn ich frei bin, helfe ich am selben Tag.'],
-      ['Wann soll ich mich vor dem Launch melden?', 'Für ein Launch-Setup vier bis sechs Wochen vorher, für eine Generalprobe zwei bis drei. Ist es knapper, fragen Sie trotzdem.'],
-      ['Was heißt „ab“? Was zahle ich am Ende?', 'Der Preis hängt davon ab, wie viele Seiten, Preise und Programme dazugehören. Im Angebot steht ein genauer Betrag, und der gilt.'],
-      ['Ich arbeite mit anderen Programmen. Geht das auch?', 'Viele lassen sich anbinden, zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. Ich sehe mir Ihr Programm zuerst an und sage Ihnen ehrlich, ob ich helfen kann.'],
-      ['Sie arbeiten mit KI. Was ist mit den Daten meiner Kundschaft?', 'Was davon in ein KI-Programm darf, legen wir vor dem Start schriftlich fest. Zum Testen nehme ich erfundene Namen und Testadressen.'],
-      ['Sie arbeiten allein. Was ist, wenn Sie ausfallen?', 'Alles liegt in Ihren eigenen Konten und ist schriftlich festgehalten. So kann auch jemand anderer weitermachen.'],
-      ['Was brauchen Sie von mir?', 'Texte, Preise und Termine, dazu einen eigenen Zugang zu Ihren Programmen. Ihre Passwörter brauche ich nicht.'],
+      ['Mein Launch läuft schon, und etwas geht nicht. Was jetzt?', 'Rufen Sie an, statt das Formular zu schicken: {phone}, {hours}. Wenn ich frei bin, helfe ich am selben Tag.', 'phone'],
+      ['Wann soll ich mich vor dem Launch melden?', 'Für ein Launch-Setup vier bis sechs Wochen vorher, für eine Generalprobe zwei bis drei. Ist es knapper, fragen Sie trotzdem.', 'calendar'],
+      ['Was heißt „ab“? Was zahle ich am Ende?', 'Der Preis hängt davon ab, wie viele Seiten, Preise und Programme dazugehören. Im Angebot steht ein genauer Betrag, und der gilt.', 'price-offer'],
+      ['Ich arbeite mit anderen Programmen. Geht das auch?', 'Viele lassen sich anbinden, zum Beispiel Digistore24, CopeCart, ablefy, Kajabi oder Memberspot. Ich sehe mir Ihr Programm zuerst an und sage Ihnen ehrlich, ob ich helfen kann.', 'blocks'],
+      ['Sie arbeiten mit KI. Was ist mit den Daten meiner Kundschaft?', 'Was davon in ein KI-Programm darf, legen wir vor dem Start schriftlich fest. Zum Testen nehme ich erfundene Namen und Testadressen.', 'sliders'],
+      ['Sie arbeiten allein. Was ist, wenn Sie ausfallen?', 'Alles liegt in Ihren eigenen Konten und ist schriftlich festgehalten. So kann auch jemand anderer weitermachen.', 'person'],
+      ['Was brauchen Sie von mir?', 'Texte, Preise und Termine, dazu einen eigenen Zugang zu Ihren Programmen. Ihre Passwörter brauche ich nicht.', 'key'],
     ],
   },
 

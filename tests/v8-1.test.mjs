@@ -145,14 +145,15 @@ test('7. layout: about photo beside its text, FAQ columns level, «Gut zu wissen
         const p = r('.a9__photo'), a = r('.a9__text'), b = r('.a9__rely');
         // v9.2: text and list form one block (the list stands below the text, on wide screens beside it).
         const t = { left: a.left, top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) }; t.height = t.bottom - t.top;
-        return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, entries: [...document.querySelectorAll('.entry')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
+        return { gap: t.left - p.right, mid: Math.abs((p.top + p.bottom) / 2 - (t.top + t.bottom) / 2), tall: p.height / t.height, cards: [...document.querySelectorAll('.sv')].map((e) => Math.round(e.getBoundingClientRect().top)), voices: [...document.querySelectorAll('.voice')].map((e) => Math.round(e.getBoundingClientRect().top)) };
       });
       assert.ok(m.gap >= 24 && m.mid <= 40 && m.tall < 2.2, `${url} @${width}: photo and text ${JSON.stringify(m)}`);
       // v10.2 (24.12.2026): the quotes stand side by side from 1280 px on, so that each has two or three lines beside its photo.
-      assert.ok(m.entries.length === 2 && new Set(m.entries).size === 1 && new Set(m.voices).size === (width >= 1280 ? 1 : 2), `${url} @${width}: entries ${m.entries}, quotes ${m.voices}`);
+      // v10.3 (25.12.2026): the two cards before the launch side by side, from 1100 px on Quick-Fix beside them.
+      assert.ok(m.cards.length === 3 && m.cards[0] === m.cards[1] && (m.cards[2] === m.cards[0]) === (width >= 1100) && new Set(m.voices).size === (width >= 1280 ? 1 : 2), `${url} @${width}: cards ${m.cards}, quotes ${m.voices}`);
       await page.context().close();
     }
-    for (const [url, sel, max] of [['/', '.entry--launch', 1.6], ['/', '.vor', 0.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
+    for (const [url, sel, max] of [['/', '.sv--launch', 0.9], ['/', '.vor', 0.6], ['/launch-technik/', '.svc-case--claudia', 1.95], ['/musterbericht/technik-check/', '.mb-sec--plan', 2.1]]) {
       const page = await open(url, 390);
       const h = await page.evaluate((q) => document.querySelector(q).offsetHeight / 844, sel);
       assert.ok(h <= max, `${url} ${sel}: ${h.toFixed(2)} screens`);
@@ -193,7 +194,7 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
   await browse(async (open) => {
     const trace = (page) => page.evaluate(async () => {
       const runs = {}, low = new Set(), two = new Set(); let cls = 0;
-      document.addEventListener('demo:run', (e) => { const k = e.target.dataset.demo || e.target.dataset.pv || e.target.className; if (k !== 'tools') runs[k] = (runs[k] || 0) + 1; }, true);
+      document.addEventListener('demo:run', (e) => { const k = e.target.dataset.demo || e.target.closest('.film')?.className || e.target.className; if (k !== 'tools') runs[k] = (runs[k] || 0) + 1; }, true);
       new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) cls += e.value; })).observe({ type: 'layout-shift' });
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const tick = setInterval(() => { const on = [...document.querySelectorAll('[data-play="run"]')].filter((e) => !e.parentElement.closest('[data-play="run"]')); if (on.length > 1) two.add(on.map((e) => e.dataset.demo || e.className).join(' + ')); }, 50);
@@ -208,8 +209,8 @@ test('11. phone: each scene plays once in view and keeps its end frame; no fade,
       const page = await open(url, 390);
       const r = await trace(page);
       const names = Object.keys(r.runs);
-      // v9.2, back with v10.2: the counter, the flow and the three previews play too.
-      assert.deepEqual([...names].sort(), ['ein-kauf', 'fixdemo fixdemo--signup sig9', 'fl9', 'ki', 'musterbericht', 'process'], `${url}: ${names}`);
+      // v10.3 (25.12.2026): one small film in each of the three cards, and the steps.
+      assert.deepEqual([...names].sort(), ['film film--gap', 'film film--setup', 'film film--test', 'process'], `${url}: ${names}`);
       assert.ok(Object.values(r.runs).every((n) => n === 1), `${url}: more than once ${JSON.stringify(r.runs)}`);
       assert.deepEqual(r.open, [], `${url}: not on the end frame`);
       assert.deepEqual(r.low, [], `${url}: below opacity 0.9`);
