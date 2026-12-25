@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
   "measured": "2026-12-25",
-  "measuredAt": "2026-12-25T13:55:04.056Z",
-  "commit": "c9edd4b",
+  "measuredAt": "2026-12-25T16:16:51.612Z",
+  "commit": "724cb02",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -13,8 +13,8 @@
   },
   "lighthouseRuns": 3,
   "tests": {
-    "total": 413,
-    "pass": 413,
+    "total": 419,
+    "pass": 419,
     "fail": 0
   },
   "gates": {
@@ -27,7 +27,7 @@
     "perfLimit": 95,
     "perfMin": 97,
     "perfMax": 100,
-    "clsMax": 0.0004,
+    "clsMax": 0,
     "keyboardPassed": 66,
     "keyboardTotal": 66,
     "axeSerious": 0,
@@ -40,7 +40,7 @@
   "pages": [
     {
       "page": "/",
-      "cls": 0.0004,
+      "cls": 0,
       "cookies": 0,
       "external": 0,
       "externalUrls": [],
@@ -96,7 +96,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.55,
+      "lcp": 2.48,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -158,7 +158,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.81,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -407,7 +407,7 @@
       "best": 100,
       "seo": 100,
       "lcp": 1.8,
-      "tbt": 63,
+      "tbt": 51,
       "clsLighthouse": 0
     },
     {
@@ -437,7 +437,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.65,
+      "lcp": 1.8,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -588,12 +588,12 @@
           "pass": true
         }
       ],
-      "perf": 98,
+      "perf": 100,
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 1.73,
-      "tbt": 3,
+      "lcp": 1.65,
+      "tbt": 0,
       "clsLighthouse": 0
     },
     {
