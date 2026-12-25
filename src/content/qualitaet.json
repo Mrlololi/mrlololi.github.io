@@ -1,8 +1,8 @@
 {
   "about": "Written by src/qa/protokoll.mjs; the build renders /qualitaet/ only from this file. Never edit by hand.",
-  "measured": "2026-12-24",
-  "measuredAt": "2026-12-24T20:30:23.838Z",
-  "commit": "53ac6e6",
+  "measured": "2026-12-25",
+  "measuredAt": "2026-12-25T03:13:12.786Z",
+  "commit": "d20c190",
   "dirty": false,
   "tools": {
     "lighthouse": "13.5.0",
@@ -13,13 +13,13 @@
   },
   "lighthouseRuns": 3,
   "tests": {
-    "total": 400,
-    "pass": 400,
+    "total": 408,
+    "pass": 408,
     "fail": 0
   },
   "gates": {
-    "total": 670,
-    "pass": 670,
+    "total": 662,
+    "pass": 662,
     "fail": 0
   },
   "summary": {
@@ -33,7 +33,7 @@
     "axeSerious": 0,
     "cookies": 0,
     "external": 0,
-    "budget": "JS 98.0 KB gzip (limit 100)",
+    "budget": "JS 99.4 KB gzip (limit 100)",
     "budgetOk": true
   },
   "form_live": "2026-11-18",
@@ -66,7 +66,7 @@
       "best": 100,
       "seo": 100,
       "lcp": 2.48,
-      "tbt": 0,
+      "tbt": 6,
       "clsLighthouse": 0
     },
     {
@@ -96,7 +96,7 @@
       "a11y": 100,
       "best": 100,
       "seo": 100,
-      "lcp": 2.48,
+      "lcp": 2.55,
       "tbt": 0,
       "clsLighthouse": 0
     },
@@ -407,7 +407,7 @@
       "best": 100,
       "seo": 100,
       "lcp": 1.8,
-      "tbt": 57,
+      "tbt": 54,
       "clsLighthouse": 0
     },
     {
