@@ -65,6 +65,9 @@ test('3. identity line in every footer, home title and description (23.12.2026: 
   assert.ok(de.meta.description.endsWith('Iva Tsatskrialashvili, Graz.') && de.meta.description.length <= 160, de.meta.description.length);
   assert.ok(en.meta.description.endsWith('Iva Tsatskrialashvili, Graz.') && en.meta.description.length <= 160);
   assert.match(by['impressum/index.html'], /<\/address>\n<p class="doc__owner">Inhaber: Iva Tsatskrialashvili \(er\/ihm\)<\/p>/);
+  // Iva 25.12.2026: the English page has the same line and no «advertising agency» in its description.
+  assert.match(by['en/legal-notice/index.html'], /\+43 677 634 614 04<\/a><\/address>\n<p class="doc__owner">Owner: Iva Tsatskrialashvili \(he\/him\)<\/p>/);
+  assert.match(by['en/legal-notice/index.html'], /<meta name="description" content="[^"]*marketing automation technician in Graz\.">/);
   // «Werbeagentur» only on the Impressum page (trade-law lines and its meta description, see the report).
   const where = Object.entries(by).filter(([, h]) => h.includes('Werbeagentur')).map(([f]) => f);
   assert.deepEqual(where, ['impressum/index.html']);

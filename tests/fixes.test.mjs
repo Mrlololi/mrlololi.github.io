@@ -60,9 +60,9 @@ test('dates come from the content, not from the build day', () => {
   assert.match(html('datenschutz/index.html'), /Stand: 25.12.2026/); // SMTP2GO and the counter of the draft pages (Iva 25.12.2026)
   assert.equal(sitemap(config, new Date('2027-03-01')), sitemap(config, new Date('2026-01-01')));
   // 23.12.2026: new texts on home, all service pages, the privacy policy, the sample report and Ein Kauf. The Impressum (DE/EN)
-  // and /qualitaet/ changed only in the shared footer, so they keep 14.12 (as with v9 and v9.2). 25.12.2026: home v10.3 and the privacy policy.
+  // and /qualitaet/ changed only in the shared footer, so they keep 14.12 (as with v9 and v9.2). 25.12.2026: home v10.3, the privacy policy, the legal notice (EN: owner) and the spam page (DE: title).
   const dates = [...sitemap(config).matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  assert.deepEqual(Object.fromEntries([...new Set(dates)].sort().map((d) => [d, dates.filter((x) => x === d).length])), { '2026-12-14': 3, '2026-12-23': 14, '2026-12-25': 4 });
+  assert.deepEqual(Object.fromEntries([...new Set(dates)].sort().map((d) => [d, dates.filter((x) => x === d).length])), { '2026-12-14': 1, '2026-12-23': 12, '2026-12-25': 8 });
 });
 
 test('external links open in a new tab and say so', () => {

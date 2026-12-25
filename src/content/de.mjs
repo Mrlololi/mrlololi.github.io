@@ -1212,6 +1212,7 @@ export default {
         path: '/e-mails-landen-im-spam/',
         short: 'E-Mails im Spam',
         h1: 'E-Mails landen im Spam? SPF, DKIM und DMARC einrichten',
+        title: 'E-Mails landen im Spam? SPF, DKIM, DMARC | mrlololi', // Iva 25.12.2026
         h1Accent: 'E-Mails landen im *Spam?* SPF, DKIM und DMARC einrichten',
         description: 'Launch-Mails landen im Spam? Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung. Den Preis kennen Sie, bevor ich anfange.',
         promise: 'Ich richte SPF, DKIM und DMARC richtig ein und teste die Zustellung.',
@@ -1671,7 +1672,7 @@ export default {
           // 25.12.2026 (Iva): the counter of the draft pages (zaehler.mrlololi.com).
           ['Zähler', 'Damit ich weiß, ob mein Brief angekommen ist, zähle ich, wann ein Entwurf geöffnet wird und ob am Handy oder am Computer. Der Zähler läuft bei Cloudflare (Cloudflare, Inc., USA; EU-US Data Privacy Framework, Art. 45 DSGVO). Er setzt keine Cookies und speichert keine IP-Adresse. Rechtsgrundlage ist mein berechtigtes Interesse daran, zu sehen, ob meine Post ankommt (Art. 6 Abs. 1 lit. f DSGVO). Die Einträge lösche ich nach 120 Tagen. Sie können jederzeit widersprechen, dann nehme ich den Entwurf vom Netz.'],
           ['Rechtsgrundlage', 'mein berechtigtes Interesse, Unternehmen meine Leistungen vorzustellen (Art. 6 Abs. 1 lit. f DSGVO, Erwägungsgrund 47). Ich schreibe jedes Unternehmen höchstens einmal in 12 Monaten an und nicht, wenn auf der Website der Werbung widersprochen wird.'],
-          ['Empfänger', 'Google für mein Postfach und meine Dateiablage (Gmail, Google Drive; Google Ireland Ltd.), GitHub für einen Entwurf (siehe „Hosting“) und die Post für die Zustellung. Sonst gebe ich nichts weiter. Soweit Daten in die USA übermittelt werden, stützt sich das auf das EU-US Data Privacy Framework (Art. 45 DSGVO). Die Briefe drucke ich selbst.'],
+          ['Empfänger', 'Google für mein Postfach und meine Dateiablage (Gmail, Google Drive; Google Ireland Ltd.), GitHub für einen Entwurf (siehe „Hosting“), Cloudflare für den Zähler und die Post für die Zustellung. Sonst gebe ich nichts weiter. Soweit Daten in die USA übermittelt werden, stützt sich das auf das EU-US Data Privacy Framework (Art. 45 DSGVO). Die Briefe drucke ich selbst.'],
           ['Speicherdauer', 'Ohne Rückmeldung lösche ich die Daten 12 Monate nach dem Brief. Wenn Sie widersprechen, speichere ich nur einen Sperrvermerk (Firma, Domain, Datum), damit ich Sie nicht erneut anschreibe. Entsteht ein Auftrag, gelten die Fristen unter „{emailSection}“.'],
           ['Widerspruch', 'Sie können der Verwendung Ihrer Daten für Direktwerbung jederzeit ohne Begründung widersprechen (Art. 21 Abs. 2 DSGVO), per E-Mail an {email} oder per Post.'],
           ['', 'Für Unternehmen, die ich bis 4. November 2026 per E-Mail kontaktiert habe, gilt dasselbe.'],

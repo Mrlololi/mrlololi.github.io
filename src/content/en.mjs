@@ -17,7 +17,7 @@ export default {
   },
   legalMeta: {
     title: 'Legal notice | mrlololi',
-    description: 'Legal notice (Impressum) and disclosure under the Austrian Media Act for Iva Tsatskrialashvili, advertising agency in Graz.',
+    description: 'Legal notice (Impressum) and disclosure under the Austrian Media Act for Iva Tsatskrialashvili, marketing automation technician in Graz.',
   },
   privacyMeta: {
     title: 'Privacy policy | mrlololi',
@@ -1368,6 +1368,7 @@ export default {
   legalPage: {
     h1: 'Legal notice (Impressum)',
     address: ['Iva Tsatskrialashvili', 'Herbersteinstraße 4/4181', '8020 Graz, Austria'],
+    owner: 'Owner: Iva Tsatskrialashvili (he/him)', // Iva 25.12.2026, as on the German page
     emailLabel: 'Email',
     phoneLabel: 'Phone',
     facts: [
@@ -1425,7 +1426,7 @@ export default {
           // 25.12.2026: translation of the German text.
           ['Counter', 'To know whether my letter has arrived, I count when a draft page is opened and whether on a phone or a computer. The counter runs at Cloudflare (Cloudflare, Inc., USA; EU-US Data Privacy Framework, Art. 45 GDPR). It sets no cookies and stores no IP address. The legal basis is my legitimate interest in seeing whether my post arrives (Art. 6(1)(f) GDPR). I delete the entries after 120 days. You can object at any time, and I will take the draft offline.'],
           ['Legal basis', 'my legitimate interest in presenting my services to businesses (Art. 6(1)(f) GDPR, Recital 47). I write to each business at most once in 12 months, and not if the website objects to advertising.'],
-          ['Recipients', 'Google for my mailbox and file storage (Gmail, Google Drive; Google Ireland Ltd.), GitHub for a draft (see “Hosting”) and the postal service for delivery. I pass on nothing else. Where data is transferred to the USA, this relies on the EU-US Data Privacy Framework (Art. 45 GDPR). I print the letters myself.'],
+          ['Recipients', 'Google for my mailbox and file storage (Gmail, Google Drive; Google Ireland Ltd.), GitHub for a draft (see “Hosting”), Cloudflare for the counter and the postal service for delivery. I pass on nothing else. Where data is transferred to the USA, this relies on the EU-US Data Privacy Framework (Art. 45 GDPR). I print the letters myself.'],
           ['Storage', 'Without a reply, I delete the data 12 months after the letter. If you object, I keep only a blocking note (company, domain, date) so that I do not write to you again. If an assignment follows, the periods under “{emailSection}” apply.'],
           ['Objection', 'You can object to the use of your data for direct marketing at any time without giving reasons (Art. 21(2) GDPR), by email to {email} or by post.'],
           ['', 'The same applies to businesses I contacted by email until 4 November 2026.'],

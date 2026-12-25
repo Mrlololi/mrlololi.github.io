@@ -61,9 +61,9 @@ test('tax line: short on home, the reverse charge in the fine print of the servi
 });
 
 test('legal date 29.10.2026 and sitemap lastmod for Impressum and legal notice', () => {
-  assert.equal(config.page_dates.legal, '2026-12-14'); // v8 14.12.2026;
+  assert.equal(config.page_dates.legal, '2026-12-25'); // EN: owner line and description (Iva 25.12.2026)
   const xml = sitemap(config);
-  for (const loc of ['impressum/', 'en/legal-notice/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-12-14</lastmod>`), loc);
+  for (const loc of ['impressum/', 'en/legal-notice/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-12-25</lastmod>`), loc);
 });
 
 const article = (extra) => parseArticle(`---

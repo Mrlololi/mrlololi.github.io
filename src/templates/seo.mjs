@@ -40,8 +40,8 @@ export function person(config, lang = 'de') {
 }
 
 // One business; city + country only in JSON-LD (SAB-friendly; full street stays on /impressum/).
-// 23.12.2026 (Iva): the phone and its hours, the same as in the contact blocks (config.phone, config.phone_hours). Identical on every page (German, the x-default).
-export function business(config) {
+// 23.12.2026 (Iva): the phone and its hours, the same as in the contact blocks (config.phone, config.phone_hours). Identical on every page (German, the x-default); only the picture is in the language of the page (Iva 25.12.2026).
+export function business(config, lang = 'de') {
   return {
     '@type': 'ProfessionalService',
     '@id': absUrl(config, '/#business'),
@@ -52,7 +52,7 @@ export function business(config) {
     email: config.contact_email,
     telephone: telHref(config).slice(4),
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: config.phone_hours.days, opens: config.phone_hours.opens, closes: config.phone_hours.closes }],
-    image: absUrl(config, '/og-image-de.png'),
+    image: absUrl(config, `/og-image-${lang === 'en' ? 'en' : 'de'}.png`),
     logo: absUrl(config, '/assets/brand/apple-touch-icon.png'),
     sameAs: [config.linkedin, config.malt],
     areaServed: ['AT', 'DE', 'CH'], // Iva 14.12.2026: DACH only
@@ -80,7 +80,7 @@ export function jsonLd(t, config, extra = []) {
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      business(config),
+      business(config, t.lang),
       person(config, t.lang),
       {
         '@type': 'WebSite',

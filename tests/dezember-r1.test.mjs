@@ -96,7 +96,7 @@ test('5. Musterbericht: fixed-price block without hours or 45 €, «nur zwei Be
 });
 
 test('8. Datenschutz #post «Empfänger»: Google named as the tool for mailbox and files (DE, EN)', () => {
-  assert.ok(by['datenschutz/index.html'].includes('<strong>Empfänger:</strong> Google für mein Postfach und meine Dateiablage (Gmail, Google Drive; Google Ireland Ltd.), GitHub für einen Entwurf (siehe „Hosting“) und die Post für die Zustellung. Sonst gebe ich nichts weiter.'));
-  assert.ok(by['en/privacy/index.html'].includes('<strong>Recipients:</strong> Google for my mailbox and file storage (Gmail, Google Drive; Google Ireland Ltd.), GitHub for a draft (see “Hosting”) and the postal service for delivery. I pass on nothing else.'));
+  assert.ok(by['datenschutz/index.html'].includes('<strong>Empfänger:</strong> Google für mein Postfach und meine Dateiablage (Gmail, Google Drive; Google Ireland Ltd.), GitHub für einen Entwurf (siehe „Hosting“), Cloudflare für den Zähler und die Post für die Zustellung. Sonst gebe ich nichts weiter.'));
+  assert.ok(by['en/privacy/index.html'].includes('<strong>Recipients:</strong> Google for my mailbox and file storage (Gmail, Google Drive; Google Ireland Ltd.), GitHub for a draft (see “Hosting”), Cloudflare for the counter and the postal service for delivery. I pass on nothing else.'));
   assert.ok(!all.includes('die als Auftragsverarbeiter für mich tätig sind: Google'));
 });

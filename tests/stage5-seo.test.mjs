@@ -67,7 +67,9 @@ test('every page carries #business and #iva, identical on all pages', () => {
     const lang = html.match(/<html lang="([a-z]+)"/)[1];
     first ??= { biz, iva };
     byLang[lang] ??= iva;
-    assert.deepEqual(biz, first.biz, `${file}: #business differs`);
+    // Iva 25.12.2026: the picture is in the language of the page, everything else is the same everywhere.
+    assert.equal(biz.image, `${SITE}/og-image-${lang}.png`, `${file}: picture of #business`);
+    assert.deepEqual({ ...biz, image: 0 }, { ...first.biz, image: 0 }, `${file}: #business differs`);
     assert.deepEqual(iva, byLang[lang], `${file}: #iva differs within ${lang}`);
     assert.deepEqual({ ...iva, pronouns: 0, jobTitle: 0, description: 0 }, { ...first.iva, pronouns: 0, jobTitle: 0, description: 0 }, `${file}: #iva differs beyond its language`);
   }
@@ -123,6 +125,7 @@ test('service pages: unique title («Focus phrase | mrlololi») and description 
   assert.equal(descs.size, SERVICES.length);
   assert.equal(de.services.pages.find((s) => s.key === 'launch').h1, 'Launch-Technik für Online-Kurse');
   assert.equal(de.services.pages.find((s) => s.key === 'spam').h1, 'E-Mails landen im Spam? SPF, DKIM und DMARC einrichten');
+  assert.equal(de.services.pages.find((s) => s.key === 'spam').title, 'E-Mails landen im Spam? SPF, DKIM, DMARC | mrlololi'); // Iva 25.12.2026
   assert.equal(de.services.pages.find((s) => s.key === 'activecampaign').h1, 'ActiveCampaign einrichten und betreuen');
   assert.equal(de.services.pages.find((s) => s.key === 'ki').h1, 'KI-Antwortentwürfe für Ihren Kundenservice');
   assert.equal(de.services.pages.find((s) => s.key === 'website').h1, 'Ihre kleine Website mit Buchungsknopf'); // 23.12.2026
@@ -386,7 +389,8 @@ test('sitemap contains exactly the live pages, with lastmod from page_dates', ()
   assert.deepEqual(locs, live);
   assert.equal(locs.length, INDEXABLE); // tests/pages-manifest.mjs
   // 23.12.2026: every service page changed (new audience, no start dates, new crediting rule), the course booking is new.
-  for (const k of ['website', 'kurse', 'ki', 'launch', 'activecampaign', 'spam']) assert.equal(config.page_dates[k], '2026-12-23', k);
+  for (const k of ['website', 'kurse', 'ki', 'launch', 'activecampaign']) assert.equal(config.page_dates[k], '2026-12-23', k);
+  assert.equal(config.page_dates.spam, '2026-12-25'); // new title of the German page (Iva)
   assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-23</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
 });
 
