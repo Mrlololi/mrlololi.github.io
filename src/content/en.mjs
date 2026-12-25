@@ -21,7 +21,7 @@ export default {
   },
   privacyMeta: {
     title: 'Privacy policy | mrlololi',
-    description: 'Privacy policy of the website of Iva Tsatskrialashvili: no cookies, no analytics, hosted on GitHub Pages.',
+    description: 'Privacy policy of the website of Iva Tsatskrialashvili: no cookies, own visit counter, hosted on GitHub Pages.',
   },
   notFoundMeta: {
     title: 'Page not found | mrlololi',
@@ -832,7 +832,7 @@ export default {
       greeting: 'Hello Iva,',
       closing: 'Best regards',
       open: 'Open email',
-      note: 'Your details go only to me, through an automation in the EU. No cookies, no tracking.',
+      note: 'Your details go only to me, through an automation in the EU. No cookies.',
       form: {
         name: 'Your name',
         email: 'Your email address',
@@ -842,7 +842,7 @@ export default {
         placeholder: 'e.g. online course, webinar on 18 March, then five days of sales. Leadpages, ActiveCampaign, Stripe. We still send course access by hand.',
         running: 'Your launch is running? Please call as well: {hours}.',
         more: 'More details (optional)',
-        info: 'You get two or three suggestions for a call by email: Zoom, phone or in person in Graz. Your enquiry reaches me by email via Make and Gmail, without cookies or tracking. More in the {link}.',
+        info: 'You get two or three suggestions for a call by email: Zoom, phone or in person in Graz. Your enquiry reaches me by email via Make and Gmail, without cookies. More in the {link}.',
         consentLink: 'privacy policy',
         // 24.12.2026: without JavaScript the form is hidden and this line stands in its place.
         nojs: 'The form needs JavaScript. Write to me at {email} or call {phone}.',
@@ -1103,7 +1103,7 @@ export default {
       // Stage 7a: lines of a group (data-say), at most five words, nothing promised.
       footer: ['Thanks for stopping by!', 'See you soon!', 'Questions? Just write.'],
       legal: ['Who works here.', 'The key facts at once.'],
-      privacy: ['No cookies, no tracking.', 'Read it at your pace.'],
+      privacy: ['No cookies.', 'Read it at your pace.'],
     },
   },
 
@@ -1409,7 +1409,17 @@ export default {
         text: 'This website is hosted on GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit it, GitHub processes technically necessary data such as your IP address, date and time, the page requested and browser information in order to deliver the page and keep it secure. The legal basis is my legitimate interest in secure and reliable operation (Art. 6(1)(f) GDPR). Data may be transferred to the USA in the process.',
         dpf: 'GitHub is certified under the EU-US Data Privacy Framework; the transfer to the USA relies on it (Art. 45 GDPR).',
       },
-      { key: 'cookies', title: 'No cookies, no analytics', text: "This website sets no cookies and uses no analytics or tracking tools. The only exception is draft pages for my letters, see “Contacting businesses by post”. Fonts, scripts and videos come from the website's own server. Only if you click “Pause motion” does your browser remember this setting, so that it still applies on the next page (localStorage). If you pause a single example, that applies until you close the tab (sessionStorage). This information stays on your device. You can delete it in your browser at any time." },
+      { key: 'cookies', title: 'No cookies', text: "This website sets no cookies. Fonts, scripts and videos come from the website's own server. Only if you click “Pause motion” does your browser remember this setting, so that it still applies on the next page (localStorage). If you pause a single example, that applies until you close the tab (sessionStorage). This information stays on your device. You can delete it in your browser at any time." },
+      // v10.4 (Iva 25.12.2026): the visit counter, translation of the German text.
+      {
+        key: 'besuche',
+        title: 'Counting visits',
+        parts: [
+          ['', 'To know which pages are read, I count visits with my own counter. It records which pages are opened, when, for how long and how far they are read, which website you come from, phone or computer, the browser language, the country and, within Austria, the federal state (in Graz the city), which buttons are clicked and which fields of the contact form are filled in. The counter does not see what you write there.'],
+          ['', 'To treat several pages as one visit, the counter turns the IP address, the browser identifier and a random value that changes every day into a check value (hash). I do not store the IP address or the browser identifier. The check value and the random value are deleted the following night. Nothing is stored on your device.'],
+          ['', 'The counter runs at Cloudflare (Cloudflare, Inc., USA), which acts as my processor (EU-US Data Privacy Framework, Art. 45 GDPR). The legal basis is my legitimate interest in improving the website (Art. 6(1)(f) GDPR). I delete the individual entries after 120 days; after that only totals per day remain. If “Global Privacy Control” or “Do Not Track” is switched on in your browser, you are not counted. This is also a way to object, or you can write to me.'],
+        ],
+      },
       { key: 'email', title: 'Contact by email', text: 'If you write to me, I process your details in order to answer your enquiry (Art. 6(1)(b) GDPR, for general enquiries Art. 6(1)(f) GDPR). Emails to hello@mrlololi.com are forwarded via Cloudflare Email Routing (Cloudflare, Inc., USA) to my mailbox at Google (Gmail). The transfer to the USA relies on the EU-US Data Privacy Framework (Art. 45 GDPR). I delete enquiries that do not lead to an assignment after 12 months at the latest. If an assignment follows, I keep business-relevant correspondence until the statutory retention period ends (usually 7 years, § 132 BAO). I send emails from hello@mrlololi.com through SMTP2GO (Sand Dune Mail Ltd, 96-106 Manchester Street, Christchurch 8011, New Zealand), which acts as my processor. My account runs in the EU data centre (Amsterdam). New Zealand is covered by an adequacy decision of the European Commission (Art. 45 GDPR). SMTP2GO deletes the email data after 35 days.' },
       // Contact form 30.10.2026 (translation of the German text).
       { key: 'form', title: 'Contact form', text: 'When you send the contact form, I process your name, your email address, your description of what it is about, the phrases you optionally selected, your optional preferred time, your optional answer on how you heard about me, where applicable the code from a link (for example the QR code in a letter), the chosen package, the page you write from, its language, the time of sending and, as protection against spam, how long it took to fill in the form. I need your name, email address and description to reply to you. Everything else is optional. The purpose is to answer your request and, where applicable, to take pre-contractual steps (Art. 6(1)(b) GDPR). The request is processed via Make, a service of Celonis (Celonis Inc., New York, USA, and its subsidiaries), which acts as my processor. The scenario runs in Make\'s EU region. Where data is transferred to the USA, this relies on the EU-US Data Privacy Framework (Art. 45 GDPR); Celonis Inc. is certified under it. From Make, the request is sent to me by email via Google Gmail, and you receive an automatic confirmation (see {emailSection}). Make keeps execution logs only for a limited time. Storage is the same as under {emailSection}: I delete enquiries that do not lead to an assignment after 12 months at the latest. You do not have to use the form: you can always write to me directly at {email}.' },

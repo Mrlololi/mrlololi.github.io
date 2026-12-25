@@ -22,7 +22,7 @@ export default {
   },
   privacyMeta: {
     title: 'Datenschutzerklärung | mrlololi',
-    description: 'Datenschutzerklärung der Website von Iva Tsatskrialashvili: keine Cookies, keine Analyse, Hosting bei GitHub Pages.',
+    description: 'Datenschutzerklärung der Website von Iva Tsatskrialashvili: keine Cookies, eigene Besuchszählung, Hosting bei GitHub Pages.',
   },
   notFoundMeta: {
     title: 'Seite nicht gefunden | mrlololi',
@@ -846,7 +846,7 @@ export default {
       closing: 'Viele Grüße',
       open: 'E-Mail öffnen',
       // Kontaktformular 30.10.2026: the request goes to a Make scenario (EU); the mail program is the fallback.
-      note: 'Ihre Angaben gehen nur an mich, über eine Automation in der EU. Keine Cookies, kein Tracking.',
+      note: 'Ihre Angaben gehen nur an mich, über eine Automation in der EU. Keine Cookies.',
       form: {
         name: 'Ihr Name',
         email: 'Ihre E-Mail-Adresse',
@@ -860,7 +860,7 @@ export default {
         running: 'Ihr Launch läuft? Bitte rufen Sie zusätzlich an: {hours}.',
         more: 'Mehr Details (freiwillig)',
         // R4 / v8 Phase 3+4: single honest line under submit matching Datenschutz (Make, Gmail; Iva 14.12: without «EU-Region»).
-        info: 'Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der {link}.',
+        info: 'Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies. Mehr in der {link}.',
         consentLink: 'Datenschutzerklärung',
         // 24.12.2026: without JavaScript the form is hidden and this line stands in its place.
         nojs: 'Das Formular braucht JavaScript. Schreiben Sie mir an {email} oder rufen Sie an: {phone}.',
@@ -1129,7 +1129,7 @@ export default {
       // Stage 7a: lines of a group (data-say), at most five words, nothing promised.
       footer: ['Danke fürs Vorbeischauen!', 'Bis bald!', 'Fragen? Einfach schreiben.'],
       legal: ['Wer hier arbeitet.', 'Alles Wichtige auf einen Blick.'],
-      privacy: ['Keine Cookies, kein Tracking.', 'In Ruhe nachlesen.'],
+      privacy: ['Keine Cookies.', 'In Ruhe nachlesen.'],
     },
   },
 
@@ -1472,7 +1472,7 @@ export default {
       cls: ['Kaum Verschiebung beim Laden und Scrollen (CLS unter 0,01)', 'Verschiebung (CLS) {cls} auf allen Seiten', 'Lighthouse und eigener Test'],
       keyboard: ['Mit der Tastatur bedienbar', '{passed} von {total} Tastatur-Prüfungen ohne Befund', 'eigene Tests'],
       axe: ['Keine schweren Barrieren gefunden', '{axe} schwere oder kritische Befunde', 'axe-core'],
-      privacy: ['Keine Cookies, keine Anfragen an fremde Server beim Laden', '{cookies} Cookies, {external} fremde Anfragen', 'Playwright'],
+      privacy: ['Keine Cookies, keine Anfragen an fremde Server beim Laden. Besuche zählt mein eigener Zähler.', '{cookies} Cookies, {external} fremde Anfragen', 'Playwright'],
       form: ['Kontaktformular echt getestet', 'zuletzt am {date}', 'Testanfrage bis ins Postfach'],
       formNone: 'noch nicht gemessen',
       checks: ['Automatische Prüfungen vor jeder Veröffentlichung', '{tests} Tests und {gates} Prüfschritte, alle ohne Befund', 'node:test, Playwright'],
@@ -1655,7 +1655,17 @@ export default {
         text: 'Diese Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Browserinformationen, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden.',
         dpf: 'GitHub ist unter dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich darauf (Art. 45 DSGVO).',
       },
-      { key: 'cookies', title: 'Keine Cookies, keine Analyse', text: 'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Eine Ausnahme sind Entwürfe zu meinen Briefen, siehe „Kontaktaufnahme mit Unternehmen per Post“. Schriften, Skripte und Videos kommen vom eigenen Server. Nur wenn Sie auf „Bewegung pausieren“ klicken, merkt sich Ihr Browser diese Einstellung, damit sie auf der nächsten Seite noch gilt (localStorage). Pausieren Sie ein einzelnes Beispiel, gilt das, bis Sie den Tab schließen (sessionStorage). Diese Angaben bleiben auf Ihrem Gerät. Sie können sie jederzeit in Ihrem Browser löschen.' },
+      { key: 'cookies', title: 'Keine Cookies', text: 'Diese Website setzt keine Cookies. Schriften, Skripte und Videos kommen vom eigenen Server. Nur wenn Sie auf „Bewegung pausieren“ klicken, merkt sich Ihr Browser diese Einstellung, damit sie auf der nächsten Seite noch gilt (localStorage). Pausieren Sie ein einzelnes Beispiel, gilt das, bis Sie den Tab schließen (sessionStorage). Diese Angaben bleiben auf Ihrem Gerät. Sie können sie jederzeit in Ihrem Browser löschen.' },
+      // v10.4 (Iva 25.12.2026): the visit counter (assets/js/gaeste.js, zaehler.mrlololi.com/s).
+      {
+        key: 'besuche',
+        title: 'Besuchszählung',
+        parts: [
+          ['', 'Damit ich weiß, welche Seiten gelesen werden, zähle ich Besuche mit einem eigenen Zähler. Er hält fest: welche Seiten geöffnet werden, wann, wie lange und wie weit gelesen wird, von welcher Website Sie kommen, ob Handy oder Computer, die Sprache des Browsers, das Land und in Österreich das Bundesland (in Graz die Stadt), auf welche Knöpfe geklickt wird und welche Felder im Kontaktformular ausgefüllt sind. Was Sie dort schreiben, sieht der Zähler nicht.'],
+          ['', 'Damit mehrere Seiten als ein Besuch gelten, bildet der Zähler aus IP-Adresse, Browserkennung und einem täglich neuen Zufallswert einen Prüfwert (Hash). IP-Adresse und Browserkennung speichere ich nicht. Prüfwert und Zufallswert werden in der folgenden Nacht gelöscht. Auf Ihrem Gerät wird nichts gespeichert.'],
+          ['', 'Der Zähler läuft bei Cloudflare (Cloudflare, Inc., USA), das als Auftragsverarbeiter für mich tätig ist (EU-US Data Privacy Framework, Art. 45 DSGVO). Rechtsgrundlage ist mein berechtigtes Interesse, die Website zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Einzelne Einträge lösche ich nach 120 Tagen, danach bleiben nur Summen pro Tag. Wer im Browser „Global Privacy Control“ oder „Do Not Track“ eingeschaltet hat, wird nicht gezählt. So können Sie der Zählung auch widersprechen, oder Sie schreiben mir.'],
+        ],
+      },
       { key: 'email', title: 'Kontakt per E-Mail', text: 'Wenn Sie mir schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO, bei allgemeinen Anfragen lit. f). E-Mails an hello@mrlololi.com werden über Cloudflare Email Routing (Cloudflare, Inc., USA) an mein Postfach bei Google (Gmail) weitergeleitet. Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework (Art. 45 DSGVO). Anfragen ohne Auftrag lösche ich nach spätestens 12 Monaten. Entsteht ein Auftrag, bewahre ich geschäftsrelevante Korrespondenz bis zum Ende der gesetzlichen Aufbewahrungsfrist auf (in der Regel 7 Jahre, § 132 BAO). E-Mails von hello@mrlololi.com verschicke ich über SMTP2GO (Sand Dune Mail Ltd, 96-106 Manchester Street, Christchurch 8011, Neuseeland), einen Dienst, der als Auftragsverarbeiter für mich tätig ist. Mein Konto läuft im Rechenzentrum in der EU (Amsterdam). Für Neuseeland gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). SMTP2GO löscht die E-Mail-Daten nach 35 Tagen.' },
       // Kontaktformular 30.10.2026 (docs/PROMPT_Kontaktformular_2026-10-30.md).
       { key: 'form', title: 'Kontaktformular', text: 'Wenn Sie das Kontaktformular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, Ihre Beschreibung, worum es geht, die optional ausgewählten Satzteile, Ihren optionalen Terminwunsch, Ihre optionale Angabe, wie Sie auf mich aufmerksam geworden sind, gegebenenfalls die Kennung aus einem Link (zum Beispiel dem QR-Code in einem Brief), das gewählte Paket, die Seite, von der Sie schreiben, ihre Sprache, den Zeitpunkt des Absendens und zum Schutz vor Spam, wie lange das Ausfüllen gedauert hat. Name, E-Mail-Adresse und Beschreibung brauche ich, um Ihnen zu antworten. Alles andere ist freiwillig. Zweck ist die Beantwortung Ihrer Anfrage und gegebenenfalls vorvertragliche Schritte (Art. 6 Abs. 1 lit. b DSGVO). Die Anfrage wird über Make verarbeitet, einen Dienst von Celonis (Celonis Inc., New York, USA, und ihre Tochtergesellschaften), der als Auftragsverarbeiter für mich tätig ist. Das Szenario läuft in der EU-Region von Make. Soweit Daten in die USA übermittelt werden, stützt sich das auf das EU-US Data Privacy Framework (Art. 45 DSGVO); Celonis Inc. ist danach zertifiziert. Von Make aus wird die Anfrage per E-Mail über Google Gmail an mich geschickt, und Sie erhalten eine automatische Bestätigung (siehe {emailSection}). Make bewahrt Ausführungsprotokolle nur für begrenzte Zeit auf. Für die Aufbewahrung gilt dasselbe wie unter {emailSection}: Anfragen ohne Auftrag lösche ich nach spätestens 12 Monaten. Sie müssen das Formular nicht nutzen: Sie können mir jederzeit direkt an {email} schreiben.' },

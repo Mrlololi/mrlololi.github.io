@@ -5,6 +5,7 @@ import { gzipSync } from 'node:zlib';
 import { AxeBuilder } from '@axe-core/playwright';
 import { repoRoot, projectRoot, qaDir } from './browsers.mjs';
 import { PAGES } from './overflow.mjs';
+import { COUNTER } from './counter.mjs';
 
 const ok = (name, pass, details = '') => ({ name, pass: Boolean(pass), details });
 const settle = async (page, p) => { if (p === '/' || p === '/en/') await page.waitForTimeout(3500); };
@@ -41,7 +42,7 @@ export async function network(browser, base) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.on('request', (r) => {
     const u = r.url();
-    if (!u.startsWith('data:') && new URL(u).origin !== origin) foreign.push(u);
+    if (!u.startsWith('data:') && new URL(u).origin !== origin && u !== COUNTER) foreign.push(u);
   });
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/404.html')) failed.push(`${r.status()} ${r.url()}`); });
   for (const p of PAGES) {

@@ -230,3 +230,7 @@ function initFloatCta() {
   addEventListener('scroll', later, { passive: true });
   addEventListener('resize', () => { box = null; later(); }, { passive: true });
 }
+
+// v10.4 (Iva 25.12.2026): our own visit counter, the very last thing. It works only on mrlololi.com itself; the site
+// is the same when it is blocked or down. Not on the pages of the letters (/brief/, /entwurf/) and not under /Webprojekte/.
+if (!/^\/(brief|entwurf|webprojekte)\//i.test(location.pathname)) (window.requestIdleCallback || setTimeout)(() => import('./gaeste.js').catch(() => {}));

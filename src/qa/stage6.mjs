@@ -21,6 +21,7 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { chromium } from './browsers.mjs';
+import { COUNTER } from './counter.mjs';
 import { startServer } from './serve.mjs';
 
 const PAGES = ['/', '/en/', '/ki-antwortentwuerfe/', '/en/ai-reply-drafts/', '/launch-technik/', '/diese-seite-gibt-es-nicht/'];
@@ -469,7 +470,7 @@ export async function checkStage6(browser, base) {
     const page = await ctx.newPage();
     const posts = [];
     const foreign = [];
-    page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== new URL(base).origin && !/hook\.eu1\.make\.com/.test(u.host)) foreign.push(r.url()); });
+    page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== new URL(base).origin && !/hook\.eu1\.make\.com/.test(u.host) && r.url() !== COUNTER) foreign.push(r.url()); });
     await page.route('https://hook.eu1.make.com/**', async (route) => {
       const req = route.request();
       if (req.method() === 'POST') posts.push({ body: JSON.parse(req.postData()), type: req.headers()['content-type'] });

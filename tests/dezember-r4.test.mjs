@@ -49,7 +49,7 @@ test('the new options, each with its own sentence (DE and EN)', () => {
 test('the consent box became one honest information line under submit; the key goes on for the Make scenario; the Datenschutz text matches (v8 Phase 3)', () => {
   const c = form('index.html');
   assert.ok(!c.includes('type="checkbox"'));
-  assert.ok(c.includes('<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies und Tracking. Mehr in der <a class="contact__privacy" href="/datenschutz/#form">Datenschutzerklärung</a>.</p>'));
+  assert.ok(c.includes('<p class="contact__info small">Sie bekommen per E-Mail zwei, drei Vorschläge für ein Gespräch: über Zoom, am Telefon oder in Graz persönlich. Ihre Anfrage kommt über Make und Gmail per E-Mail bei mir an, ohne Cookies. Mehr in der <a class="contact__privacy" href="/datenschutz/#form">Datenschutzerklärung</a>.</p>'));
   assert.ok(c.includes('<input type="hidden" name="consent" value="true">'));
   assert.ok(js.includes('consent: true,'));
   const p = by['datenschutz/index.html'];

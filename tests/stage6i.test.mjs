@@ -21,14 +21,13 @@ test('1. nothing changes height near the video: no content-visibility, steady co
   assert.ok(!/\.faqbox\.is-chat/.test(css));
 });
 
-test('2. quote fan: stacked, then fanned out one after another (transforms only), again on every return', () => {
+// v10.4 (25.12.2026): no page has the fan of quotes since v10.3, so its script left (JS budget; copy in src/_alt/v10-4/). If a
+// page shows .qcards again, the script has to come back with it.
+test('2. quote fan: the styles still move by transforms only; no page has it, so no script either', () => {
   assert.match(css, /\.qcards\.is-stacked \.qcard \{ transform: translate\(var\(--sx, 0\), var\(--sy, 0\)\) rotate\(var\(--st, 0deg\)\); transition: none; \}/);
   assert.match(css, /\.qcards\.is-fanning \.qcard \{ transition: transform 0\.6s var\(--ease-soft\) calc\(var\(--i, 0\) \* 0\.15s\); \}/);
-  const s = js('sections.js');
-  assert.match(s, /const FAN_MS = 600;\nconst FAN_STEP = 150;/);
-  assert.match(s, /threshold: \[0, 0\.3\]/);
-  assert.match(s, /box\.matches\(':focus-within'\)/);
-  assert.match(s, /if \(!wide\.matches \|\| calm\(\)/);
+  for (const [f, h] of Object.entries(byFile)) assert.ok(!/class="[^"]*\b(qcards|ref--scroll|aboutrow|about__photo|path__stop)\b/.test(h), `${f} needs the old code of sections.js again`);
+  assert.ok(!/quoteFan|browserPan|pathLine/.test(js('sections.js')));
 });
 
 test('3. FAQ themes (Design v7 Stage 4): the names of the three groups on the service pages', () => {

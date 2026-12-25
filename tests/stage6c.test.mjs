@@ -89,8 +89,9 @@ test('«So arbeite ich» (v10.3, Iva 25.12.2026): three sentences beside the per
   for (const h of [deHome, byFile['en/index.html']]) assert.ok(!/nie Ihr Passwort|never your password|Festpreis|[Ff]ixed price/.test(h));
 });
 
-test('no scroll-scrubbed motion on what people read (the photo reveal stays)', () => {
-  const code = js('sections.js').replace(/\/\/.*$/gm, '').replace(/function aboutPhoto[\s\S]*?\n}\n/, '');
+test('no scroll-scrubbed motion on what people read', () => {
+  // v10.4 (25.12.2026): the photo reveal left with the other code no page uses since v10.3 (src/_alt/v10-4/sections.js).
+  const code = js('sections.js').replace(/\/\/.*$/gm, '');
   assert.ok(!/scrub/.test(code));
 });
 

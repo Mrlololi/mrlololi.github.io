@@ -18,6 +18,7 @@ import { chromium, repoRoot, qaDir } from './browsers.mjs';
 import { startServer } from './serve.mjs';
 import { lighthouseCheck } from './lighthouse.mjs';
 import { MAIN_PAGES } from './gates.mjs';
+import { COUNTER } from './counter.mjs';
 import { budget } from './checks.mjs';
 import config from '../config.json' with { type: 'json' };
 import de from '../content/de.mjs';
@@ -66,7 +67,7 @@ async function pageChecks(browser, base, p) {
   const page = await ctx.newPage();
   const origin = new URL(base).origin;
   const external = new Set();
-  page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== origin) external.add(u); });
+  page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== origin && u !== COUNTER) external.add(u); });
   await page.goto(base + p, { waitUntil: 'load' });
   await page.waitForTimeout(1500);
   const h = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
