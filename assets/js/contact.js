@@ -163,7 +163,7 @@ function form(section) {
   const label = send.textContent;
   // R4: required are name, e-mail and the one sentence «Was hakt?»; consent is an information line now.
   const fields = { name: f.elements.name, email: f.elements.email, text: f.elements.text };
-  const summary = f.querySelector('.contact__errsum');
+  const missing = f.querySelector('.contact__missing');
 
   // elapsed_ms counts from the moment the form first came into view.
   let seen = 0;
@@ -191,31 +191,22 @@ function form(section) {
     err.hidden = !msg;
     return !msg;
   };
-  // The error summary at the top: one link per field, the focus on the summary.
-  const showSummary = (bad) => {
-    if (!summary) { fields[bad[0]].focus(); return; }
-    const n = bad.length;
-    summary.querySelector('.contact__errsum-title').textContent = n === 1 ? f.dataset.summaryOne : f.dataset.summaryMany.replace('{n}', n);
-    const list = summary.querySelector('ul');
-    list.textContent = '';
-    for (const key of bad) {
-      const a = document.createElement('a');
-      a.href = `#cf-${key}`;
-      a.textContent = f.querySelector(`#cf-${key}-err`).textContent;
-      a.addEventListener('click', (e) => { e.preventDefault(); fields[key].focus(); });
-      const li = document.createElement('li');
-      li.append(a);
-      list.append(li);
-    }
-    summary.hidden = false;
-    summary.focus();
+  // v10.5: the message stands at its field; above the button one short sentence counts what is left. «Prüfen» instead of
+  // «ausfüllen» when a marked field is not empty but wrong (an e-mail address with a typo).
+  const tell = (bad) => {
+    if (!missing) return;
+    const d = f.dataset;
+    const wrong = bad.some((key) => fields[key].value.trim());
+    const text = bad.length > 1 ? (wrong ? d.missingCheckMany : d.missingMany).replace('{n}', bad.length) : wrong ? d.missingCheck : d.missingOne;
+    missing.hidden = !bad.length;
+    if (bad.length && missing.textContent !== text) missing.textContent = text;
   };
   // Messages appear after the first attempt (or when leaving a field) and clear as soon as it is right.
   let tried = false;
   for (const [key, el] of Object.entries(fields)) {
     el.addEventListener('input', () => {
       if (tried || el.hasAttribute('aria-invalid')) show(key);
-      if (summary && !summary.hidden && Object.keys(fields).every((k) => !message(k))) summary.hidden = true;
+      if (tried) tell(Object.keys(fields).filter(message));
     });
     el.addEventListener('blur', () => { if (el.value.trim()) show(key); });
   }
@@ -225,8 +216,8 @@ function form(section) {
     if (send.disabled) return;
     tried = true;
     const bad = Object.keys(fields).filter((key) => !show(key));
-    if (bad.length) { showSummary(bad); return; }
-    if (summary) summary.hidden = true;
+    tell(bad);
+    if (bad.length) { fields[bad[0]].focus(); return; }
     const payload = {
       name: fields.name.value.trim(),
       email: fields.email.value.trim(),

@@ -556,9 +556,13 @@ html:not(.js) .mascot-btn { display: none; }
 .path.is-drawing .path__stop:not(.is-on)::before { background: #fff; transform: scale(0.8); }
 @media (min-width: 600px) { .path::after { transform: scaleX(var(--draw, 1)); } }
 /* ---------- Stage 4: Kontakt (brief builder, preview, Iva's card, the note after the click) ---------- */
-.contact__grid { display: grid; gap: var(--space-5); padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius-big); background: rgb(255 255 255 / 0.72); border: 1px solid var(--line); }
+.contact__grid { display: grid; gap: var(--space-5); }
 @media (min-width: 960px) { .contact__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
 .contact__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+.contact__main .lead { color: var(--ink); }
+/* v10.5 (Iva 25.12.2026): the heading stands on pink, the form is a white sheet (on the service pages .svc-form is the sheet). */
+.contact__main .contact__form { padding: var(--space-4); border-radius: 24px; background: var(--card); }
+@media (min-width: 960px) { .contact__main .contact__form { padding: var(--space-5); } }
 html:not(.js) .brief__preview { display: none; }
 .brief { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-4) var(--space-5); border-radius: 20px; background: #fff; border: 1px solid var(--line); }
 .brief__label { font-size: var(--step--1); font-weight: 700; color: var(--ink-soft); }
@@ -668,14 +672,23 @@ html:not(.js) .brief__preview { display: none; }
 .svc-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .svc-faq__group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .svc-faq__title { font-size: var(--step-1); }
-/* Questions in one soft card, thin lines between them (home and service pages). */
-.faqs__card { background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--space-2) var(--space-5); }
-.faqs__card .faq__item, .faqs__card .faq__item:is([open], :hover) { padding-inline: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
-.faqs__card .faq__item + .faq__item:is(*, [open], :hover) { border-top: 1px solid var(--line); }
-.faqs__card .faq__item.faq__item:has(> summary:focus-visible) { border-radius: 16px; outline-offset: 2px; }
-.faqs__card .faq__item summary { min-height: 3.5rem; align-items: center; }
+/* Questions of the service pages (v10.5 «Farbe trennt», Iva 25.12.2026): every row is a card in its own colour, the answer lies
+   on white. The colour only tells the rows apart. */
+.faqs__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 .faqs__card, .svc-faq__title { overflow-wrap: anywhere; } /* no hyphens (Iva 17.12.2026): only a word longer than the card breaks */
-.faqs__card .faq__item > p { padding-bottom: var(--space-4); max-width: var(--measure); color: var(--ink-soft); }
+.svc-faq__item { --tone: var(--blue); border-radius: 16px; background: var(--tone); }
+.svc-faq__item:nth-child(5n + 2) { --tone: var(--pink); }
+.svc-faq__item:nth-child(5n + 3) { --tone: var(--peach); }
+.svc-faq__item:nth-child(5n + 4) { --tone: var(--pist); }
+.svc-faq__item:nth-child(5n + 5) { --tone: var(--lav); }
+.svc-faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 3.5rem; padding: var(--space-3) var(--space-4); cursor: pointer; list-style: none; font-family: var(--font-display); font-size: var(--step-0); font-weight: 650; line-height: 1.3; }
+.svc-faq__item summary::-webkit-details-marker { display: none; }
+.svc-faq__item summary:focus-visible { outline: none; }
+.svc-faq__item:has(> summary:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.svc-faq__item > p { margin: 0 var(--space-2) var(--space-2); padding: var(--space-3) var(--space-4); border-radius: 14px; background: var(--card); }
+/* The plus of every question, on / too: a white circle. */
+:is(.svc-faq__item, .faq10__item) summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-pill); background: var(--card); color: var(--ink); font: 700 1.5rem/1 var(--font-display); }
+:is(.svc-faq__item, .faq10__item)[open] summary::after { content: "\2212"; }
 .svc-rels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .svc-rel { display: flex; align-items: center; min-height: 3.5rem; height: 100%; padding: var(--space-4) var(--space-5); background: var(--card); border: var(--surface-line); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); font-weight: 700; color: var(--ink); text-decoration: none; }
 .svc-rel::after { content: "\2192"; margin-inline-start: auto; padding-inline-start: var(--space-3); color: var(--lav-ink); }
@@ -1339,7 +1352,8 @@ html:not(.js) .contact__form { display: none; }
 .contact__alt .contact__actions { margin-top: 0; }
 .contact__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 /* R4 (December release): «Mehr Details (freiwillig)» holds the sentence builder and the optional fields. */
-.cf-more { margin-top: var(--space-4); }
+.cf-more { margin-top: var(--space-4); border: 0; background: var(--lav); box-shadow: none; }
+.cf-more[open] { box-shadow: none; }
 .cf-more[open] > .brief, .contact__fields--more { margin-top: var(--space-4); }
 .contact__info { margin-top: 0; max-width: var(--measure); }
 .contact__fields--hp { display: block; }
@@ -1351,8 +1365,9 @@ html:not(.js) .contact__form { display: none; }
   .field--wide, .field--check { grid-column: 1 / -1; }
 }
 .field { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
-.field > label { font-size: var(--step--1); font-weight: 700; }
-.field input:not([type="checkbox"]), .field textarea { width: 100%; min-height: var(--target); padding: 0.55rem 0.8rem; border: 1px solid var(--field); border-radius: var(--radius-field); background: #fff; color: var(--ink); font: inherit; font-size: var(--step-0); }
+.field > label { font-size: var(--step-0); font-weight: 700; }
+.field input:not([type="checkbox"]), .field textarea { width: 100%; min-height: var(--target); padding: 0.55rem 0.8rem; border: 1.5px solid var(--field); border-radius: var(--radius-field); background-color: #F6F4F9; color: var(--ink); font: inherit; font-size: var(--step-0); scroll-margin-top: 3rem; } /* the label stays in view when the focus jumps here */
+.field :is(input, textarea):focus { background-color: var(--card); }
 .field textarea { min-height: 6.5rem; resize: vertical; }
 .field textarea::placeholder { color: #6E6A78; opacity: 1; }
 /* v10.1: what to write, always visible above the field (instead of «Ein Satz reicht»). */
@@ -1360,8 +1375,12 @@ html:not(.js) .contact__form { display: none; }
 .field__hint ul { list-style: disc; padding-inline-start: 1.2rem; }
 .contact__running { padding: var(--space-3) var(--space-4); border-radius: var(--radius-field); background: var(--blue-tint); border: 1px solid var(--blue-ink); font-weight: 700; }
 .contact__running[hidden] { display: none; }
-.field [aria-invalid="true"] { border-color: var(--pink-ink); box-shadow: 0 0 0 1px var(--pink-ink); }
-.field__err { color: var(--pink-ink); font-size: var(--step--1); font-weight: 700; }
+/* A mistake (v10.5): the message stands at its field with a round «!», above the button one short sentence says how many. */
+.field :is(input, textarea)[aria-invalid="true"]:not([type="checkbox"]) { border: 2px solid var(--pink-ink); background-color: var(--pink-tint); }
+.field__err { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.15rem; color: var(--pink-ink); font-size: var(--step--1); font-weight: 700; }
+.field__err::before { content: "!"; flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: var(--radius-pill); background: var(--pink-ink); color: var(--card); font-size: 0.95rem; line-height: 1; }
+.contact__missing { font-weight: 700; color: var(--pink-ink); }
+.contact__missing[hidden] { display: none; }
 .field__err[hidden] { display: none; }
 /* R4: the privacy link in the information line under the form, a 44 px tall target (small text: more padding). */
 .contact__info a { display: inline-block; padding-block: 0.875rem; margin-block: -0.875rem; }
@@ -1394,16 +1413,11 @@ html:not(.js) .contact__form { display: none; }
 
 /* Stage 6f (4.11.2026), contact: package choice, preferred time, the next step, error summary, the
    three steps after the click; the sticky header never covers a heading or a focused field. */
-.field__select { width: 100%; min-height: var(--target); padding: 0 2.2rem 0 0.8rem; border: 1px solid var(--field); border-radius: var(--radius-field); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%232B2A33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.7rem center / 1rem no-repeat; color: var(--ink); font: inherit; font-size: var(--step-0); appearance: none; cursor: pointer; }
+.field__select { width: 100%; min-height: var(--target); padding: 0 2.2rem 0 0.8rem; border: 1.5px solid var(--field); border-radius: var(--radius-field); background: #F6F4F9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%232B2A33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.7rem center / 1rem no-repeat; color: var(--ink); font: inherit; font-size: var(--step-0); appearance: none; cursor: pointer; }
 .field input::placeholder { color: #6E6A78; opacity: 1; }
 .contact__next { font-weight: 700; }
-.contact__errsum { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: 14px; background: var(--pink-tint); border: 2px solid var(--pink-ink); }
-.contact__errsum[hidden] { display: none; }
-.contact__errsum-title { font-weight: 700; }
-.contact__errsum ul { display: grid; gap: 0; }
-.contact__errsum a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--pink-ink); font-weight: 700; }
 .contact__side { display: grid; gap: var(--space-4); align-content: start; }
-.contact__after { display: grid; gap: var(--space-3); padding: var(--space-5); }
+.contact__after { display: grid; gap: var(--space-3); padding: var(--space-5); border: 0; background: var(--pist); box-shadow: none; }
 .contact__after-title { font-size: var(--step-1); }
 .contact__steps { display: grid; gap: var(--space-3); }
 .contact__steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); align-items: start; }
@@ -1848,9 +1862,10 @@ h1 .accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: 
   .faq__list { gap: var(--space-2); }
   .faq__item { padding-inline: var(--space-3); }
   .faq__item summary { min-height: var(--target); padding-block: var(--space-2); }
+  .svc-faq__item summary { padding-block: var(--space-2); }
 
   /* Contact & Footer */
-  .contact__grid { padding: var(--space-3); gap: var(--space-3); }
+  .contact__grid { gap: var(--space-3); }
   .contact__main { gap: var(--space-2); }
   .contact__form, .contact__fields { gap: var(--space-2); }
   .field textarea { min-height: 4rem; }

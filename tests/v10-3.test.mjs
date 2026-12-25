@@ -32,11 +32,12 @@ test('prices: «ab» at each of the three amounts, Quick-Fix without one; one li
   }
 });
 
-test('the strip «Sie geben Kurse vor Ort?» right under the three cards: ticket, one sentence, price, button to the sample booking, a small link', () => {
-  for (const [f, title, line, button, href, more, site] of [['index.html', 'Sie geben Kurse vor Ort?', 'Ihre Kundschaft bucht selbst: Platz wählen, zahlen, fertig.', 'Beispiel-Buchung ansehen', '/kursanmeldung/#svc-example', 'Kleine Website mit Buchung', '/website-one-pager/'], ['en/index.html', 'You run classes on site?', 'Your customers book by themselves: choose a place, pay, done.', 'See a sample booking', '/en/course-booking/#svc-example', 'Small website with booking', '/en/one-page-website/']]) {
+// v10.5 (Iva 25.12.2026): the example comes after the price; the order itself is checked in tests/v10-5.test.mjs.
+test('courses on site right under the three cards: question, service, result, button to the sample booking, a small link', () => {
+  for (const [f, time, title, line, button, href, more, site] of [['index.html', 'Sie geben Kurse vor Ort?', 'Kursanmeldung online', 'Ihre Kundschaft wählt den Platz, bucht und zahlt selbst', 'Beispiel-Buchung ansehen', '/kursanmeldung/#svc-example', 'Kleine Website mit Buchung', '/website-one-pager/'], ['en/index.html', 'Do you run classes on site?', 'Online booking for your classes', 'Your customers choose a place, book and pay by themselves', 'See a sample booking', '/en/course-booking/#svc-example', 'Small website with booking', '/en/one-page-website/']]) {
     const s = services(f);
-    assert.match(s, /<\/ul>\n<\/div>\n<\/div>\n<div class="vor card" id="vor-ort">\n<p class="vor__ticket" role="img" aria-label="[^"]+">/, f);
-    for (const x of [`<h3 class="vor__title">${title}</h3>`, `<p>${line}</p>`, `<a class="btn btn--sm btn--primary" href="${href}">${button}</a>`, `<a class="text-link" href="${site}">${more}</a>`]) assert.ok(s.includes(x), `${f}: ${x}`);
+    assert.match(s, /<\/ul>\n<\/div>\n<\/div>\n<div class="vor card" id="vor-ort">\n<div class="vor__text">/, f);
+    for (const x of [`<p class="vor__time">${time}</p>`, `<h3 class="vor__title">${title}</h3>`, `<p class="vor__line">${line}</p>`, `<a class="btn btn--sm btn--primary" href="${href}">${button}</a>`, `<a class="text-link" href="${site}">${more}</a>`]) assert.ok(s.includes(x), `${f}: ${x}`);
     assert.ok(by[href.replace(/^\//, '').replace(/#.*/, 'index.html')].includes('id="svc-example"'), 'the button lands on the demo');
   }
 });

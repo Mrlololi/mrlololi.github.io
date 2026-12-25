@@ -51,12 +51,11 @@ export function contactForm(t, config, { page, paket = '', compact = false, ask 
   // The service pages stay without mascots (Stage 5): the compact form's panels have none.
   const thanks = `<div class="thanks">${compact ? '' : mascotScene('contact', [[2, 'wave']])}<div class="thanks__text"><p>${esc(c.thanks)}${holiday(config, t.lang)}</p></div></div>`;
   return `<noscript><p class="contact__nojs">${fill(esc(f.nojs), { email: `<a href="${esc(subjectOnly)}">${esc(email)}</a>`, phone: `<a href="${telHref(config)}">${esc(config.phone)}</a>` })}</p></noscript>
-<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" method="post" onsubmit="return window.__cfReady===true" data-z="${hidden(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-summary-one="${esc(f.summaryOne)}" data-summary-many="${esc(f.summaryMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
+<form class="contact__form${compact ? ' contact__form--compact' : ''}" id="contact-form" method="post" onsubmit="return window.__cfReady===true" data-z="${hidden(config.contact_hook)}" data-lang="${t.lang}" data-sending="${esc(f.sending)}" data-missing-one="${esc(f.missingOne)}" data-missing-many="${esc(f.missingMany)}" data-missing-check="${esc(f.missingCheck)}" data-missing-check-many="${esc(f.missingCheckMany)}" data-paket-label="${esc(f.paket)}" data-termin-label="${esc(f.terminLine)}" data-gefunden-label="${esc(f.gefundenLine)}"${errs}>
 <input type="hidden" name="lang" value="${t.lang}">
 <input type="hidden" name="page" value="${esc(absUrl(config, page))}">
 <input type="hidden" name="quelle" value="">
 <p class="contact__for" hidden>${esc(f.forPaket)} <strong></strong></p>
-<div class="contact__errsum" role="alert" tabindex="-1" hidden><p class="contact__errsum-title"></p><ul role="list"></ul></div>
 <div class="contact__fields">
 ${field('name', 'text', 'autocomplete="name" maxlength="120" required')}
 ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="false" required')}
@@ -83,6 +82,7 @@ ${field('email', 'email', 'autocomplete="email" maxlength="160" spellcheck="fals
 </div>
 <p class="contact__running" data-running="${esc(c.fields.start[1][0])}" role="status" hidden>${fill(esc(f.running), { hours: `<a href="${telHref(config)}">${esc(config.phone)}</a>, ${hoursText(t, config)}` })}</p>
 <div class="contact__submit">
+<p class="contact__missing" role="alert" hidden></p>
 <button class="btn btn--primary contact__send" type="submit">${esc(f.submit)}</button>
 <p class="contact__info small">${fill(esc(f.info), { link: `<a class="contact__privacy" href="${t.paths.privacy}#form">${esc(f.consentLink)}</a>` })}</p>
 </div>

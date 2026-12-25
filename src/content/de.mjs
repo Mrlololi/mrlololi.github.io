@@ -472,7 +472,7 @@ export default {
         more: 'Anrufen:',
         film: 'Beispiel: Zwischen Formular und CRM fehlt ein Stück der Verbindung. Danach ist sie geschlossen, und alle 47 Anmeldungen kommen an',
       },
-      local: { h3: 'Sie geben Kurse vor Ort?', line: 'Ihre Kundschaft bucht selbst: Platz wählen, zahlen, fertig.', button: 'Beispiel-Buchung ansehen', more: 'Kleine Website mit Buchung' },
+      local: { time: 'Sie geben Kurse vor Ort?', h3: 'Kursanmeldung online', line: 'Ihre Kundschaft wählt den Platz, bucht und zahlt selbst', button: 'Beispiel-Buchung ansehen', more: 'Kleine Website mit Buchung' },
       fine: 'Keine Umsatzsteuer (Kleinunternehmer). Für Unternehmen und Selbstständige.',
     },
     talk: 'Kostenloses Erstgespräch',
@@ -595,7 +595,7 @@ export default {
       ],
     },
     local: {
-      ticket: { tag: 'Beispiel', course: 'Töpferkurs', date: 'Sa, 13. März, 10 Uhr', left: 'noch 2 Plätze' },
+      ticket: { label: 'Beispiel: Töpferkurs, Samstag, 13. März, 10 Uhr, noch 2 Plätze', day: '13', month: 'März', course: 'Töpferkurs', when: 'Samstag, 10 Uhr', left: 'noch 2 Plätze', caption: 'Beispiel: So sieht Ihre Kundschaft den Kurs' },
     },
     day: {
       h2: 'Den Launch-Tag *reservieren*',
@@ -882,8 +882,11 @@ export default {
         gefundenOptions: ['Google-Suche', 'KI-Assistent (ChatGPT, Perplexity, Gemini)', 'LinkedIn', 'Malt', 'Empfehlung', 'Instagram', 'Brief per Post', 'Google Maps', 'Sonstiges'],
         gefundenLine: 'Aufmerksam geworden über',
         next: 'In meiner Antwort bekommen Sie zwei, drei Vorschläge für ein Gespräch, über Zoom, am Telefon oder in Graz persönlich.',
-        summaryOne: 'Bitte prüfen Sie diese Angabe:',
-        summaryMany: 'Bitte prüfen Sie diese {n} Angaben:',
+        // v10.5 (Iva 25.12.2026): one short sentence above the button; «prüfen» when a marked field is not empty but wrong.
+        missingOne: 'Bitte füllen Sie noch das markierte Feld aus.',
+        missingMany: 'Bitte füllen Sie noch die {n} markierten Felder aus.',
+        missingCheck: 'Bitte prüfen Sie noch das markierte Feld.',
+        missingCheckMany: 'Bitte prüfen Sie noch die {n} markierten Felder.',
         errors: {
           name: 'Bitte geben Sie Ihren Namen ein.',
           email: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',

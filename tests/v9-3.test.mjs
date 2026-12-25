@@ -24,7 +24,7 @@ test('2: the contact card has the existing words and the holiday line', () => {
   for (const [f, words] of [['index.html', ['Frage nicht dabei?', 'Schreiben Sie mir, ich antworte in der Regel innerhalb von 48 Stunden (Montag bis Freitag).', 'Kostenloses Erstgespräch']], ['en/index.html', ['Question not here?', 'Write to me, as a rule I reply within 48 hours (Monday to Friday).', 'Free intro call']]]) {
     const card = by[f].match(/<div class="faq10__ask">[\s\S]*?<\/div>\n<\/div>/)[0];
     for (const w of words) assert.ok(card.includes(w), `${f}: ${w}`);
-    assert.ok(card.includes('<a class="btn btn--primary btn--sm" href="#contact">'), f);
+    assert.ok(card.includes('<a class="btn btn--secondary btn--sm" href="#contact">'), f); // v10.5: white on the dark card
     assert.equal(card.includes('class="hol"'), new Date().toISOString().slice(0, 10) <= config.notes.holiday.until, f);
   }
 });

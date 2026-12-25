@@ -59,16 +59,19 @@ ${heroPhoto(h.photoAlt)}
 const packages = (t) => Object.fromEntries(t.pricing.groups.flatMap((g) => g.items).map((x) => [x.id, x]));
 const servicePage = (t, key) => t.services.pages.find((x) => x.key === key);
 
-// v10.2: one narrow strip for courses on site. Left a course ticket (a picture, nothing to click), then one sentence, the
-// price and the way to the sample booking.
+// Courses on site (v10.5, Iva 25.12.2026): the question, the name of the service, what the customer gets, the price, then the
+// example ticket (a picture, nothing to click) and the buttons. The example comes after the price, so nobody thinks that Iva
+// sells pottery classes.
 function local(t) {
   const v = t.v9.entries.local;
   const k = t.v10.local.ticket;
   return `<div class="vor card" id="vor-ort">
-<p class="vor__ticket" role="img" aria-label="${esc(`${k.tag}: ${k.course}, ${k.date}, ${k.left}`)}"><span class="vor__course">${esc(k.course)}</span><span>${esc(k.date)}</span><span class="vor__left">${esc(k.left)}</span><span class="vor__tag">${esc(k.tag)}</span></p>
-<div class="vor__text"><h3 class="vor__title">${esc(v.h3)}</h3>
-<p>${esc(v.line)}</p></div>
+<div class="vor__text"><p class="vor__time">${esc(v.time)}</p>
+<h3 class="vor__title">${esc(v.h3)}</h3>
+<p class="vor__line">${esc(v.line)}</p></div>
 <p class="vor__price sv__price">${esc(packages(t).kurse.price)}</p>
+<figure class="vor__demo"><p class="vor__ticket" role="img" aria-label="${esc(k.label)}"><span class="vor__date"><b>${esc(k.day)}</b>${esc(k.month)}</span><span class="vor__mid"><span class="vor__course">${esc(k.course)}</span><span>${esc(k.when)}</span></span><span class="vor__left">${esc(k.left)}</span></p>
+<figcaption>${esc(k.caption)}</figcaption></figure>
 <div class="vor__actions"><a class="btn btn--sm btn--primary" href="${esc(servicePage(t, 'kurse').path)}#svc-example">${esc(v.button)}</a>
 <a class="text-link" href="${esc(servicePage(t, 'website').path)}">${esc(v.more)}</a></div>
 </div>`;
@@ -91,8 +94,8 @@ ${link}</div>
 </li>`;
 }
 
-// Two groups (Iva 24.12.2026, picture 3; confirmed 25.12.): before the launch two cards close together, each with its red
-// edge; the help during the launch stands apart with the blue one. Where «Zum Ausprobieren» was, old links (#projects) land here.
+// Two groups (Iva 24.12.2026, picture 3; confirmed 25.12.): before the launch two cards close together, the help
+// during the launch stands apart. v10.5: the section is light paper, every card has its own full colour (home.css). Where «Zum Ausprobieren» was, old links (#projects) land here.
 function services(t, config) {
   const v = t.v9.entries;
   const more = (id, href) => (!href ? '' : `<a class="text-link" href="${esc(href)}">${esc(v[id].more)}</a>`);
@@ -102,7 +105,7 @@ function services(t, config) {
 ${cards.join('\n')}
 </ul>
 </div>`;
-  return `<section class="section services bg-pink edge" id="services" aria-labelledby="services-title">
+  return `<section class="section services bg-paper edge" id="services" aria-labelledby="services-title">
 <div class="wrap" id="projects">
 <div class="section__head">
 <h2 id="services-title" data-enter="lines">${accent(v.h2)}</h2>
@@ -242,7 +245,7 @@ ${items.slice(4).join('\n')}
 <picture><source type="image/avif" ${pic('avif')}><source type="image/webp" ${pic('webp')}><img src="/assets/img/avatar-88.jpg" srcset="/assets/img/avatar-128.jpg 2x" width="72" height="72" loading="lazy" decoding="async" alt=""></picture>
 <div><p class="faq10__q">${esc(t.s4.faq.ask[0])}</p>
 <p>${esc(t.s4.faq.askLine)}${holiday(config, t.lang)}</p>
-<a class="btn btn--primary btn--sm" href="#contact">${esc(t.v9.talk)}</a></div>
+<a class="btn btn--secondary btn--sm" href="#contact">${esc(t.v9.talk)}</a></div>
 </div>
 </div>
 </div>

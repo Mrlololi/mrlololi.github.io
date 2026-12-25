@@ -248,7 +248,7 @@ ${li(bullets)}` : ''}${one ? extra : ''}${it.id === 'check' ? `
 </div>`;
   const steps = s.steps.map(([title, line], i) => `<li class="svc-step card card--row"><span class="svc-step__n" aria-hidden="true">${i + 1}</span><div class="svc-step__body"><h3>${esc(title.replace(/\.$/, ''))}</h3><p>${esc(line)}</p></div></li>`).join('\n');
   // The questions: one card per group with its own heading (pages with six questions), else one card.
-  const ask = ([q, a]) => `<details class="faq__item svc-faq__item">
+  const ask = ([q, a]) => `<details class="svc-faq__item">
 <summary>${esc(q)}</summary>
 <p>${esc(a)}</p>
 </details>`;

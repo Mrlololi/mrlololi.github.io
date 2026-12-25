@@ -114,7 +114,7 @@ test('4. next step: CTA text, preferred time, «So kommt Ihre Anfrage bei mir an
   assert.match(deHome, /<h3 class="contact__after-title">So geht es weiter<\/h3>/);
   for (const s of de.v9.contact.after) assert.ok(deHome.includes(s), s); // v10.2: the three steps of the live page
   assert.match(css, /\.section\[id\] \{ scroll-margin-top: calc\(-1 \* var\(--section\)\)/);
-  assert.match(deHome, /<div class="contact__errsum" role="alert" tabindex="-1" hidden>/);
+  assert.match(deHome, /<p class="contact__missing" role="alert" hidden><\/p>/); // v10.5: one sentence above the button, no box
 });
 
 test('6. KI page: 2.5 s read, 6 s rest, no rotation (home KI row removed in Stage P)', () => {

@@ -247,7 +247,7 @@ test('service pages: structure (problem, what I do, steps, example, 3 to 6 FAQ, 
     assert.ok(at.every((x, i) => x > 0 && (!i || x > at[i - 1])), `${s.path}: sections in order ${at}`);
     assert.equal(h.includes(`>${L.problem}</h2>`), !demo, `${s.path}: ${L.problem}`);
     assert.equal((h.match(/<li class="svc-step\b/g) || []).length, 4, `${s.path}: 4 steps`);
-    const faq = (h.match(/<details class="faq__item/g) || []).length;
+    const faq = (h.match(/<details class="svc-faq__item"/g) || []).length;
     if (demo) assert.equal(faq, 8, `${s.path}: ${faq} FAQ items`);
     else assert.ok(faq >= 3 && faq <= 6, `${s.path}: ${faq} FAQ items`); // v9: questions moved over from home
     assert.equal(s.related.length, 2);

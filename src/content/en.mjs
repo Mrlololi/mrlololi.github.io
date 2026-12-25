@@ -464,7 +464,7 @@ export default {
         more: 'Call me:',
         film: 'Example: a piece of the connection between form and CRM is missing. Then it is closed, and all 47 sign-ups arrive',
       },
-      local: { h3: 'You run classes on site?', line: 'Your customers book by themselves: choose a place, pay, done.', button: 'See a sample booking', more: 'Small website with booking' },
+      local: { time: 'Do you run classes on site?', h3: 'Online booking for your classes', line: 'Your customers choose a place, book and pay by themselves', button: 'See a sample booking', more: 'Small website with booking' },
       fine: 'No VAT (small business). For businesses and the self-employed.',
     },
     talk: 'Free intro call',
@@ -586,7 +586,7 @@ export default {
       ],
     },
     local: {
-      ticket: { tag: 'Example', course: 'Pottery class', date: 'Sat 13 March, 10 am', left: '2 places left' },
+      ticket: { label: 'Example: Pottery class, Saturday 13 March, 10 am, 2 places left', day: '13', month: 'March', course: 'Pottery class', when: 'Saturday, 10 am', left: '2 places left', caption: 'Example: this is how your customers see the class' },
     },
     day: {
       h2: '*Reserve* your launch day',
@@ -861,8 +861,10 @@ export default {
         gefundenOptions: ['Google search', 'AI assistant (ChatGPT, Perplexity, Gemini)', 'LinkedIn', 'Malt', 'Referral', 'Instagram', 'Letter by post', 'Google Maps', 'Other'],
         gefundenLine: 'Heard about me via',
         next: 'In my reply you get two or three suggestions for a call: Zoom, phone or in person in Graz.',
-        summaryOne: 'Please check this entry:',
-        summaryMany: 'Please check these {n} entries:',
+        missingOne: 'Please fill in the marked field.',
+        missingMany: 'Please fill in the {n} marked fields.',
+        missingCheck: 'Please check the marked field.',
+        missingCheckMany: 'Please check the {n} marked fields.',
         errors: {
           name: 'Please enter your name.',
           email: 'Please enter your email address.',
