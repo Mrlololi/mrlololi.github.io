@@ -151,8 +151,8 @@ test('Impressum: facts from CONTENT.md, full address, no ODR link', () => {
 });
 
 test('privacy: page date as Stand / Last updated', () => {
-  assert.match(byFile['datenschutz/index.html'], /Stand: 23.12.2026/);
-  assert.match(byFile['en/privacy/index.html'], /Last updated: 23 December 2026/);
+  assert.match(byFile['datenschutz/index.html'], /Stand: 25.12.2026/);
+  assert.match(byFile['en/privacy/index.html'], /Last updated: 25 December 2026/);
 });
 
 test('privacy: DPF sentence only when verified', () => {

@@ -34,10 +34,23 @@ test('datenschutz: first person only, no «wir» in the new section', () => {
 
 // 23.12.2026: the section about letters by post is new in both languages, so the «Stand» moves with it.
 test('privacy date: «Stand», «Last updated» and the sitemap lastmod are the one date of the config', () => {
-  assert.equal(config.page_dates.privacy, '2026-12-23');
-  assert.match(html('datenschutz/index.html'), /Stand: 23.12.2026/);
-  assert.match(html('en/privacy/index.html'), /Last updated: 23 December 2026/);
+  assert.equal(config.page_dates.privacy, '2026-12-25');
+  assert.match(html('datenschutz/index.html'), /Stand: 25.12.2026/);
+  assert.match(html('en/privacy/index.html'), /Last updated: 25 December 2026/);
   const xml = sitemap(config);
-  for (const loc of ['datenschutz/', 'en/privacy/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-12-23</lastmod>`), loc);
-  assert.equal(config.page_dates.home, '2026-12-23');
+  for (const loc of ['datenschutz/', 'en/privacy/']) assert.match(xml, new RegExp(`<loc>https://mrlololi\\.com/${loc}</loc>\\s*<lastmod>2026-12-25</lastmod>`), loc);
+  assert.equal(config.page_dates.home, '2026-12-25'); // home v10.3
+});
+
+// Iva 25.12.2026: two additions, word for word (mail through SMTP2GO; the counter of the draft pages).
+test('privacy: SMTP2GO at the end of the e-mail section, the counter right after the draft, the exception under «no cookies» (DE, EN)', () => {
+  const part = (f, id) => html(f).match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))[0];
+  for (const [f, mail, post, except] of [
+    ['datenschutz/index.html', 'Für Neuseeland gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). SMTP2GO löscht die E-Mail-Daten nach 35 Tagen.</p>', /auf Wunsch sofort\.<\/p>\n<p><strong>Zähler:<\/strong> Damit ich weiß, ob mein Brief angekommen ist, .* keine Cookies und speichert keine IP-Adresse\. .* nach 120 Tagen\. Sie können jederzeit widersprechen, dann nehme ich den Entwurf vom Netz\.<\/p>\n<p><strong>Rechtsgrundlage:/, 'Eine Ausnahme sind Entwürfe zu meinen Briefen, siehe „Kontaktaufnahme mit Unternehmen per Post“.'],
+    ['en/privacy/index.html', 'New Zealand is covered by an adequacy decision of the European Commission (Art. 45 GDPR). SMTP2GO deletes the email data after 35 days.</p>', /right away on request\.<\/p>\n<p><strong>Counter:<\/strong> To know whether my letter has arrived, .* sets no cookies and stores no IP address\. .* after 120 days\. You can object at any time, and I will take the draft offline\.<\/p>\n<p><strong>Legal basis:/, 'The only exception is draft pages for my letters, see “Contacting businesses by post”.'],
+  ]) {
+    assert.ok(part(f, 'email').includes(mail), `${f}: SMTP2GO`);
+    assert.match(part(f, 'post'), post, `${f}: counter`);
+    assert.ok(part(f, 'cookies').includes(except), `${f}: exception`);
+  }
 });
