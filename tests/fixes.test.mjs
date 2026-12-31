@@ -62,7 +62,7 @@ test('dates come from the content, not from the build day', () => {
   // 23.12.2026: new texts on home, all service pages, the privacy policy, the sample report and Ein Kauf. The Impressum (DE/EN)
   // and /qualitaet/ changed only in the shared footer, so they keep 14.12 (as with v9 and v9.2). 25.12.2026: home v10.3, the privacy policy, the legal notice (EN: owner) and the spam page (DE: title); v10.4: /qualitaet/ names the visit counter.
   const dates = [...sitemap(config).matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  assert.deepEqual(Object.fromEntries([...new Set(dates)].sort().map((d) => [d, dates.filter((x) => x === d).length])), { '2026-12-23': 12, '2026-12-25': 9 });
+  assert.deepEqual(Object.fromEntries([...new Set(dates)].sort().map((d) => [d, dates.filter((x) => x === d).length])), { '2026-12-23': 10, '2026-12-25': 9, '2026-12-31': 2 }); // 31.12.2026: /launch-technik/ DE and EN, second half after handover (AGB 5.3)
 });
 
 test('external links open in a new tab and say so', () => {
