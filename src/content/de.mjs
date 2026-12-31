@@ -1188,7 +1188,7 @@ export default {
             ['Enthalten', 'Tests mit Testadressen bis in den Kurs, schriftliche Anleitung und Übergabe.'],
             ['Nicht enthalten', 'Texte für E-Mails und Verkaufsseiten, Werbeanzeigen, Inhalte und Videos des Kurses, Rechtstexte, die Kosten Ihrer Programme.'],
             ['Zeitplan', 'Am besten 4 bis 6 Wochen vor dem Launch melden, mindestens 3 Wochen.'],
-            ['Zahlung', '50 % bei Auftrag, 50 % nach dem Livegang. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen.'],
+            ['Zahlung', '50 % bei Auftrag, 50 % nach der Übergabe. Rechnung per E-Mail, zahlbar innerhalb von 14 Tagen.'],
           ],
         },
         steps: [

@@ -1157,7 +1157,7 @@ export default {
             ['Included', 'Tests with test addresses all the way into the course, written instructions and handover.'],
             ['Not included', 'Copy for emails and sales pages, ads, course content and videos, legal texts, the costs of your tools.'],
             ['Timing', 'Ideally get in touch 4 to 6 weeks before the launch, at least 3 weeks.'],
-            ['Payment', '50% when you place the order, 50% after go-live. Invoice by email, payable within 14 days.'],
+            ['Payment', '50% when you place the order, 50% after handover. Invoice by email, payable within 14 days.'],
           ],
         },
         steps: [
