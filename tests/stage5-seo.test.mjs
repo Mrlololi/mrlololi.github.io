@@ -389,9 +389,11 @@ test('sitemap contains exactly the live pages, with lastmod from page_dates', ()
   assert.deepEqual(locs, live);
   assert.equal(locs.length, INDEXABLE); // tests/pages-manifest.mjs
   // 23.12.2026: every service page changed (new audience, no start dates, new crediting rule), the course booking is new.
-  for (const k of ['website', 'kurse', 'ki', 'launch', 'activecampaign']) assert.equal(config.page_dates[k], '2026-12-23', k);
+  for (const k of ['ki', 'activecampaign']) assert.equal(config.page_dates[k], '2026-12-23', k);
+  assert.equal(config.page_dates.launch, '2026-12-31'); // second half after handover
+  for (const k of ['website', 'kurse']) assert.equal(config.page_dates[k], '2027-01-01', k); // FAQ: the quote says how long a fault is fixed for free (Iva)
   assert.equal(config.page_dates.spam, '2026-12-25'); // new title of the German page (Iva)
-  assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-23</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
+  assert.match(xml, new RegExp(`<loc>${SITE}/en/course-launch-tech/</loc>\\s*<lastmod>2026-12-31</lastmod>\\s*<xhtml:link rel="alternate" hreflang="de" href="${SITE}/launch-technik/"/>`));
 });
 
 test('robots.txt names the Webprojekte sitemap only when it answered 200', () => {
